@@ -1,29 +1,9 @@
 import { useTheme } from "@emotion/react";
-import styled from "@emotion/styled";
 import React from "react";
+import { StyledButton } from "./button.styles";
+import { ButtonProps } from "./button.type";
 
-interface ButtonProps {
-  label: string;
-  variant?: "primary" | "secondary";
-  onClick?: React.MouseEventHandler<HTMLElement>;
-}
-
-// components/Button/StyledButton.js
-
-const StyledButton = styled.button`
-  padding: 10px 20px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background-color 0.3s, color 0.3s;
-
-  color: ${(props) => {
-    return "red";
-    //@ts-ignore
-    return props.theme.colors.primary;
-  }};
-`;
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ label, ...rest }, ref) => {
     const theme = useTheme();
     return (
@@ -33,5 +13,3 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     );
   }
 );
-Button.displayName = "Button";
-export default Button;

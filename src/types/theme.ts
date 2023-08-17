@@ -1,4 +1,4 @@
-interface Theme {
+export interface Theme {
   colors: {
     primary: string;
     secondary: string;
@@ -12,5 +12,3 @@ interface Theme {
     unit: string;
   };
 }
-
-export default Theme;

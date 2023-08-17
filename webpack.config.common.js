@@ -14,7 +14,7 @@ module.exports = {
         {},
         {
           inject: true,
-          template: "demo/index.html",
+          template: "examples/index.html",
         }
       )
     ),

@@ -3,5 +3,5 @@ const commonConfig = require("./webpack.config.common.js");
 
 module.exports = merge(commonConfig, {
   mode: "development",
-  entry: "./src/app.tsx",
+  entry: "./examples/index.tsx",
 });

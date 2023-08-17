@@ -16,8 +16,9 @@
     "sourceMap": false,
     "declaration": true,
     "noEmitOnError": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "importHelpers": true
   },
-  "include": ["src/*.ts", "src/*.tsx"],
+  "include": ["src/*.ts", "src/*.tsx", "examples/index.tsx"],
   "exclude": ["node_modules", "dist", "**/*.spec.tsx", "**/*.spec.ts"]
 }

@@ -1,0 +1,18 @@
+stages:
+  - build
+
+.default_tag: &default_tag
+  tags:
+    - backend-docker-large
+
+image: docker.phonepe.com:5000/pp-runner-web:ubuntu-20.04
+
+build-stage:
+  <<: *default_tag
+  stage: build
+  script:
+    - yarn
+    - yarn build
+    - yarn publish
+  rules:
+    - when: manual

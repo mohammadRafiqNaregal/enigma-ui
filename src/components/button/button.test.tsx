@@ -1,10 +1,8 @@
-// src/components/Button/Button.test.tsx
 import { fireEvent, render, screen } from "@testing-library/react";
-
 import React from "react";
 import { ThemeProvider } from "../../providers/themeProvider";
 import { defaultTheme } from "../../themes/default";
-import Button from "./button";
+import { Button } from "./button";
 
 test("renders button with Click", () => {
   render(

@@ -18,6 +18,7 @@
     "@types/node": "^16.18.39",
     "@types/react": "^18.2.18",
     "@types/react-dom": "^18.2.7",
+    "antd": "^5.8.3",
     "babel-plugin-styled-components": "^2.1.4",
     "html-webpack-plugin": "^5.5.3",
     "prop-types": "^15.8.1",
@@ -32,7 +33,6 @@
     "build": "webpack --config webpack.config.prod.js",
     "start": "webpack-dev-server --open  --config webpack.config.dev.js",
     "test": "react-scripts test",
-    "eject": "react-scripts eject",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
@@ -44,7 +44,7 @@
     "overrides": [
       {
         "files": [
-          "**/*.stories.*"
+          "**/*.components.*"
         ],
         "rules": {
           "import/no-anonymous-default-export": "off"
