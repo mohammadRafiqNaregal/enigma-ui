@@ -1,12 +1,10 @@
-import { useTheme } from "@emotion/react";
 import React from "react";
 import { StyledButton } from "./button.styles";
 import { ButtonProps } from "./button.types";
 
 export const Button: React.FC<ButtonProps> = ({ children, ...rest }, ref) => {
-  const theme = useTheme();
   return (
-    <StyledButton theme={theme} ref={ref} {...rest}>
+    <StyledButton ref={ref} {...rest}>
       {children}
     </StyledButton>
   );

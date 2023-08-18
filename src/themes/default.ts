@@ -1,4 +1,4 @@
-import { Theme } from "../types/theme";
+import { Theme } from "@emotion/react";
 
 export const defaultTheme: Theme = {
   colors: {

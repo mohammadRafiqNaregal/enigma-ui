@@ -4,8 +4,10 @@ import { Button } from "antd";
 export const StyledButton = styled(Button)`
   cursor: pointer;
   transition: background-color 0.3s, color 0.3s;
-  color: ${(props) => {
-    //@ts-ignore
-    return props.theme.colors.primary;
+  color: ${({ theme }) => {
+    return theme.colors.primary;
+  }};
+  background: ${({ theme }) => {
+    return theme.colors.background;
   }};
 `;

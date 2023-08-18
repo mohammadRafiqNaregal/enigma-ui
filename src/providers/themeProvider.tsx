@@ -1,8 +1,6 @@
-// ThemeWrapper.tsx
-import { ThemeProvider as EmotionThemeProvider } from "@emotion/react";
+import { ThemeProvider as EmotionThemeProvider, Theme } from "@emotion/react";
 import React, { ReactNode } from "react";
 import { defaultTheme } from "../themes/default";
-import { Theme } from "../types/theme";
 
 // ThemeProvider component
 interface ThemeProviderProps {
