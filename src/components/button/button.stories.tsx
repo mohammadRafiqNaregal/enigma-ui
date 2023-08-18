@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
+import { ThemeProvider } from "../../providers/themeProvider";
 import { Button } from "./button";
 
 const meta: Meta<typeof Button> = {
@@ -16,6 +17,15 @@ type Story = StoryObj<typeof Button>;
  */
 export const Primary: Story = {
   render: () => (
-    <Button onClick={() => console.log("clicked")} label="Primary"></Button>
+    <ThemeProvider>
+      <Button
+        disabled={false}
+        onClick={(e) => {
+          console.log("clicked");
+        }}
+      >
+        Click
+      </Button>
+    </ThemeProvider>
   ),
 };

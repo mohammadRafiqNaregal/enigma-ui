@@ -12,7 +12,14 @@ console.log("msd");
 root.render(
   <React.StrictMode>
     <ThemeProvider theme={defaultTheme}>
-      <Button label="Click" />
+      <Button
+        disabled={false}
+        onClick={(e) => {
+          console.log("clicked");
+        }}
+      >
+        Click
+      </Button>
     </ThemeProvider>
   </React.StrictMode>
 );

@@ -1,5 +1,5 @@
 {
-  "name": "pp-storybook",
+  "name": "@phonepe/pp-storybook",
   "version": "0.1.0",
   "private": false,
   "main": "dist/index.js",
@@ -8,30 +8,12 @@
     "dist"
   ],
   "dependencies": {
-    "@babel/preset-env": "^7.22.10",
-    "@emotion/react": "^11.11.1",
-    "@emotion/styled": "^11.11.0",
-    "@testing-library/jest-dom": "^5.17.0",
-    "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^13.5.0",
-    "@types/jest": "^27.5.2",
-    "@types/node": "^16.18.39",
-    "@types/react": "^18.2.18",
-    "@types/react-dom": "^18.2.7",
-    "antd": "^5.8.3",
-    "babel-plugin-styled-components": "^2.1.4",
-    "html-webpack-plugin": "^5.5.3",
-    "prop-types": "^15.8.1",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-scripts": "^5.0.1",
-    "ts-loader": "^9.4.4",
-    "typescript": "^4.9.5",
-    "web-vitals": "^2.1.4"
+    "react-dom": "^18.2.0"
   },
   "scripts": {
     "build": "webpack --config webpack.config.prod.js",
-    "start": "webpack-dev-server --open  --config webpack.config.dev.js",
+    "start": "webpack-dev-server --open --config webpack.config.dev.js",
     "test": "react-scripts test",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
@@ -64,6 +46,10 @@
       "last 1 safari version"
     ]
   },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
   "devDependencies": {
     "@babel/core": "^7.22.10",
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
@@ -88,6 +74,25 @@
     "prop-types": "^15.8.1",
     "storybook": "^7.2.1",
     "webpack": "^5.88.2",
-    "webpack-cli": "^5.1.4"
+    "webpack-cli": "^5.1.4",
+    "@babel/preset-env": "^7.22.10",
+    "@emotion/react": "^11.11.1",
+    "@emotion/styled": "^11.11.0",
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "@types/jest": "^27.5.2",
+    "@types/node": "^16.18.39",
+    "@types/react": "^18.2.18",
+    "@types/react-dom": "^18.2.7",
+    "antd": "^5.8.3",
+    "babel-plugin-styled-components": "^2.1.4",
+    "html-webpack-plugin": "^5.5.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "^5.0.1",
+    "ts-loader": "^9.4.4",
+    "typescript": "^4.9.5",
+    "web-vitals": "^2.1.4"
   }
 }

@@ -1,7 +1,5 @@
-import React from "react";
+import { ButtonProps as antdButtonProps } from "antd";
 
-export interface ButtonProps {
-  label: string;
-  variant?: "primary" | "secondary";
-  onClick?: React.MouseEventHandler<HTMLElement>;
+export interface ButtonProps extends antdButtonProps {
+  // Add any additional props
 }

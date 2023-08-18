@@ -8,11 +8,12 @@ test("renders button with Click", () => {
   render(
     <ThemeProvider theme={defaultTheme}>
       <Button
-        label="Click"
         onClick={(e) => {
           console.log("clicked");
         }}
-      />
+      >
+        Click
+      </Button>
     </ThemeProvider>
   );
   const buttonElement = screen.getByText("Click");
@@ -23,7 +24,7 @@ test("fires onClick callback", () => {
   const onClickMock = jest.fn();
   render(
     <ThemeProvider theme={defaultTheme}>
-      <Button label="Click" onClick={onClickMock} />
+      <Button onClick={onClickMock}>Click</Button>
     </ThemeProvider>
   );
   const buttonElement = screen.getByText("Click");

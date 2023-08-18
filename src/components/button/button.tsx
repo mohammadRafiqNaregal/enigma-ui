@@ -4,11 +4,11 @@ import { StyledButton } from "./button.styles";
 import { ButtonProps } from "./button.type";
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ label, ...rest }, ref) => {
+  ({ children, ...rest }, ref) => {
     const theme = useTheme();
     return (
       <StyledButton theme={theme} ref={ref} {...rest}>
-        {label}
+        {children}
       </StyledButton>
     );
   }

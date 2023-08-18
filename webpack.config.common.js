@@ -14,7 +14,8 @@ module.exports = {
         {},
         {
           inject: true,
-          template: "examples/index.html",
+          template: "examples/public/index.html",
+          favicon: "examples/public/favicon.ico",
         }
       )
     ),
