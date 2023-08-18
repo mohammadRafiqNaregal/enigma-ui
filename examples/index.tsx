@@ -1,10 +1,9 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { Button } from "../src/components/button/button";
+import { Button } from "../src/components/button";
 import { ThemeProvider } from "../src/providers/themeProvider";
 import reportWebVitals from "../src/reportWebVitals";
 import { defaultTheme } from "../src/themes/default";
-
 const root = ReactDOM.createRoot(
   document.getElementById("root") as HTMLElement
 );

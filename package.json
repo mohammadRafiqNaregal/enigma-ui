@@ -15,6 +15,7 @@
     "build": "webpack --config webpack.config.prod.js",
     "start": "webpack-dev-server --open --config webpack.config.dev.js",
     "test": "react-scripts test",
+    "generate": "node ./util/createComponent",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
