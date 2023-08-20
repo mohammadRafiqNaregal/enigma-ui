@@ -33,4 +33,8 @@ module.exports = {
       },
     ],
   },
+  externals: {
+    react: "react", // Excluding React from bundling
+    "react-dom": "react-dom", // Excluding React DOM from bundling
+  },
 };
