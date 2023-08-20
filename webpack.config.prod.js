@@ -10,4 +10,8 @@ module.exports = merge(commonConfig, {
     globalObject: "this",
     umdNamedDefine: true,
   },
+  externals: {
+    react: "react", // Excluding React from bundling
+    "react-dom": "react-dom", // Excluding React DOM from bundling
+  },
 });
