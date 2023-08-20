@@ -25,5 +25,11 @@
     "examples/index.tsx",
     "src/providers/emotion.d.ts"
   ],
-  "exclude": ["node_modules", "dist", "**/*.spec.tsx", "**/*.spec.ts"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.spec.tsx",
+    "**/*.spec.ts",
+    "examples/**/*"
+  ]
 }
