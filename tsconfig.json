@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "es5",
+    "target": "esnext",
     "module": "esnext",
     "lib": ["ES2017", "ES7", "ES6", "DOM"],
     "strict": true,
