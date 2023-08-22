@@ -2,7 +2,7 @@ import { ThemeProvider as EmotionThemeProvider, Theme } from "@emotion/react";
 import React, { ReactNode } from "react";
 import { defaultTheme } from "../themes/default";
 
-interface ThemeProviderProps {
+export interface ThemeProviderProps {
   theme?: Theme;
   children: ReactNode;
 }
