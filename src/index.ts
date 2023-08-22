@@ -1,3 +1,2 @@
-import { Button } from "./components/button";
-import { ThemeProvider } from "./providers/themeProvider";
-export { Button, ThemeProvider };
+export { Button } from "./components/button";
+export { ThemeProvider } from "./providers/themeProvider";
