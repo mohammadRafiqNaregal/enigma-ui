@@ -1,70 +1,194 @@
-# Getting Started with Create React App
+# PhonePe Component Library
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project skeleton was created to have a common design language in PhonePe for B2B applications and It includes a comprehensive collection of prebuilt components that are ready for use in production right out of the box. The library offers a diverse range of components that can be easily combined to build complex user interfaces while adhering to accessibility best practices.
 
-## Available Scripts
+Phonepe UI is beautiful by design and features a suite of customization options that make it easy to implement your own custom theme. Components are not built from scratch, instead leverage antd. Tech used while building this component library
 
-In the project directory, you can run:
+- [Webpack](https://webpack.js.org/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Emotion](https://emotion.sh/docs/styled)
 
-### `yarn start`
+It also features:
+
+- [Storybook](https://storybook.js.org/) to help you create and show off your components
+- [Jest](https://jestjs.io/) and [React Testing Library](https://github.com/testing-library/react-testing-library) enabling testing of the components
+
+[**Read the LLD for more details ▸**](https://docs.google.com/document/d/1kHkh7VphqrjEzHzksqnR53C9jItRE03VMafwyvgAAYI/edit)
+
+## Development
+
+### Testing
+
+```
+yarn run test
+```
+
+### Building
+
+```
+yarn run build
+```
+
+### Storybook
+
+To run a live-reload Storybook server on your local machine:
+
+```
+yarn run storybook
+```
+
+To export your Storybook as static files:
+
+```
+yarn run build-storybook
+```
+
+### Generating New Components
+
+We've included a handy NodeJS util file under `util` called `createComponent.js`. Instead of copy pasting components to create a new component, you can instead run this command to generate all the files you need to start building out a new component. To use it:
+
+```
+yarn run generate YourComponentName
+```
+
+This will generate:
+
+```
+/src
+  /YourComponentName
+    YourComponentName.tsx
+    YourComponentName.stories.tsx
+    YourComponentName.tests.tsx
+    YourComponentName.types.ts
+    YourComponentName.styles.tsx
+    index.ts
+```
+
+The default templates for each file can be modified under `util/templates`.
+
+Don't forget to add the component to your `index.ts` exports if you want the library to export the component!
+
+### Testing New Components
+
+```
+yarn run start
+```
 
 Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Open [http://localhost:8080](http://localhost:8080) to view it in the browser.
 
 The page will reload if you make edits.\
 You will also see any lint errors in the console.
+Add your component in examples/index.tsx
 
-### `yarn test`
+### Installing Component Library Locally
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Let's say you have another project (`test-app`) on your machine that you want to try installing the component library into without having to first publish the component library. In the `test-app` directory, you can run:
 
-### `yarn build`
+```
+yarn i --save ../pp-storybook
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+which will install the local component library as a dependency in `test-app`. It'll then appear as a dependency in `package.json` like:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+  ...
+  "dependencies": {
+    ...
+    "pp-storybook": "file:../pp-storybook",
+    ...
+  },
+  ...
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Your components can then be imported and used in that project.
 
-### `yarn eject`
+**NOTE**: After installing the component library locally, you may run into:
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+You might have mismatching versions of React and the renderer (such as React DOM)
+You might be breaking the Rules of Hooks
+You might have more than one copy of React in the same app See for tips about how to debug and fix this problem.
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+This is the most commonly encountered problem people face when installing the library locally. This is most likely due to the third reason: `You might have more than one copy of React in the app`.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+Normally when a library is published, dev dependencies are excluded. However, when the library is symlinked, all local dev depdendencies are persisted in the libraries `node_modules` (includes React). Your bundler may see two versions of React, one in the consuming app and one in the symlinked library. The solution is to have the component library use the React version in the consuming app. So from your component library folder, run:
 
-## Learn More
+```
+yarn link ../test-app/node_modules/react
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+**OR**, if you are using Webpack in app you can follow [this GitHub comment](https://github.com/facebook/react/issues/13991#issuecomment-435587809).
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Read more about this issue [here](https://reactjs.org/warnings/invalid-hook-call-warning.html).
 
-### Code Splitting
+## Usage
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### ThemeProvider
 
-### Analyzing the Bundle Size
+First, you'll need to wrap the application with ThemeProvider distributed by the package. This should be done at the root of your project (in `App.tsx` of your React app) and will look like:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```tsx
+const App: React.FC = () => {
+  return (
+    <div className="App">
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
+    </div>
+  );
+}
 
-### Making a Progressive Web App
+...
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Components
 
-### Advanced Configuration
+Usage of components (after the library installed as a dependency into another project) will look like:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```TSX
+import * as React from 'react';
+import {Button} from '@phonepe/pp-storybook;
 
-### Deployment
+export default function MyApp() {
+  return (
+    <div>
+      <h1>Hello I'm consuming the PhonePe component library</h1>
+      <Button >Hello World</Button>
+    </div>
+  );
+}
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+```
 
-### `yarn build` fails to minify
+## Additional Help
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Custom Theme
+
+PP-storybook provides a way to customize the theme
+
+```TSX
+import {ThemeProvider} from "@phonepe/pp-storybook;
+
+const theme = {
+  colors: {
+    primary: "#007bff",
+    secondary: "#6c757d",
+    background: "#ffffff",
+    // ...other color variables
+  },
+  typography: {
+    fontFamily: "Arial, sans-serif",
+    fontSize: "16px",
+    // ...other typography variables
+  }
+};
+
+function App({ children }) {
+  return <ThemeProvider theme={theme}>{children}</ThemeProvider>
+}
+
+```

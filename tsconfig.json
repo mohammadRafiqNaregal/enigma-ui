@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "esnext",
+    "lib": ["ES2017", "ES7", "ES6", "DOM"],
+    "strict": true,
+    "strictNullChecks": true,
+    "noImplicitAny": false,
+    "removeComments": true,
+    "preserveConstEnums": true,
+    "baseUrl": "./",
+    "outDir": "./dist",
+    "typeRoots": ["node_modules/@types"],
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "sourceMap": false,
+    "declaration": true,
+    "noEmitOnError": true,
+    "jsx": "react-jsx",
+    "importHelpers": true
+  },
+  "include": [
+    "src/*.ts",
+    "src/*.tsx",
+    "examples/index.tsx",
+    "src/providers/emotion.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.spec.tsx",
+    "**/*.spec.ts",
+    "examples/**/*"
+  ]
+}
