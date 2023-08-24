@@ -38,5 +38,10 @@ generatedTemplates.forEach((generatedTemplate) => {
 });
 
 const filePath = path.join(componentDirectory, `index.ts`);
-fs.writeFileSync(filePath, `export * from "./${componentName}";`);
+fs.writeFileSync(
+  filePath,
+  `export * from "./${
+    componentName.charAt(0).toLowerCase() + componentName.slice(1)
+  }";`
+);
 console.log(`Successfully created component under: ${componentDirectory}`);
