@@ -10,17 +10,10 @@ const meta: Meta<typeof Button> = {
 export default meta;
 type Story = StoryObj<typeof Button>;
 
-export const Primary: Story = {
-  render: () => (
-    <ThemeProvider>
-      <Button
-        disabled={false}
-        onClick={(e) => {
-          console.log("clicked");
-        }}
-      >
-        Click
-      </Button>
-    </ThemeProvider>
-  ),
-};
+const Template = (args) => (
+  <ThemeProvider>
+    <Button {...args}>Button</Button>
+  </ThemeProvider>
+);
+
+export const ButtonStory: Story = Template.bind({});

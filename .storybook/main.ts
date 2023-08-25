@@ -17,5 +17,16 @@ const config: StorybookConfig = {
   docs: {
     autodocs: "tag",
   },
+  typescript: {
+    reactDocgen: "react-docgen-typescript",
+    reactDocgenTypescriptOptions: {
+      propFilter: () => true, // can apply filters to only allow props from antd and our sourcecode
+
+      // The following 2 options turns string types into string literals
+      shouldExtractLiteralValuesFromEnum: true,
+      savePropValueAsString: true,
+      shouldRemoveUndefinedFromOptional: true,
+    },
+  },
 };
 export default config;
