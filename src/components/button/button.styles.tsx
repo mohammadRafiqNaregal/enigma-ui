@@ -5,9 +5,9 @@ export const StyledButton = styled(Button)`
   cursor: pointer;
   transition: background-color 0.3s, color 0.3s;
   color: ${({ theme }) => {
-    return theme.colors.primary;
+    return theme.Primary[800].value;
   }};
   background: ${({ theme }) => {
-    return theme.colors.background;
+    return theme.Base.White.value;
   }};
 `;

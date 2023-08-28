@@ -32,7 +32,9 @@ fs.mkdirSync(componentDirectory);
 generatedTemplates.forEach((generatedTemplate) => {
   const filePath = path.join(
     componentDirectory,
-    `${componentName}${generatedTemplate.extension}`
+    `${componentName.charAt(0).toLowerCase() + componentName.slice(1)}${
+      generatedTemplate.extension
+    }`
   );
   fs.writeFileSync(filePath, generatedTemplate.content);
 });
