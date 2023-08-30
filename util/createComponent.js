@@ -34,7 +34,7 @@ generatedTemplates.forEach((generatedTemplate) => {
     componentDirectory,
     `${componentName.charAt(0).toLowerCase() + componentName.slice(1)}${
       generatedTemplate.extension
-    }`
+    }`,
   );
   fs.writeFileSync(filePath, generatedTemplate.content);
 });
@@ -44,6 +44,26 @@ fs.writeFileSync(
   filePath,
   `export * from "./${
     componentName.charAt(0).toLowerCase() + componentName.slice(1)
-  }";`
+  }";`,
 );
+
+const testFolder = path.join(componentDirectory, "__tests__");
+if (!fs.existsSync(testFolder)) {
+  fs.mkdirSync(testFolder);
+
+  const oldPath = path.join(componentDirectory, `${componentName}.tests.tsx`);
+  const newPath = path.join(
+    componentDirectory,
+    "__tests__",
+    `${componentName}.tests.tsx`,
+  );
+
+  fs.rename(oldPath, newPath, function (err) {
+    if (err) {
+      console.error(err);
+      process.exit(1);
+    }
+  });
+}
+
 console.log(`Successfully created component under: ${componentDirectory}`);
