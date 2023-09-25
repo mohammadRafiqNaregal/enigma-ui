@@ -1,10 +1,10 @@
 module.exports = (componentName) => ({
-  content: `
+    content: `
   import type { Meta, StoryObj } from "@storybook/react";
   import React from "react";
   import { ThemeProvider } from "../../providers/themeProvider";
   import { ${componentName} } from "./${
-    componentName.charAt(0).toLowerCase() + componentName.slice(1)
+      componentName.charAt(0).toLowerCase() + componentName.slice(1)
   }";
   
   const meta: Meta<typeof ${componentName}> = {
@@ -26,5 +26,5 @@ module.exports = (componentName) => ({
   };
   
 `,
-  extension: `.stories.tsx`,
+    extension: `.stories.tsx`,
 });

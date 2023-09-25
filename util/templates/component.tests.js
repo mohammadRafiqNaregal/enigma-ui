@@ -1,10 +1,10 @@
 module.exports = (componentName) => ({
-  content: `import { fireEvent, render, screen } from "@testing-library/react";
+    content: `import { fireEvent, render, screen } from "@testing-library/react";
   import React from "react";
   import { ThemeProvider } from "../../providers/themeProvider";
   import { defaultTheme } from "../../themes/default";
   import { ${componentName} } from "./${
-    componentName.charAt(0).toLowerCase() + componentName.slice(1)
+      componentName.charAt(0).toLowerCase() + componentName.slice(1)
   }";
   
   test("renders ${componentName} with Click", () => {
@@ -25,5 +25,5 @@ module.exports = (componentName) => ({
   
 
 `,
-  extension: `.tests.tsx`,
+    extension: `.tests.tsx`,
 });

@@ -4,14 +4,14 @@ This project skeleton was created to have a common design language in PhonePe fo
 
 Phonepe UI is beautiful by design and features a suite of customization options that make it easy to implement your own custom theme. Components are not built from scratch, instead leverage antd. Tech used while building this component library
 
-- [Webpack](https://webpack.js.org/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Emotion](https://emotion.sh/docs/styled)
+-   [Webpack](https://webpack.js.org/)
+-   [TypeScript](https://www.typescriptlang.org/)
+-   [Emotion](https://emotion.sh/docs/styled)
 
 It also features:
 
-- [Storybook](https://storybook.js.org/) to help you create and show off your components
-- [Jest](https://jestjs.io/) and [React Testing Library](https://github.com/testing-library/react-testing-library) enabling testing of the components
+-   [Storybook](https://storybook.js.org/) to help you create and show off your components
+-   [Jest](https://jestjs.io/) and [React Testing Library](https://github.com/testing-library/react-testing-library) enabling testing of the components
 
 [**Read the LLD for more details ▸**](https://docs.google.com/document/d/1kHkh7VphqrjEzHzksqnR53C9jItRE03VMafwyvgAAYI/edit)
 
