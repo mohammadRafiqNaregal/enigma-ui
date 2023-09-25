@@ -1,18 +1,22 @@
 stages:
-  - build
+    - build
+
+.setup-script-before: &setup-script-before
+    - n 18
 
 .default_tag: &default_tag
-  tags:
-    - backend-docker-large
+    tags:
+        - backend-docker-large
 
 image: docker.phonepe.com:5000/pp-runner-web:ubuntu-20.04
 
 build-stage:
-  <<: *default_tag
-  stage: build
-  script:
-    - yarn
-    - yarn build
-    - yarn publish
-  rules:
-    - when: manual
+    <<: *default_tag
+    stage: build
+    script:
+        - *setup-script-before
+        - yarn
+        - yarn build
+        - yarn publish
+    rules:
+        - when: manual

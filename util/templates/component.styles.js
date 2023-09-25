@@ -1,10 +1,10 @@
 module.exports = (componentName) => ({
-  content: `
+    content: `
   import styled from "@emotion/styled";
   import { ${componentName} } from "antd";
   
   export const Styled${componentName} = styled(${componentName})\`
   \`;
 `,
-  extension: `.styles.tsx`,
+    extension: `.styles.tsx`,
 });

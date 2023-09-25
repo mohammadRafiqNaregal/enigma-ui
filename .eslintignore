@@ -1,3 +1,4 @@
 node_modules
-examples
-.storybook
+storybook-static
+dist
+build
