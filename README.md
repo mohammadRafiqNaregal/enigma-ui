@@ -132,7 +132,7 @@ Read more about this issue [here](https://reactjs.org/warnings/invalid-hook-call
 First, you'll need to wrap the application with ThemeProvider distributed by the package. This should be done at the root of your project (in `App.tsx` of your React app) and will look like:
 
 ```tsx
-const App: React.FC = () => {
+const App = () => {
   return (
     <div className="App">
         <ThemeProvider>

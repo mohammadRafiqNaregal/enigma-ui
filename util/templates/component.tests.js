@@ -1,25 +1,20 @@
+const { kebabCase } = require("lodash");
+
 module.exports = (componentName) => ({
-    content: `import { fireEvent, render, screen } from "@testing-library/react";
+    content: `import { render, screen } from "@testing-library/react";
   import React from "react";
-  import { ThemeProvider } from "../../providers/themeProvider";
-  import { defaultTheme } from "../../themes/default";
-  import { ${componentName} } from "./${
-      componentName.charAt(0).toLowerCase() + componentName.slice(1)
-  }";
+  import { ThemeProvider } from "@providers/themeProvider";
+  import { ${componentName} } from "../${componentName}";
   
-  test("renders ${componentName} with Click", () => {
+  test("renders ${componentName}", () => {
     render(
-      <ThemeProvider theme={defaultTheme}>
-        <${componentName}
-          onClick={(e) => {
-            console.log("clicked");
-          }}
-        >
-          Click
-        </${componentName}>
+      <ThemeProvider>
+        <${componentName} data-testid="${kebabCase(componentName)}" />
       </ThemeProvider>
     );
-    const ${componentName}Element = screen.getByText("Click");
+    const ${componentName}Element = screen.getByTestId("${kebabCase(
+        componentName
+    )}");
     expect(${componentName}Element).toBeInTheDocument();
   });
   
