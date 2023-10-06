@@ -1,5 +1,5 @@
-import React from "react";
-import { Input as AntdInput } from "antd";
+import React, { forwardRef } from "react";
+import { Input as AntdInput, InputRef } from "antd";
 import { Text } from "@components/typography";
 import { InputProps } from "./input.types";
 
@@ -8,7 +8,7 @@ const helperTextMap = {
     "error": "danger",
 };
 
-export const Input: React.FC<InputProps> = ({ ...rest }, ref) => {
+export const Input = forwardRef<InputRef, InputProps>(({ ...rest }, ref) => {
     const { label, helperText, status = "" } = rest;
     // delete to stop propogating them as html-tags
     delete rest["helperText"];
@@ -24,4 +24,6 @@ export const Input: React.FC<InputProps> = ({ ...rest }, ref) => {
             )}
         </div>
     );
-};
+});
+
+Input.displayName = "Input";

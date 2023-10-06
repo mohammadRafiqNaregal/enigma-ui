@@ -2,12 +2,11 @@ module.exports = (componentName) => ({
     content: `
   import type { Meta, StoryObj } from "@storybook/react";
   import React from "react";
-  import { ThemeProvider } from "../../providers/themeProvider";
-  import { ${componentName} } from "./${
-      componentName.charAt(0).toLowerCase() + componentName.slice(1)
-  }";
+  import { ThemeProvider } from "@providers/themeProvider";
+  import { ${componentName} } from "./${componentName}";
   
   const meta: Meta<typeof ${componentName}> = {
+    title: "${componentName}",
     component: ${componentName},
   };
   
@@ -17,10 +16,7 @@ module.exports = (componentName) => ({
   export const Primary: Story = {
     render: () => (
       <ThemeProvider>
-        <${componentName}
-        >
-          Children
-        </${componentName}>
+        <${componentName}></${componentName}>
       </ThemeProvider>
     ),
   };

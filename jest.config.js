@@ -10,6 +10,7 @@ module.exports = {
     transform: {
         "^.+\\.(t)sx?$": "ts-jest",
     },
+    setupFilesAfterEnv: ["<rootDir>/src/setupTests.ts"],
     moduleFileExtensions: ["ts", "tsx", "js", "jsx", "json", "node"],
     coverageDirectory: "build/coverage",
     testPathIgnorePatterns: ["node_modules", "<rootDir>/dist/"],

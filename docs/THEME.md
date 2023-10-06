@@ -71,23 +71,21 @@ Token values can be modified in - [src/providers/tokens.ts](/src/providers/token
 A hook `useToken` is provided to read values into the component
 
 ```javascript
-
 import { theme } from "antd";
 const { useToken } = theme;
 
-const Link: React.FC<LinkProps> = ({
-    children,
-    style = {},
-    ...rest
-}) => {
-    const { token } = useToken();
-    return (
-        <AntDLink
-            style={{ ...style, fontSize: `${token.fontSizeSM}px` }}
-            {...rest}
-        >
-            {children}
-        </AntDLink>
-    );
-};
+const Link = forwardRef<HTMLElement, LinkProps>(
+    ({ children, style = {}, ...rest }, ref) => {
+        const { token } = useToken();
+        return (
+            <AntDLink
+                style={{ ...style, fontSize: `${token.fontSizeSM}px` }}
+                ref={ref}
+                {...rest}
+            >
+                {children}
+            </AntDLink>
+        );
+    }
+);
 ```
