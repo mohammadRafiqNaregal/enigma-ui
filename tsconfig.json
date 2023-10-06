@@ -28,7 +28,7 @@
     "include": [
         "src/**/*.ts",
         "src/**/*.tsx",
-        "examples/**/*.tsx",
+        "examples/**/*",
         "src/providers/emotion.d.ts"
     ],
     "exclude": ["node_modules", "dist", "**/*.spec.tsx", "**/*.spec.ts"]

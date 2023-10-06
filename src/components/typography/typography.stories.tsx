@@ -1,10 +1,19 @@
 import React from "react";
+import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Space, theme } from "antd";
 import { TitleProps } from "antd/es/typography/Title";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Title, Text, Link } from "./typography";
 const { useToken } = theme;
+
+const CenterAlignedContainer = styled.div`
+    margin-top: 150px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+`;
 
 const meta: Meta<typeof Text> = {
     title: "Typography",
@@ -169,15 +178,7 @@ const LinkInteractive: LinkStory = {
     },
     render: (args) => (
         <ThemeProvider>
-            <div
-                style={{
-                    marginTop: 150,
-                    width: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                }}
-            >
+            <CenterAlignedContainer>
                 <Link style={{ width: "33%", textAlign: "justify" }} {...args}>
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
                     do eiusmod tempor incididunt ut labore et dolore magna
@@ -188,7 +189,7 @@ const LinkInteractive: LinkStory = {
                     occaecat cupidatat non proident, sunt in culpa qui officia
                     deserunt mollit anim id est laborum.
                 </Link>
-            </div>
+            </CenterAlignedContainer>
         </ThemeProvider>
     ),
 };
@@ -221,15 +222,7 @@ const TextInteractive: TextStory = {
     },
     render: (args) => (
         <ThemeProvider>
-            <div
-                style={{
-                    marginTop: 150,
-                    width: "100%",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                }}
-            >
+            <CenterAlignedContainer>
                 <Text style={{ width: "33%", textAlign: "justify" }} {...args}>
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
                     do eiusmod tempor incididunt ut labore et dolore magna
@@ -240,7 +233,7 @@ const TextInteractive: TextStory = {
                     occaecat cupidatat non proident, sunt in culpa qui officia
                     deserunt mollit anim id est laborum.
                 </Text>
-            </div>
+            </CenterAlignedContainer>
         </ThemeProvider>
     ),
 };
