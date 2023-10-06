@@ -5,14 +5,17 @@ import {
     MailOutlined,
     QuestionCircleOutlined,
 } from "@ant-design/icons";
+import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
 import {
     Avatar,
     Button,
+    ButtonProps,
     Col,
     Image,
     Row,
     Select,
+    SelectProps,
     Space,
     Tag,
     Tooltip,
@@ -20,14 +23,60 @@ import {
 import { ThemeProvider } from "@providers/themeProvider";
 import { Input } from "./input";
 
-const meta: Meta<typeof Input> = {
-    title: "Input",
-    component: Input,
-};
+const QuestionIcon = styled(QuestionCircleOutlined)`
+    color: rgba(0, 0, 0, 0.45);
+`;
 
-export default meta;
+const HelpTooltip = (
+    <Tooltip title="Extra information">
+        <QuestionIcon />
+    </Tooltip>
+);
 
-type Story = StoryObj<typeof Input>;
+const ExclaimationTooltip = (
+    <Tooltip title="Extra information">
+        <ExclamationCircleOutlined />
+    </Tooltip>
+);
+
+const CountrySelect = ({ ...rest }: SelectProps) => (
+    <Select defaultValue="IN" {...rest}>
+        <Select.Option value="IN">IN</Select.Option>
+        <Select.Option value="US">US</Select.Option>
+    </Select>
+);
+
+const CurrencySelect = ({ ...rest }: SelectProps) => (
+    <Select defaultValue="INR" {...rest}>
+        <Select.Option value="INR">INR</Select.Option>
+        <Select.Option value="USD">USD</Select.Option>
+    </Select>
+);
+
+const CopyButton = ({ ...rest }: ButtonProps) => (
+    <Button icon={<CopyOutlined />} {...rest}>
+        Copy
+    </Button>
+);
+
+const MasterCardImage = <Image src="/mastercard.png" preview={false} />;
+
+const MailIcon = styled(MailOutlined)`
+    color: inherit;
+    margin-right: 4px;
+`;
+
+const StyledTag = styled(Tag)`
+    display: inline-flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+`;
+
+const StyledAvatar = styled(Avatar)`
+    width: 16px;
+    height: 16px;
+`;
 
 const UserChips = () => {
     const meta = [
@@ -43,21 +92,13 @@ const UserChips = () => {
     return (
         <Space direction="horizontal" size={[0, "small"]}>
             {meta.map(({ url, name }) => (
-                <Tag
+                <StyledTag
                     key={name}
-                    style={{
-                        display: "inline-flex",
-                        flexDirection: "row",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                    }}
-                    icon={
-                        <Avatar src={url} style={{ width: 16, height: 16 }} />
-                    }
+                    icon={<StyledAvatar src={url} />}
                     closable
                 >
                     {name}
-                </Tag>
+                </StyledTag>
             ))}
         </Space>
     );
@@ -66,46 +107,37 @@ const UserChips = () => {
 const AddonsBefore = {
     none: undefined,
     protocol: "https://",
-    country: (
-        <Select defaultValue="IN" key={1}>
-            <Select.Option value="IN">IN</Select.Option>
-            <Select.Option value="US">US</Select.Option>
-        </Select>
-    ),
+    country: <CountrySelect />,
 };
 
 const AddonsAfter = {
     none: undefined,
-    currency: (
-        <Select defaultValue="INR">
-            <Select.Option value="INR">INR</Select.Option>
-            <Select.Option value="USD">USD</Select.Option>
-        </Select>
-    ),
-    copyButton: <Button icon={<CopyOutlined />}>Copy</Button>,
+    currency: <CurrencySelect />,
+    copyButton: CopyButton,
 };
 
 const prefixes = {
     none: undefined,
     symbol: "₹",
-    icon: <MailOutlined style={{ color: "inherit" }} />,
-    image: <Image src="/mastercard.png" preview={false} />,
+    icon: <MailIcon />,
+    image: MasterCardImage,
     chips: <UserChips />,
 };
 
 const suffixes = {
     "none": undefined,
-    "help tooltip": (
-        <Tooltip title="Extra information">
-            <QuestionCircleOutlined style={{ color: "rgba(0,0,0,.45)" }} />
-        </Tooltip>
-    ),
-    "exclamation tooltip": (
-        <Tooltip title="Extra information">
-            <ExclamationCircleOutlined />
-        </Tooltip>
-    ),
+    "help tooltip": HelpTooltip,
+    "exclamation tooltip": ExclaimationTooltip,
 };
+
+const meta: Meta<typeof Input> = {
+    title: "Input",
+    component: Input,
+};
+
+type Story = StoryObj<typeof Input>;
+
+export default meta;
 
 export const PlayGround: Story = {
     argTypes: {
@@ -206,14 +238,8 @@ export const Default: Story = {
                     <Input
                         label="Email"
                         placeholder="john.doe@example.com"
-                        prefix={<MailOutlined style={{ color: "inherit" }} />}
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        prefix={<MailIcon />}
+                        suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -221,19 +247,8 @@ export const Default: Story = {
                     <Input
                         label="Phone number"
                         placeholder="+91 (987) 654-3210"
-                        addonBefore={
-                            <Select defaultValue="IN">
-                                <Select.Option value="IN">IN</Select.Option>
-                                <Select.Option value="US">US</Select.Option>
-                            </Select>
-                        }
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        addonBefore={<CountrySelect />}
+                        suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -241,20 +256,9 @@ export const Default: Story = {
                     <Input
                         label="Sale amount"
                         placeholder="Enter amount"
-                        addonAfter={
-                            <Select defaultValue="INR">
-                                <Select.Option value="INR">INR</Select.Option>
-                                <Select.Option value="USD">USD</Select.Option>
-                            </Select>
-                        }
+                        addonAfter={<CurrencySelect />}
                         prefix="₹"
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -263,13 +267,7 @@ export const Default: Story = {
                         label="Website"
                         placeholder="www.example.com"
                         addonBefore="https://"
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -277,14 +275,8 @@ export const Default: Story = {
                     <Input
                         label="Card number"
                         placeholder="XXXX-XXXX-XXXX"
-                        prefix={<Image src="/mastercard.png" preview={false} />}
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        prefix={MasterCardImage}
+                        suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -292,13 +284,7 @@ export const Default: Story = {
                     <Input
                         label="Users"
                         placeholder="Add users"
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -306,16 +292,8 @@ export const Default: Story = {
                     <Input
                         label="Website"
                         placeholder="www.example.com"
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
-                        addonAfter={
-                            <Button icon={<CopyOutlined />}>Copy</Button>
-                        }
+                        suffix={HelpTooltip}
+                        addonAfter={<CopyButton />}
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -341,14 +319,8 @@ export const Filled: Story = {
                         label="Email"
                         placeholder="john.doe@example.com"
                         value="john.doe@example.com"
-                        prefix={<MailOutlined style={{ color: "inherit" }} />}
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        prefix={<MailIcon />}
+                        suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -357,19 +329,8 @@ export const Filled: Story = {
                         label="Phone number"
                         placeholder="+91 (987) 654-3210"
                         value="+91 (987) 654-3210"
-                        addonBefore={
-                            <Select defaultValue="IN">
-                                <Select.Option value="IN">IN</Select.Option>
-                                <Select.Option value="US">US</Select.Option>
-                            </Select>
-                        }
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        addonBefore={<CountrySelect />}
+                        suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -379,19 +340,8 @@ export const Filled: Story = {
                         placeholder="Enter amount"
                         value="1,000"
                         prefix="₹"
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
-                        addonAfter={
-                            <Select defaultValue="INR">
-                                <Select.Option value="INR">INR</Select.Option>
-                                <Select.Option value="USD">USD</Select.Option>
-                            </Select>
-                        }
+                        suffix={HelpTooltip}
+                        addonAfter={<CurrencySelect />}
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -401,13 +351,7 @@ export const Filled: Story = {
                         placeholder="www.example.com"
                         value="www.example.com"
                         addonBefore="https://"
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -416,14 +360,8 @@ export const Filled: Story = {
                         label="Card number"
                         placeholder="XXXX-XXXX-XXXX"
                         value="1234-5678-9000"
-                        prefix={<Image src="/mastercard.png" preview={false} />}
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        prefix={MasterCardImage}
+                        suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -433,13 +371,7 @@ export const Filled: Story = {
                         placeholder="Add users"
                         value="Lana"
                         prefix={<UserChips />}
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -448,16 +380,8 @@ export const Filled: Story = {
                         label="Website"
                         placeholder="www.example.com"
                         value="www.example.com"
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
-                        addonAfter={
-                            <Button icon={<CopyOutlined />}>Copy</Button>
-                        }
+                        suffix={HelpTooltip}
+                        addonAfter={<CopyButton />}
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -484,14 +408,8 @@ export const Disabled: Story = {
                         label="Email"
                         placeholder="john.doe@example.com"
                         value="john.doe@example.com"
-                        prefix={<MailOutlined style={{ color: "inherit" }} />}
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        prefix={<MailIcon />}
+                        suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                         disabled
                     />
@@ -501,19 +419,8 @@ export const Disabled: Story = {
                         label="Phone number"
                         placeholder="+91 (987) 654-3210"
                         value="+91 (987) 654-3210"
-                        addonBefore={
-                            <Select defaultValue="IN" disabled>
-                                <Select.Option value="IN">IN</Select.Option>
-                                <Select.Option value="US">US</Select.Option>
-                            </Select>
-                        }
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        addonBefore={<CountrySelect disabled />}
+                        suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                         disabled
                     />
@@ -524,20 +431,8 @@ export const Disabled: Story = {
                         placeholder="Enter amount"
                         value="1,000"
                         prefix="₹"
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
-                        addonAfter={
-                            // Caution: this needs to be explicitly disabled
-                            <Select defaultValue="INR" disabled>
-                                <Select.Option value="INR">INR</Select.Option>
-                                <Select.Option value="USD">USD</Select.Option>
-                            </Select>
-                        }
+                        suffix={HelpTooltip}
+                        addonAfter={<CurrencySelect disabled />}
                         helperText="This is a hint text to help user."
                         disabled
                     />
@@ -548,13 +443,7 @@ export const Disabled: Story = {
                         placeholder="www.example.com"
                         value="www.example.com"
                         addonBefore="https://"
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                         disabled
                     />
@@ -564,14 +453,8 @@ export const Disabled: Story = {
                         label="Card number"
                         placeholder="XXXX-XXXX-XXXX"
                         value="1234-5678-9000"
-                        prefix={<Image src="/mastercard.png" preview={false} />}
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        prefix={MasterCardImage}
+                        suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                         disabled
                     />
@@ -582,13 +465,7 @@ export const Disabled: Story = {
                         placeholder="Add users"
                         value=""
                         prefix={<UserChips />}
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                         disabled
                     />
@@ -598,18 +475,8 @@ export const Disabled: Story = {
                         label="Website"
                         placeholder="www.example.com"
                         value="www.example.com"
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
-                        addonAfter={
-                            <Button disabled icon={<CopyOutlined />}>
-                                Copy
-                            </Button>
-                        }
+                        suffix={HelpTooltip}
+                        addonAfter={<CopyButton disabled />}
                         helperText="This is a hint text to help user."
                         disabled
                     />
@@ -635,12 +502,8 @@ export const Error: Story = {
                     <Input
                         label="Email"
                         placeholder="john.doe@example.com"
-                        prefix={<MailOutlined style={{ color: "inherit" }} />}
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <ExclamationCircleOutlined />
-                            </Tooltip>
-                        }
+                        prefix={<MailIcon />}
+                        suffix={ExclaimationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -649,17 +512,8 @@ export const Error: Story = {
                     <Input
                         label="Phone number"
                         placeholder="+91 (987) 654-3210"
-                        addonBefore={
-                            <Select defaultValue="IN">
-                                <Select.Option value="IN">IN</Select.Option>
-                                <Select.Option value="US">US</Select.Option>
-                            </Select>
-                        }
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <ExclamationCircleOutlined />
-                            </Tooltip>
-                        }
+                        addonBefore={<CountrySelect />}
+                        suffix={ExclaimationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -669,17 +523,8 @@ export const Error: Story = {
                         label="Sale amount"
                         placeholder="Enter amount"
                         prefix="₹"
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <ExclamationCircleOutlined />
-                            </Tooltip>
-                        }
-                        addonAfter={
-                            <Select defaultValue="INR">
-                                <Select.Option value="INR">INR</Select.Option>
-                                <Select.Option value="USD">USD</Select.Option>
-                            </Select>
-                        }
+                        suffix={ExclaimationTooltip}
+                        addonAfter={<CurrencySelect />}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -689,13 +534,7 @@ export const Error: Story = {
                         label="Website"
                         placeholder="www.example.com"
                         addonBefore="https://"
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        suffix={ExclaimationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -704,14 +543,8 @@ export const Error: Story = {
                     <Input
                         label="Card number"
                         placeholder="XXXX-XXXX-XXXX"
-                        prefix={<Image src="/mastercard.png" preview={false} />}
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        prefix={MasterCardImage}
+                        suffix={ExclaimationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -720,13 +553,7 @@ export const Error: Story = {
                     <Input
                         label="Users"
                         placeholder="Add users"
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        suffix={ExclaimationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -735,16 +562,8 @@ export const Error: Story = {
                     <Input
                         label="Website"
                         placeholder="www.example.com"
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
-                        addonAfter={
-                            <Button icon={<CopyOutlined />}>Copy</Button>
-                        }
+                        suffix={ExclaimationTooltip}
+                        addonAfter={<CopyButton />}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -772,12 +591,8 @@ export const ErrorFilled: Story = {
                         label="Email"
                         placeholder="john.doe@example.com"
                         value="john.doe@example.com"
-                        prefix={<MailOutlined style={{ color: "inherit" }} />}
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <ExclamationCircleOutlined />
-                            </Tooltip>
-                        }
+                        prefix={<MailIcon />}
+                        suffix={ExclaimationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -787,17 +602,8 @@ export const ErrorFilled: Story = {
                         label="Phone number"
                         placeholder="+91 (987) 654-3210"
                         value="+91 (987) 654-3210"
-                        addonBefore={
-                            <Select defaultValue="IN">
-                                <Select.Option value="IN">IN</Select.Option>
-                                <Select.Option value="US">US</Select.Option>
-                            </Select>
-                        }
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <ExclamationCircleOutlined />
-                            </Tooltip>
-                        }
+                        addonBefore={<CountrySelect />}
+                        suffix={ExclaimationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -808,17 +614,8 @@ export const ErrorFilled: Story = {
                         placeholder="Enter amount"
                         value="1,000"
                         prefix="₹"
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <ExclamationCircleOutlined />
-                            </Tooltip>
-                        }
-                        addonAfter={
-                            <Select defaultValue="INR">
-                                <Select.Option value="INR">INR</Select.Option>
-                                <Select.Option value="USD">USD</Select.Option>
-                            </Select>
-                        }
+                        suffix={ExclaimationTooltip}
+                        addonAfter={<CurrencySelect />}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -829,13 +626,7 @@ export const ErrorFilled: Story = {
                         placeholder="www.example.com"
                         value="www.example.com"
                         addonBefore="https://"
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        suffix={ExclaimationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -847,14 +638,8 @@ export const ErrorFilled: Story = {
                         value="1234-5678-9000"
                         helperText="This is a hint text to help user."
                         status="error"
-                        prefix={<Image src="/mastercard.png" preview={false} />}
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        prefix={MasterCardImage}
+                        suffix={ExclaimationTooltip}
                     />
                 </Col>
                 <Col span={6}>
@@ -863,13 +648,7 @@ export const ErrorFilled: Story = {
                         placeholder="Add users"
                         value="Lana"
                         prefix={<UserChips />}
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
+                        suffix={ExclaimationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -879,16 +658,8 @@ export const ErrorFilled: Story = {
                         label="Website"
                         placeholder="www.example.com"
                         value="www.example.com"
-                        suffix={
-                            <Tooltip title="Extra information">
-                                <QuestionCircleOutlined
-                                    style={{ color: "rgba(0,0,0,.45)" }}
-                                />
-                            </Tooltip>
-                        }
-                        addonAfter={
-                            <Button icon={<CopyOutlined />}>Copy</Button>
-                        }
+                        suffix={ExclaimationTooltip}
+                        addonAfter={<CopyButton />}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
