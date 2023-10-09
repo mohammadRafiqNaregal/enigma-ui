@@ -1,5 +1,7 @@
 export { Button } from "@components/button";
 export { Input, InputProps } from "@components/input";
+export { Checkbox, CheckboxValueType } from "@components/checkbox";
+export { Radio } from "@components/radio";
 export { Link, Text, Title } from "@components/typography";
 
 export { ThemeProvider } from "@providers/themeProvider";

@@ -214,11 +214,7 @@ export const PlayGround: Story = {
     },
     render: (args) => (
         <ThemeProvider>
-            <Row gutter={[16, 24]}>
-                <Col span={6}>
-                    <Input {...args} />
-                </Col>
-            </Row>
+            <Input {...args} />
         </ThemeProvider>
     ),
 };
