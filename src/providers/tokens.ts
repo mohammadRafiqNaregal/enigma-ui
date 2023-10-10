@@ -25,8 +25,16 @@ const mapTokens: Partial<MapToken> = {
     fontSizeHeading1: 30,
     fontSizeHeading2: 24,
     fontSizeHeading3: 20,
-    fontSizeHeading4: 16,
+    fontSizeHeading4: 18,
     fontSizeHeading5: 14,
+    // Derived from figma designs: lineHeight in px / fontSize in px
+    lineHeight: 20 / 14,
+    lineHeightHeading1: 40 / 30,
+    lineHeightHeading2: 32 / 24,
+    lineHeightHeading3: 28 / 20,
+    lineHeightHeading4: 26 / 18,
+    lineHeightLG: 24 / 16,
+    lineHeightSM: 18 / 12,
 };
 
 export { seedTokens, mapTokens };
