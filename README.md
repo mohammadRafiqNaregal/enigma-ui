@@ -86,7 +86,7 @@ Add your component in examples/index.tsx
 Let's say you have another project (`test-app`) on your machine that you want to try installing the component library into without having to first publish the component library. In the `test-app` directory, you can run:
 
 ```
-yarn i --save ../pp-storybook
+yarn i --save ../enigma-ui
 ```
 
 which will install the local component library as a dependency in `test-app`. It'll then appear as a dependency in `package.json` like:
@@ -95,7 +95,7 @@ which will install the local component library as a dependency in `test-app`. It
   ...
   "dependencies": {
     ...
-    "pp-storybook": "file:../pp-storybook",
+    "enigma-ui": "file:../enigma-ui",
     ...
   },
   ...
@@ -151,7 +151,7 @@ Usage of components (after the library installed as a dependency into another pr
 
 ```TSX
 import * as React from 'react';
-import {Button} from '@phonepe/pp-storybook;
+import {Button} from '@phonepe/enigma-ui;
 
 export default function MyApp() {
   return (
@@ -168,10 +168,10 @@ export default function MyApp() {
 
 ### Custom Theme
 
-PP-storybook provides a way to customize the theme
+enigma-ui provides a way to customize the theme
 
 ```TSX
-import {ThemeProvider} from "@phonepe/pp-storybook;
+import {ThemeProvider} from "@phonepe/enigma-ui;
 
 const theme = {
   colors: {

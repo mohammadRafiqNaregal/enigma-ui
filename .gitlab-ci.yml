@@ -1,8 +1,6 @@
 stages:
+    - quality
     - build
-
-.setup-script-before: &setup-script-before
-    - n 18
 
 .default_tag: &default_tag
     tags:
@@ -10,13 +8,53 @@ stages:
 
 image: docker.phonepe.com:5000/pp-runner-web:ubuntu-20.04
 
-build-stage:
+before_script:
+    - n 18
+
+eslint:
+    stage: quality
+    <<: *default_tag
+    allow_failure: true
+    script:
+        - yarn
+        - yarn lint
+    rules:
+        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" && $CI_PIPELINE_SOURCE == "merge_request_event"
+        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /^release\// && $CI_PIPELINE_SOURCE == "merge_request_event"
+        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master" && $CI_PIPELINE_SOURCE == "merge_request_event"
+
+test:
+    stage: quality
+    <<: *default_tag
+    script:
+        - yarn
+        - yarn test
+    rules:
+        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" && $CI_PIPELINE_SOURCE == "merge_request_event"
+        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /^release\// && $CI_PIPELINE_SOURCE == "merge_request_event"
+        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master" && $CI_PIPELINE_SOURCE == "merge_request_event"
+
+artifactory-publish:
     <<: *default_tag
     stage: build
     script:
-        - *setup-script-before
         - yarn
         - yarn build
         - yarn publish
     rules:
-        - when: manual
+        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" && $CI_PIPELINE_SOURCE == "merge_request_event"
+
+build-storybook:
+    <<: *default_tag
+    allow_failure: true
+    stage: build
+    script:
+        - yarn
+        - yarn build-storybook
+        - export APP_VERSION=$(node -p "require('./package.json').version")
+        - DOCKER_TAG="docker.phonepe.com:5000/web-platforms/enigma-ui/storybook:${APP_VERSION}_${CI_PIPELINE_IID}"
+        - docker build -t $DOCKER_TAG .
+        - docker push $DOCKER_TAG
+        - echo $DOCKER_TAG
+    except:
+        - master
