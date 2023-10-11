@@ -1,16 +1,18 @@
-const path = require("path");
 const { merge } = require("webpack-merge");
+const packageJson = require("./package.json");
 const commonConfig = require("./webpack.config.common.js");
 
 module.exports = merge(commonConfig, {
     mode: "production",
     entry: "./src/index.ts",
     output: {
-        filename: "index.js",
-        path: path.resolve(__dirname, "dist"),
+        filename: "index.mjs",
+        library: { type: "module" },
+        environment: { module: true },
     },
-    externals: {
-        "react": "react", // Excluding React from bundling
-        "react-dom": "react-dom", // Excluding React DOM from bundling
+    externals: [...Object.keys(packageJson.peerDependencies || {})],
+    devtool: "source-map",
+    experiments: {
+        outputModule: true,
     },
 });

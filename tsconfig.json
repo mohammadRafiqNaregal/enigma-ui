@@ -13,8 +13,9 @@
         "typeRoots": ["node_modules/@types"],
         "moduleResolution": "node",
         "esModuleInterop": true,
-        "sourceMap": false,
+        "sourceMap": true,
         "declaration": true,
+        "declarationDir": "./dist",
         "noEmitOnError": true,
         "jsx": "react-jsx",
         "importHelpers": true,
@@ -25,11 +26,6 @@
             "@src/*": ["src/*"]
         }
     },
-    "include": [
-        "src/**/*.ts",
-        "src/**/*.tsx",
-        "examples/**/*",
-        "src/providers/emotion.d.ts"
-    ],
+    "include": ["src/**/*.ts", "src/**/*.tsx", "examples/**/*"],
     "exclude": ["node_modules", "dist", "**/*.spec.tsx", "**/*.spec.ts"]
 }
