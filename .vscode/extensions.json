@@ -1,9 +1,13 @@
 {
     "recommendations": [
-        "esbenp.prettier-vscode",
+        "esbenp.prettier-vscode", // set format on save to true
         "wix.vscode-import-cost",
         "dbaeumer.vscode-eslint",
         "styled-components.vscode-styled-components",
-        "SonarSource.sonarlint-vscode"
+        "SonarSource.sonarlint-vscode",
+        "formulahendry.auto-rename-tag",
+        "formulahendry.auto-close-tag",
+        "stylelint.vscode-stylelint",
+        "streetsidesoftware.code-spell-checker" //Code Spell Checker
     ]
 }

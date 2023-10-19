@@ -1,33 +1,46 @@
 # PhonePe Component Library
 
-This project skeleton was created to have a common design language in PhonePe for B2B applications and It includes a comprehensive collection of prebuilt components that are ready for use in production right out of the box. The library offers a diverse range of components that can be easily combined to build complex user interfaces while adhering to accessibility best practices.
+Enigma UI is created with the goal of ensuring a consistent design language across B2B applications within PhonePe and It includes a comprehensive collection of prebuilt components that are ready for use in production right out of the box. The library offers a diverse range of components that can be easily combined to build complex user interfaces while adhering to best practices.
 
-Phonepe UI is beautiful by design and features a suite of customization options that make it easy to implement your own custom theme. Components are not built from scratch, instead leverage antd. Tech used while building this component library
+Enigma UI is beautiful by design and features a suite of customization options that make it easy to implement your own custom theme. Components are not built from scratch, instead leverage antd.
+
+Tech stack
 
 -   [Webpack](https://webpack.js.org/)
 -   [TypeScript](https://www.typescriptlang.org/)
 -   [Emotion](https://emotion.sh/docs/styled)
+
+Important Links
+
+-   [Designs](https://www.figma.com/file/J3PfBpOw7LSrBrWJ8iafWP/Web-Design-System?node-id=205%3A2&mode=dev)
+-   [Rosey Components](https://stage-rosey-nb6.phonepe.com/components/web-platforms/enigma-ui/stage-drove/21c0e5f5-6082-46d2-b8a5-a971b7ee011e)
+-   [Enigma-UI](https://enigma-ui.nixy.stg-drove.phonepe.nb6/)
+-   [Roadmap Tracker](https://docs.google.com/spreadsheets/d/1K9TziUR2Jy-gRhTrE3nyipZO3f02NnqNwGOhlKu1UaA/edit#gid=1115838130)
 
 It also features:
 
 -   [Storybook](https://storybook.js.org/) to help you create and show off your components
 -   [Jest](https://jestjs.io/) and [React Testing Library](https://github.com/testing-library/react-testing-library) enabling testing of the components
 
-[**Read the LLD for more details ▸**](https://docs.google.com/document/d/1kHkh7VphqrjEzHzksqnR53C9jItRE03VMafwyvgAAYI/edit)
+## Guidelines for Starting a new B2B project
+
+The process for initiating a new B2B project involves several important steps to ensure a seamless and collaborative development process. Here's a detailed explanation of the process:
+
+### Design System Reference:
+
+The process begins with the designers referencing the [Design System](https://www.figma.com/file/J3PfBpOw7LSrBrWJ8iafWP/Web-Design-System?node-id=205%3A2&mode=dev). This design system serves as a comprehensive guide that outlines the visual and interactive design elements, standards, and guidelines that should be followed throughout the project. It includes details on typography, color schemes, UI components, layout patterns, and other design-related aspects. POC from design system is `Kunal Sahu <kunal.sahu@phonepe.com>`
+
+### Utilizing Enigma-UI Components:
+
+Developers are encouraged to use the components provided by Enigma-UI. Enigma-UI is a prebuilt component library that offers a wide range of components and tools for building user interfaces. These components are designed to be consistent with the design system and are ready for use in production environments. By utilizing Enigma-UI components, developers can maintain design consistency and save development time.
+
+### Requesting Missing Components or Variants:
+
+If a developer encounters a situation where a specific component or variant is required for the project but is not available in the Enigma-UI library, they have the option to raise a Merge Request (MR) or feature request. This MR request should include details about the missing component or variant, its functionality, and how it aligns with the project's requirements. The request will typically go through a review and approval process.
+
+By following this process, the development of B2B projects can maintain a strong alignment with the established design system, ensuring design consistency and efficiency. Additionally, developers can actively contribute to the improvement and expansion of the Enigma-UI component library, making it more robust and tailored to the needs of the organization. This collaborative approach helps streamline the development process and create user interfaces that adhere to best practices.
 
 ## Development
-
-### Testing
-
-```
-yarn run test
-```
-
-### Building
-
-```
-yarn run build
-```
 
 ### Storybook
 
@@ -41,6 +54,24 @@ To export your Storybook as static files:
 
 ```
 yarn run build-storybook
+```
+
+### Testing
+
+```
+yarn run test
+```
+
+### Building
+
+```
+yarn run build
+```
+
+### Formatting
+
+```
+yarn run format
 ```
 
 ### Generating New Components
@@ -174,17 +205,8 @@ enigma-ui provides a way to customize the theme
 import {ThemeProvider} from "@phonepe/enigma-ui;
 
 const theme = {
-  colors: {
-    primary: "#007bff",
-    secondary: "#6c757d",
-    background: "#ffffff",
-    // ...other color variables
-  },
-  typography: {
-    fontFamily: "Arial, sans-serif",
-    fontSize: "16px",
-    // ...other typography variables
-  }
+    colorPrimary: "#007bff",
+    //...other variables
 };
 
 function App({ children }) {
@@ -192,3 +214,5 @@ function App({ children }) {
 }
 
 ```
+
+[**Read the LLD for more details ▸**](https://docs.google.com/document/d/1kHkh7VphqrjEzHzksqnR53C9jItRE03VMafwyvgAAYI/edit)
