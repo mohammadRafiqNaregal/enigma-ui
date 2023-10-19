@@ -3,5 +3,6 @@ export { Input, InputProps } from "@components/input";
 export { Checkbox, CheckboxValueType } from "@components/checkbox";
 export { Radio } from "@components/radio";
 export { Link, Text, Title } from "@components/typography";
+export { TimePicker } from "@components/timePicker";
 
 export { ThemeProvider } from "@providers/themeProvider";
