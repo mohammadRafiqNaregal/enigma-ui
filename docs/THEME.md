@@ -2,13 +2,13 @@
 
 > An overview of themes and how it is used / extended
 
-This component library is derived from [Ant Desing 5](https://ant.design/). Hence we follow the theme conventions of AntD and also since it's dynamic in nature and it is not recommended to use a different theming foundation.
+This component library is derived from [Ant Design 5](https://ant.design/). Hence we follow the theme conventions of AntD and also since it's dynamic in nature and it is not recommended to use a different theming foundation.
 
 ### Theme
 
 Theme refers to the look and feel of the components, for example colors, sizes, spacings, layouts etc.
 
-There can be different themes for example light, dark, or based on usecases like - Growth, Merchant, Wealth etc.
+There can be different themes for example light, dark, or based on use cases like - Growth, Merchant, Wealth etc.
 
 Theme is documented in Figma etc.
 
@@ -16,7 +16,7 @@ Theme is documented in Figma etc.
 
 or simply put Tokens, are a way to connect theme specifications to a component attribute.
 
-For exmaple `colorPrimay`
+For example `colorPrimary`
 
 -   holds the primary color information for us.
 -   It holds the information provided by theme specification and applies it to components (wherever referenced).
