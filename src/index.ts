@@ -2,6 +2,7 @@ export { Button } from "@components/button";
 export { Input, InputProps } from "@components/input";
 export { Checkbox, CheckboxValueType } from "@components/checkbox";
 export { Radio } from "@components/radio";
+export { Toggle, ToggleProps } from "@components/toggle";
 export { Link, Text, Title } from "@components/typography";
 export { TimePicker } from "@components/timePicker";
 
