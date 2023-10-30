@@ -1,7 +1,9 @@
+const { BundleAnalyzerPlugin } = require("webpack-bundle-analyzer");
 const { merge } = require("webpack-merge");
 const packageJson = require("./package.json");
 const commonConfig = require("./webpack.config.common.js");
 
+const analyze = process.env.ANALYZE;
 module.exports = merge(commonConfig, {
     mode: "production",
     entry: "./src/index.ts",
@@ -15,4 +17,11 @@ module.exports = merge(commonConfig, {
     experiments: {
         outputModule: true,
     },
+    plugins: [
+        analyze &&
+            new BundleAnalyzerPlugin({
+                openAnalyzer: true,
+                analyzerPort: 9000,
+            }),
+    ],
 });
