@@ -1,7 +1,7 @@
 import React, { ReactNode } from "react";
 import { ConfigProvider, theme as AntdTheme, ThemeConfig } from "antd";
 import { AliasToken } from "antd/es/theme/interface";
-import { seedTokens, mapTokens } from "./tokens";
+import { seedTokens, mapTokens, componentTokens } from "./tokens";
 
 const { defaultAlgorithm, darkAlgorithm } = AntdTheme;
 
@@ -28,6 +28,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
     const themeConfig: ThemeConfig = {
         token: designTokens,
         algorithm: theme === "dark" ? darkAlgorithm : defaultAlgorithm,
+        components: componentTokens,
     };
 
     return <ConfigProvider theme={themeConfig}>{children}</ConfigProvider>;
