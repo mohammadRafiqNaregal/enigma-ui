@@ -1,5 +1,5 @@
 import { theme } from "antd";
-import { MapToken } from "antd/es/theme/interface";
+import { MapToken, ComponentTokenMap } from "antd/es/theme/interface";
 const { defaultSeed: seedTokens } = theme;
 
 /**
@@ -38,4 +38,8 @@ const mapTokens: Partial<MapToken> = {
     lineHeightSM: 18 / 12,
 };
 
-export { seedTokens, mapTokens };
+const componentTokens: ComponentTokenMap = {
+    Spin: { dotSizeSM: 32, dotSizeLG: 56, dotSize: 48, contentHeight: 400 },
+};
+
+export { seedTokens, mapTokens, componentTokens };
