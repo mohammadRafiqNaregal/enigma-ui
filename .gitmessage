@@ -1,0 +1,53 @@
+<COMMIT_MESSAGE>
+
+# Replace <COMMIT_MESSAGE> with actual message adhering to this template.
+# <type><scope>: <description>
+# 
+# <optional body>
+# 
+# <optional footer>
+# 
+# Example 1:
+# feat(auth): Format code according to coding guidelines
+# 
+# - Applied code formatting to align with the project's coding guidelines.
+# - Standardized code indentation and spacing.
+
+# No breaking changes
+# Closes #[Jira link]
+
+
+# Example 2:
+
+# feat(user-profile): Implement user profile editing
+
+# - Added a user profile editing screen.
+# - Integrated with the user database for updating user details.
+
+# BREAKING CHANGE: The user profile screen now includes an edit feature, which affects the user experience.
+# Closes #[Jira link]
+
+
+# Break down of the elements of this template:
+
+# <type>: Describes the purpose or category of the commit. It's usually one of the following:
+#     feat: A new feature or enhancement.
+#     fix: A bug fix.
+#     chore: Routine tasks, maintenance, or refactoring.
+#     docs: Documentation updates.
+#     style: Code style or formatting changes.
+#     test: Adding or modifying tests.
+#     perf: Performance improvements.
+#     refactor: Code refactoring that doesn't introduce new features or fixes.
+#     build: Build system or tooling changes.
+#     ci: Continuous integration and deployment changes.
+
+# <scope> (Optional): Indicates the component, module, or area of the project that's affected by the commit. It provides context for where the changes occurred.
+
+# <description>: A concise, one-line summary of the commit. Keep it short but descriptive, providing a clear understanding of the change.
+
+# <optional body> (Optional):
+#     A more detailed description of the changes made in the commit.
+#     Use this section to explain the "why" and "how" of the changes, if necessary.
+
+# <optional footer> (Optional): Use this section for additional information, such as references to issues, tasks, or links to external resources. -->

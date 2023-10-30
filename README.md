@@ -105,6 +105,28 @@ Don't forget to add the component to your `index.ts` exports if you want the lib
 yarn run start
 ```
 
+### Commits
+
+configure Git to use the custom commit message template by running the following command:
+
+```
+git config --global commit.template .gitmessage
+```
+
+Run the following Git configuration command to set VSCode as the default editor for Git commit messages:
+
+```
+git config --global core.editor "code --wait"
+```
+
+To create a commit, use the following command:
+
+```
+git commit
+```
+
+Now, when you create a Git commit using the git commit command, Git will open the commit message in VSCode.
+
 Runs the app in the development mode.\
 Open [http://localhost:8080](http://localhost:8080) to view it in the browser.
 
