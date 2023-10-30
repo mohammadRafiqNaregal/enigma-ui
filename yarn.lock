@@ -7412,6 +7412,11 @@ eslint-plugin-react@^7.27.1, eslint-plugin-react@^7.33.2:
     semver "^6.3.1"
     string.prototype.matchall "^4.0.8"
 
+eslint-plugin-sonarjs@^0.21.0:
+  version "0.21.0"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/eslint-plugin-sonarjs/-/eslint-plugin-sonarjs-0.21.0.tgz#1917f4d3de0ae72495a594142f51c1576f82e2c7"
+  integrity sha512-oezUDfFT5S6j3rQheZ4DLPrbetPmMS7zHIKWGHr0CM3g5JgyZroz1FpIKa4jV83NsGpmgIeagpokWDKIJzRQmw==
+
 eslint-plugin-storybook@^0.6.13:
   version "0.6.15"
   resolved "https://artifactory.phonepe.com/repository/npm-all/eslint-plugin-storybook/-/eslint-plugin-storybook-0.6.15.tgz#8a091605b0a90974ec8e62d8112db6c4bd3a6faa"
