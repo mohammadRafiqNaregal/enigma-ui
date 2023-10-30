@@ -1,5 +1,11 @@
 import React from "react";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import {
+    render,
+    screen,
+    fireEvent,
+    waitFor,
+    act,
+} from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import "@testing-library/jest-dom";
 import { ThemeProvider } from "@providers/themeProvider";
@@ -7,11 +13,13 @@ import { Modal } from "../modal";
 
 describe("Default Modal", () => {
     beforeEach(() => {
-        render(
-            <ThemeProvider>
-                <Modal open={true} />
-            </ThemeProvider>
-        );
+        act(() => {
+            render(
+                <ThemeProvider>
+                    <Modal open={true} />
+                </ThemeProvider>
+            );
+        });
     });
 
     test("It should render a default Modal", async () => {
@@ -41,13 +49,15 @@ describe("Default Modal", () => {
 
 describe("Custom Modal", () => {
     beforeEach(() => {
-        render(
-            <ThemeProvider>
-                <Modal open={true} title="Custom Modal">
-                    <div className="modal-content">Some custom content</div>
-                </Modal>
-            </ThemeProvider>
-        );
+        act(() => {
+            render(
+                <ThemeProvider>
+                    <Modal open={true} title="Custom Modal">
+                        <div className="modal-content">Some custom content</div>
+                    </Modal>
+                </ThemeProvider>
+            );
+        });
     });
 
     test("It should render a Modal with custom title", () => {
@@ -63,18 +73,20 @@ describe("Modal with custom click handlers", () => {
     test("It should invoke callbacks for Ok anc Cancel button clicks", async () => {
         const onOkClicked = jest.fn();
         const onCancelClicked = jest.fn();
-        render(
-            <ThemeProvider>
-                <Modal
-                    open={true}
-                    title="Custom Modal"
-                    onOk={onOkClicked}
-                    onCancel={onCancelClicked}
-                >
-                    <div className="modal-content">Some custom content</div>
-                </Modal>
-            </ThemeProvider>
-        );
+        act(() => {
+            render(
+                <ThemeProvider>
+                    <Modal
+                        open={true}
+                        title="Custom Modal"
+                        onOk={onOkClicked}
+                        onCancel={onCancelClicked}
+                    >
+                        <div className="modal-content">Some custom content</div>
+                    </Modal>
+                </ThemeProvider>
+            );
+        });
         const user = userEvent.setup();
         const buttonElements = screen.getAllByRole("button");
 
