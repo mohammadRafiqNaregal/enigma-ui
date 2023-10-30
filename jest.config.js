@@ -14,5 +14,8 @@ module.exports = {
     moduleFileExtensions: ["ts", "tsx", "js", "jsx", "json", "node"],
     coverageDirectory: "build/coverage",
     testPathIgnorePatterns: ["node_modules", "<rootDir>/dist/"],
-    moduleNameMapper,
+    moduleNameMapper: {
+        ...moduleNameMapper,
+        "\\.(css|scss)$": "identity-obj-proxy",
+    },
 };
