@@ -47,7 +47,7 @@ It is mandatory to wrap application with `ThemeProvider` in order for theme to t
 
 #### For users of component library
 
-Pass the tokens to `ThemeProvider` with desired values. See the list of available tokens - https://ant.design/docs/react/customize-theme#api
+Pass the tokens to `ThemeProvider` with desired values. See the list of available tokens - <https://ant.design/docs/react/customize-theme#api>
 
 The `theme` accepts two values - `default | dark` and applies the algorithm internally to calculate map and alias tokens.
 
