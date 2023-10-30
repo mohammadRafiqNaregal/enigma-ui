@@ -4,6 +4,7 @@ export { Checkbox, CheckboxValueType } from "@components/checkbox";
 export { Radio } from "@components/radio";
 export { Toggle, ToggleProps } from "@components/toggle";
 export { Link, Text, Title } from "@components/typography";
-export { TimePicker } from "@components/timePicker";
+export { DatePicker, DatePickerProps } from "@components/datePicker";
+export { TimePicker, TimePickerProps } from "@components/timePicker";
 
 export { ThemeProvider } from "@providers/themeProvider";
