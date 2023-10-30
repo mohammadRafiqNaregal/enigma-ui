@@ -6,6 +6,12 @@ stages:
     tags:
         - backend-docker-large
 
+.default_rules: &default_rules
+    rules:
+        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" && $CI_PIPELINE_SOURCE == "merge_request_event"
+        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /^release\// && $CI_PIPELINE_SOURCE == "merge_request_event"
+        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "merge_request_event"
+
 image: docker.phonepe.com:5000/pp-runner-web:ubuntu-20.04
 
 before_script:
@@ -13,36 +19,27 @@ before_script:
 
 eslint:
     stage: quality
-    <<: *default_tag
+    <<: [*default_tag, *default_rules]
     allow_failure: true
     script:
         - yarn
         - yarn lint
-    rules:
-        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" && $CI_PIPELINE_SOURCE == "merge_request_event"
-        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /^release\// && $CI_PIPELINE_SOURCE == "merge_request_event"
-        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master" && $CI_PIPELINE_SOURCE == "merge_request_event"
 
-test:
+sonar-scanner:
     stage: quality
     <<: *default_tag
     script:
         - yarn
         - yarn test
-    rules:
-        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" && $CI_PIPELINE_SOURCE == "merge_request_event"
-        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /^release\// && $CI_PIPELINE_SOURCE == "merge_request_event"
-        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master" && $CI_PIPELINE_SOURCE == "merge_request_event"
+        - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
 
 artifactory-publish:
-    <<: *default_tag
+    <<: [*default_tag, *default_rules]
     stage: build
     script:
         - yarn
         - yarn build
         - yarn publish
-    rules:
-        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" && $CI_PIPELINE_SOURCE == "merge_request_event"
 
 build-storybook:
     <<: *default_tag
@@ -58,3 +55,4 @@ build-storybook:
         - echo $DOCKER_TAG
     except:
         - master
+    needs: ["sonar-scanner"]

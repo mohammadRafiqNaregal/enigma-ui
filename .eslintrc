@@ -12,7 +12,8 @@
         "plugin:import/warnings",
         "plugin:import/errors",
         "plugin:import/typescript",
-        "prettier"
+        "prettier",
+        "plugin:sonarjs/recommended"
     ],
     "overrides": [
         {
@@ -30,7 +31,7 @@
         "ecmaVersion": "latest",
         "sourceType": "module"
     },
-    "plugins": ["@typescript-eslint", "react", "prettier"],
+    "plugins": ["@typescript-eslint", "react", "prettier", "sonarjs"],
     "rules": {
         "no-console": 1,
         "prettier/prettier": ["error"],
