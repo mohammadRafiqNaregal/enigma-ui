@@ -30,7 +30,7 @@ export const Playground: Story = {
 export const SmallLoader: Story = {
     render: () => (
         <ThemeProvider>
-            <Loader size="small" content="Small Loader" />
+            <Loader size="small" tip="Small Loader" />
         </ThemeProvider>
     ),
 };
@@ -38,7 +38,7 @@ export const SmallLoader: Story = {
 export const DefaultLoader: Story = {
     render: () => (
         <ThemeProvider>
-            <Loader size="default" content="Loading..." />
+            <Loader size="default" tip="Loading..." />
         </ThemeProvider>
     ),
 };
@@ -46,7 +46,7 @@ export const DefaultLoader: Story = {
 export const LargeLoader: Story = {
     render: () => (
         <ThemeProvider>
-            <Loader size="large" content="Large Loader" />
+            <Loader size="large" tip="Large Loader" />
         </ThemeProvider>
     ),
 };
