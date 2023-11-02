@@ -1,7 +1,7 @@
 import React from "react";
 import { Button } from "@components/button";
-import { Toast } from "./Toast";
-import { ToastConfig } from "./Toast.types";
+import { Toast } from "./toast";
+import { ToastConfig } from "./toast.types";
 
 type ToastTypes = "error" | "info" | "warning" | "custom" | "success";
 

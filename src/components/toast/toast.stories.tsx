@@ -1,8 +1,8 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Space } from "antd";
-import { ToastConfig } from "./Toast.types";
-import { ToastStory } from "./ToastStory";
+import { ToastConfig } from "./toast.types";
+import { ToastStory } from "./toastStory";
 
 const meta: Meta<typeof ToastStory> = {
     component: ToastStory,

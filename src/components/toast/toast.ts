@@ -1,5 +1,5 @@
 import { notification } from "antd";
-import { GlobalToastConfig, ToastConfig } from "./Toast.types";
+import { GlobalToastConfig, ToastConfig } from "./toast.types";
 
 const DEFAULT_CONFIG = {
     maxCount: 3,

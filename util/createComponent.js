@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const { ESLint } = require("eslint");
-const { camelCase, upperFirst } = require("lodash");
+const { camelCase } = require("lodash");
 const { format, resolveConfig } = require("prettier");
 
 function getPrettierParser(extension) {
@@ -44,8 +44,8 @@ if (!componentName) {
     process.exit(1);
 }
 
-// Converts `foo_bar` | `fooBar` | `foo-bar` -> `FooBar`
-const normalizedComponentName = upperFirst(camelCase(componentName));
+// Converts `foo_bar` | `FooBar` | `foo-bar` -> `fooBar`
+const normalizedComponentName = camelCase(componentName);
 
 console.log(
     `Creating Component Templates with name: ${normalizedComponentName}`

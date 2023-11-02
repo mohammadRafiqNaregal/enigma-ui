@@ -1,6 +1,6 @@
 import React, { forwardRef } from "react";
-import { StyledDatePicker } from "./DatePicker.styles";
-import { DatePickerProps, DatePickerRef } from "./DatePicker.types";
+import { StyledDatePicker } from "./datePicker.styles";
+import { DatePickerProps, DatePickerRef } from "./datePicker.types";
 import { useDatePicker } from "./useDatePicker";
 
 export const DatePicker = forwardRef(

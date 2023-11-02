@@ -4,7 +4,7 @@ import { Space } from "antd";
 import dayjs from "dayjs";
 import { Link } from "@components/typography";
 import { ThemeProvider } from "@providers/themeProvider";
-import { TimePicker } from "./TimePicker";
+import { TimePicker } from "./timePicker";
 
 const meta: Meta<typeof TimePicker> = {
     title: "TimePicker",

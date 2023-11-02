@@ -1,8 +1,12 @@
-module.exports = (componentName) => ({
-    content: `
+const { upperFirst } = require("lodash");
+
+module.exports = (componentFileName) => {
+    const componentName = upperFirst(componentFileName);
+    return {
+        content: `
 import React, { forwardRef } from "react";
-import { Styled${componentName} } from "./${componentName}.styles";
-import {  ${componentName}Props } from "./${componentName}.types";
+import { Styled${componentName} } from "./${componentFileName}.styles";
+import {  ${componentName}Props } from "./${componentFileName}.types";
 
 export const ${componentName} =
   // TODO: Update _HTMLElement with appropriate ref type (hover over ref to know the type)
@@ -14,5 +18,6 @@ export const ${componentName} =
 
   ${componentName}.displayName = "${componentName}";
 `,
-    extension: `.tsx`,
-});
+        extension: `.tsx`,
+    };
+};

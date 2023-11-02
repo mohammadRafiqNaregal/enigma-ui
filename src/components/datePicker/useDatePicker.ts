@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { theme } from "antd";
-import { getDateCellAdapter } from "./DatePicker.adapters";
+import { getDateCellAdapter } from "./datePicker.adapters";
 
 export const useDatePicker = () => {
     const { token } = theme.useToken();

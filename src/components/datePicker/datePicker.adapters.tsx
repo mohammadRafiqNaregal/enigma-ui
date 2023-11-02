@@ -1,8 +1,8 @@
 import React from "react";
 import { GlobalToken } from "antd";
 import { Dayjs } from "dayjs";
-import { StyledDateCell } from "./DatePicker.styles";
-import { CellRenderInfo } from "./DatePicker.types";
+import { StyledDateCell } from "./datePicker.styles";
+import { CellRenderInfo } from "./datePicker.types";
 
 export const getDateCellAdapter = (token: GlobalToken) => {
     const dateCellAdapter = (

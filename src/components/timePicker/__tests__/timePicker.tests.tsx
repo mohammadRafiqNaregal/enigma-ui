@@ -1,7 +1,7 @@
 import React from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { ThemeProvider } from "@providers/themeProvider";
-import { TimePicker } from "../TimePicker";
+import { TimePicker } from "../timePicker";
 
 const TEST_ID = "time-picker";
 const POPUP_CLASSNAME = "time-picker-popover";
@@ -43,7 +43,7 @@ describe("Simple TimePicker", () => {
         ) as HTMLInputElement;
         fireEvent.click(TimePickerElement);
 
-        const cellElements = await screen.getAllByText(hour);
+        const cellElements = screen.getAllByText(hour);
 
         fireEvent.click(cellElements[0]);
 

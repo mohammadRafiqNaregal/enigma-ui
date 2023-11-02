@@ -1,6 +1,6 @@
 import { waitFor, screen, act } from "@testing-library/react";
-import { Toast } from "../Toast";
-import { ToastConfig } from "../Toast.types";
+import { Toast } from "../toast";
+import { ToastConfig } from "../toast.types";
 
 Toast.setDefaults({
     top: 0,

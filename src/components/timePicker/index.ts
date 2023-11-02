@@ -1,2 +1,2 @@
-export * from "./TimePicker";
-export type { TimePickerProps } from "./TimePicker.types";
+export * from "./timePicker";
+export type { TimePickerProps } from "./timePicker.types";
