@@ -13,5 +13,6 @@ export { Toast, ToastConfig, GlobalToastConfig } from "@components/toast";
 export { Modal, ModalProps } from "@components/modal";
 export { DatePicker, DatePickerProps } from "@components/datePicker";
 export { TimePicker, TimePickerProps } from "@components/timePicker";
+export { Tabs, TabsProps } from "@components/tabs";
 
 export { ThemeProvider } from "@providers/themeProvider";

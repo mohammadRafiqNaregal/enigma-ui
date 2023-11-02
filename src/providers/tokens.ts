@@ -1,5 +1,5 @@
-import { theme } from "antd";
-import { MapToken, ComponentTokenMap } from "antd/es/theme/interface";
+import { ThemeConfig, theme } from "antd";
+import { MapToken } from "antd/es/theme/interface";
 const { defaultSeed: seedTokens } = theme;
 
 /**
@@ -38,8 +38,15 @@ const mapTokens: Partial<MapToken> = {
     lineHeightSM: 18 / 12,
 };
 
-const componentTokens: ComponentTokenMap = {
+const componentTokens: ThemeConfig["components"] = {
     Spin: { dotSizeSM: 32, dotSizeLG: 56, dotSize: 48, contentHeight: 400 },
+    Tabs: {
+        cardBg: "transparent",
+        cardPadding: "8px 12px",
+        cardPaddingLG: "10px 14px",
+        colorBgContainer: "#F9F5FF",
+        colorBorderSecondary: "transparent",
+    },
 };
 
 export { seedTokens, mapTokens, componentTokens };
