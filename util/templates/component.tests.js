@@ -1,10 +1,12 @@
-const { kebabCase } = require("lodash");
+const { kebabCase, upperFirst } = require("lodash");
 
-module.exports = (componentName) => ({
-    content: `import { render, screen } from "@testing-library/react";
+module.exports = (componentFileName) => {
+    const componentName = upperFirst(componentFileName);
+    return {
+        content: `import { render, screen } from "@testing-library/react";
   import React from "react";
   import { ThemeProvider } from "@providers/themeProvider";
-  import { ${componentName} } from "../${componentName}";
+  import { ${componentName} } from "../${componentFileName}";
   
   test("renders ${componentName}", () => {
     render(
@@ -20,5 +22,6 @@ module.exports = (componentName) => ({
   
 
 `,
-    extension: `.tests.tsx`,
-});
+        extension: `.tests.tsx`,
+    };
+};

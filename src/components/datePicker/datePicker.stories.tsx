@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Space } from "antd";
 import { Dayjs } from "dayjs";
 import { ThemeProvider } from "@providers/themeProvider";
-import { DatePicker } from "./DatePicker";
+import { DatePicker } from "./datePicker";
 
 const disabledDate = (current: Dayjs) => {
     return current.date() === 1;

@@ -1,2 +1,2 @@
-export * from "./DatePicker";
-export { DatePickerProps } from "./DatePicker.types";
+export * from "./datePicker";
+export { DatePickerProps } from "./datePicker.types";

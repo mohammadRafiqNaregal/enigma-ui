@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import dayjs, { extend as extendDayjs } from "dayjs";
 import weekOfYear from "dayjs/plugin/weekOfYear";
 import { ThemeProvider } from "@providers/themeProvider";
-import { DatePicker } from "../DatePicker";
+import { DatePicker } from "../datePicker";
 
 extendDayjs(weekOfYear);
 
@@ -34,14 +34,11 @@ describe("Simple DatePicker", () => {
     test("render DatePicker dropdown", async () => {
         const DatePickerElement = screen.getByTestId(TEST_ID);
         fireEvent.click(DatePickerElement);
-        waitFor(
-            () => {
-                const isPopupVisible =
-                    page.getElementsByClassName(POPUP_CLASSNAME).length > 0;
-                expect(isPopupVisible).toBeTruthy();
-            },
-            { timeout: 3000 }
-        );
+        waitFor(() => {
+            const isPopupVisible =
+                page.getElementsByClassName(POPUP_CLASSNAME).length > 0;
+            expect(isPopupVisible).toBeTruthy();
+        });
     });
 
     test("select a date from dropdown", async () => {

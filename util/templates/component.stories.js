@@ -1,9 +1,13 @@
-module.exports = (componentName) => ({
-    content: `
+const { upperFirst } = require("lodash");
+
+module.exports = (componentFileName) => {
+    const componentName = upperFirst(componentFileName);
+    return {
+        content: `
   import type { Meta, StoryObj } from "@storybook/react";
   import React from "react";
   import { ThemeProvider } from "@providers/themeProvider";
-  import { ${componentName} } from "./${componentName}";
+  import { ${componentName} } from "./${componentFileName}";
   
   const meta: Meta<typeof ${componentName}> = {
     title: "${componentName}",
@@ -22,5 +26,6 @@ module.exports = (componentName) => ({
   };
   
 `,
-    extension: `.stories.tsx`,
-});
+        extension: `.stories.tsx`,
+    };
+};

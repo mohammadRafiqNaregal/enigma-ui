@@ -3,19 +3,21 @@ import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { Input } from "../input";
 
+const INPUT_TEXT = "Enter details";
+
 describe("Simple input", () => {
     test("Renders Simple Input", () => {
-        render(<Input placeholder="Enter details" />);
-        const inputElement = screen.queryByPlaceholderText("Enter details");
+        render(<Input placeholder={INPUT_TEXT} />);
+        const inputElement = screen.queryByPlaceholderText(INPUT_TEXT);
         expect(inputElement).toBeInTheDocument();
     });
 
     test("type test", async () => {
         const user = userEvent.setup();
         const handleChange = jest.fn();
-        render(<Input placeholder="Enter details" onChange={handleChange} />);
+        render(<Input placeholder={INPUT_TEXT} onChange={handleChange} />);
         const inputElement =
-            screen.queryByPlaceholderText<HTMLInputElement>("Enter details");
+            screen.queryByPlaceholderText<HTMLInputElement>(INPUT_TEXT);
         expect(inputElement).not.toBeNull(); // Assertion to ensure InputElement is not null
         if (inputElement) {
             await user.type(inputElement, "t");
@@ -33,8 +35,8 @@ describe("Simple input", () => {
 
 describe("Disabled input", () => {
     test("render disabled input", () => {
-        render(<Input placeholder="Enter details" disabled />);
-        const inputElement = screen.queryByPlaceholderText("Enter details");
+        render(<Input placeholder={INPUT_TEXT} disabled />);
+        const inputElement = screen.queryByPlaceholderText(INPUT_TEXT);
         expect(inputElement).toBeInTheDocument();
     });
 
@@ -42,14 +44,10 @@ describe("Disabled input", () => {
         const user = userEvent.setup();
         const handleChange = jest.fn();
         render(
-            <Input
-                placeholder="Enter details"
-                onChange={handleChange}
-                disabled
-            />
+            <Input placeholder={INPUT_TEXT} onChange={handleChange} disabled />
         );
         const inputElement =
-            screen.queryByPlaceholderText<HTMLInputElement>("Enter details");
+            screen.queryByPlaceholderText<HTMLInputElement>(INPUT_TEXT);
         expect(inputElement).not.toBeNull(); // Assertion to ensure InputElement is not null
         if (inputElement) {
             await user.type(inputElement, "t");

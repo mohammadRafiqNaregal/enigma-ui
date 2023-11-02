@@ -1,6 +1,6 @@
 import React, { forwardRef } from "react";
 import { TimePicker as AntdTimepicker } from "antd";
-import { TimePickerProps } from "./TimePicker.types";
+import { TimePickerProps } from "./timePicker.types";
 
 export const TimePicker = forwardRef(
     ({ size = "middle", suffixIcon = "", ...rest }: TimePickerProps, ref) => {
