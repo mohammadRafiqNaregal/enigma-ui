@@ -13,7 +13,7 @@ module.exports = {
     setupFilesAfterEnv: ["<rootDir>/src/setupTests.ts"],
     moduleFileExtensions: ["ts", "tsx", "js", "jsx", "json", "node"],
     coverageDirectory: "build/coverage",
-    testPathIgnorePatterns: ["node_modules", "<rootDir>/dist/"],
+    testPathIgnorePatterns: ["node_modules", "<rootDir>/build/"],
     moduleNameMapper: {
         ...moduleNameMapper,
         "\\.(css|scss)$": "identity-obj-proxy",

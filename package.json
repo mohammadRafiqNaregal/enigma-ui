@@ -1,14 +1,15 @@
 {
     "name": "@phonepe/enigma-ui",
-    "version": "0.3.6",
+    "version": "0.3.7",
     "private": false,
-    "main": "dist/index.mjs",
-    "types": "dist/src/index.d.ts",
+    "main": "build/cjs/index.js",
+    "module": "build/esm/index.mjs",
+    "types": "build/src/index.d.ts",
     "files": [
-        "dist"
+        "build"
     ],
     "scripts": {
-        "build": "webpack --config webpack.config.prod.js",
+        "build": "rm -rf build/ && webpack --config webpack.config.prod.js && webpack --env outputModule=esm --config webpack.config.prod.js",
         "start": "webpack-dev-server --open --config webpack.config.dev.js",
         "test": "jest --coverage",
         "analyze": "ANALYZE=true webpack --config webpack.config.prod.js",
@@ -111,7 +112,7 @@
         "*.{ts,tsx,js,jsx}": "eslint --fix"
     },
     "engines": {
-        "node": "18"
+        "node": ">=18"
     },
     "browserslist": [
         "last 3 versions"
