@@ -20,5 +20,5 @@ export {
     AvatarGroupProps,
 } from "@components/avatar";
 export { Tabs, TabsProps } from "@components/tabs";
-
+export { Select } from "@components/select";
 export { ThemeProvider } from "@providers/themeProvider";

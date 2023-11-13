@@ -1,0 +1,88 @@
+import React from "react";
+import { render, screen } from "@testing-library/react";
+import "@testing-library/jest-dom";
+import { Select } from "../select";
+
+const options = [
+    {
+        label: "Ankur Parihar",
+        value: "@ankurparihar",
+    },
+    {
+        label: "Malkeet Singh",
+        value: "@malkeet.singh",
+    },
+    {
+        label: "Rohit Singh",
+        value: "@rohit.singh3",
+    },
+];
+
+const TEST_ID = "enigma-select";
+
+describe("Render select", () => {
+    it("Renders select with options props", () => {
+        render(<Select data-testid={TEST_ID} options={options} />);
+        const radioElement = screen.queryByTestId(TEST_ID);
+        expect(radioElement).toBeInTheDocument();
+    });
+
+    it("Render select with Options children", () => {
+        render(
+            <Select data-testid={TEST_ID}>
+                {options.map((label, value) => (
+                    <Select.Option key={value} value={value}>
+                        {label}
+                    </Select.Option>
+                ))}
+            </Select>
+        );
+        const selectElement = screen.queryByTestId(TEST_ID);
+        expect(selectElement).toBeInTheDocument();
+    });
+});
+
+describe("Select open-close states", () => {
+    it("Renders select with closed state", async () => {
+        render(
+            <Select data-testid={TEST_ID}>
+                {options.map(({ label, value }) => (
+                    <Select.Option
+                        data-testid={value}
+                        key={value}
+                        value={value}
+                    >
+                        {label}
+                    </Select.Option>
+                ))}
+            </Select>
+        );
+        const optionElements = options.map(({ value }) =>
+            screen.queryByTestId(value)
+        );
+        optionElements.forEach((o) => expect(o).toBeNull());
+
+        const selectElement = screen.queryByTestId(TEST_ID);
+        expect(selectElement).toBeInTheDocument();
+    });
+
+    it("Renders select with open state", () => {
+        render(
+            <Select data-testid={TEST_ID} open>
+                {options.map(({ label, value }) => (
+                    <Select.Option
+                        data-testid={value}
+                        key={value}
+                        value={value}
+                    >
+                        {label}
+                    </Select.Option>
+                ))}
+            </Select>
+        );
+        const optionElements = options.map(({ value }) =>
+            screen.queryByTestId(value)
+        );
+        optionElements.forEach((o) => expect(o).toBeInTheDocument());
+    });
+});
