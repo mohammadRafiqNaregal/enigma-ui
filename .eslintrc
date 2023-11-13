@@ -34,9 +34,10 @@
     "plugins": ["@typescript-eslint", "react", "prettier", "sonarjs"],
     "ignorePatterns": ["util/createComponent.js"],
     "rules": {
-        "no-console": 1,
-        "prettier/prettier": ["error"],
-        "@typescript-eslint/no-var-requires": 0,
+        "no-console": "warn",
+        "prettier/prettier": "error",
+        "@typescript-eslint/no-var-requires": "off",
+        "sonarjs/no-duplicate-string": "warn",
         "import/order": [
             "error",
             {
