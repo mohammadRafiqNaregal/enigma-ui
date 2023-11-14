@@ -46,6 +46,7 @@ const componentTokens: ThemeConfig["components"] = {
         cardPaddingLG: "10px 14px",
         colorBgContainer: "#F9F5FF",
         colorBorderSecondary: "transparent",
+        colorBorder: "transparent",
     },
 };
 

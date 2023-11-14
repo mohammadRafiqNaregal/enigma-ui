@@ -27,7 +27,7 @@ describe("Tabs Component", () => {
     it("renders tabs with primary type", () => {
         const { container } = render(<Tabs items={tabItems} type="primary" />);
         // Check if the tabs are rendered with custom type
-        const tabsClass = container.getElementsByClassName("ant-tabs-card");
+        const tabsClass = container.getElementsByClassName("ant-tabs");
         expect(tabsClass.length).toBe(1);
     });
     it("renders tabs with secondary type", () => {
@@ -35,7 +35,7 @@ describe("Tabs Component", () => {
             <Tabs items={tabItems} type="secondary" />
         );
         // Check if the tabs are rendered with custom type
-        const tabsClass = container.getElementsByClassName("ant-tabs");
+        const tabsClass = container.getElementsByClassName("ant-tabs-card");
         expect(tabsClass.length).toBe(1);
     });
     it("renders horizontal tabs", () => {

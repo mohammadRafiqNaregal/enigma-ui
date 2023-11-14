@@ -3,8 +3,8 @@ import { Tabs as AntdTabs } from "antd";
 import { TabsProps } from "./tabs.types";
 
 const typeMap = {
-    primary: "card",
-    secondary: "line",
+    primary: "line",
+    secondary: "card",
     tertiary: "editable-card",
 };
 export const Tabs = ({ type = "primary", ...rest }: TabsProps) => {
