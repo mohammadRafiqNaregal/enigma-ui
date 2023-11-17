@@ -19,5 +19,6 @@ const buttonCSS = (size) => {
 };
 
 export const StyledButton = styled(Button)<ButtonProps>`
+    box-shadow: none;
     ${({ size }) => buttonCSS(size)}
 `;
