@@ -121,8 +121,8 @@ export const PlayGround: Story = {
         tags: false,
         defaultValue: "@john.wick",
     },
-    render: ({ options, tags, ...rest }) => {
-        console.log(tags);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    render: ({ options, tags, ...rest }: any) => {
         if (options === PlayGroundOptions.simple) {
             return (
                 <ThemeProvider>
