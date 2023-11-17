@@ -21,4 +21,8 @@ export {
 } from "@components/avatar";
 export { Tabs, TabsProps } from "@components/tabs";
 export { Select } from "@components/select";
+export { Row } from "@components/row";
+export { Col } from "@components/col";
+export { Space } from "@components/space";
+export { Divider } from "@components/divider";
 export { ThemeProvider } from "@providers/themeProvider";
