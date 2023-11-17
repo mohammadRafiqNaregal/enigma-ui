@@ -6,7 +6,7 @@ import { Loader } from "../loader";
 describe("Simple Children Large Loader", () => {
     test("Renders children large Loader", () => {
         const { container } = render(
-            <Loader size="large" tip="">
+            <Loader size="large">
                 <Alert
                     message="Alert message title"
                     data-testid="alert-default"
@@ -17,8 +17,6 @@ describe("Simple Children Large Loader", () => {
         );
         const loader = screen.getByTestId("default");
         expect(loader).toBeInTheDocument();
-        const loaderText = screen.queryByText("Load");
-        expect(loaderText).not.toBeInTheDocument();
         const loaderChildElement = screen.getByTestId("alert-default");
         expect(loaderChildElement).toBeInTheDocument();
         const loaderElement = container.getElementsByClassName("ant-spin-lg");
@@ -29,18 +27,16 @@ describe("Simple Children Large Loader", () => {
 describe("Render Loader", () => {
     type SpinSizes = "small" | "default" | "large";
     const loaders = [
-        { size: "default" as SpinSizes, tip: "Load" },
-        { size: "small" as SpinSizes, tip: "Loading" },
-        { size: "large" as SpinSizes, tip: "Loader" },
+        { size: "default" as SpinSizes },
+        { size: "small" as SpinSizes },
+        { size: "large" as SpinSizes },
     ];
 
-    test.each(loaders)(`$type Loader`, async ({ size, tip }) => {
-        render(<Loader size={size} tip={tip} />);
+    test.each(loaders)(`$type Loader`, async ({ size }) => {
+        render(<Loader size={size} />);
         waitFor(() => {
             const loader = screen.getByTestId(size);
             expect(loader).toBeInTheDocument();
-            const loaderText = screen.getByText(tip);
-            expect(loaderText).toBeInTheDocument();
         });
     });
 });
