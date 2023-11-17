@@ -10,12 +10,15 @@ module.exports = {
     transform: {
         "^.+\\.(t)sx?$": "ts-jest",
     },
+    roots: ["<rootDir>/src"],
     setupFilesAfterEnv: ["<rootDir>/src/setupTests.ts"],
     moduleFileExtensions: ["ts", "tsx", "js", "jsx", "json", "node"],
-    coverageDirectory: "build/coverage",
+    coverageDirectory: "./coverage/",
     testPathIgnorePatterns: ["node_modules", "<rootDir>/build/"],
     moduleNameMapper: {
-        ...moduleNameMapper,
         "\\.(css|scss)$": "identity-obj-proxy",
+        "\\.svg": "<rootDir>/src/__mocks__/svg.ts",
+        "\\.svg?url": "<rootDir>/src/__mocks__/svg.js?url",
+        ...moduleNameMapper,
     },
 };
