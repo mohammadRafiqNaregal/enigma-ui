@@ -21,6 +21,7 @@ export {
 } from "@components/avatar";
 export { Tabs, TabsProps } from "@components/tabs";
 export { Select } from "@components/select";
+export { InputNumber, InputNumberProps } from "@components/inputNumber";
 export { Row } from "@components/row";
 export { Col } from "@components/col";
 export { Space } from "@components/space";
