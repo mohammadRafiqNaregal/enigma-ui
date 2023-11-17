@@ -5,12 +5,11 @@ import { StyledContent } from "./loader.styles";
 import { LoaderProps } from "./loader.types";
 import { DefaultSVG } from "./utils/defaultSvg";
 
-export const Loader = ({ children, size, tip, ...rest }: LoaderProps) => {
+export const Loader = ({ children, size, ...rest }: LoaderProps) => {
     return (
         <AntdSpin
             indicator={<Icon spin component={DefaultSVG} />}
             size={size}
-            tip={tip}
             {...rest}
         >
             {children ?? <StyledContent />}

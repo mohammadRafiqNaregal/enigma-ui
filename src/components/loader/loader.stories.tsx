@@ -1,4 +1,5 @@
 import React from "react";
+import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Alert } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
@@ -27,26 +28,27 @@ export const Playground: Story = {
     ),
 };
 
-export const SmallLoader: Story = {
+export const Default: Story = {
     render: () => (
         <ThemeProvider>
-            <Loader size="small" tip="Small Loader" />
+            <Loader size="small" />
+            <Loader size="default" />
+            <Loader size="large" />
         </ThemeProvider>
     ),
 };
 
-export const DefaultLoader: Story = {
-    render: () => (
-        <ThemeProvider>
-            <Loader size="default" tip="Loading..." />
-        </ThemeProvider>
-    ),
-};
+const StyledComponent = styled.div`
+    color: #344054 !important;
+`;
 
-export const LargeLoader: Story = {
+export const LoaderText: Story = {
     render: () => (
         <ThemeProvider>
-            <Loader size="large" tip="Large Loader" />
+            <Loader
+                size="small"
+                tip={<StyledComponent>Loading...</StyledComponent>}
+            />
         </ThemeProvider>
     ),
 };
