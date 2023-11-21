@@ -1,6 +1,7 @@
 stages:
     - quality
     - build
+    - publish
 
 .default_tag: &default_tag
     tags:
@@ -11,6 +12,18 @@ stages:
         - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" && $CI_PIPELINE_SOURCE == "merge_request_event"
         - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /^release\// && $CI_PIPELINE_SOURCE == "merge_request_event"
         - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "merge_request_event"
+
+.publish_rules: &publish_rules
+    rules:
+        - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+          when: always
+          variables:
+              REGISTRY_URL: "https://artifactory.phonepe.com/repository/npm-releases"
+        - if: $CI_COMMIT_BRANCH == "develop"
+          when: always
+          variables:
+              REGISTRY_URL: "https://artifactory.phonepe.com/repository/npm-snapshots"
+        - when: never
 
 image: docker.phonepe.com:5000/pp-runner-web:ubuntu-20.04
 
@@ -34,15 +47,16 @@ sonar-scanner:
         - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
 
 artifactory-publish:
-    <<: [*default_tag, *default_rules]
-    stage: build
+    <<: [*default_tag, *publish_rules]
+    stage: publish
     script:
         - yarn
         - yarn build
+        - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
         - yarn publish
 
 build-storybook:
-    <<: *default_tag
+    <<: [*default_tag, *publish_rules]
     allow_failure: true
     stage: build
     script:
@@ -53,6 +67,4 @@ build-storybook:
         - docker build -t $DOCKER_TAG .
         - docker push $DOCKER_TAG
         - echo $DOCKER_TAG
-    except:
-        - master
     needs: ["sonar-scanner"]
