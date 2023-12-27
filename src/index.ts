@@ -26,4 +26,5 @@ export { Row } from "@components/row";
 export { Col } from "@components/col";
 export { Space } from "@components/space";
 export { Divider } from "@components/divider";
+export { Tooltip, TooltipProps } from "@components/tooltip";
 export { ThemeProvider } from "@providers/themeProvider";
