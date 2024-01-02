@@ -8,25 +8,27 @@ const helperTextMap = {
     "error": "danger",
 };
 
-export const Input = forwardRef<InputRef, InputProps>(({ ...rest }, ref) => {
-    const { label, helperText, status = "" } = rest;
-    const { token } = theme.useToken();
+export const Input = forwardRef<InputRef, InputProps>(
+    ({ label, helperText, status = "", ...rest }, ref) => {
+        const { token } = theme.useToken();
 
-    // delete to stop propogating them as html-tags
-    delete rest["helperText"];
-    delete rest["label"];
+        return (
+            <>
+                {label && <StyledLabel token={token}>{label}</StyledLabel>}
 
-    return (
-        <div>
-            {label && <StyledLabel token={token}>{label}</StyledLabel>}
-            <AntdInput ref={ref} {...rest} />
-            {helperText && (
-                <StyledCaption caption type={helperTextMap[status] || status}>
-                    {helperText}
-                </StyledCaption>
-            )}
-        </div>
-    );
-});
+                <AntdInput ref={ref} status={status} {...rest} />
+
+                {helperText && (
+                    <StyledCaption
+                        caption
+                        type={helperTextMap[status] || status}
+                    >
+                        {helperText}
+                    </StyledCaption>
+                )}
+            </>
+        );
+    }
+);
 
 Input.displayName = "Input";
