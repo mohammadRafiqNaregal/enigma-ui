@@ -48,6 +48,14 @@ const componentTokens: ThemeConfig["components"] = {
         colorBorderSecondary: "transparent",
         colorBorder: "transparent",
     },
+    Input: {
+        paddingBlock: 4,
+        paddingBlockLG: 7,
+        paddingBlockSM: 0,
+        paddingInline: 11,
+        paddingInlineLG: 11,
+        paddingInlineSM: 0,
+    },
 };
 
 export { seedTokens, mapTokens, componentTokens };

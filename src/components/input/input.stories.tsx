@@ -33,7 +33,7 @@ const HelpTooltip = (
     </Tooltip>
 );
 
-const ExclaimationTooltip = (
+const ExclamationTooltip = (
     <Tooltip title="Extra information">
         <ExclamationCircleOutlined />
     </Tooltip>
@@ -127,7 +127,7 @@ const prefixes = {
 const suffixes = {
     "none": undefined,
     "help tooltip": HelpTooltip,
-    "exclamation tooltip": ExclaimationTooltip,
+    "exclamation tooltip": ExclamationTooltip,
 };
 
 const meta: Meta<typeof Input> = {
@@ -499,7 +499,7 @@ export const Error: Story = {
                         label="Email"
                         placeholder="john.doe@example.com"
                         prefix={<MailIcon />}
-                        suffix={ExclaimationTooltip}
+                        suffix={ExclamationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -509,7 +509,7 @@ export const Error: Story = {
                         label="Phone number"
                         placeholder="+91 (987) 654-3210"
                         addonBefore={<CountrySelect />}
-                        suffix={ExclaimationTooltip}
+                        suffix={ExclamationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -519,7 +519,7 @@ export const Error: Story = {
                         label="Sale amount"
                         placeholder="Enter amount"
                         prefix="₹"
-                        suffix={ExclaimationTooltip}
+                        suffix={ExclamationTooltip}
                         addonAfter={<CurrencySelect />}
                         helperText="This is a hint text to help user."
                         status="error"
@@ -530,7 +530,7 @@ export const Error: Story = {
                         label="Website"
                         placeholder="www.example.com"
                         addonBefore="https://"
-                        suffix={ExclaimationTooltip}
+                        suffix={ExclamationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -540,7 +540,7 @@ export const Error: Story = {
                         label="Card number"
                         placeholder="XXXX-XXXX-XXXX"
                         prefix={MasterCardImage}
-                        suffix={ExclaimationTooltip}
+                        suffix={ExclamationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -549,7 +549,7 @@ export const Error: Story = {
                     <Input
                         label="Users"
                         placeholder="Add users"
-                        suffix={ExclaimationTooltip}
+                        suffix={ExclamationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -558,7 +558,7 @@ export const Error: Story = {
                     <Input
                         label="Website"
                         placeholder="www.example.com"
-                        suffix={ExclaimationTooltip}
+                        suffix={ExclamationTooltip}
                         addonAfter={<CopyButton />}
                         helperText="This is a hint text to help user."
                         status="error"
@@ -588,7 +588,7 @@ export const ErrorFilled: Story = {
                         placeholder="john.doe@example.com"
                         value="john.doe@example.com"
                         prefix={<MailIcon />}
-                        suffix={ExclaimationTooltip}
+                        suffix={ExclamationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -599,7 +599,7 @@ export const ErrorFilled: Story = {
                         placeholder="+91 (987) 654-3210"
                         value="+91 (987) 654-3210"
                         addonBefore={<CountrySelect />}
-                        suffix={ExclaimationTooltip}
+                        suffix={ExclamationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -610,7 +610,7 @@ export const ErrorFilled: Story = {
                         placeholder="Enter amount"
                         value="1,000"
                         prefix="₹"
-                        suffix={ExclaimationTooltip}
+                        suffix={ExclamationTooltip}
                         addonAfter={<CurrencySelect />}
                         helperText="This is a hint text to help user."
                         status="error"
@@ -622,7 +622,7 @@ export const ErrorFilled: Story = {
                         placeholder="www.example.com"
                         value="www.example.com"
                         addonBefore="https://"
-                        suffix={ExclaimationTooltip}
+                        suffix={ExclamationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -635,7 +635,7 @@ export const ErrorFilled: Story = {
                         helperText="This is a hint text to help user."
                         status="error"
                         prefix={MasterCardImage}
-                        suffix={ExclaimationTooltip}
+                        suffix={ExclamationTooltip}
                     />
                 </Col>
                 <Col span={6}>
@@ -644,7 +644,7 @@ export const ErrorFilled: Story = {
                         placeholder="Add users"
                         value="Lana"
                         prefix={<UserChips />}
-                        suffix={ExclaimationTooltip}
+                        suffix={ExclamationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -654,7 +654,7 @@ export const ErrorFilled: Story = {
                         label="Website"
                         placeholder="www.example.com"
                         value="www.example.com"
-                        suffix={ExclaimationTooltip}
+                        suffix={ExclamationTooltip}
                         addonAfter={<CopyButton />}
                         helperText="This is a hint text to help user."
                         status="error"

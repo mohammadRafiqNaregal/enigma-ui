@@ -4,12 +4,30 @@ import { userEvent } from "@testing-library/user-event";
 import { Input } from "../input";
 
 const INPUT_TEXT = "Enter details";
+const INPUT_LABEL_HELPER_TEXT = "Some text";
 
 describe("Simple input", () => {
     test("Renders Simple Input", () => {
         render(<Input placeholder={INPUT_TEXT} />);
         const inputElement = screen.queryByPlaceholderText(INPUT_TEXT);
         expect(inputElement).toBeInTheDocument();
+    });
+
+    test("Renders Simple Input with label", () => {
+        render(
+            <Input placeholder={INPUT_TEXT} label={INPUT_LABEL_HELPER_TEXT} />
+        );
+        expect(screen.queryByText(INPUT_LABEL_HELPER_TEXT)).toBeInTheDocument();
+    });
+
+    test("Renders Simple Input with helper text", () => {
+        render(
+            <Input
+                placeholder={INPUT_TEXT}
+                helperText={INPUT_LABEL_HELPER_TEXT}
+            />
+        );
+        expect(screen.queryByText(INPUT_LABEL_HELPER_TEXT)).toBeInTheDocument();
     });
 
     test("type test", async () => {
