@@ -1,0 +1,1 @@
+export { PaginationProps } from "antd";

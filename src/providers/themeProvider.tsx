@@ -23,7 +23,11 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
      * seedTokens, mapTokens are values provided by this design-system based on general PhonePe use case
      * tokens are provided by user of this design system like PhonePe merchant team to modify based on their use case
      */
-    const designTokens = { ...seedTokens, ...mapTokens, ...tokens };
+    const designTokens = {
+        ...seedTokens,
+        ...mapTokens,
+        ...tokens,
+    };
 
     const themeConfig: ThemeConfig = {
         token: designTokens,

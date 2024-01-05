@@ -1,0 +1,115 @@
+import { useEffect, useState } from "react";
+import remove from "lodash/remove";
+import { IPage, ITableColumn } from "../table.types";
+
+export interface IDeveloper {
+    name: string;
+    status: boolean;
+    id: number;
+    age: number;
+    address: string;
+    zipCode: string;
+    team: string;
+}
+
+function getMockTableData(size: number = 10) {
+    const data: IDeveloper[] = [];
+    for (let index = 0; index < size; index++) {
+        data.push({
+            id: index + 1,
+            name: `Dev ${index + 1}`,
+            status: index % 2 === 0,
+            age: 32 + index,
+            address: `10 Downing Street ${index + 1}`,
+            zipCode: `56003${index + 1}`,
+            team: `EDS-${index + 1}`,
+        });
+    }
+    return data;
+}
+
+const TABLE_COLUMNS: ITableColumn<IDeveloper>[] = [
+    {
+        id: "name",
+        title: "Name",
+        dataKey: "name",
+    },
+    {
+        id: "status",
+        title: "Status",
+        renderer: (developer) => (developer.status ? "Active" : "Inactive"),
+    },
+    {
+        id: "age",
+        title: "Age",
+        dataKey: "age",
+        textRenderer: (age) => `${age} years old`,
+    },
+    {
+        id: "address",
+        title: "Address",
+        dataKey: "address",
+    },
+    {
+        id: "zipcode",
+        title: "Zipcode",
+        dataKey: "zipCode",
+    },
+    {
+        id: "team",
+        title: "Team",
+        dataKey: "team",
+    },
+];
+
+const DEFAULT_PAGINATION_STATE = {
+    totalRows: 40,
+    pageSize: 10,
+    pageNumber: 1,
+};
+
+export function useTableMock(dataSize = 10) {
+    const [pagination, setPagination] = useState(DEFAULT_PAGINATION_STATE);
+    const [isLoading, setIsLoading] = useState(true);
+    const [developers, setDevelopers] = useState(getMockTableData(dataSize));
+    const [hiddenColumns, setHiddenColumns] = useState<string[]>([]);
+
+    const fetchDevelopers = () => {
+        setIsLoading(true);
+        setTimeout(() => {
+            setIsLoading(false);
+            setDevelopers([...developers]);
+        }, 1000);
+    };
+
+    const onPageChange = ({ pageNumber }: IPage) => {
+        setPagination((page) => ({ ...page, pageNumber }));
+        fetchDevelopers();
+    };
+
+    const updateHiddenColumns = (columnId: string) => {
+        setHiddenColumns((_hiddenColumns) => {
+            const isHidden = _hiddenColumns.includes(columnId);
+            if (isHidden) {
+                remove(_hiddenColumns, (column) => column === columnId);
+            } else {
+                _hiddenColumns.push(columnId);
+            }
+            return [..._hiddenColumns];
+        });
+    };
+
+    useEffect(() => {
+        fetchDevelopers();
+    }, []);
+
+    return {
+        pagination,
+        isLoading,
+        onPageChange,
+        developers,
+        columns: TABLE_COLUMNS,
+        hiddenColumns,
+        updateHiddenColumns,
+    };
+}
