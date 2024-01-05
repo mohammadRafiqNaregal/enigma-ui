@@ -142,7 +142,7 @@ describe("DatePicker date formats", () => {
 describe("DatePicker Types", () => {
     test("DatePicker[picker=week]", async () => {
         const week = dayjs().week();
-        const formatRegex = new RegExp(/\d\d\d\d[-]\d\d/); // YYYY-week
+        const formatRegex = new RegExp(/\d{4}-\d\d?[a-z]{2}/); // YYYY-week
         render(
             <ThemeProvider>
                 <DatePicker data-testid={TEST_ID} picker="week" />
@@ -164,7 +164,7 @@ describe("DatePicker Types", () => {
 
     test("DatePicker[picker=month]", async () => {
         const month = "Jan";
-        const formatRegex = new RegExp(/\d\d\d\d[-]\d\d/); // YYYY-MM
+        const formatRegex = new RegExp(/\d{4}-\d{2}/); // YYYY-MM
         render(
             <ThemeProvider>
                 <DatePicker data-testid={TEST_ID} picker="month" />
@@ -186,7 +186,7 @@ describe("DatePicker Types", () => {
 
     test("DatePicker[picker=quarter]", async () => {
         const quarter = "Q1";
-        const formatRegex = new RegExp(/\d\d\d\d[-]Q1/); // YYYY-Q1
+        const formatRegex = new RegExp(/\d{4}-Q1/); // YYYY-Q1
         render(
             <ThemeProvider>
                 <DatePicker data-testid={TEST_ID} picker="quarter" />
@@ -208,7 +208,7 @@ describe("DatePicker Types", () => {
 
     test("DatePicker[picker=year]", async () => {
         const year = dayjs().year();
-        const formatRegex = new RegExp(/\d\d\d\d/); // YYYY
+        const formatRegex = new RegExp(/\d{4}/); // YYYY
         render(
             <ThemeProvider>
                 <DatePicker data-testid={TEST_ID} picker="year" />
