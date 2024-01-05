@@ -30,3 +30,5 @@ export { Space } from "@components/space";
 export { Divider } from "@components/divider";
 export { Tooltip, TooltipProps } from "@components/tooltip";
 export { ThemeProvider } from "@providers/themeProvider";
+export * from "@components/pagination";
+export * from "@components/table";

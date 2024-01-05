@@ -56,6 +56,14 @@ const componentTokens: ThemeConfig["components"] = {
         paddingInlineLG: 11,
         paddingInlineSM: 0,
     },
+    Table: {
+        borderColor: "#EAECF0",
+        headerBg: "#F9FAFB",
+        headerColor: "#475467",
+        fontFamily: "Inter",
+        cellFontSize: 14,
+        stickyScrollBarBg: "#EAECF0",
+    },
 };
 
 export { seedTokens, mapTokens, componentTokens };

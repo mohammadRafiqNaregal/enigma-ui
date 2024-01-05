@@ -1,0 +1,189 @@
+import React from "react";
+import {
+    fireEvent,
+    render,
+    renderHook,
+    screen,
+    waitFor,
+} from "@testing-library/react";
+import { ThemeProvider } from "@providers/themeProvider";
+import { mockBrowserWindow } from "@src/utils/testUtils";
+import { EMPTY_VIEW } from "../core/components/tableEmptyState";
+import { IDeveloper, useTableMock } from "../mocks/useTableMock";
+import Table from "../table";
+
+const TEST_ID = "table";
+
+mockBrowserWindow();
+
+describe("Default table", () => {
+    test("renders Table", () => {
+        const { result } = renderHook(() => useTableMock());
+        render(
+            <ThemeProvider>
+                <Table<IDeveloper>
+                    scrollable={false}
+                    columns={result.current.columns}
+                    data={result.current.developers}
+                    rowUniqueKey="id"
+                    data-testid={TEST_ID}
+                />
+            </ThemeProvider>
+        );
+        const tableElement = screen.getByTestId(TEST_ID);
+        expect(tableElement).toBeInTheDocument();
+    });
+});
+
+describe("Hidden columns", () => {
+    test("hide table columns", () => {
+        const { result } = renderHook(() => useTableMock());
+        const hiddenColumn = {
+            id: "zipcode",
+            label: "Zipcode",
+        };
+        render(
+            <ThemeProvider>
+                <Table<IDeveloper>
+                    scrollable={false}
+                    columns={result.current.columns}
+                    data={result.current.developers}
+                    rowUniqueKey="id"
+                    data-testid={TEST_ID}
+                    hideColumns={[hiddenColumn.id]}
+                />
+            </ThemeProvider>
+        );
+        const tableElement = screen.getByTestId(TEST_ID);
+        const headers = Array.from(tableElement.querySelectorAll("thead th"));
+        const hiddenColumnRef = headers.find(
+            (header) => header.textContent === hiddenColumn.label
+        );
+        expect(hiddenColumnRef).toBeFalsy();
+    });
+});
+
+describe("Table states", () => {
+    test("Scrollable Table", () => {
+        const { result } = renderHook(() => useTableMock());
+        render(
+            <ThemeProvider>
+                <Table<IDeveloper>
+                    scrollable
+                    columns={result.current.columns}
+                    data={result.current.developers}
+                    rowUniqueKey="id"
+                    data-testid={TEST_ID}
+                />
+            </ThemeProvider>
+        );
+        const tableElement = screen.getByTestId(TEST_ID);
+        const isScrollable =
+            tableElement.parentElement!.scrollWidth >
+            tableElement.parentElement!.clientWidth;
+        waitFor(() => {
+            expect(isScrollable).toBeTruthy();
+        });
+    });
+
+    test("No data table", () => {
+        const { result } = renderHook(() => useTableMock());
+        render(
+            <ThemeProvider>
+                <Table<IDeveloper>
+                    scrollable
+                    columns={result.current.columns}
+                    data={[]}
+                    rowUniqueKey="id"
+                    data-testid={TEST_ID}
+                />
+            </ThemeProvider>
+        );
+        const emptyTableText = screen.getByText(EMPTY_VIEW.text);
+
+        waitFor(() => {
+            expect(emptyTableText).toBeInTheDocument();
+        });
+    });
+
+    test("loading table", () => {
+        const { result } = renderHook(() => useTableMock());
+        const loaderTestId = "test-loader";
+        render(
+            <ThemeProvider>
+                <Table<IDeveloper>
+                    scrollable
+                    columns={result.current.columns}
+                    data={result.current.developers}
+                    rowUniqueKey="id"
+                    loader={<span data-testid={loaderTestId}></span>}
+                    isLoading={true}
+                    data-testid={TEST_ID}
+                />
+            </ThemeProvider>
+        );
+        const loaderElement = screen.getByTestId(loaderTestId);
+
+        waitFor(() => {
+            expect(loaderElement).toBeInTheDocument();
+        });
+    });
+});
+
+describe("Table handlers", () => {
+    test("Row click", () => {
+        const { result } = renderHook(() => useTableMock());
+        const rowClassName = "row-test";
+        const handleRowClick = jest.fn();
+        render(
+            <ThemeProvider>
+                <Table<IDeveloper>
+                    scrollable
+                    columns={result.current.columns}
+                    data={result.current.developers}
+                    rowUniqueKey="id"
+                    data-testid={TEST_ID}
+                    onRowClick={handleRowClick}
+                    rowClassName={rowClassName}
+                />
+            </ThemeProvider>
+        );
+
+        const tableElement = screen.getByTestId(TEST_ID);
+
+        waitFor(() => {
+            const dataRowElement = tableElement.querySelector("tbody tr");
+            if (dataRowElement) {
+                fireEvent.click(dataRowElement);
+                expect(handleRowClick).toBeCalled();
+            }
+        });
+    });
+});
+
+describe("Table Pagination", () => {
+    test("renders table pages", () => {
+        const { result } = renderHook(() => useTableMock());
+        const paginationClassName = "table-pagination-test";
+        render(
+            <ThemeProvider>
+                <Table<IDeveloper>
+                    scrollable={false}
+                    columns={result.current.columns}
+                    data={result.current.developers}
+                    pagination={result.current.pagination}
+                    rowUniqueKey="id"
+                    data-testid={TEST_ID}
+                    paginationClassName={paginationClassName}
+                />
+            </ThemeProvider>
+        );
+        const tableElement = screen.getByTestId(TEST_ID);
+        const paginationElement = tableElement.querySelector(
+            `.${paginationClassName}`
+        );
+        waitFor(() => {
+            expect(paginationElement).toBeInTheDocument();
+        });
+    });
+});

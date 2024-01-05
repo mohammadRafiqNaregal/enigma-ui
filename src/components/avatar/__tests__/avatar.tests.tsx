@@ -1,22 +1,11 @@
 import "@testing-library/jest-dom";
 import React from "react";
 import { render, screen } from "@testing-library/react";
+import { mockBrowserWindow } from "@src/utils/testUtils";
 import { Avatar } from "../avatar";
 import { AvatarGroup } from "../avatar.group";
 
-Object.defineProperty(window, "matchMedia", {
-    writable: true,
-    value: jest.fn().mockImplementation((query) => ({
-        matches: false,
-        media: query,
-        onchange: null,
-        addListener: jest.fn(),
-        removeListener: jest.fn(),
-        addEventListener: jest.fn(),
-        removeEventListener: jest.fn(),
-        dispatchEvent: jest.fn(),
-    })),
-});
+mockBrowserWindow();
 
 const TEST_ID = "avatar";
 const CUSTOM_PLACEHOLDER = "OR";

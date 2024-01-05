@@ -1,0 +1,122 @@
+import React, { ForwardedRef, ReactElement, forwardRef } from "react";
+import { cx } from "@emotion/css";
+import { theme } from "antd";
+import isEmpty from "lodash/isEmpty";
+import TableCore from "./core/components/tableCore";
+import TableEmptyState from "./core/components/tableEmptyState";
+import TableLoader from "./core/components/tableLoader";
+import {
+    StyledTableShadowContainer,
+    StyledTableWrapper,
+    mainContainer,
+    paginator,
+} from "./table.styles";
+import { ITableProps } from "./table.types";
+import { useTable } from "./useTable";
+import { Loader } from "../loader/loader";
+import { Pagination } from "../pagination/pagination";
+
+/**
+ * @description Table component
+ *
+ * @reference https://tanstack.com/table/v8/docs/guide/introduction
+ *
+ * @returns {React.ReactElement}
+ */
+
+const Table = forwardRef(
+    <T,>(
+        {
+            data = [],
+            columns = [],
+            rowUniqueKey,
+            hideColumns = [],
+            pagination,
+            onPageChange,
+            onRowClick,
+            rowHeight,
+            rowClassName,
+            wrapperClassName,
+            isLoading = false,
+            loader = <Loader size="default" tip="" />,
+            scrollable = true,
+            emptyView = {},
+            columnClassName = "",
+            paginationClassName,
+            ...nativeTableProps
+        }: ITableProps<T>,
+        ref: ForwardedRef<HTMLTableElement>
+    ) => {
+        const {
+            table,
+            shouldPaginate,
+            pageNumber,
+            pageSize,
+            totalRows,
+            showScrollShadow,
+            tableContainer,
+            handlePageChange,
+        } = useTable<T>({
+            data,
+            columns,
+            hideColumns,
+            pagination,
+            onPageChange,
+        });
+
+        const { token } = theme.useToken();
+
+        return (
+            <div className={mainContainer}>
+                <StyledTableShadowContainer
+                    withShadow={scrollable && showScrollShadow}
+                >
+                    <StyledTableWrapper
+                        token={token}
+                        ref={tableContainer}
+                        isLoading={isLoading}
+                        isScrollable={scrollable}
+                        className={wrapperClassName}
+                    >
+                        {!isEmpty(data) ? (
+                            <TableCore<T>
+                                onRowClick={onRowClick}
+                                pageSize={pageSize}
+                                rowClassName={rowClassName}
+                                ref={ref}
+                                rowHeight={rowHeight}
+                                rowUniqueKey={rowUniqueKey}
+                                table={table}
+                                isLoading={isLoading}
+                                columnClassName={columnClassName}
+                                scrollable={scrollable}
+                                {...nativeTableProps}
+                            />
+                        ) : null}
+                        {isEmpty(data) && !isLoading ? (
+                            <TableEmptyState<T> emptyView={emptyView} />
+                        ) : null}
+                        {isLoading ? (
+                            <TableLoader> {loader} </TableLoader>
+                        ) : null}
+                    </StyledTableWrapper>
+                </StyledTableShadowContainer>
+                {shouldPaginate ? (
+                    <Pagination
+                        className={cx(paginator, paginationClassName)}
+                        current={pageNumber}
+                        total={totalRows}
+                        pageSize={pageSize}
+                        onChange={handlePageChange}
+                    />
+                ) : null}
+            </div>
+        );
+    }
+);
+
+Table.displayName = "Table";
+
+export default Table as <T>(
+    props: ITableProps<T> & { ref?: ForwardedRef<HTMLTableElement> }
+) => ReactElement;
