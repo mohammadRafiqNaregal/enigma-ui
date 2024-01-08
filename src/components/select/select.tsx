@@ -1,7 +1,7 @@
 import React, { forwardRef } from "react";
 import { Select as AntdSelect } from "antd";
 import { BaseSelectRef } from "rc-select";
-import styles from "./select.module.scss";
+import { StyledSelect } from "./select.styles";
 import { OptionProps, SelectProps } from "./select.types";
 
 const Option: React.FC<OptionProps> = ({ children, ...rest }) => {
@@ -11,15 +11,11 @@ const Option: React.FC<OptionProps> = ({ children, ...rest }) => {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const Select: any = forwardRef<BaseSelectRef, SelectProps>(
-    ({ className, children, ...rest }, ref) => {
+    ({ children, ...rest }, ref) => {
         return (
-            <AntdSelect
-                className={`${styles["enigma-select"]} ${className}`}
-                ref={ref}
-                {...rest}
-            >
+            <StyledSelect ref={ref} {...rest}>
                 {children}
-            </AntdSelect>
+            </StyledSelect>
         );
     }
 );
