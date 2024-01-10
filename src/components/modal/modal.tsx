@@ -1,7 +1,7 @@
 import React from "react";
-import { ButtonProps } from "antd";
+import { ButtonProps, theme } from "antd";
 import type { DialogProps } from "rc-dialog";
-import { StyledModal } from "./modal.styles";
+import { StyledModal, StyledDivider } from "./modal.styles";
 import { ModalProps } from "./modal.types";
 
 const DEFAULT_FOOTER_BUTTON_PROPS: ButtonProps = {
@@ -33,6 +33,8 @@ export const Modal: React.FC<ModalProps> = ({
         ...rest.cancelButtonProps,
     };
 
+    const { token } = theme.useToken();
+
     return (
         <StyledModal
             {...rest}
@@ -43,6 +45,8 @@ export const Modal: React.FC<ModalProps> = ({
             classNames={{ ...DEFAULT_CLASSNAMES, ...classNames }}
         >
             {children}
+
+            <StyledDivider token={token} />
         </StyledModal>
     );
 };

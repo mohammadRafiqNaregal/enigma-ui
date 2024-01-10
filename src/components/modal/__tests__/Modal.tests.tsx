@@ -97,3 +97,20 @@ describe("Modal with custom click handlers", () => {
         expect(onCancelClicked).toBeCalledTimes(1);
     });
 });
+
+describe("Modal with divider for footer", () => {
+    test("It should render the divider before footer", async () => {
+        act(() => {
+            render(
+                <ThemeProvider>
+                    <Modal open={true} title="Custom Modal">
+                        <div className="modal-content">Some custom content</div>
+                    </Modal>
+                </ThemeProvider>
+            );
+        });
+
+        const divider = screen.getByRole("separator");
+        expect(divider).toBeInTheDocument();
+    });
+});
