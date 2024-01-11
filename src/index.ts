@@ -29,6 +29,7 @@ export { Col } from "@components/col";
 export { Space } from "@components/space";
 export { Divider } from "@components/divider";
 export { Tooltip, TooltipProps } from "@components/tooltip";
+export { Menu, MenuItem, MenuProps, getMenuItem } from "@components/menu";
 export { ThemeProvider } from "@providers/themeProvider";
 export * from "@components/pagination";
 export * from "@components/table";
