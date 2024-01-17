@@ -1,25 +1,15 @@
 import React from "react";
 import {
-    CopyOutlined,
     ExclamationCircleOutlined,
     MailOutlined,
     QuestionCircleOutlined,
 } from "@ant-design/icons";
 import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
-import {
-    Avatar,
-    Button,
-    ButtonProps,
-    Col,
-    Image,
-    Row,
-    Select,
-    SelectProps,
-    Space,
-    Tag,
-    Tooltip,
-} from "antd";
+import { Image, Select, SelectProps } from "antd";
+import { Col } from "@components/col";
+import { Row } from "@components/row";
+import { Tooltip } from "@components/tooltip";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Input } from "./input";
 
@@ -53,56 +43,12 @@ const CurrencySelect = ({ ...rest }: SelectProps) => (
     </Select>
 );
 
-const CopyButton = ({ ...rest }: ButtonProps) => (
-    <Button icon={<CopyOutlined />} {...rest}>
-        Copy
-    </Button>
-);
-
 const MasterCardImage = <Image src="/mastercard.png" preview={false} />;
 
 const MailIcon = styled(MailOutlined)`
     color: inherit;
     margin-right: 4px;
 `;
-
-const StyledTag = styled(Tag)`
-    display: inline-flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-`;
-
-const StyledAvatar = styled(Avatar)`
-    width: 16px;
-    height: 16px;
-`;
-
-const UserChips = () => {
-    const meta = [
-        {
-            url: "https://avatars.githubusercontent.com/u/5683582?s=24&v=4",
-            name: "Olivia",
-        },
-        {
-            url: "https://avatars.githubusercontent.com/u/26161041?s=24&v=4",
-            name: "Phoenix",
-        },
-    ];
-    return (
-        <Space direction="horizontal" size={[0, "small"]}>
-            {meta.map(({ url, name }) => (
-                <StyledTag
-                    key={name}
-                    icon={<StyledAvatar src={url} />}
-                    closable
-                >
-                    {name}
-                </StyledTag>
-            ))}
-        </Space>
-    );
-};
 
 const AddonsBefore = {
     none: undefined,
@@ -113,21 +59,7 @@ const AddonsBefore = {
 const AddonsAfter = {
     none: undefined,
     currency: <CurrencySelect />,
-    copyButton: CopyButton,
-};
-
-const prefixes = {
-    none: undefined,
-    symbol: "₹",
-    icon: <MailIcon />,
-    image: MasterCardImage,
-    chips: <UserChips />,
-};
-
-const suffixes = {
-    "none": undefined,
-    "help tooltip": HelpTooltip,
-    "exclamation tooltip": ExclamationTooltip,
+    tooltip: ExclamationTooltip,
 };
 
 const meta: Meta<typeof Input> = {
@@ -141,67 +73,26 @@ export default meta;
 
 export const PlayGround: Story = {
     argTypes: {
-        label: {
-            control: {
-                type: "text",
-            },
-        },
-        helperText: {
-            control: {
-                type: "text",
-            },
-        },
-        size: {
-            control: {
-                type: "radio",
-            },
-            options: ["small", "middle", "large"],
-        },
-        disabled: {
-            control: {
-                type: "boolean",
-            },
-        },
-        status: {
-            control: {
-                type: "radio",
-            },
-            options: ["", "warning", "error"],
-        },
-        placeholder: {
-            control: {
-                type: "text",
-            },
-        },
         addonBefore: {
-            options: Object.keys(AddonsBefore),
-            mapping: AddonsBefore,
-            control: {
-                type: "select",
-            },
-        },
-        prefix: {
-            options: Object.keys(prefixes),
-            mapping: prefixes,
-            control: {
-                type: "select",
-            },
-        },
-        suffix: {
-            options: Object.keys(suffixes),
-            mapping: suffixes,
-            control: {
-                type: "select",
+            control: "radio",
+            options: ["None", "Country code", "Protocol"],
+            mapping: {
+                "None": AddonsBefore.none,
+                "Country code": AddonsBefore.country,
+                "Protocol": AddonsBefore.protocol,
             },
         },
         addonAfter: {
-            options: Object.keys(AddonsAfter),
-            mapping: AddonsAfter,
-            control: {
-                type: "select",
+            control: "radio",
+            options: ["None", "Currency", "Tooltip"],
+            mapping: {
+                None: AddonsBefore.none,
+                Currency: AddonsAfter.currency,
+                Tooltip: AddonsAfter.tooltip,
             },
         },
     },
+
     args: {
         label: "Name",
         helperText: "Please provide your full name",
@@ -210,11 +101,15 @@ export const PlayGround: Story = {
         status: "",
         placeholder: "Enter details",
         addonBefore: AddonsBefore.none,
-        addonAfter: AddonsAfter.none,
+        addonAfter: AddonsAfter.currency,
     },
     render: (args) => (
         <ThemeProvider>
-            <Input {...args} />
+            <Row gutter={[16, 24]}>
+                <Col span={6}>
+                    <Input {...args} />
+                </Col>
+            </Row>
         </ThemeProvider>
     ),
 };
@@ -273,23 +168,6 @@ export const Default: Story = {
                         placeholder="XXXX-XXXX-XXXX"
                         prefix={MasterCardImage}
                         suffix={HelpTooltip}
-                        helperText="This is a hint text to help user."
-                    />
-                </Col>
-                <Col span={6}>
-                    <Input
-                        label="Users"
-                        placeholder="Add users"
-                        suffix={HelpTooltip}
-                        helperText="This is a hint text to help user."
-                    />
-                </Col>
-                <Col span={6}>
-                    <Input
-                        label="Website"
-                        placeholder="www.example.com"
-                        suffix={HelpTooltip}
-                        addonAfter={<CopyButton />}
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -358,26 +236,6 @@ export const Filled: Story = {
                         value="1234-5678-9000"
                         prefix={MasterCardImage}
                         suffix={HelpTooltip}
-                        helperText="This is a hint text to help user."
-                    />
-                </Col>
-                <Col span={6}>
-                    <Input
-                        label="Users"
-                        placeholder="Add users"
-                        value="Lana"
-                        prefix={<UserChips />}
-                        suffix={HelpTooltip}
-                        helperText="This is a hint text to help user."
-                    />
-                </Col>
-                <Col span={6}>
-                    <Input
-                        label="Website"
-                        placeholder="www.example.com"
-                        value="www.example.com"
-                        suffix={HelpTooltip}
-                        addonAfter={<CopyButton />}
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -455,28 +313,6 @@ export const Disabled: Story = {
                         disabled
                     />
                 </Col>
-                <Col span={6}>
-                    <Input
-                        label="Users"
-                        placeholder="Add users"
-                        value=""
-                        prefix={<UserChips />}
-                        suffix={HelpTooltip}
-                        helperText="This is a hint text to help user."
-                        disabled
-                    />
-                </Col>
-                <Col span={6}>
-                    <Input
-                        label="Website"
-                        placeholder="www.example.com"
-                        value="www.example.com"
-                        suffix={HelpTooltip}
-                        addonAfter={<CopyButton disabled />}
-                        helperText="This is a hint text to help user."
-                        disabled
-                    />
-                </Col>
             </Row>
         </ThemeProvider>
     ),
@@ -541,25 +377,6 @@ export const Error: Story = {
                         placeholder="XXXX-XXXX-XXXX"
                         prefix={MasterCardImage}
                         suffix={ExclamationTooltip}
-                        helperText="This is a hint text to help user."
-                        status="error"
-                    />
-                </Col>
-                <Col span={6}>
-                    <Input
-                        label="Users"
-                        placeholder="Add users"
-                        suffix={ExclamationTooltip}
-                        helperText="This is a hint text to help user."
-                        status="error"
-                    />
-                </Col>
-                <Col span={6}>
-                    <Input
-                        label="Website"
-                        placeholder="www.example.com"
-                        suffix={ExclamationTooltip}
-                        addonAfter={<CopyButton />}
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -636,28 +453,6 @@ export const ErrorFilled: Story = {
                         status="error"
                         prefix={MasterCardImage}
                         suffix={ExclamationTooltip}
-                    />
-                </Col>
-                <Col span={6}>
-                    <Input
-                        label="Users"
-                        placeholder="Add users"
-                        value="Lana"
-                        prefix={<UserChips />}
-                        suffix={ExclamationTooltip}
-                        helperText="This is a hint text to help user."
-                        status="error"
-                    />
-                </Col>
-                <Col span={6}>
-                    <Input
-                        label="Website"
-                        placeholder="www.example.com"
-                        value="www.example.com"
-                        suffix={ExclamationTooltip}
-                        addonAfter={<CopyButton />}
-                        helperText="This is a hint text to help user."
-                        status="error"
                     />
                 </Col>
             </Row>

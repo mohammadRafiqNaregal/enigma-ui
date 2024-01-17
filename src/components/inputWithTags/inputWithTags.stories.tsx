@@ -13,7 +13,7 @@ const meta: Meta<typeof InputWithTags> = {
 export default meta;
 type Story = StoryObj<typeof InputWithTags>;
 
-export const Default: Story = {
+export const PlayGround: Story = {
     args: {
         label: "Users",
         helperText: "Please provide your full name",
@@ -28,6 +28,17 @@ export const Default: Story = {
             <Row>
                 <Col span={12}>
                     <InputWithTags {...args} />
+                </Col>
+            </Row>
+        </ThemeProvider>
+    ),
+};
+export const Default: Story = {
+    render: () => (
+        <ThemeProvider>
+            <Row>
+                <Col span={12}>
+                    <InputWithTags />
                 </Col>
             </Row>
         </ThemeProvider>
