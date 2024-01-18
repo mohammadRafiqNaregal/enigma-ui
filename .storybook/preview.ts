@@ -1,4 +1,5 @@
 import { Preview } from "@storybook/react";
+import { withPerformance } from "storybook-addon-performance";
 
 const preview: Preview = {
     parameters: {
@@ -10,6 +11,7 @@ const preview: Preview = {
             },
         },
     },
+    decorators: [withPerformance],
 };
 
 export default preview;

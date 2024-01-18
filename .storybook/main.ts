@@ -9,6 +9,8 @@ const config: StorybookConfig = {
         "@storybook/addon-essentials",
         "@storybook/preset-create-react-app",
         "@storybook/addon-interactions",
+        "@storybook/addon-a11y",
+        "storybook-addon-performance",
     ],
     framework: {
         name: "@storybook/react-webpack5",
@@ -19,7 +21,8 @@ const config: StorybookConfig = {
     },
     staticDirs: ["../assets"],
     docs: {
-        autodocs: "tag",
+        autodocs: true,
+        defaultName: "Documentation",
     },
     typescript: {
         reactDocgen: "react-docgen-typescript",

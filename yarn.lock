@@ -2721,6 +2721,14 @@
     nanoid "^3.3.6"
     webpack "^5.88.2"
 
+"@storybook/addon-a11y@^7.6.8":
+  version "7.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@storybook/addon-a11y/-/addon-a11y-7.6.8.tgz#75fd8eeb6968c720662d559152e71448b6cbdc1f"
+  integrity sha512-jaBDNQzumA/0DqN1zHM3sq3QeXtMmQDKNE24D6X9nd7FLJQlN9bTHSQJC3/LM4/wt0CUlz2L8iP5Egu5VTxr1w==
+  dependencies:
+    "@storybook/addon-highlight" "7.6.8"
+    axe-core "^4.2.0"
+
 "@storybook/addon-actions@7.5.3":
   version "7.5.3"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@storybook/addon-actions/-/addon-actions-7.5.3.tgz#e0d0d819488d1d19918b23469b3ea6610fee5f07"
@@ -2855,6 +2863,13 @@
     "@storybook/core-events" "7.5.3"
     "@storybook/global" "^5.0.0"
     "@storybook/preview-api" "7.5.3"
+
+"@storybook/addon-highlight@7.6.8":
+  version "7.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@storybook/addon-highlight/-/addon-highlight-7.6.8.tgz#6e1dfd1e5a7424b5095ff3e81772db2f093864e9"
+  integrity sha512-3mUfdLxaegCKWSm0i245RhnmEgkE+uLnOkE7h2kiztrWGqYuzGBKjgfZuVrftqsEWWc7LlJ1xdDZsIgs5Z06gA==
+  dependencies:
+    "@storybook/global" "^5.0.0"
 
 "@storybook/addon-interactions@^7.2.1":
   version "7.5.3"
@@ -3099,6 +3114,18 @@
     telejson "^7.2.0"
     tiny-invariant "^1.3.1"
 
+"@storybook/channels@7.6.8":
+  version "7.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@storybook/channels/-/channels-7.6.8.tgz#b96f1e23cabe5a581c511ec8b783ebe783d7e22a"
+  integrity sha512-aPgQcSjeyZDhAfr/slCphVfYGCihxuFCaCVlZuJA4uTaGEUkn+kPW2jP0yLtlSN33J79wFXsMLPQYwIS3aQ4Ew==
+  dependencies:
+    "@storybook/client-logger" "7.6.8"
+    "@storybook/core-events" "7.6.8"
+    "@storybook/global" "^5.0.0"
+    qs "^6.10.0"
+    telejson "^7.2.0"
+    tiny-invariant "^1.3.1"
+
 "@storybook/cli@7.5.3", "@storybook/cli@^7.3.2":
   version "7.5.3"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@storybook/cli/-/cli-7.5.3.tgz#127ae3bcad169bf8c3eb3e1e6c9d587ad5f57e81"
@@ -3158,6 +3185,13 @@
   version "7.5.3"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@storybook/client-logger/-/client-logger-7.5.3.tgz#5a33a8a1785dbe6beff60654bc8947724c0cd62e"
   integrity sha512-vUFYALypjix5FoJ5M/XUP6KmyTnQJNW1poHdW7WXUVSg+lBM6E5eAtjTm0hdxNNDH8KSrdy24nCLra5h0X0BWg==
+  dependencies:
+    "@storybook/global" "^5.0.0"
+
+"@storybook/client-logger@7.6.8":
+  version "7.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@storybook/client-logger/-/client-logger-7.6.8.tgz#72a86260080c09727c54f03c5279eb673255ac1a"
+  integrity sha512-WyK+RNSYk+sy0pxk8np1MnUXSWFdy54WqtT7u64vDFs9Jxfa1oMZ+Vl6XhaFQYR++tKC7VabLcI6vZ0pOoE9Jw==
   dependencies:
     "@storybook/global" "^5.0.0"
 
@@ -3259,6 +3293,13 @@
   version "7.5.3"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@storybook/core-events/-/core-events-7.5.3.tgz#210089576844569a914cc0cd1e07119bac6eb0e4"
   integrity sha512-DFOpyQ22JD5C1oeOFzL8wlqSWZzrqgDfDbUGP8xdO4wJu+FVTxnnWN6ZYLdTPB1u27DOhd7TzjQMfLDHLu7kbQ==
+  dependencies:
+    ts-dedent "^2.0.0"
+
+"@storybook/core-events@7.6.8":
+  version "7.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@storybook/core-events/-/core-events-7.6.8.tgz#580b373755eb40fdd94263ebaa78aeaaa124b9bd"
+  integrity sha512-c1onJHG71JKbU4hMZC31rVTSbcfhcXaB0ikGnb7rJzlUZ1YkWnb0wf0/ikQR0seDOpR3HS+WQ0M3FIpqANyETg==
   dependencies:
     ts-dedent "^2.0.0"
 
@@ -3364,6 +3405,13 @@
   dependencies:
     type-fest "^2.19.0"
 
+"@storybook/csf@^0.1.2":
+  version "0.1.2"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@storybook/csf/-/csf-0.1.2.tgz#8e7452f0097507f5841b5ade3f5da1525bc9afb2"
+  integrity sha512-ePrvE/pS1vsKR9Xr+o+YwdqNgHUyXvg+1Xjx0h9LrVx7Zq4zNe06pd63F5EvzTbCbJsHj7GHr9tkiaqm7U8WRA==
+  dependencies:
+    type-fest "^2.19.0"
+
 "@storybook/docs-mdx@^0.1.0":
   version "0.1.0"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@storybook/docs-mdx/-/docs-mdx-0.1.0.tgz"
@@ -3414,6 +3462,26 @@
     lodash "^4.17.21"
     memoizerific "^1.11.3"
     semver "^7.3.7"
+    store2 "^2.14.2"
+    telejson "^7.2.0"
+    ts-dedent "^2.0.0"
+
+"@storybook/manager-api@^7.0.0-beta.12":
+  version "7.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@storybook/manager-api/-/manager-api-7.6.8.tgz#c8f2ab7d763dc97aca14795dfe34fed78ecf3cf0"
+  integrity sha512-BGVZb0wMTd8Hi8rUYPRzdIhWRw73qXlEupwEYyGtH63sg+aD67wyAo8/pMEpQBH4kVss7VheWY2JGpRJeFVUxw==
+  dependencies:
+    "@storybook/channels" "7.6.8"
+    "@storybook/client-logger" "7.6.8"
+    "@storybook/core-events" "7.6.8"
+    "@storybook/csf" "^0.1.2"
+    "@storybook/global" "^5.0.0"
+    "@storybook/router" "7.6.8"
+    "@storybook/theming" "7.6.8"
+    "@storybook/types" "7.6.8"
+    dequal "^2.0.2"
+    lodash "^4.17.21"
+    memoizerific "^1.11.3"
     store2 "^2.14.2"
     telejson "^7.2.0"
     ts-dedent "^2.0.0"
@@ -3607,6 +3675,15 @@
     memoizerific "^1.11.3"
     qs "^6.10.0"
 
+"@storybook/router@7.6.8":
+  version "7.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@storybook/router/-/router-7.6.8.tgz#d40f0a98b6ee906885f2ad15f4d2ac299b271bde"
+  integrity sha512-pFoq22w1kEwduqMpGX3FPSSukdWLMX6UQa2Cw4MDW+hzp3vhC7+3MVaBG5ShQAjGv46NNcSgsIUkyarlU5wd/A==
+  dependencies:
+    "@storybook/client-logger" "7.6.8"
+    memoizerific "^1.11.3"
+    qs "^6.10.0"
+
 "@storybook/semver@^7.3.2":
   version "7.3.2"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@storybook/semver/-/semver-7.3.2.tgz"
@@ -3658,12 +3735,32 @@
     "@storybook/global" "^5.0.0"
     memoizerific "^1.11.3"
 
+"@storybook/theming@7.6.8", "@storybook/theming@^7.0.0-beta.12":
+  version "7.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@storybook/theming/-/theming-7.6.8.tgz#e6800ecb91ae1836ea2572c56e096806a0602f31"
+  integrity sha512-0ervBgeYGieifjISlFS7x5QZF9vNgLtHHlYKdkrAsACTK+VfB0JglVwFdLrgzAKxQRlVompaxl3TecFGWlvhtw==
+  dependencies:
+    "@emotion/use-insertion-effect-with-fallbacks" "^1.0.0"
+    "@storybook/client-logger" "7.6.8"
+    "@storybook/global" "^5.0.0"
+    memoizerific "^1.11.3"
+
 "@storybook/types@7.5.3":
   version "7.5.3"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@storybook/types/-/types-7.5.3.tgz#be956805dafc09fa9a7a3dd4e0e5097ef08e4fd4"
   integrity sha512-iu5W0Kdd6nysN5CPkY4GRl+0BpxRTdSfBIJak7mb6xCIHSB5t1tw4BOuqMQ5EgpikRY3MWJ4gY647QkWBX3MNQ==
   dependencies:
     "@storybook/channels" "7.5.3"
+    "@types/babel__core" "^7.0.0"
+    "@types/express" "^4.7.0"
+    file-system-cache "2.3.0"
+
+"@storybook/types@7.6.8":
+  version "7.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@storybook/types/-/types-7.6.8.tgz#84a8db3fe5a251aa24580acd7855ac0ed35a62bd"
+  integrity sha512-+mABX20OhwJjqULocG5Betfidwrlk+Kq+grti+LAYwYsdBwxctBNSrqK8P9r8XDFL6PbppZeExGiHKwGu6WsKQ==
+  dependencies:
+    "@storybook/channels" "7.6.8"
     "@types/babel__core" "^7.0.0"
     "@types/express" "^4.7.0"
     file-system-cache "2.3.0"
@@ -4710,6 +4807,14 @@
   resolved "https://artifactory.phonepe.com/repository/npm-all/@webpack-cli/serve/-/serve-2.0.5.tgz"
   integrity sha512-lqaoKnRYBdo1UgDX8uF24AfGMifWK19TxPmM5FHc2vAGxrJ/qtyUyFBWoY1tISZdelsQ5fBcOusifo5o5wSJxQ==
 
+"@xstate/react@^3.0.1":
+  version "3.2.2"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@xstate/react/-/react-3.2.2.tgz#ddf0f9d75e2c19375b1e1b7335e72cb99762aed8"
+  integrity sha512-feghXWLedyq8JeL13yda3XnHPZKwYDN5HPBLykpLeuNpr9178tQd2/3d0NrH6gSd0sG5mLuLeuD+ck830fgzLQ==
+  dependencies:
+    use-isomorphic-layout-effect "^1.1.2"
+    use-sync-external-store "^1.0.0"
+
 "@xtuc/ieee754@^1.2.0":
   version "1.2.0"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@xtuc/ieee754/-/ieee754-1.2.0.tgz"
@@ -5305,6 +5410,11 @@ axe-core@=4.7.0:
   version "4.7.0"
   resolved "https://artifactory.phonepe.com/repository/npm-all/axe-core/-/axe-core-4.7.0.tgz#34ba5a48a8b564f67e103f0aa5768d76e15bbbbf"
   integrity sha512-M0JtH+hlOL5pLQwHOLNYZaXuhqmvS8oExsqB1SBYgA4Dk7u/xx+YdGHXaK5pyUfed5mYXdlYiphWq3G8cRi5JQ==
+
+axe-core@^4.2.0:
+  version "4.8.3"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/axe-core/-/axe-core-4.8.3.tgz#205df863dd9917d5979e9435dab4d47692759051"
+  integrity sha512-d5ZQHPSPkF9Tw+yfyDcRoUOc4g/8UloJJe5J8m4L5+c7AtDdjDLRxew/knnI4CxvtdxEUVgWz4x3OIQUIFiMfw==
 
 axobject-query@^3.2.1:
   version "3.2.1"
@@ -14305,6 +14415,16 @@ store2@^2.12.0, store2@^2.14.2:
   resolved "https://artifactory.phonepe.com/repository/npm-all/store2/-/store2-2.14.2.tgz"
   integrity sha512-siT1RiqlfQnGqgT/YzXVUNsom9S0H1OX+dpdGN1xkyYATo4I6sep5NmsRD/40s3IIOvlCq6akxkqG82urIZW1w==
 
+storybook-addon-performance@^0.17.1:
+  version "0.17.1"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/storybook-addon-performance/-/storybook-addon-performance-0.17.1.tgz#bf66f6ec3a5a6d16d4c94eaae12647568441829f"
+  integrity sha512-pOt33LwBJU2fWzyawy+i03M5b27gF/+/EgexyvZZtWhab3GLdQcLnIqt7fTMLOievYmibbiD23M64Fbq91POUQ==
+  dependencies:
+    "@storybook/manager-api" "^7.0.0-beta.12"
+    "@storybook/theming" "^7.0.0-beta.12"
+    "@xstate/react" "^3.0.1"
+    xstate "^4.35.0"
+
 storybook@^7.4.3:
   version "7.5.3"
   resolved "https://artifactory.phonepe.com/repository/npm-all/storybook/-/storybook-7.5.3.tgz#0003b072736b8b15c3b7205e9775d0c5ec898b4d"
@@ -15350,6 +15470,11 @@ use-callback-ref@^1.3.0:
   dependencies:
     tslib "^2.0.0"
 
+use-isomorphic-layout-effect@^1.1.2:
+  version "1.1.2"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/use-isomorphic-layout-effect/-/use-isomorphic-layout-effect-1.1.2.tgz#497cefb13d863d687b08477d9e5a164ad8c1a6fb"
+  integrity sha512-49L8yCO3iGT/ZF9QttjwLF/ZD9Iwto5LnH5LmEdk/6cFmXddqi2ulF0edxTwjj+7mqvpVVGQWvbXZdn32wRSHA==
+
 use-resize-observer@^9.1.0:
   version "9.1.0"
   resolved "https://artifactory.phonepe.com/repository/npm-all/use-resize-observer/-/use-resize-observer-9.1.0.tgz"
@@ -15364,6 +15489,11 @@ use-sidecar@^1.1.2:
   dependencies:
     detect-node-es "^1.1.0"
     tslib "^2.0.0"
+
+use-sync-external-store@^1.0.0:
+  version "1.2.0"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/use-sync-external-store/-/use-sync-external-store-1.2.0.tgz#7dbefd6ef3fe4e767a0cf5d7287aacfb5846928a"
+  integrity sha512-eEgnFxGQ1Ife9bzYs6VLi8/4X6CObHMw9Qr9tPY43iKwsPw8xE8+EFsf/2cFZ5S3esXgpWgtSCtLNS41F+sKPA==
 
 use@^3.1.0:
   version "3.1.1"
@@ -16147,6 +16277,11 @@ xmlchars@^2.2.0:
   version "2.2.0"
   resolved "https://artifactory.phonepe.com/repository/npm-all/xmlchars/-/xmlchars-2.2.0.tgz"
   integrity sha512-JZnDKK8B0RCDw84FNdDAIpZK+JuJw+s7Lz8nksI7SIuU3UXJJslUthsi+uWBUYOwPFwW7W7PRLRfUKpxjtjFCw==
+
+xstate@^4.35.0:
+  version "4.38.3"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/xstate/-/xstate-4.38.3.tgz#4e15e7ad3aa0ca1eea2010548a5379966d8f1075"
+  integrity sha512-SH7nAaaPQx57dx6qvfcIgqKRXIh4L0A1iYEqim4s1u7c9VoCgzZc+63FY90AKU4ZzOC2cfJzTnpO4zK7fCUzzw==
 
 xtend@~4.0.1:
   version "4.0.2"
