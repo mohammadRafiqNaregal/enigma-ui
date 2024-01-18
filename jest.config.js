@@ -16,7 +16,6 @@ module.exports = {
     coverageDirectory: "./coverage/",
     testPathIgnorePatterns: ["node_modules", "<rootDir>/build/"],
     moduleNameMapper: {
-        "\\.(css|scss)$": "identity-obj-proxy",
         "\\.svg": "<rootDir>/src/__mocks__/svg.ts",
         "\\.svg?url": "<rootDir>/src/__mocks__/svg.js?url",
         ...moduleNameMapper,
