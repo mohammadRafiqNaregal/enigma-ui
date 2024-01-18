@@ -38,6 +38,8 @@ Developers are encouraged to use the components provided by Enigma-UI. Enigma-UI
 
 If a developer encounters a situation where a specific component or variant is required for the project but is not available in the Enigma-UI library, they have the option to raise a Merge Request (MR) or feature request. This MR request should include details about the missing component or variant, its functionality, and how it aligns with the project's requirements. The request will typically go through a review and approval process.
 
+Note: We highly recommend using styled-components for styling React components in our project. This approach offers a streamlined and effective method for managing styles within the component's scope. It's noteworthy that we have exclusively utilized styled-components throughout the project, and if you encounter any scenarios where using styled components seems challenging, please don't hesitate to seek assistance.
+
 By following this process, the development of B2B projects can maintain a strong alignment with the established design system, ensuring design consistency and efficiency. Additionally, developers can actively contribute to the improvement and expansion of the Enigma-UI component library, making it more robust and tailored to the needs of the organization. This collaborative approach helps streamline the development process and create user interfaces that adhere to best practices.
 
 ## Development
@@ -126,13 +128,6 @@ git commit
 ```
 
 Now, when you create a Git commit using the git commit command, Git will open the commit message in VSCode.
-
-Runs the app in the development mode.\
-Open [http://localhost:8080](http://localhost:8080) to view it in the browser.
-
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
-Add your component in examples/index.tsx
 
 ### Installing Component Library Locally
 

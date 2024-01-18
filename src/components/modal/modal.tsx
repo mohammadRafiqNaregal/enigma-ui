@@ -1,19 +1,19 @@
 import React from "react";
-import { Modal as AntdModal, ButtonProps } from "antd";
+import { ButtonProps } from "antd";
 import type { DialogProps } from "rc-dialog";
-import ModalStyles from "./modal.module.scss";
+import { StyledModal } from "./modal.styles";
 import { ModalProps } from "./modal.types";
 
 const DEFAULT_FOOTER_BUTTON_PROPS: ButtonProps = {
     size: "large",
-    className: ModalStyles["default-button-style"],
+    className: "default-enigma-button-style",
 };
 
 const DEFAULT_CLASSNAMES: Omit<
     NonNullable<DialogProps["classNames"]>,
     "wrapper"
 > = {
-    footer: ModalStyles["default-footer-style"],
+    footer: "default-enigma-footer-style",
 };
 
 export const Modal: React.FC<ModalProps> = ({
@@ -34,7 +34,7 @@ export const Modal: React.FC<ModalProps> = ({
     };
 
     return (
-        <AntdModal
+        <StyledModal
             {...rest}
             okText={okText}
             cancelText={cancelText}
@@ -43,6 +43,6 @@ export const Modal: React.FC<ModalProps> = ({
             classNames={{ ...DEFAULT_CLASSNAMES, ...classNames }}
         >
             {children}
-        </AntdModal>
+        </StyledModal>
     );
 };

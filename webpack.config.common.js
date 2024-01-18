@@ -23,7 +23,7 @@ module.exports = (env) => {
         plugins: [],
         resolve: {
             plugins: [new TsconfigPathsPlugin()],
-            extensions: [".js", ".jsx", ".ts", ".tsx", ".css", ".scss"],
+            extensions: [".js", ".jsx", ".ts", ".tsx"],
         },
         module: {
             rules: [
@@ -31,10 +31,6 @@ module.exports = (env) => {
                     test: /\.ts$|\.tsx$/,
                     use: "ts-loader",
                     exclude: /node_modules/,
-                },
-                {
-                    test: /\.scss$/i,
-                    use: ["style-loader", "css-loader", "postcss-loader"],
                 },
             ],
         },

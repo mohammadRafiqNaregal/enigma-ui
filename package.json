@@ -1,6 +1,6 @@
 {
     "name": "@phonepe/enigma-ui",
-    "version": "0.3.12",
+    "version": "0.3.13",
     "private": false,
     "main": "build/cjs/index.js",
     "module": "build/esm/index.mjs",
@@ -10,7 +10,6 @@
     ],
     "scripts": {
         "build": "rm -rf build/ && webpack --config webpack.config.prod.js && webpack --env outputModule=esm --config webpack.config.prod.js",
-        "start": "webpack-dev-server --open --config webpack.config.dev.js",
         "test": "jest --coverage",
         "analyze": "ANALYZE=true webpack --config webpack.config.prod.js",
         "generate": "node ./util/createComponent",
@@ -84,8 +83,6 @@
         "jest": "^29.6.4",
         "jest-environment-jsdom": "^29.6.4",
         "lint-staged": ">=10",
-        "postcss": "^8.4.31",
-        "postcss-loader": "^7.3.3",
         "prettier": "^3.0.2",
         "prop-types": "^15.8.1",
         "react": "^18.2.0",
