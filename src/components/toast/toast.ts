@@ -1,4 +1,4 @@
-import { notification } from "antd";
+import { notification, theme } from "antd";
 import { styledNotificationClass } from "./toast.styles";
 import { GlobalToastConfig, ToastConfig } from "./toast.types";
 
@@ -11,37 +11,42 @@ notification.config(DEFAULT_CONFIG);
 
 // TODO: add specific styles for each toast type
 export class Toast {
-    static success({ className, ...options }: ToastConfig) {
+    static success({ className = "", ...options }: ToastConfig) {
+        const token = theme.getDesignToken();
         notification.success({
-            className: `${styledNotificationClass} ${className}`,
+            className: ` ${styledNotificationClass(token)} ${className}`,
             ...options,
         });
     }
 
-    static warning({ className, ...options }: ToastConfig) {
+    static warning({ className = "", ...options }: ToastConfig) {
+        const token = theme.getDesignToken();
         notification.warning({
-            className: `${styledNotificationClass} ${className}`,
+            className: ` ${styledNotificationClass(token)} ${className}`,
             ...options,
         });
     }
 
-    static error({ className, ...options }: ToastConfig) {
+    static error({ className = "", ...options }: ToastConfig) {
+        const token = theme.getDesignToken();
         notification.error({
-            className: `${styledNotificationClass} ${className}`,
+            className: ` ${styledNotificationClass(token)} ${className}`,
             ...options,
         });
     }
 
-    static info({ className, ...options }: ToastConfig) {
+    static info({ className = "", ...options }: ToastConfig) {
+        const token = theme.getDesignToken();
         notification.info({
-            className: `${styledNotificationClass} ${className}`,
+            className: ` ${styledNotificationClass(token)} ${className}`,
             ...options,
         });
     }
 
-    static custom({ className, ...options }: ToastConfig) {
+    static custom({ className = "", ...options }: ToastConfig) {
+        const token = theme.getDesignToken();
         notification.open({
-            className: `${styledNotificationClass} ${className}`,
+            className: ` ${styledNotificationClass(token)} ${className}`,
             ...options,
         });
     }

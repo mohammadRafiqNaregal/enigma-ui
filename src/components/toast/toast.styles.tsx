@@ -1,4 +1,10 @@
 import { css } from "@emotion/css";
-export const styledNotificationClass = css`
-    padding: 18px !important;
-`;
+import { AliasToken } from "antd/es/theme/internal";
+
+export const styledNotificationClass = (token: AliasToken) => {
+    return css`
+        &&&& {
+            padding: ${token.padding}px;
+        }
+    `;
+};

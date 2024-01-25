@@ -1,5 +1,6 @@
 import React from "react";
 import { Button } from "@components/button";
+import { ThemeProvider } from "@providers/themeProvider";
 import { Toast } from "./toast";
 import { ToastConfig } from "./toast.types";
 
@@ -21,9 +22,11 @@ const showToast = (
 
 export const ToastStory = ({ type = "custom", ...config }: ToastStoryProps) => {
     return (
-        <Button onClick={() => showToast(type, config)}>
-            Open {type} Toast
-        </Button>
+        <ThemeProvider>
+            <Button onClick={() => showToast(type, config)}>
+                Open {type} Toast
+            </Button>
+        </ThemeProvider>
     );
 };
 
