@@ -111,7 +111,7 @@ describe("Simple Menu", () => {
         const menuElement = await screen.findByTestId(TEST_ID);
         expect(menuElement).toBeInTheDocument();
 
-        const dashboardElement = screen.queryByText(dashboardLabel);
+        const dashboardElement = await screen.findByText(dashboardLabel);
         expect(dashboardElement).toBeInTheDocument();
         if (!dashboardElement) return;
 
@@ -125,8 +125,8 @@ describe("Simple Menu", () => {
         await user.click(dashboardElement);
         for (const childLabel of dashboardChildLabels) {
             if (childLabel) {
-                await waitFor(() => {
-                    const q = screen.queryByText(childLabel);
+                await waitFor(async () => {
+                    const q = await screen.findByText(childLabel);
                     expect(q).toBeInTheDocument();
                 });
             }
@@ -152,13 +152,13 @@ describe("Simple Menu", () => {
         const menuElement = await screen.findByTestId(TEST_ID);
         expect(menuElement).toBeInTheDocument();
 
-        const dashboardElement = screen.queryByText(dashboardLabel);
+        const dashboardElement = await screen.findByText(dashboardLabel);
         expect(dashboardElement).toBeInTheDocument();
         if (!dashboardElement) return;
 
         for (const childLabel of dashboardChildLabels) {
-            await waitFor(() => {
-                const q = screen.queryByText(childLabel);
+            await waitFor(async () => {
+                const q = await screen.findByText(childLabel);
                 expect(q).toBeInTheDocument();
             });
         }
@@ -188,11 +188,11 @@ describe("Simple Menu", () => {
         const menuElement = await screen.findByTestId(TEST_ID);
         expect(menuElement).toBeInTheDocument();
 
-        const usersElement = screen.queryByText(usersLabel);
+        const usersElement = await screen.findByText(usersLabel);
         expect(usersElement).toBeInTheDocument();
         if (!usersElement) return;
 
-        const notificationElement = screen.queryByText(NotificationLabel);
+        const notificationElement = await screen.findByText(NotificationLabel);
         expect(notificationElement).toBeInTheDocument();
         if (!notificationElement) return;
 
