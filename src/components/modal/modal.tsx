@@ -44,8 +44,8 @@ export const Modal: React.FC<ModalProps> = ({
             cancelButtonProps={cancelButtonProps}
             classNames={{ ...DEFAULT_CLASSNAMES, ...classNames }}
         >
+            <StyledDivider token={token} />
             {children}
-
             <StyledDivider token={token} />
         </StyledModal>
     );
