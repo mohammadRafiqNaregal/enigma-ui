@@ -171,24 +171,72 @@ export const Checked: Story = {
     ),
 };
 
-const RadioApplication = () => {
+export const RadioApplication = ({ isDisabled }: { isDisabled: boolean }) => {
     const options = useMemo(() => ["Apple", "Banana", "Cherry"], []);
-    const [value, setValue] = useState<string>();
+    const [value1, setValue1] = useState<string>();
+    const [value2, setValue2] = useState<string>();
+    const [value3, setValue3] = useState<string>();
+    console.log("disabled value", isDisabled);
 
     return (
-        <Space direction="vertical" size="middle">
-            <Text>Selected: {value}</Text>
-            <Radio.Group
-                options={options}
-                value={value}
-                onChange={(e) => setValue(e.target.value)}
-            >
-                {options.map((fruit) => (
-                    <Row key={fruit}>
-                        <Radio value={fruit}>{fruit}</Radio>
-                    </Row>
-                ))}
-            </Radio.Group>
+        <Space direction="vertical" size="middle" style={{ display: "flex" }}>
+            <Divider orientation="left">Simple Radio Group</Divider>
+            <Row>
+                <Text>Selected: {value1}</Text>
+            </Row>
+            <Row>
+                <Radio.Group
+                    options={options}
+                    value={value1}
+                    disabled={isDisabled}
+                    onChange={(e) => setValue1(e.target.value)}
+                >
+                    {options.map((fruit) => (
+                        <Row key={fruit}>
+                            <Radio value={fruit}>{fruit}</Radio>
+                        </Row>
+                    ))}
+                </Radio.Group>
+            </Row>
+            <Divider orientation="left">Button Type Radio Group</Divider>
+            <Row>
+                <Text>Selected: {value2}</Text>
+            </Row>
+            <Row>
+                <Radio.Group
+                    options={options}
+                    value={value2}
+                    onChange={(e) => setValue2(e.target.value)}
+                    disabled={isDisabled}
+                    optionType="button"
+                >
+                    {options.map((fruit) => (
+                        <Row key={fruit}>
+                            <Radio value={fruit}>{fruit}</Radio>
+                        </Row>
+                    ))}
+                </Radio.Group>
+            </Row>
+            <Divider orientation="left">Button Type Solid Radio Group</Divider>
+            <Row>
+                <Text>Selected: {value3}</Text>
+            </Row>
+            <Row>
+                <Radio.Group
+                    options={options}
+                    value={value3}
+                    onChange={(e) => setValue3(e.target.value)}
+                    disabled={isDisabled}
+                    optionType="button"
+                    buttonStyle="solid"
+                >
+                    {options.map((fruit) => (
+                        <Row key={fruit}>
+                            <Radio value={fruit}>{fruit}</Radio>
+                        </Row>
+                    ))}
+                </Radio.Group>
+            </Row>
         </Space>
     );
 };
@@ -196,7 +244,15 @@ const RadioApplication = () => {
 export const Group: Story = {
     render: () => (
         <ThemeProvider>
-            <RadioApplication />
+            <RadioApplication isDisabled={false} />
+        </ThemeProvider>
+    ),
+};
+
+export const DisabledGroup: Story = {
+    render: () => (
+        <ThemeProvider>
+            <RadioApplication isDisabled={true} />
         </ThemeProvider>
     ),
 };

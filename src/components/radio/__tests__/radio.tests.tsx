@@ -7,6 +7,7 @@ import {
 import "@testing-library/jest-dom";
 import { Radio } from "../radio";
 
+const options = ["Apple", "Banana", "Cherry"];
 describe("Simple radio", () => {
     test("Renders simple radio", () => {
         render(<Radio />);
@@ -79,5 +80,64 @@ describe("Initially checked radio", () => {
             expect(radioElement.checked).toBe(true);
             expect(handleChange).toBeCalledTimes(0);
         }
+    });
+});
+describe("Radio Group", () => {
+    test("renders RadioApplication with Simple Radio Group", () => {
+        const { container } = render(<Radio.Group options={options} />);
+        const RadioGroupClass =
+            container.getElementsByClassName("ant-radio-group");
+        expect(RadioGroupClass.length).toBe(1);
+    });
+
+    test("renders RadioApplication with Button Type Radio Group", () => {
+        const { container } = render(
+            <Radio.Group optionType="button" options={options} />
+        );
+        const RadioGroupElementsClass = container.getElementsByClassName(
+            "ant-radio-button-input"
+        );
+        expect(RadioGroupElementsClass.length).toBe(options.length);
+    });
+
+    test("renders RadioApplication with Button Type Solid Radio Group", () => {
+        const { container } = render(
+            <Radio.Group
+                options={options}
+                optionType="button"
+                buttonStyle="solid"
+            />
+        );
+        const RadioGroupClass = container.getElementsByClassName(
+            "ant-radio-group-solid"
+        );
+        expect(RadioGroupClass.length).toBe(1);
+    });
+
+    test("handles change in Simple Radio Group", async () => {
+        const user = userEvent.setup();
+        const handleChange = jest.fn();
+        render(<Radio.Group options={options} onChange={handleChange} />);
+        const radioElements = screen.getAllByRole<HTMLInputElement>("radio");
+        if (radioElements) {
+            const firstOption = radioElements[0];
+            const secondOption = radioElements[1];
+            await user.click(firstOption);
+            expect(firstOption.checked).toBe(true);
+            expect(secondOption.checked).toBe(false);
+            await user.click(secondOption);
+            expect(firstOption.checked).toBe(false);
+            expect(secondOption.checked).toBe(true);
+        }
+    });
+
+    test("renders Radio Group with Disabled state", () => {
+        const { container } = render(
+            <Radio.Group disabled options={options} />
+        );
+        const RadioGroupClass = container.getElementsByClassName(
+            "ant-radio-wrapper-disabled"
+        );
+        expect(RadioGroupClass.length).toBe(options.length);
     });
 });
