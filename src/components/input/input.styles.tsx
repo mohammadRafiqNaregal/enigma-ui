@@ -8,6 +8,7 @@ export const StyledLabel = styled.label<{ token: AliasToken }>`
     line-height: ${({ token }) => token.lineHeightSM};
     font-weight: 500;
     margin-bottom: 6px;
+    font-family: ${({ token }) => token.fontFamily};
 `;
 
 export const StyledCaption = styled(Text)`
