@@ -29,7 +29,15 @@ module.exports = (env) => {
             rules: [
                 {
                     test: /\.ts$|\.tsx$/,
-                    use: "ts-loader",
+                    use: [
+                        {
+                            loader: require.resolve("ts-loader"),
+                            options: {
+                                compiler: "ttypescript",
+                            },
+                        },
+                    ],
+
                     exclude: /node_modules/,
                 },
             ],
