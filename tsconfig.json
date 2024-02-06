@@ -15,7 +15,7 @@
         "esModuleInterop": true,
         "sourceMap": true,
         "declaration": true,
-        "declarationDir": "./build/",
+        "declarationDir": "./build",
         "noEmitOnError": true,
         "jsx": "react-jsx",
         "importHelpers": true,
@@ -25,7 +25,13 @@
             "@utils/*": ["utils/*"],
             "@src/*": ["src/*"]
         },
-        "noErrorTruncation": true
+        "noErrorTruncation": true,
+        "plugins": [
+            {
+                "transform": "typescript-transform-paths",
+                "afterDeclarations": true
+            }
+        ]
     },
     "include": ["src/**/*.ts", "src/**/*.tsx"],
     "exclude": ["node_modules", "dist", "**/*.spec.tsx", "**/*.spec.ts"]
