@@ -1,20 +1,29 @@
 import React from "react";
-import { UserOutlined } from "@ant-design/icons";
 import { theme } from "antd";
 import {
     StyledOnlineIcon,
     StyledVerifiedIcon,
     StyledAvatar,
     StyledBadge,
+    StyledPlaceholder,
 } from "./avatar.styles";
 import { AvatarProps } from "./avatar.types";
 const { useToken } = theme;
 
-const badgeSizeMap = {
-    large: "sizeMS",
-    default: "sizeSM",
-    small: "sizeXS",
-};
+const sizeMap = {
+    large: {
+        badge: "sizeMS",
+        placeholder: 24,
+    },
+    default: {
+        badge: "sizeSM",
+        placeholder: 20,
+    },
+    small: {
+        badge: "sizeXS",
+        placeholder: 15,
+    },
+} as const;
 
 const statusIconMap = {
     online: "online",
@@ -48,12 +57,19 @@ export const Avatar: React.FC<AvatarProps> = (
         <StyledBadge
             count={getStatusIconComponent(
                 statusIcon,
-                token[badgeSizeMap[String(size)]]
+                token[sizeMap[size].badge]
             )}
             className={`${statusIconMap[statusIcon]}`}
         >
             <StyledAvatar ref={ref} {...rest} size={size}>
-                {placeholder === "" ? <UserOutlined /> : placeholder}
+                {placeholder === "" ? (
+                    <StyledPlaceholder
+                        width={sizeMap[size].placeholder}
+                        height={sizeMap[size].placeholder}
+                    />
+                ) : (
+                    placeholder
+                )}
             </StyledAvatar>
         </StyledBadge>
     );

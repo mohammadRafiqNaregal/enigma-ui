@@ -1,6 +1,7 @@
 import React, { forwardRef } from "react";
 import { Select as AntdSelect } from "antd";
 import { BaseSelectRef } from "rc-select";
+import { ChevronDownIcon } from "@src/assets/icons";
 import { StyledSelect } from "./select.styles";
 import { OptionProps, SelectProps } from "./select.types";
 
@@ -13,7 +14,11 @@ const Option: React.FC<OptionProps> = ({ children, ...rest }) => {
 export const Select: any = forwardRef<BaseSelectRef, SelectProps>(
     ({ children, ...rest }, ref) => {
         return (
-            <StyledSelect ref={ref} {...rest}>
+            <StyledSelect
+                ref={ref}
+                {...rest}
+                suffixIcon={<ChevronDownIcon width={16} height={16} />}
+            >
                 {children}
             </StyledSelect>
         );

@@ -1,9 +1,5 @@
 import React from "react";
-import {
-    ExclamationCircleOutlined,
-    MailOutlined,
-    QuestionCircleOutlined,
-} from "@ant-design/icons";
+import { ExclamationCircleOutlined } from "@ant-design/icons";
 import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Image, Select, SelectProps } from "antd";
@@ -11,15 +7,16 @@ import { Col } from "@components/col";
 import { Row } from "@components/row";
 import { Tooltip } from "@components/tooltip";
 import { ThemeProvider } from "@providers/themeProvider";
+import { HelpCircleIcon, MailIcon as InputMailIcon } from "@src/assets/icons";
 import { Input } from "./input";
 
-const QuestionIcon = styled(QuestionCircleOutlined)`
+const QuestionIcon = styled(HelpCircleIcon)`
     color: rgba(0, 0, 0, 0.45);
 `;
 
 const HelpTooltip = (
     <Tooltip title="Extra information">
-        <QuestionIcon />
+        <QuestionIcon width={16} height={16} />
     </Tooltip>
 );
 
@@ -45,7 +42,7 @@ const CurrencySelect = ({ ...rest }: SelectProps) => (
 
 const MasterCardImage = <Image src="/mastercard.png" preview={false} />;
 
-const MailIcon = styled(MailOutlined)`
+const MailIcon = styled(InputMailIcon)`
     color: inherit;
     margin-right: 4px;
 `;
@@ -125,7 +122,7 @@ export const Default: Story = {
                     <Input
                         label="Email"
                         placeholder="john.doe@example.com"
-                        prefix={<MailIcon />}
+                        prefix={<MailIcon width={16} height={16} />}
                         suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                     />

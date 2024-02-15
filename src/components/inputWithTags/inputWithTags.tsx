@@ -2,7 +2,11 @@ import React, { forwardRef, useEffect, useState } from "react";
 import { InputRef, theme } from "antd";
 import { Input } from "@components/input/input";
 import { StyledCaption, StyledLabel } from "@components/input/input.styles";
-import { StyledInputWithTagsWrapper, StyledTag } from "./inputWithTags.styles";
+import {
+    CloseIcon,
+    StyledInputWithTagsWrapper,
+    StyledTag,
+} from "./inputWithTags.styles";
 import { InputWithTagsProps } from "./inputWithTags.types";
 
 const helperTextMap = {
@@ -80,6 +84,9 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
                                 <StyledTag
                                     key={value}
                                     closable
+                                    closeIcon={
+                                        <CloseIcon width={13} height={13} />
+                                    }
                                     onClose={(e) => onRemove(value, e)}
                                 >
                                     {value}

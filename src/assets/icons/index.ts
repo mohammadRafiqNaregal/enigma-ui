@@ -1,0 +1,16 @@
+export { ReactComponent as ArrowRightIcon } from "./arrow-right.svg";
+export { ReactComponent as CalenderIcon } from "./calendar.svg";
+export { ReactComponent as ChevronDownIcon } from "./chevron-down.svg";
+export { ReactComponent as ChevronLeftIcon } from "./chevron-left.svg";
+export { ReactComponent as ChevronRightIcon } from "./chevron-right.svg";
+export { ReactComponent as ChevronUpIcon } from "./chevron-up.svg";
+export { ReactComponent as ClockIcon } from "./clock.svg";
+export { ReactComponent as FilterFunnelIcon } from "./filter-funnel.svg";
+export { ReactComponent as ForwardSlashIcon } from "./forward-slash.svg";
+export { ReactComponent as HelpCircleIcon } from "./help-circle.svg";
+export { ReactComponent as HomeIcon } from "./home.svg";
+export { ReactComponent as MailIcon } from "./mail.svg";
+export { ReactComponent as SettingsIcon } from "./settings.svg";
+export { ReactComponent as SwitchVerticalIcon } from "./switch-vertical.svg";
+export { ReactComponent as UserIcon } from "./user.svg";
+export { ReactComponent as XCloseIcon } from "./x-close.svg";

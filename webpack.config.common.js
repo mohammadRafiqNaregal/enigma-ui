@@ -1,6 +1,6 @@
 const path = require("path");
 const TsconfigPathsPlugin = require("tsconfig-paths-webpack-plugin");
-
+const SvgrWebpackConfig = require("./svgr-webpack.config");
 module.exports = (env) => {
     const { outputModule = "cjs" } = env;
     const isESM = outputModule === "esm";
@@ -39,6 +39,9 @@ module.exports = (env) => {
                     ],
 
                     exclude: /node_modules/,
+                },
+                {
+                    ...SvgrWebpackConfig,
                 },
             ],
         },
