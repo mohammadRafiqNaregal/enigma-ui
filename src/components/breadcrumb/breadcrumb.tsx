@@ -2,15 +2,14 @@ import React, { forwardRef, useMemo } from "react";
 import { theme } from "antd";
 import { BreadcrumbItemType } from "antd/es/breadcrumb/Breadcrumb";
 import { Link } from "@components/typography";
-import rightArrowIcon from "@src/assets/arrow-right.svg";
-import forwardSlashIcon from "@src/assets/forward-slash.svg";
-import homeIcon from "@src/assets/home.svg";
+import { colors } from "@css/variables";
+import { ArrowRightIcon, HomeIcon, ForwardSlashIcon } from "@src/assets/icons";
 import { getStyledBreadcrumb } from "./breadcrumb.styles";
 import { BreadcrumbProps } from "./breadcrumb.types";
 
 const BreadcrumbSeparators = {
-    slash: <img src={forwardSlashIcon} alt="/" />,
-    arrow: <img src={rightArrowIcon} alt=">" />,
+    slash: <ForwardSlashIcon opacity={0.3} />,
+    arrow: <ArrowRightIcon />,
 };
 
 export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(
@@ -31,7 +30,7 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(
             const _items: BreadcrumbItemType[] = [
                 {
                     href: "/",
-                    title: <img src={homeIcon} />,
+                    title: <HomeIcon color={colors.gray500} />,
                 },
                 ...items,
             ];

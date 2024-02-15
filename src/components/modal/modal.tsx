@@ -1,6 +1,7 @@
 import React from "react";
 import { ButtonProps, theme } from "antd";
 import type { DialogProps } from "rc-dialog";
+import { XCloseIcon } from "@src/assets/icons";
 import { StyledModal, StyledDivider } from "./modal.styles";
 import { ModalProps } from "./modal.types";
 
@@ -43,6 +44,7 @@ export const Modal: React.FC<ModalProps> = ({
             okButtonProps={okButtonProps}
             cancelButtonProps={cancelButtonProps}
             classNames={{ ...DEFAULT_CLASSNAMES, ...classNames }}
+            closeIcon={<XCloseIcon />}
         >
             <StyledDivider token={token} />
             {children}

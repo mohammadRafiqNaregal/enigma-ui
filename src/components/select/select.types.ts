@@ -3,7 +3,10 @@ import { BaseSelectRef } from "rc-select";
 import { BaseOptionType, DefaultOptionType } from "rc-select/lib/Select";
 
 export interface SelectProps
-    extends AntdSelectProps<unknown, BaseOptionType | DefaultOptionType> {
+    extends Omit<
+        AntdSelectProps<unknown, BaseOptionType | DefaultOptionType>,
+        "suffixIcon"
+    > {
     label?: string;
     helperText?: string;
 }

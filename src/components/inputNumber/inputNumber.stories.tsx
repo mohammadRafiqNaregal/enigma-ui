@@ -1,10 +1,10 @@
 import React from "react";
-import { SettingOutlined } from "@ant-design/icons";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Col } from "@components/col";
 import { Row } from "@components/row";
 import { Select } from "@components/select";
 import { ThemeProvider } from "@providers/themeProvider";
+import { SettingsIcon } from "@src/assets/icons";
 import { InputNumber } from "./inputNumber";
 
 const { Option } = Select;
@@ -76,7 +76,7 @@ export const PrePost: Story = {
                 </Col>
                 <Col span={12}>
                     <InputNumber
-                        addonAfter={<SettingOutlined />}
+                        addonAfter={<SettingsIcon width={16} height={16} />}
                         defaultValue={100}
                     />
                 </Col>

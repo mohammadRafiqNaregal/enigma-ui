@@ -1,5 +1,6 @@
 import { StorybookConfig } from "@storybook/react-webpack5";
 import TsconfigPathsPlugin from "tsconfig-paths-webpack-plugin";
+import SvgrWebpackConfig from "../svgr-webpack.config";
 
 const config: StorybookConfig = {
     stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
@@ -44,6 +45,10 @@ const config: StorybookConfig = {
                 }),
             ];
         }
+
+        // add svgr loader for svgs
+        config?.module?.rules?.push({ ...SvgrWebpackConfig });
+
         return config;
     },
 };

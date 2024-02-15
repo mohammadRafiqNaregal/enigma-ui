@@ -2,6 +2,7 @@ import styled from "@emotion/styled";
 import { GlobalToken, Tag } from "antd";
 import { InputStatus } from "antd/es/_util/statusUtils";
 import { SizeType } from "antd/es/config-provider/SizeContext";
+import { XCloseIcon } from "@src/assets/icons";
 import { InputSize } from "./inputWithTags.types";
 
 export const StyledTag = styled(Tag)`
@@ -9,6 +10,11 @@ export const StyledTag = styled(Tag)`
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+`;
+
+export const CloseIcon = styled(XCloseIcon)`
+    position: relative;
+    top: 3px;
 `;
 
 const getRowGap = ({ size, token }: { size: SizeType; token: GlobalToken }) => {

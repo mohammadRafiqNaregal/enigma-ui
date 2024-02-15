@@ -1,6 +1,7 @@
 import { css } from "@emotion/react";
 import styled from "@emotion/styled";
 import { Avatar, Badge, theme } from "antd";
+import { UserIcon } from "@src/assets/icons";
 
 const getAvatarCSS = () => {
     const { token } = theme.useToken();
@@ -35,6 +36,10 @@ export const StyledVerifiedIcon = styled.img<{ dimension }>`
     && {
         top: 80%;
     }
+`;
+
+export const StyledPlaceholder = styled(UserIcon)`
+    margin-top: 4px;
 `;
 
 export const StyledAvatar = styled(Avatar)`
