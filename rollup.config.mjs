@@ -1,0 +1,48 @@
+import commonjs from "@rollup/plugin-commonjs";
+import resolve from "@rollup/plugin-node-resolve";
+import svgr from "@svgr/rollup";
+import analyzer from "rollup-plugin-analyzer";
+import del from "rollup-plugin-delete";
+import peerDepsExternal from "rollup-plugin-peer-deps-external";
+import typescript from "rollup-plugin-typescript2";
+import url from "rollup-plugin-url";
+import ttsc from "ttypescript";
+import pkg from "./package.json" assert { type: "json" };
+import SvgoConfig from "./svgo.config.js";
+
+const analyze = process.env.ANALYZE;
+
+const OUTPUT_DIR = "build";
+
+export default [
+    {
+        input: "src/index.ts",
+        output: [
+            {
+                file: pkg.main,
+                format: "cjs",
+                sourcemap: true,
+            },
+            {
+                dir: `./${OUTPUT_DIR}/esm`,
+                format: "esm",
+                sourcemap: true,
+                preserveModules: true,
+            },
+        ],
+        plugins: [
+            del({ targets: `./${OUTPUT_DIR}/*` }),
+            peerDepsExternal({
+                includeDependencies: true,
+            }),
+            resolve(),
+            url(),
+            svgr({
+                svgoConfig: SvgoConfig,
+            }),
+            commonjs(),
+            typescript({ typescript: ttsc, useTsconfigDeclarationDir: true }),
+            analyze && analyzer(),
+        ],
+    },
+];

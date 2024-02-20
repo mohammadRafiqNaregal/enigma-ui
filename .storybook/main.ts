@@ -1,6 +1,6 @@
 import { StorybookConfig } from "@storybook/react-webpack5";
 import TsconfigPathsPlugin from "tsconfig-paths-webpack-plugin";
-import SvgrWebpackConfig from "../svgr-webpack.config";
+import SvgoConfig from "../svgo.config";
 
 const config: StorybookConfig = {
     stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
@@ -39,7 +39,9 @@ const config: StorybookConfig = {
     webpackFinal: async (config) => {
         if (config.resolve) {
             config.resolve.plugins = [
+                // @ts-ignore
                 ...(config.resolve.plugins || []),
+                // @ts-ignore
                 new TsconfigPathsPlugin({
                     extensions: config.resolve.extensions,
                 }),
@@ -47,7 +49,19 @@ const config: StorybookConfig = {
         }
 
         // add svgr loader for svgs
-        config?.module?.rules?.push({ ...SvgrWebpackConfig });
+        config?.module?.rules?.push({
+            test: /\.svg$/i,
+            issuer: /\.tsx?$/,
+            use: [
+                {
+                    loader: "@svgr/webpack",
+                    options: {
+                        svgoConfig: { ...SvgoConfig },
+                    },
+                },
+                "url-loader",
+            ],
+        });
 
         return config;
     },
