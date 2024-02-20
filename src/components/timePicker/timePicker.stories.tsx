@@ -14,7 +14,7 @@ const meta: Meta<typeof TimePicker> = {
 export default meta;
 type Story = StoryObj<typeof TimePicker>;
 
-export const Playground: Story = {
+export const PlayGround: Story = {
     render: (args) => {
         return <TimePicker {...args} />;
     },

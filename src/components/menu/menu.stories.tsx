@@ -254,7 +254,7 @@ export const Groups: Story = {
     },
 };
 
-export const Playground: Story = {
+export const PlayGround: Story = {
     argTypes: {
         mode: {
             control: {

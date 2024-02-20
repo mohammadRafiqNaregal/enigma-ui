@@ -15,7 +15,7 @@ const helperTextMap = {
 
 export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
     ({ label, helperText, tags, onTagRemove, ...rest }, ref) => {
-        const { status = "", size, onChange } = rest;
+        const { status = "", size = "middle", onChange } = rest;
 
         const [value, setValue] = useState("");
         const [internalTags, setInternalTags] = useState<Array<string>>([]);

@@ -13,7 +13,7 @@ const meta: Meta<typeof Loader> = {
 export default meta;
 type Story = StoryObj<typeof Loader>;
 
-export const Playground: Story = {
+export const PlayGround: Story = {
     render: (args) => (
         <ThemeProvider>
             <Loader {...args}>

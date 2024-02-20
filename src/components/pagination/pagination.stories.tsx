@@ -11,7 +11,7 @@ const meta: Meta<typeof Pagination> = {
 export default meta;
 type Story = StoryObj<typeof Pagination>;
 
-export const Playground: Story = {
+export const PlayGround: Story = {
     render: (args) => (
         <ThemeProvider>
             <Pagination total={50} {...args}></Pagination>
