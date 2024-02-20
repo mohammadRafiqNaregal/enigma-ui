@@ -28,6 +28,7 @@ const mapTokens: Partial<MapToken> = {
     fontSizeHeading4: 18,
     fontSizeHeading5: 14,
     colorBgMask: "#344054B2",
+    colorPrimaryBg: "#F9F5FF",
     // Derived from figma designs: lineHeight in px / fontSize in px
     lineHeight: 20 / 14,
     lineHeightHeading1: 40 / 30,
