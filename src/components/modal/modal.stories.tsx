@@ -49,14 +49,6 @@ const DefaultModal = () => {
     );
 };
 
-export const Default: Story = {
-    render: () => (
-        <ThemeProvider>
-            <DefaultModal />
-        </ThemeProvider>
-    ),
-};
-
 export const PlayGround: Story = {
     argTypes: {
         open: {
@@ -77,6 +69,14 @@ export const PlayGround: Story = {
     render: (args) => (
         <ThemeProvider>
             <Modal {...args} />
+        </ThemeProvider>
+    ),
+};
+
+export const Default: Story = {
+    render: () => (
+        <ThemeProvider>
+            <DefaultModal />
         </ThemeProvider>
     ),
 };

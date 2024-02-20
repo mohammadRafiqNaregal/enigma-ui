@@ -13,7 +13,7 @@ export default meta;
 
 type Story = StoryObj<typeof ToastStory>;
 
-export const Playground: Story = {
+export const PlayGround: Story = {
     render: (args) => {
         return <ToastStory {...args} />;
     },

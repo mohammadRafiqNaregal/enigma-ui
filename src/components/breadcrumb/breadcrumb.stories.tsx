@@ -29,7 +29,7 @@ const breadcrumbMappings = {
     Teams: items.slice(0, 2),
 };
 
-export const Playground: Story = {
+export const PlayGround: Story = {
     argTypes: {
         items: {
             options: Object.keys(breadcrumbMappings),
