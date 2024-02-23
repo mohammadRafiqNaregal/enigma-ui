@@ -34,3 +34,4 @@ export { ThemeProvider } from "@providers/themeProvider";
 export * from "@components/pagination";
 export * from "@components/table";
 export { Badge, BadgeProps } from "@components/badge";
+export { Steps, StepsProps } from "@components/steps";

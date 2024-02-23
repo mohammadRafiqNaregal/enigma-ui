@@ -42,7 +42,7 @@ export const PlayGround: Story = {
                     justifyContent: "center",
                 }}
             >
-                <Tooltip {...args} className="dawda">
+                <Tooltip {...args}>
                     <QuestionCircleOutlined />
                 </Tooltip>
             </div>
