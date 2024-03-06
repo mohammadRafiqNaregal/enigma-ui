@@ -35,3 +35,8 @@ export * from "@components/pagination";
 export * from "@components/table";
 export { Badge, BadgeProps } from "@components/badge";
 export { Steps, StepsProps } from "@components/steps";
+export {
+    Breadcrumb,
+    BreadcrumbItem,
+    BreadcrumbProps,
+} from "@components/breadcrumb";
