@@ -1,6 +1,6 @@
 {
     "name": "@phonepe/enigma-ui",
-    "version": "1.0.1",
+    "version": "1.0.0",
     "private": false,
     "sideEffects": false,
     "main": "build/cjs/index.js",
