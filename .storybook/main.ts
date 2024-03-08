@@ -7,7 +7,12 @@ const config: StorybookConfig = {
 
     addons: [
         "@storybook/addon-links",
-        "@storybook/addon-essentials",
+        {
+            name: "@storybook/addon-essentials",
+            options: {
+                actions: false,
+            },
+        },
         "@storybook/preset-create-react-app",
         "@storybook/addon-interactions",
         "@storybook/addon-a11y",
