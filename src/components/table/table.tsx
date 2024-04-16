@@ -43,6 +43,8 @@ const Table = forwardRef(
             emptyView = {},
             columnClassName = "",
             paginationClassName,
+            height,
+            stickyHeader,
             ...nativeTableProps
         }: ITableProps<T>,
         ref: ForwardedRef<HTMLTableElement>
@@ -77,6 +79,7 @@ const Table = forwardRef(
                         isLoading={isLoading}
                         isScrollable={scrollable}
                         className={wrapperClassName}
+                        height={height}
                     >
                         {!isEmpty(data) ? (
                             <TableCore<T>
@@ -90,6 +93,7 @@ const Table = forwardRef(
                                 isLoading={isLoading}
                                 columnClassName={columnClassName}
                                 scrollable={scrollable}
+                                stickyHeader={stickyHeader}
                                 {...nativeTableProps}
                             />
                         ) : null}

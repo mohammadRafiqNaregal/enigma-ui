@@ -66,6 +66,8 @@ export interface ITableProps<T> extends INativeTableProps {
     onRowClick?: (rowData: T, index: number) => void;
     emptyView?: ReactNode | IEmptyView;
     paginationClassName?: string;
+    height?: number;
+    stickyHeader?: boolean;
 }
 
 export interface IColumnMeta {
