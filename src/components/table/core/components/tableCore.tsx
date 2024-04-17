@@ -16,11 +16,13 @@ function TableCore<T>({
     isLoading,
     ref,
     scrollable,
+    stickyHeader,
     ...nativeTableProps
 }: {
     table: ReactTable<T>;
     ref: ForwardedRef<HTMLTableElement>;
     pageSize: number;
+    stickyHeader?: boolean;
 } & Pick<
     ITableProps<T>,
     | "onRowClick"
@@ -39,7 +41,10 @@ function TableCore<T>({
             isScrollable={scrollable}
             {...nativeTableProps}
         >
-            <TableHeader<T> headers={table.getHeaderGroups()} />
+            <TableHeader<T>
+                headers={table.getHeaderGroups()}
+                stickyHeader={stickyHeader}
+            />
             <TableBody<T>
                 onRowClick={onRowClick}
                 pageSize={pageSize}

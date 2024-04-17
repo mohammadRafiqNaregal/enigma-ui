@@ -24,9 +24,13 @@ function MockStory({
     onRowClick,
     hasPagination,
     emptyView,
+    height,
+    stickyHeader,
 }: {
     hasHiddenColumns?: boolean;
     hasPagination?: boolean;
+    height?: number;
+    stickyHeader?: boolean;
 } & Pick<
     ITableProps<IDeveloper>,
     "scrollable" | "rowHeight" | "onRowClick" | "emptyView"
@@ -73,6 +77,8 @@ function MockStory({
                 onRowClick={onRowClick}
                 emptyView={emptyView}
                 {...(hasPagination && { pagination, onPageChange })}
+                height={height}
+                stickyHeader={stickyHeader}
             />
         </ThemeProvider>
     );
@@ -117,5 +123,21 @@ export const NoData: Story = {
                 text: "No developer found",
             }}
         />
+    ),
+};
+
+export const FixedHeight: Story = {
+    render: () => (
+        <>
+            <Typography.Text style={{ margin: "2px" }}>
+                Fixed Header
+            </Typography.Text>
+            <MockStory scrollable height={300} stickyHeader />
+            <br />
+            <Typography.Text style={{ margin: "2px" }}>
+                Default Header
+            </Typography.Text>
+            <MockStory scrollable height={300} />
+        </>
     ),
 };
