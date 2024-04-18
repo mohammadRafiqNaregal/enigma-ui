@@ -1,6 +1,7 @@
 import React, { forwardRef } from "react";
-import { Input as AntdInput, InputRef, theme } from "antd";
-import { StyledCaption, StyledLabel } from "./input.styles";
+import { Input as AntdInput, InputRef } from "antd";
+import { InputHelper } from "@components/inputHelper";
+import { InputLabel } from "@components/inputLabel";
 import { InputProps } from "./input.types";
 
 const helperTextMap = {
@@ -9,22 +10,22 @@ const helperTextMap = {
 };
 
 export const Input = forwardRef<InputRef, InputProps>(
-    ({ label, helperText, status = "", ...rest }, ref) => {
-        const { token } = theme.useToken();
-
+    ({ label, helperText, status = "", required, ...rest }, ref) => {
         return (
             <>
-                {label && <StyledLabel token={token}>{label}</StyledLabel>}
+                {label && <InputLabel required={required}>{label}</InputLabel>}
 
-                <AntdInput ref={ref} status={status} {...rest} />
+                <AntdInput
+                    ref={ref}
+                    status={status}
+                    required={required}
+                    {...rest}
+                />
 
                 {helperText && (
-                    <StyledCaption
-                        caption
-                        type={helperTextMap[status] || status}
-                    >
+                    <InputHelper type={helperTextMap[status] || status}>
                         {helperText}
-                    </StyledCaption>
+                    </InputHelper>
                 )}
             </>
         );

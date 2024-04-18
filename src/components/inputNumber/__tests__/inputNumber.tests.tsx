@@ -70,3 +70,12 @@ describe("InputNumber with custom format", () => {
         }
     });
 });
+
+describe("Required input", () => {
+    test("It should render as required", () => {
+        render(<InputNumber required placeholder={PLACEHOLDER} />);
+        const inputElement = screen.queryByPlaceholderText(PLACEHOLDER);
+        expect(inputElement).toBeInTheDocument();
+        expect(inputElement).toBeRequired();
+    });
+});

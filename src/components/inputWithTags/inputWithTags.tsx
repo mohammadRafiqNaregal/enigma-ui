@@ -1,7 +1,8 @@
 import React, { forwardRef, useEffect, useState } from "react";
 import { InputRef, theme } from "antd";
 import { Input } from "@components/input/input";
-import { StyledCaption, StyledLabel } from "@components/input/input.styles";
+import { InputHelper } from "@components/inputHelper";
+import { InputLabel } from "@components/inputLabel";
 import {
     CloseIcon,
     StyledInputWithTagsWrapper,
@@ -14,7 +15,7 @@ const helperTextMap = {
 };
 
 export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
-    ({ label, helperText, tags, onTagRemove, ...rest }, ref) => {
+    ({ label, helperText, tags, onTagRemove, required, ...rest }, ref) => {
         const { status = "", size = "middle", onChange } = rest;
 
         const [value, setValue] = useState("");
@@ -71,7 +72,7 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
 
         return (
             <>
-                {label && <StyledLabel token={token}>{label}</StyledLabel>}
+                {label && <InputLabel required={required}>{label}</InputLabel>}
 
                 <StyledInputWithTagsWrapper
                     token={token}
@@ -97,6 +98,7 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
                     <Input
                         value={value}
                         bordered={false}
+                        required={required}
                         ref={ref}
                         onKeyDown={onEnter}
                         {...rest}
@@ -107,12 +109,9 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
                 </StyledInputWithTagsWrapper>
 
                 {helperText && (
-                    <StyledCaption
-                        caption
-                        type={helperTextMap[status] || status}
-                    >
+                    <InputHelper type={helperTextMap[status] || status}>
                         {helperText}
-                    </StyledCaption>
+                    </InputHelper>
                 )}
             </>
         );
