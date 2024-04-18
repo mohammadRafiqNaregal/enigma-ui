@@ -176,7 +176,6 @@ export const RadioApplication = ({ isDisabled }: { isDisabled: boolean }) => {
     const [value1, setValue1] = useState<string>();
     const [value2, setValue2] = useState<string>();
     const [value3, setValue3] = useState<string>();
-    console.log("disabled value", isDisabled);
 
     return (
         <Space direction="vertical" size="middle" style={{ display: "flex" }}>

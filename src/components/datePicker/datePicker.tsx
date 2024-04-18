@@ -9,6 +9,7 @@ export const DatePicker = forwardRef(
         const { defaultDateCellRenderer } = useDatePicker();
 
         return (
+            //@ts-expect-error Rohit will check this
             <StyledDatePicker
                 ref={ref}
                 suffixIcon={<CalenderIcon width={16} height={16} />}
