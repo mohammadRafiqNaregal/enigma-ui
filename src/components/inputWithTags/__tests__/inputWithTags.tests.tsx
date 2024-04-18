@@ -175,3 +175,12 @@ describe("InputWithTags with event callbacks", () => {
         }
     });
 });
+
+describe("Required input", () => {
+    test("It should render as required", () => {
+        render(<InputWithTags required placeholder={INPUT_TEXT} />);
+        const inputElement = screen.queryByPlaceholderText(INPUT_TEXT);
+        expect(inputElement).toBeInTheDocument();
+        expect(inputElement).toBeRequired();
+    });
+});

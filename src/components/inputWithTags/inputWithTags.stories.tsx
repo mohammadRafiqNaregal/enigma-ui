@@ -45,6 +45,24 @@ export const Default: Story = {
     ),
 };
 
+export const Required: Story = {
+    render: () => (
+        <ThemeProvider>
+            <Row>
+                <Col span={12}>
+                    <InputWithTags
+                        required
+                        tags={["John", "Smith"]}
+                        label="Users"
+                        placeholder="Add users"
+                        size="middle"
+                    />
+                </Col>
+            </Row>
+        </ThemeProvider>
+    ),
+};
+
 export const Variants: Story = {
     render: () => (
         <ThemeProvider>

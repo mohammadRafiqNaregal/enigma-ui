@@ -112,6 +112,20 @@ export const Formatter: Story = {
     ),
 };
 
+export const Required: Story = {
+    render: () => (
+        <ThemeProvider>
+            <InputNumber
+                required
+                label="Amount"
+                addonBefore={SelectBefore}
+                addonAfter={SelectAfter}
+                defaultValue={100}
+            />
+        </ThemeProvider>
+    ),
+};
+
 export const Disabled: Story = {
     render: () => (
         <ThemeProvider>
