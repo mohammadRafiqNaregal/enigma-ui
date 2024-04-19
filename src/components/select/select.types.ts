@@ -9,6 +9,7 @@ export interface SelectProps
     > {
     label?: string;
     helperText?: string;
+    required?: boolean;
 }
 
 export type SelectType = React.ForwardRefExoticComponent<

@@ -1,4 +1,4 @@
-FROM docker.phonepe.com:5000/pp-focal-nodejs-18
+FROM docker.phonepe.com:5000/pp-jammy-nodejs-20
 
 COPY --chmod=0755 proxy.conf /etc/apt/apt.conf.d/proxy.conf
 RUN apt-get update && apt-get install build-essential nginx -y

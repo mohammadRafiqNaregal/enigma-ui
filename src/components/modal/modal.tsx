@@ -1,6 +1,5 @@
 import React from "react";
 import { ButtonProps, theme } from "antd";
-import type { DialogProps } from "rc-dialog";
 import { XCloseIcon } from "@src/assets/icons";
 import { StyledModal, StyledDivider } from "./modal.styles";
 import { ModalProps } from "./modal.types";
@@ -10,10 +9,7 @@ const DEFAULT_FOOTER_BUTTON_PROPS: ButtonProps = {
     className: "default-enigma-button-style",
 };
 
-const DEFAULT_CLASSNAMES: Omit<
-    NonNullable<DialogProps["classNames"]>,
-    "wrapper"
-> = {
+const DEFAULT_CLASSNAMES: ModalProps["classNames"] = {
     footer: "default-enigma-footer-style",
 };
 

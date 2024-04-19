@@ -128,6 +128,49 @@ describe("Table states", () => {
             expect(loaderElement).toBeInTheDocument();
         });
     });
+
+    test("Fixed height of table", async () => {
+        const { result } = renderHook(() => useTableMock());
+        const { container } = render(
+            <ThemeProvider>
+                <Table<IDeveloper>
+                    scrollable={false}
+                    columns={result.current.columns}
+                    data={result.current.developers}
+                    rowUniqueKey="id"
+                    data-testid={TEST_ID}
+                    height={400}
+                    wrapperClassName="wrapper"
+                />
+            </ThemeProvider>
+        );
+        const tableWrapper = container.getElementsByClassName("wrapper")[0];
+        const style = window.getComputedStyle(tableWrapper);
+        expect(style.height).toBe("400px");
+    });
+
+    test("Sticky Header", () => {
+        const { result } = renderHook(() => useTableMock());
+        render(
+            <ThemeProvider>
+                <Table<IDeveloper>
+                    scrollable={false}
+                    columns={result.current.columns}
+                    data={result.current.developers}
+                    rowUniqueKey="id"
+                    data-testid={TEST_ID}
+                    height={300}
+                    stickyHeader
+                />
+            </ThemeProvider>
+        );
+        const tableElement = screen.getByTestId(TEST_ID);
+        const tHead = tableElement.querySelector("thead");
+        const style = window.getComputedStyle(tHead as Element);
+        waitFor(() => {
+            expect(style.position).toBe("sticky");
+        });
+    });
 });
 
 describe("Table handlers", () => {
