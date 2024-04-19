@@ -19,6 +19,8 @@ const options = [
 ];
 
 const TEST_ID = "enigma-select";
+const SELECT_LABEL = "SELECT_LABEL";
+const SELECT_HELPER_TEXT = "SELECT_HELPER_TEXT";
 
 describe("Render select", () => {
     it("Renders select with options props", () => {
@@ -39,6 +41,18 @@ describe("Render select", () => {
         );
         const selectElement = screen.queryByTestId(TEST_ID);
         expect(selectElement).toBeInTheDocument();
+    });
+
+    it("Render Select with label and helper text", () => {
+        render(
+            <Select
+                options={options}
+                label={SELECT_LABEL}
+                helperText={SELECT_HELPER_TEXT}
+            />
+        );
+        expect(screen.queryByText(SELECT_LABEL)).toBeInTheDocument();
+        expect(screen.queryByText(SELECT_HELPER_TEXT)).toBeInTheDocument();
     });
 });
 
