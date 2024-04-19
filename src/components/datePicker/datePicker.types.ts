@@ -11,6 +11,9 @@ export type DatePickerProps = Omit<
     showToday?: boolean;
     showTime?: boolean;
     picker?: Exclude<AntdDatePickerProps["picker"], "time">;
+    label?: string;
+    helperText?: string;
+    required?: boolean;
 };
 
 export type { CellRenderInfo } from "rc-picker/es/interface";

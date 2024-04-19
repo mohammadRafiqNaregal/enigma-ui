@@ -1,6 +1,6 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Space } from "antd";
+import { Space, Divider } from "antd";
 import { Dayjs } from "dayjs";
 import { ThemeProvider } from "@providers/themeProvider";
 import { DatePicker } from "./datePicker";
@@ -32,6 +32,49 @@ export const Default: Story = {
     render: () => (
         <ThemeProvider>
             <DatePicker />
+        </ThemeProvider>
+    ),
+};
+
+export const Labels: Story = {
+    render: () => (
+        <ThemeProvider>
+            <Space direction="horizontal" split={<Divider type="vertical" />}>
+                <Space
+                    direction="vertical"
+                    size="middle"
+                    style={{ width: 360 }}
+                >
+                    <Divider>Default</Divider>
+                    <DatePicker
+                        label="Pick Date"
+                        helperText="This field is not required"
+                    />
+                    <DatePicker
+                        label="Pick Date"
+                        helperText="This field is not required"
+                        open
+                    />
+                </Space>
+                <Space
+                    direction="vertical"
+                    size="middle"
+                    style={{ width: 360 }}
+                >
+                    <Divider>Required</Divider>
+                    <DatePicker
+                        label="Pick a Date"
+                        helperText="This field is required"
+                        required
+                    />
+                    <DatePicker
+                        label="Pick a Date"
+                        helperText="This field is required"
+                        open
+                        required
+                    />
+                </Space>
+            </Space>
         </ThemeProvider>
     ),
 };
