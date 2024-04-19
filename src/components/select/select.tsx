@@ -1,9 +1,16 @@
 import React, { forwardRef } from "react";
 import { Select as AntdSelect } from "antd";
 import { BaseSelectRef } from "rc-select";
+import { InputHelper } from "@components/inputHelper";
+import { InputLabel } from "@components/inputLabel";
 import { ChevronDownIcon } from "@src/assets/icons";
 import { StyledSelect } from "./select.styles";
 import { OptionProps, SelectProps } from "./select.types";
+
+const helperTextMap = {
+    "": undefined,
+    "error": "danger",
+};
 
 const Option: React.FC<OptionProps> = ({ children, ...rest }) => {
     const AntdOption = AntdSelect.Option;
@@ -12,15 +19,23 @@ const Option: React.FC<OptionProps> = ({ children, ...rest }) => {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const Select: any = forwardRef<BaseSelectRef, SelectProps>(
-    ({ children, ...rest }, ref) => {
+    ({ children, label, required, status = "", helperText, ...rest }, ref) => {
         return (
-            <StyledSelect
-                ref={ref}
-                {...rest}
-                suffixIcon={<ChevronDownIcon width={16} height={16} />}
-            >
-                {children}
-            </StyledSelect>
+            <>
+                {label && <InputLabel required={required}>{label}</InputLabel>}
+                <StyledSelect
+                    ref={ref}
+                    {...rest}
+                    suffixIcon={<ChevronDownIcon width={16} height={16} />}
+                >
+                    {children}
+                </StyledSelect>
+                {helperText && (
+                    <InputHelper type={helperTextMap[status] || status}>
+                        {helperText}
+                    </InputHelper>
+                )}
+            </>
         );
     }
 );
