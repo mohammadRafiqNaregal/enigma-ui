@@ -9,6 +9,8 @@ extendDayjs(weekOfYear);
 
 const TEST_ID = "date-picker";
 const POPUP_CLASSNAME = "date-picker-popover";
+const DATE_PICKER_LABEL = "DATE_PICKER_LABEL";
+const DATE_PICKER_HELPER_TEXT = "DATE_PICKER_HELPER_TEXT";
 
 describe("Simple DatePicker", () => {
     let page: Element;
@@ -20,6 +22,8 @@ describe("Simple DatePicker", () => {
                     data-testid={TEST_ID}
                     popupClassName={POPUP_CLASSNAME}
                     format="DD-MM-YYYY"
+                    label={DATE_PICKER_LABEL}
+                    helperText={DATE_PICKER_HELPER_TEXT}
                 />
             </ThemeProvider>
         );
@@ -29,6 +33,8 @@ describe("Simple DatePicker", () => {
     test("renders DatePicker", async () => {
         const DatePickerElement = screen.getByTestId(TEST_ID);
         expect(DatePickerElement).toBeInTheDocument();
+        expect(screen.queryByText(DATE_PICKER_LABEL)).toBeInTheDocument();
+        expect(screen.queryByText(DATE_PICKER_HELPER_TEXT)).toBeInTheDocument();
     });
 
     test("render DatePicker dropdown", async () => {
