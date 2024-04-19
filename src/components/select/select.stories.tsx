@@ -120,6 +120,8 @@ export const PlayGround: Story = {
         showSearch: false,
         tags: false,
         defaultValue: "@john.wick",
+        label: "Select User",
+        required: true,
     },
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     render: ({ options, tags, ...rest }: any) => {
@@ -205,6 +207,55 @@ export const Default: Story = {
                             </Option>
                         ))}
                     </Select>
+                </Space>
+            </Space>
+        </ThemeProvider>
+    ),
+};
+
+export const Labels: Story = {
+    render: () => (
+        <ThemeProvider>
+            <Space direction="horizontal" split={<Divider type="vertical" />}>
+                <Space
+                    direction="vertical"
+                    size="middle"
+                    style={{ width: 360 }}
+                >
+                    <Divider>Default</Divider>
+                    <Select
+                        label="Select users"
+                        helperText="Select users who love animals"
+                        options={Users}
+                    />
+                    <Select
+                        label="Select users"
+                        helperText="Select users who love animals"
+                        options={Users}
+                        open
+                    />
+                </Space>
+                <Space
+                    direction="vertical"
+                    size="middle"
+                    style={{ width: 360 }}
+                >
+                    <Divider>Required</Divider>
+                    <Select
+                        label="Select users"
+                        helperText="Select users who definitely love animals"
+                        options={Users}
+                        defaultValue="@john.wick"
+                        required
+                    />
+                    <Select
+                        label="Select users"
+                        helperText="Select users who definitely love animals"
+                        options={Users}
+                        defaultValue="@john.wick"
+                        open
+                        required
+                    />
                 </Space>
             </Space>
         </ThemeProvider>

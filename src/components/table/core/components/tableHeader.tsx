@@ -8,10 +8,16 @@ import {
 } from "../../table.styles";
 import { IColumnMeta } from "../../table.types";
 
-function TableHeader<T>({ headers }: { headers: HeaderGroup<T>[] }) {
+function TableHeader<T>({
+    headers,
+    stickyHeader,
+}: {
+    headers: HeaderGroup<T>[];
+    stickyHeader?: boolean;
+}) {
     const { token } = theme.useToken();
     return (
-        <StyledTableHead token={token}>
+        <StyledTableHead token={token} stickyHeader={stickyHeader}>
             {headers.map((headerGroup) => (
                 <StyledHeaderRow token={token} key={headerGroup.id}>
                     {headerGroup.headers.map(

@@ -28,7 +28,7 @@ stages:
 image: docker.phonepe.com:5000/pp-runner-web:ubuntu-20.04
 
 before_script:
-    - n 18
+    - n 20
 
 eslint:
     stage: quality

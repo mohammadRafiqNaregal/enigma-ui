@@ -6,7 +6,7 @@ import { CellRenderInfo } from "./datePicker.types";
 
 export const getDateCellAdapter = (token: GlobalToken) => {
     const dateCellAdapter = (
-        current: number | Dayjs,
+        current: string | number | Dayjs,
         { today, type, originNode }: CellRenderInfo<Dayjs>
     ) => {
         if (type === "date" && current instanceof Object) {

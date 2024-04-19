@@ -1,6 +1,6 @@
 import React, { forwardRef } from "react";
-import { theme } from "antd";
-import { StyledCaption, StyledLabel } from "@components/input/input.styles";
+import { InputHelper } from "@components/inputHelper";
+import { InputLabel } from "@components/inputLabel";
 import { StyledInputNumber } from "./inputNumber.styles";
 import { InputNumberProps } from "./inputNumber.types";
 
@@ -10,20 +10,20 @@ const helperTextMap = {
 };
 
 export const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>(
-    ({ label, helperText, status = "", ...rest }, ref) => {
-        const { token } = theme.useToken();
-
+    ({ label, helperText, status = "", required, ...rest }, ref) => {
         return (
             <div>
-                {label && <StyledLabel token={token}>{label}</StyledLabel>}
-                <StyledInputNumber ref={ref} status={status} {...rest} />
+                {label && <InputLabel required={required}>{label}</InputLabel>}
+                <StyledInputNumber
+                    ref={ref}
+                    status={status}
+                    required={required}
+                    {...rest}
+                />
                 {helperText && (
-                    <StyledCaption
-                        caption
-                        type={helperTextMap[status] || status}
-                    >
+                    <InputHelper type={helperTextMap[status] || status}>
                         {helperText}
-                    </StyledCaption>
+                    </InputHelper>
                 )}
             </div>
         );

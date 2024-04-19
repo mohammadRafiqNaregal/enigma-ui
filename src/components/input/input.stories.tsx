@@ -237,6 +237,80 @@ export const Filled: Story = {
     ),
 };
 
+export const Required: Story = {
+    render: () => (
+        <ThemeProvider>
+            <Row gutter={[16, 24]}>
+                <Col span={6}>
+                    <Input
+                        required
+                        label="Name"
+                        placeholder="John Doe"
+                        value="John Doe"
+                        helperText="This is a hint text to help user."
+                    />
+                </Col>
+                <Col span={6}>
+                    <Input
+                        required
+                        label="Email"
+                        placeholder="john.doe@example.com"
+                        value="john.doe@example.com"
+                        prefix={<MailIcon />}
+                        suffix={HelpTooltip}
+                        helperText="This is a hint text to help user."
+                    />
+                </Col>
+                <Col span={6}>
+                    <Input
+                        required
+                        label="Phone number"
+                        placeholder="+91 (987) 654-3210"
+                        value="+91 (987) 654-3210"
+                        addonBefore={<CountrySelect />}
+                        suffix={HelpTooltip}
+                        helperText="This is a hint text to help user."
+                    />
+                </Col>
+                <Col span={6}>
+                    <Input
+                        required
+                        label="Sale amount"
+                        placeholder="Enter amount"
+                        value="1,000"
+                        prefix="₹"
+                        suffix={HelpTooltip}
+                        addonAfter={<CurrencySelect />}
+                        helperText="This is a hint text to help user."
+                    />
+                </Col>
+                <Col span={6}>
+                    <Input
+                        required
+                        label="Website"
+                        placeholder="www.example.com"
+                        value="www.example.com"
+                        addonBefore="https://"
+                        suffix={HelpTooltip}
+                        helperText="This is a hint text to help user."
+                    />
+                </Col>
+                <Col span={6}>
+                    <Input
+                        required
+                        label="Card number"
+                        placeholder="XXXX-XXXX-XXXX"
+                        value="1234-5678-9000"
+                        prefix={MasterCardImage}
+                        suffix={HelpTooltip}
+                        helperText="This is a hint text to help user."
+                    />
+                </Col>
+            </Row>
+        </ThemeProvider>
+    ),
+};
+
 export const Disabled: Story = {
     render: () => (
         <ThemeProvider>

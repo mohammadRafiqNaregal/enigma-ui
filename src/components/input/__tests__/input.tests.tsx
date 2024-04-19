@@ -76,3 +76,12 @@ describe("Disabled input", () => {
         }
     });
 });
+
+describe("Required input", () => {
+    test("render required input", () => {
+        render(<Input required placeholder={INPUT_TEXT} disabled />);
+        const inputElement = screen.queryByPlaceholderText(INPUT_TEXT);
+        expect(inputElement).toBeInTheDocument();
+        expect(inputElement).toBeRequired();
+    });
+});

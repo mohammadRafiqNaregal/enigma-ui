@@ -7,17 +7,24 @@ export const StyledTableWrapper = styled.div<{
     isLoading: boolean;
     isScrollable: boolean;
     token: GlobalToken;
-}>(
-    ({ isLoading, isScrollable, token }) => `
+    height?: number;
+}>(({ isLoading, isScrollable, token, height }) => {
+    return `
     font-family: ${token.fontFamily};
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    min-height: 35rem;
     border-radius: 12px;
     border: 1px solid ${token?.Table?.borderColor};
     justify-content: ${isLoading ? "center" : "start"};
-
+    ${
+        height
+            ? `
+            height:${height}px;
+            overflow-y:auto;
+        `
+            : `height:auto`
+    }
     ${
         isScrollable &&
         `
@@ -44,9 +51,8 @@ export const StyledTableWrapper = styled.div<{
             }
         `
     }
-
-`
-);
+`;
+});
 
 export const tableEmptyContainer = css`
     display: flex;
@@ -92,9 +98,18 @@ export const mainContainer = css`
     background: transparent;
 `;
 
-export const StyledTableHead = styled.thead<{ token: GlobalToken }>(
-    ({ token }) => `
+export const StyledTableHead = styled.thead<{
+    token: GlobalToken;
+    stickyHeader?: boolean;
+}>(
+    ({ token, stickyHeader }) => `
     background-color: ${token?.Table?.headerBg};
+    ${
+        stickyHeader &&
+        ` position:sticky;
+        top:0;`
+    }
+   
 `
 );
 
