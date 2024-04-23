@@ -34,9 +34,14 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(
                 },
                 ...items,
             ];
-            return _items.map(({ title, href }) => ({
+            return _items.map(({ title, href, ...restItemProps }) => ({
                 title: (
-                    <Link href={href} className="enigma-breadcrumb-link" strong>
+                    <Link
+                        href={href}
+                        className="enigma-breadcrumb-link"
+                        strong
+                        {...restItemProps}
+                    >
                         {title}
                     </Link>
                 ),
