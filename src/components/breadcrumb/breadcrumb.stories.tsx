@@ -101,3 +101,20 @@ export const HightlightLast: Story = {
         </ThemeProvider>
     ),
 };
+
+export const handleClickEvent: Story = {
+    render: () => {
+        const items: BreadcrumbItem[] = [
+            {
+                href: "/?path=/story/breadcrumb",
+                title: "Breadcrumb",
+                onClick: () => alert("I am clicked"),
+            },
+        ];
+        return (
+            <ThemeProvider>
+                <Breadcrumb items={items} />
+            </ThemeProvider>
+        );
+    },
+};
