@@ -1,10 +1,7 @@
 import { ComponentPropsWithRef } from "react";
 import { DatePickerProps as AntdDatePickerProps, DatePicker } from "antd";
 
-export type DatePickerProps = Omit<
-    AntdDatePickerProps,
-    "picker" | "suffixIcon"
-> & {
+export type DatePickerProps = Omit<AntdDatePickerProps, "picker"> & {
     // Add any additional props
     popupClassName?: string;
     showNow?: boolean;
