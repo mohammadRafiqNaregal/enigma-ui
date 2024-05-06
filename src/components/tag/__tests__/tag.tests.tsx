@@ -1,0 +1,115 @@
+import React from "react";
+import { render, fireEvent, cleanup } from "@testing-library/react";
+import { Tag } from "../tag";
+
+const customCloseIcon = "custom-close-icon";
+
+describe("Tag", () => {
+    const onClose = jest.fn();
+    afterEach(cleanup);
+
+    it("renders children", () => {
+        const { getByText } = render(<Tag>Test</Tag>);
+        expect(getByText("Test")).toBeInTheDocument();
+    });
+
+    it("renders for different sizes without crashing", () => {
+        render(
+            <Tag size="small" closeIcon>
+                Test
+            </Tag>
+        );
+        render(
+            <Tag size="middle" closeIcon>
+                Test
+            </Tag>
+        );
+        render(
+            <Tag size="large" closeIcon>
+                Test
+            </Tag>
+        );
+    });
+
+    it("calls onClose when close icon is clicked", () => {
+        const { container } = render(
+            <Tag closeIcon onClose={onClose}>
+                Test
+            </Tag>
+        );
+        const element = container.getElementsByTagName("svg")[0];
+        expect(element).toBeInTheDocument();
+        fireEvent.click(element);
+        expect(onClose).toHaveBeenCalled();
+    });
+
+    it("renders custom close icon", () => {
+        const { getByTestId } = render(
+            <Tag closeIcon={<div data-testid={customCloseIcon}>X</div>}>
+                Test
+            </Tag>
+        );
+        expect(getByTestId(customCloseIcon)).toBeInTheDocument();
+    });
+
+    it("renders prefix icon", () => {
+        const { getByTestId } = render(
+            <Tag prefix={<div data-testid="icon">icon</div>}>Test</Tag>
+        );
+        expect(getByTestId("icon")).toBeInTheDocument();
+    });
+
+    it("renders prefix icon with default closeIcon", () => {
+        const { getByTestId } = render(
+            <Tag prefix={<div data-testid="icon">icon</div>} closeIcon>
+                Test
+            </Tag>
+        );
+        expect(getByTestId("icon")).toBeInTheDocument();
+    });
+
+    it("closeIcon callback triggers with prefix icon and default closeIcon", () => {
+        const { container, getByTestId } = render(
+            <Tag
+                prefix={<div data-testid="icon">icon</div>}
+                closeIcon
+                onClose={onClose}
+            >
+                Test
+            </Tag>
+        );
+        expect(getByTestId("icon")).toBeInTheDocument();
+        const element = container.getElementsByTagName("svg")[0];
+        expect(element).toBeInTheDocument();
+        fireEvent.click(element);
+        expect(onClose).toHaveBeenCalled();
+    });
+
+    it("renders prefix icon with custom closeIcon", () => {
+        const { getByTestId } = render(
+            <Tag
+                prefix={<div data-testid="icon">icon</div>}
+                closeIcon={<div data-testid={customCloseIcon}>close icon</div>}
+            >
+                Test
+            </Tag>
+        );
+        expect(getByTestId("icon")).toBeInTheDocument();
+        expect(getByTestId(customCloseIcon)).toBeInTheDocument();
+    });
+
+    it("closeIcon callback triggers with prefix icon and custom closeIcon", () => {
+        const { getByTestId } = render(
+            <Tag
+                prefix={<div data-testid="icon">icon</div>}
+                closeIcon={<div data-testid={customCloseIcon}>close icon</div>}
+            >
+                Test
+            </Tag>
+        );
+        expect(getByTestId("icon")).toBeInTheDocument();
+        expect(getByTestId(customCloseIcon)).toBeInTheDocument();
+        fireEvent.click(getByTestId(customCloseIcon));
+        expect(onClose).toHaveBeenCalled();
+    });
+});
