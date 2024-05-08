@@ -7,6 +7,8 @@ import { DescriptionBox } from "../descriptionBox";
 const DESCRIPTION_TEXT = "description-box";
 const TEST_STRING = "12345";
 const MAX_LENGTH = 100;
+const LABEL = "DESCRIPTION_LABEL";
+const HELPER_TEXT = "DESCRIPTION_HELPER_TEXT";
 
 describe("Simple DescriptionBox", () => {
     test("renders Simple DescriptionBox", () => {
@@ -107,5 +109,19 @@ describe("test show count", () => {
         expect(onInternalAutoSize).toHaveBeenCalledTimes(2);
         rerender(DescriptionTestComp({ value: "1111" }));
         expect(onInternalAutoSize).toHaveBeenCalledTimes(3);
+    });
+});
+
+describe("test Label and Helper Text", () => {
+    it("checks visibility of label", () => {
+        const { getByText } = render(<DescriptionBox label={LABEL} />);
+        expect(getByText(`${LABEL}`)).toBeInTheDocument();
+    });
+
+    it("checks visibility of helper Text", async () => {
+        const { getByText } = render(
+            <DescriptionBox helperText={HELPER_TEXT} />
+        );
+        expect(getByText(`${HELPER_TEXT}`)).toBeInTheDocument();
     });
 });

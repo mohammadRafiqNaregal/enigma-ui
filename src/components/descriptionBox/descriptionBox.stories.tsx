@@ -61,3 +61,15 @@ export const ControlledSize: Story = {
         </ThemeProvider>
     ),
 };
+
+export const LabelAndHelperText: Story = {
+    render: () => (
+        <ThemeProvider>
+            <DescriptionBox
+                label="Enter Description : "
+                required
+                helperText="This is some helper text"
+            />
+        </ThemeProvider>
+    ),
+};
