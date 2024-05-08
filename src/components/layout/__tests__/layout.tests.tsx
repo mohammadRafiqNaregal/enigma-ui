@@ -1,6 +1,6 @@
 import React from "react";
 import { render } from "@testing-library/react";
-import Layout from "../";
+import { Layout } from "../";
 const { Sider, Content, Header } = Layout;
 
 describe("<Layout />", () => {

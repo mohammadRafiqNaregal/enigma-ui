@@ -8,10 +8,8 @@ type CompoundedComponent = InternalLayoutType & {
     Sider: typeof Sider;
 };
 
-const Layout = InternalLayout as CompoundedComponent;
+export const Layout = InternalLayout as CompoundedComponent;
 
 Layout.Header = Header;
 Layout.Content = Content;
 Layout.Sider = Sider;
-
-export default Layout;

@@ -16,7 +16,7 @@ import { Menu } from "@components/menu";
 import { MenuItem } from "@components/menu/menu.types";
 import { getMenuItem } from "@components/menu/utils";
 import { ThemeProvider } from "@providers/themeProvider";
-import Layout from ".";
+import { Layout } from ".";
 
 const meta: Meta<typeof Layout> = {
     title: "Layout",
