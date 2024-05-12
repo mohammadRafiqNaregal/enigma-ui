@@ -23,7 +23,7 @@ export const StyledTableWrapper = styled.div<{
             height:${height}px;
             overflow-y:auto;
         `
-            : `height:auto`
+            : `min-height:35rem;`
     }
     ${
         isScrollable &&
@@ -190,7 +190,6 @@ export const StyledCell = styled.div<{
     ({ textAlign, token, rowHeight }) => `
     box-sizing: border-box;
     padding: 0 24px;
-    min-width: 18rem;
     overflow: hidden;
     font-size: ${token?.Table?.cellFontSize}px;
     height: ${rowHeight ? `${rowHeight}px` : "auto"};
