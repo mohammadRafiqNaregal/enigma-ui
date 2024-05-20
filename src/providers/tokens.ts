@@ -65,6 +65,10 @@ const componentTokens: ThemeConfig["components"] = {
         cellFontSize: 14,
         stickyScrollBarBg: "#EAECF0",
     },
+    Skeleton: {
+        paragraphMarginTop: 16,
+        blockRadius: 4,
+    },
 };
 
 export { seedTokens, mapTokens, componentTokens };

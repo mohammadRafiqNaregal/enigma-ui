@@ -14,3 +14,4 @@ export { ReactComponent as SettingsIcon } from "./settings.svg";
 export { ReactComponent as SwitchVerticalIcon } from "./switch-vertical.svg";
 export { ReactComponent as UserIcon } from "./user.svg";
 export { ReactComponent as XCloseIcon } from "./x-close.svg";
+export { ReactComponent as ImageIcon } from "./image.svg";

@@ -46,3 +46,4 @@ export {
 } from "@components/breadcrumb";
 export { Tag, TagProps } from "@components/tag";
 export { Layout } from "@components/layout";
+export { Skeleton, SkeletonProps } from "@components/skeleton";
