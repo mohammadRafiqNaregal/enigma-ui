@@ -119,18 +119,27 @@ export const StyledHeaderRow = styled.tr<{ token: GlobalToken }>(
 `
 );
 
+export const FloatingIcon = css`
+    cursor: pointer;
+    margin: 0px 5px;
+`;
+
+export const FixedIcon = css`
+    margin: 0px 5px;
+    cursor: pointer;
+`;
+
 export const StyledHeaderCell = styled.th<{
     textAlign: TextAlign;
     truncate?: boolean;
     token: GlobalToken;
 }>(
-    ({ textAlign, truncate = false, token }) => `
+    ({ textAlign, truncate = false, token }) =>
+        `     
         font-size: ${token?.fontSizeSM}px;
         color: ${token?.Table?.headerColor};
         padding: 12px 24px;
         text-align: ${textAlign};
-
-
     ${
         truncate &&
         `
@@ -139,6 +148,15 @@ export const StyledHeaderCell = styled.th<{
             white-space: nowrap;
         `
     }
+    :focus .${FloatingIcon} {
+        visibility: visible;
+    } 
+   :hover .${FloatingIcon} {
+    visibility: visible;
+   } 
+   .${FloatingIcon} {
+    visibility: hidden;
+   }
 `
 );
 

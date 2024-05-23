@@ -3,7 +3,7 @@ import { Table as ReactTable } from "@tanstack/react-table";
 import TableBody from "./tableBody";
 import TableHeader from "./tableHeader";
 import { StyledTable } from "../../table.styles";
-import { ITableProps } from "../../table.types";
+import { ITableProps, SortingState } from "../../table.types";
 
 function TableCore<T>({
     table,
@@ -17,12 +17,16 @@ function TableCore<T>({
     ref,
     scrollable,
     stickyHeader,
+    handleSort,
+    sortingState,
     ...nativeTableProps
 }: {
     table: ReactTable<T>;
     ref: ForwardedRef<HTMLTableElement>;
     pageSize: number;
     stickyHeader?: boolean;
+    handleSort: (columnIndex: number) => void;
+    sortingState: SortingState | null;
 } & Pick<
     ITableProps<T>,
     | "onRowClick"
@@ -44,6 +48,8 @@ function TableCore<T>({
             <TableHeader<T>
                 headers={table.getHeaderGroups()}
                 stickyHeader={stickyHeader}
+                handleSort={handleSort}
+                sortingState={sortingState}
             />
             <TableBody<T>
                 onRowClick={onRowClick}
