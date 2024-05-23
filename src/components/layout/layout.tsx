@@ -1,11 +1,6 @@
 import React, { forwardRef, HTMLAttributes } from "react";
 import { useHasComponent } from "@src/hooks/useHasComponent";
-import {
-    StyledContent,
-    StyledHeader,
-    StyledLayout,
-    StyledSider,
-} from "./layout.styles";
+import { StyledContent, StyledLayout, StyledSider } from "./layout.styles";
 import { GeneratorProps } from "./layout.types";
 
 const generator = ({ tagName: TagName, displayName }: GeneratorProps) => {
@@ -41,7 +36,7 @@ const Layout = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
 Layout.displayName = "Layout";
 
 const Header = generator({
-    tagName: StyledHeader,
+    tagName: "header",
     displayName: "Header",
 });
 

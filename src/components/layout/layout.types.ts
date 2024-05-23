@@ -1,5 +1,5 @@
 export type GeneratorProps = {
-    tagName: "main" | React.FC;
+    tagName: "header" | React.FC;
     displayName: string;
 };
 

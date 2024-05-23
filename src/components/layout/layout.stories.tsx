@@ -108,6 +108,7 @@ const specificStyles = {
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
+        height: "80px",
     },
     content: {
         minHeight: 120,

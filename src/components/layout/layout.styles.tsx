@@ -12,10 +12,6 @@ export const StyledLayout = styled.div<StyledLayoutProps>`
     }
 `;
 
-export const StyledHeader = styled.header`
-    height: 80px;
-`;
-
 export const StyledSider = styled.aside`
     width: 264px;
 `;
