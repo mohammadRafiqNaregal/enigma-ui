@@ -230,3 +230,25 @@ describe("Table Pagination", () => {
         });
     });
 });
+
+describe("Table Sorting based on column", () => {
+    test("onSort function called on clicking sorting icon", () => {
+        const { result } = renderHook(() => useTableMock());
+        const onSort = jest.fn();
+        render(
+            <ThemeProvider>
+                <Table<IDeveloper>
+                    scrollable
+                    columns={result.current.columns}
+                    data={result.current.developers}
+                    rowUniqueKey="id"
+                    data-testid={TEST_ID}
+                    onSort={onSort}
+                />
+            </ThemeProvider>
+        );
+        const sortingIcon = screen.getAllByLabelText("arrow-up")[0];
+        if (sortingIcon) fireEvent.click(sortingIcon);
+        expect(onSort).toBeCalled();
+    });
+});

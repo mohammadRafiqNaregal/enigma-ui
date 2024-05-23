@@ -45,6 +45,7 @@ const Table = forwardRef(
             paginationClassName,
             height,
             stickyHeader,
+            onSort,
             ...nativeTableProps
         }: ITableProps<T>,
         ref: ForwardedRef<HTMLTableElement>
@@ -58,12 +59,15 @@ const Table = forwardRef(
             showScrollShadow,
             tableContainer,
             handlePageChange,
+            handleSort,
+            sortingState,
         } = useTable<T>({
             data,
             columns,
             hideColumns,
             pagination,
             onPageChange,
+            onSort,
         });
 
         const { token } = theme.useToken();
@@ -94,6 +98,8 @@ const Table = forwardRef(
                                 columnClassName={columnClassName}
                                 scrollable={scrollable}
                                 stickyHeader={stickyHeader}
+                                handleSort={handleSort}
+                                sortingState={sortingState}
                                 {...nativeTableProps}
                             />
                         ) : null}

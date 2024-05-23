@@ -7,7 +7,7 @@ import Typography from "@components/typography/typography";
 import { ThemeProvider } from "@providers/themeProvider";
 import { IDeveloper, useTableMock } from "./mocks/useTableMock";
 import Table from "./table";
-import { ITableProps } from "./table.types";
+import { Direction, ITableColumn, ITableProps } from "./table.types";
 
 const meta: Meta<typeof Table> = {
     title: "Table",
@@ -26,11 +26,17 @@ function MockStory({
     emptyView,
     height,
     stickyHeader,
+    onSort,
 }: {
     hasHiddenColumns?: boolean;
     hasPagination?: boolean;
     height?: number;
     stickyHeader?: boolean;
+    onSort?: (
+        data: IDeveloper[],
+        column: ITableColumn<IDeveloper>,
+        direction: Direction
+    ) => IDeveloper[];
 } & Pick<
     ITableProps<IDeveloper>,
     "scrollable" | "rowHeight" | "onRowClick" | "emptyView"
@@ -43,7 +49,8 @@ function MockStory({
         hiddenColumns,
         pagination,
         onPageChange,
-    } = useTableMock();
+        handleSort,
+    } = useTableMock(10, onSort);
     return (
         <ThemeProvider>
             {hasHiddenColumns && (
@@ -79,6 +86,7 @@ function MockStory({
                 {...(hasPagination && { pagination, onPageChange })}
                 height={height}
                 stickyHeader={stickyHeader}
+                onSort={handleSort}
             />
         </ThemeProvider>
     );
@@ -140,4 +148,30 @@ export const FixedHeight: Story = {
             <MockStory scrollable height={300} />
         </>
     ),
+};
+
+export const SortableTable: Story = {
+    render: () => {
+        const onSort = (
+            data: IDeveloper[],
+            column: ITableColumn<IDeveloper>,
+            direction: Direction
+        ) => {
+            const param = column?.dataKey || column.id;
+            return direction == "asc"
+                ? [...data].sort(function (a, b) {
+                      return a[param]
+                          .toString()
+                          .localeCompare(b[param].toString());
+                  })
+                : [...data].sort(function (a, b) {
+                      return (
+                          a[param]
+                              .toString()
+                              .localeCompare(b[param].toString()) * -1
+                      );
+                  });
+        };
+        return <MockStory scrollable={false} onSort={onSort} />;
+    },
 };
