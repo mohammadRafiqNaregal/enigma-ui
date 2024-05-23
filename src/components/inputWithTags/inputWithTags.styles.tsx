@@ -1,29 +1,15 @@
 import styled from "@emotion/styled";
-import { GlobalToken, Tag } from "antd";
+import { GlobalToken } from "antd";
 import { InputStatus } from "antd/es/_util/statusUtils";
 import { SizeType } from "antd/es/config-provider/SizeContext";
-import { XCloseIcon } from "@src/assets/icons";
-import { InputSize } from "./inputWithTags.types";
-
-export const StyledTag = styled(Tag)`
-    display: inline-flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-`;
-
-export const CloseIcon = styled(XCloseIcon)`
-    position: relative;
-    top: 3px;
-`;
-
+import { Size } from "@src/types";
 const getRowGap = ({ size, token }: { size: SizeType; token: GlobalToken }) => {
     switch (size) {
-        case InputSize.Small:
+        case Size.small:
             return `${token.Input?.paddingBlockSM}px`;
-        case InputSize.Middle:
+        case Size.middle:
             return `${token.Input?.paddingBlock}px`;
-        case InputSize.Large:
+        case Size.large:
             return `${token.Input?.paddingBlockLG}px`;
         default:
             return `${token.Input?.paddingBlock}px`;
@@ -38,11 +24,11 @@ const getBorderRadius = ({
     token: GlobalToken;
 }) => {
     switch (size) {
-        case InputSize.Small:
+        case Size.small:
             return token.borderRadiusSM;
-        case InputSize.Middle:
+        case Size.middle:
             return token.borderRadius;
-        case InputSize.Large:
+        case Size.large:
             return token.borderRadiusLG;
         default:
             return token.borderRadius;
@@ -57,18 +43,18 @@ const getPadding = ({
     token: GlobalToken;
 }) => {
     switch (size) {
-        case InputSize.Small:
+        case Size.small:
             return `${token.Input?.paddingBlockSM}px ${token.Input?.paddingInlineSM}px`;
-        case InputSize.Middle:
+        case Size.middle:
             return `${token.Input?.paddingBlock}px ${token.Input?.paddingInline}px`;
-        case InputSize.Large:
+        case Size.large:
             return `${token.Input?.paddingBlockLG}px ${token.Input?.paddingInlineLG}px`;
         default:
             return `${token.Input?.paddingBlock}px ${token.Input?.paddingInline}px`;
     }
 };
 
-const getBorderPadding = ({
+const getBorderColor = ({
     token,
     status,
 }: {
@@ -113,7 +99,7 @@ export const StyledInputWithTagsWrapper = styled.div<{
     row-gap: ${getRowGap};
     border-width: ${({ token }) => token.lineWidth}px;
     border-style: ${({ token }) => token.lineType};
-    border-color: ${getBorderPadding};
+    border-color: ${getBorderColor};
     border-radius: ${getBorderRadius}px;
     padding: ${getPadding};
 
@@ -121,9 +107,7 @@ export const StyledInputWithTagsWrapper = styled.div<{
         border-color: ${getHoveredBorderColor};
     }
 
-    input {
-        width: auto;
+    & :last-child {
         flex: 1;
-        padding: 0;
     }
 `;

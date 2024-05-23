@@ -3,6 +3,7 @@ import { Input as AntdInput, InputRef } from "antd";
 import { DescriptionBox as TextArea } from "@components/descriptionBox";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
+import { StyledInputContainer } from "./input.styles";
 import { InputProps } from "./input.types";
 
 const helperTextMap = {
@@ -20,17 +21,37 @@ type CompoundedInputType = React.ForwardRefExoticComponent<
 };
 
 const InternalInput = forwardRef<InputRef, InputProps>(
-    ({ label, helperText, status = "", required, ...rest }, ref) => {
+    (
+        {
+            label,
+            helperText,
+            status = "",
+            required,
+            size,
+            suffix,
+            prefix,
+            ...rest
+        },
+        ref
+    ) => {
         return (
             <>
                 {label && <InputLabel required={required}>{label}</InputLabel>}
 
-                <AntdInput
-                    ref={ref}
-                    status={status}
-                    required={required}
-                    {...rest}
-                />
+                <StyledInputContainer
+                    size={size}
+                    hasPrefixOrSuffix={Boolean(prefix || suffix)}
+                >
+                    <AntdInput
+                        ref={ref}
+                        status={status}
+                        size={size}
+                        suffix={suffix}
+                        prefix={prefix}
+                        required={required}
+                        {...rest}
+                    />
+                </StyledInputContainer>
 
                 {helperText && (
                     <InputHelper type={helperTextMap[status] || status}>

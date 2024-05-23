@@ -55,7 +55,6 @@ const componentTokens: ThemeConfig["components"] = {
         paddingBlockSM: 0,
         paddingInline: 11,
         paddingInlineLG: 11,
-        paddingInlineSM: 0,
     },
     Table: {
         borderColor: "#EAECF0",
