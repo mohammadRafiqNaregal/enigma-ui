@@ -3,11 +3,8 @@ import { InputRef, theme } from "antd";
 import { Input } from "@components/input/input";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
-import {
-    CloseIcon,
-    StyledInputWithTagsWrapper,
-    StyledTag,
-} from "./inputWithTags.styles";
+import { Tag } from "@components/tag";
+import { StyledInputWithTagsWrapper } from "./inputWithTags.styles";
 import { InputWithTagsProps } from "./inputWithTags.types";
 
 const helperTextMap = {
@@ -82,16 +79,14 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
                     {
                         <>
                             {internalTags.map((value) => (
-                                <StyledTag
+                                <Tag
                                     key={value}
-                                    closable
-                                    closeIcon={
-                                        <CloseIcon width={13} height={13} />
-                                    }
+                                    closeIcon
                                     onClose={(e) => onRemove(value, e)}
+                                    size={size}
                                 >
                                     {value}
-                                </StyledTag>
+                                </Tag>
                             ))}
                         </>
                     }
@@ -101,6 +96,7 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
                         required={required}
                         ref={ref}
                         onKeyDown={onEnter}
+                        size={size}
                         {...rest}
                         onChange={(e) => {
                             setValue(e.target.value);

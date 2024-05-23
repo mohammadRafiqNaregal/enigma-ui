@@ -1,6 +1,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import { MailIcon } from "@src/assets/icons";
 import { Input } from "../input";
 
 const INPUT_TEXT = "Enter details";
@@ -83,5 +84,34 @@ describe("Required input", () => {
         const inputElement = screen.queryByPlaceholderText(INPUT_TEXT);
         expect(inputElement).toBeInTheDocument();
         expect(inputElement).toBeRequired();
+    });
+});
+
+describe("Input Sizes", () => {
+    test("Renders small Input", () => {
+        render(<Input placeholder={INPUT_TEXT} size="small" />);
+        const inputElement = screen.queryByPlaceholderText(INPUT_TEXT);
+        expect(inputElement).toBeInTheDocument();
+    });
+    test("Renders middle Input", () => {
+        render(<Input placeholder={INPUT_TEXT} size="middle" />);
+        const inputElement = screen.queryByPlaceholderText(INPUT_TEXT);
+        expect(inputElement).toBeInTheDocument();
+    });
+    test("Renders large Input", () => {
+        render(<Input placeholder={INPUT_TEXT} size="large" />);
+        const inputElement = screen.queryByPlaceholderText(INPUT_TEXT);
+        expect(inputElement).toBeInTheDocument();
+    });
+    test("Renders input with a prefix", () => {
+        render(
+            <Input
+                placeholder={INPUT_TEXT}
+                size="large"
+                prefix={<MailIcon />}
+            />
+        );
+        const inputElement = screen.queryByPlaceholderText(INPUT_TEXT);
+        expect(inputElement).toBeInTheDocument();
     });
 });
