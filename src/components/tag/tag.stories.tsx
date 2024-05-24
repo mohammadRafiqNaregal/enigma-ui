@@ -81,6 +81,17 @@ export const States: Story = {
                     {tag}
                 </Tag>
             ))}
+            <Divider></Divider>
+
+            <Title level={3}>With onClick Callback</Title>
+            <Tag
+                closeIcon
+                prefix={<UserIcon width={16} height={16} />}
+                onClose={() => alert(closeAlertText)}
+                onClick={() => alert("Clicked")}
+            >
+                enigma
+            </Tag>
         </ThemeProvider>
     ),
 };

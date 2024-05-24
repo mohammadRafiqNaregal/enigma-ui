@@ -6,6 +6,7 @@ const customCloseIcon = "custom-close-icon";
 
 describe("Tag", () => {
     const onClose = jest.fn();
+    const onClick = jest.fn();
     afterEach(cleanup);
 
     it("renders children", () => {
@@ -110,6 +111,38 @@ describe("Tag", () => {
         expect(getByTestId("icon")).toBeInTheDocument();
         expect(getByTestId(customCloseIcon)).toBeInTheDocument();
         fireEvent.click(getByTestId(customCloseIcon));
+        expect(onClose).toHaveBeenCalled();
+    });
+    it("onClick callback triggers with prefix icon and closeIcon", () => {
+        const { getByTestId } = render(
+            <Tag
+                prefix={<div data-testid="icon">icon</div>}
+                closeIcon={<div data-testid={customCloseIcon}>close icon</div>}
+                onClick={onClick}
+                onClose={onClose}
+            >
+                Test
+            </Tag>
+        );
+        expect(getByTestId(customCloseIcon)).toBeInTheDocument();
+        fireEvent.click(getByTestId("icon") as Element);
+        expect(onClick).toHaveBeenCalled();
+        fireEvent.click(getByTestId(customCloseIcon) as Element);
+        expect(onClose).toHaveBeenCalled();
+    });
+    it("onClick callback does not trigger on clicking closeIcon", () => {
+        const { getByTestId } = render(
+            <Tag
+                prefix={<div data-testid="icon">icon</div>}
+                closeIcon={<div data-testid={customCloseIcon}>close icon</div>}
+                onClick={onClick}
+                onClose={onClose}
+            >
+                Test
+            </Tag>
+        );
+        expect(getByTestId(customCloseIcon)).toBeInTheDocument();
+        fireEvent.click(getByTestId(customCloseIcon) as Element);
         expect(onClose).toHaveBeenCalled();
     });
 });
