@@ -3,36 +3,48 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import { Breadcrumb } from "../breadcrumb";
 
-const items = [
-    {
-        title: "settings",
-        href: "/settings/",
-    },
-];
-
 describe("render breadcrumb", () => {
-    test("only home icon", () => {
+    const items = [
+        {
+            title: "settings",
+            href: "/settings/",
+        },
+        {
+            title: "privacy",
+            href: "/settings/privacy/",
+        },
+    ];
+    test("renders", () => {
         render(<Breadcrumb items={items} />);
-        const buttonElement = screen.getByRole("navigation");
-        expect(buttonElement).toBeInTheDocument();
+        const settings = screen.getByText("settings");
+        const privacy = screen.getByText("privacy");
+        expect(settings).toBeInTheDocument();
+        expect(privacy).toBeInTheDocument();
     });
 });
 
-const itemsWithOnclick = [
-    {
-        title: "Alert",
-        href: "/settings/",
-        onClick: () => {},
-    },
-];
-
 describe("breadcrumb items onclick", () => {
     test("onClick of item should be called", async () => {
-        const fn = jest.fn();
-        itemsWithOnclick[0].onClick = fn;
+        const settingsOnClick = jest.fn();
+        const privacyOnClick = jest.fn();
+        const itemsWithOnclick = [
+            {
+                title: "settings",
+                href: "/settings/",
+                onClick: settingsOnClick,
+            },
+            {
+                title: "privacy",
+                href: "/settings/privacy/",
+                onClick: privacyOnClick,
+            },
+        ];
         render(<Breadcrumb items={itemsWithOnclick} />);
-        const buttonElement = screen.getByText("Alert");
-        fireEvent.click(buttonElement);
-        expect(fn).toBeCalled();
+        const settingsBreadcrumbElement = screen.getByText("settings");
+        const privacyBreadcrumbElement = screen.getByText("privacy");
+        fireEvent.click(settingsBreadcrumbElement);
+        fireEvent.click(privacyBreadcrumbElement);
+        expect(settingsOnClick).toHaveBeenCalledTimes(1);
+        expect(privacyOnClick).toHaveBeenCalledTimes(1);
     });
 });
