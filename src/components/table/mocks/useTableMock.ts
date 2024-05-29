@@ -126,6 +126,6 @@ export function useTableMock(
         columns: TABLE_COLUMNS,
         hiddenColumns,
         updateHiddenColumns,
-        handleSort,
+        handleSort: onSort && handleSort,
     };
 }
