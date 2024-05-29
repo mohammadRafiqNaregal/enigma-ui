@@ -21,6 +21,9 @@ export const StyledTag = styled.span<StyledTagProps>`
         }
     `}
     ${(props) => getTagStylesBySize(props)}
+    ${({ hasOnClick }) => css`
+        cursor: ${hasOnClick ? "pointer" : ""};
+    `}
 `;
 
 const getTagStylesBySize = ({

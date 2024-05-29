@@ -13,6 +13,7 @@ export const Tag: React.FC<TagProps> = ({
     onClose,
     children,
     size,
+    onClick,
     ...rest
 }) => {
     const { token } = theme.useToken();
@@ -23,14 +24,19 @@ export const Tag: React.FC<TagProps> = ({
             token={token}
             hasPrefix={Boolean(prefix)}
             hasCloseIcon={Boolean(closeIcon)}
+            hasOnClick={Boolean(onClick)}
             size={size}
+            onClick={onClick}
             {...rest}
         >
             {prefix}
             <span>{children}</span>
             {closeIcon && (
                 <StyledCloseIconContainer
-                    onClick={onClose}
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        onClose?.(e);
+                    }}
                     applyDefaultStyles={showDefaultCloseIcon}
                     token={token}
                 >
