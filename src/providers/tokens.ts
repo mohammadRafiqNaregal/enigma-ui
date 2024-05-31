@@ -55,7 +55,6 @@ const componentTokens: ThemeConfig["components"] = {
         paddingBlockSM: 0,
         paddingInline: 11,
         paddingInlineLG: 11,
-        paddingInlineSM: 0,
     },
     Table: {
         borderColor: "#EAECF0",
@@ -64,6 +63,10 @@ const componentTokens: ThemeConfig["components"] = {
         fontFamily: "Inter",
         cellFontSize: 14,
         stickyScrollBarBg: "#EAECF0",
+    },
+    Skeleton: {
+        paragraphMarginTop: 16,
+        blockRadius: 4,
     },
 };
 

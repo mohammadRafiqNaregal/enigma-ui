@@ -1,5 +1,15 @@
 import { ReactNode, TableHTMLAttributes, ThHTMLAttributes } from "react";
 
+export enum Direction {
+    ASC = "asc",
+    DESC = "desc",
+    DEFAULT = "default",
+}
+
+export interface SortingState {
+    columnIndex: number;
+    direction: Direction;
+}
 export interface IPage {
     pageNumber: number;
     pageSize: number;
@@ -68,6 +78,7 @@ export interface ITableProps<T> extends INativeTableProps {
     paginationClassName?: string;
     height?: number;
     stickyHeader?: boolean;
+    onSort?: (column: ITableColumn<T>, direction: Direction) => void;
 }
 
 export interface IColumnMeta {
@@ -76,4 +87,5 @@ export interface IColumnMeta {
     attributes?: ThHTMLAttributes<HTMLTableCellElement>;
     ellipsis?: boolean;
     className?: string;
+    isActionColumn?: boolean;
 }

@@ -8,10 +8,22 @@ const buttonCSS = (size) => {
         case "medium":
             return css`
                 height: 36px;
+                padding: 2px 12px;
             `;
         case "regular":
             return css`
                 height: 32px;
+                padding: 0px 8px;
+            `;
+        case "small":
+            return css`
+                height: 24px;
+                padding: 0px 12px;
+            `;
+        case "large":
+            return css`
+                height: 40px;
+                padding: 0px 16px;
             `;
         default:
             return css``; // Default to an empty CSS block

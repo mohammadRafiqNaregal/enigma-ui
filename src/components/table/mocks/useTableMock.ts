@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import remove from "lodash/remove";
-import { IPage, ITableColumn } from "../table.types";
+import { Direction, IPage, ITableColumn } from "../table.types";
 
 export interface IDeveloper {
     name: string;
@@ -68,7 +68,14 @@ const DEFAULT_PAGINATION_STATE = {
     pageNumber: 1,
 };
 
-export function useTableMock(dataSize = 10) {
+export function useTableMock(
+    dataSize = 10,
+    onSort?: (
+        data: IDeveloper[],
+        column: ITableColumn<IDeveloper>,
+        direction: Direction
+    ) => IDeveloper[]
+) {
     const [pagination, setPagination] = useState(DEFAULT_PAGINATION_STATE);
     const [isLoading, setIsLoading] = useState(true);
     const [developers, setDevelopers] = useState(getMockTableData(dataSize));
@@ -98,7 +105,15 @@ export function useTableMock(dataSize = 10) {
             return [..._hiddenColumns];
         });
     };
-
+    const handleSort = (
+        column: ITableColumn<IDeveloper>,
+        direction: Direction
+    ) => {
+        if (onSort) {
+            const sortedData = onSort?.(developers, column, direction);
+            setDevelopers(sortedData || developers);
+        }
+    };
     useEffect(() => {
         fetchDevelopers();
     }, []);
@@ -111,5 +126,6 @@ export function useTableMock(dataSize = 10) {
         columns: TABLE_COLUMNS,
         hiddenColumns,
         updateHiddenColumns,
+        handleSort: onSort && handleSort,
     };
 }

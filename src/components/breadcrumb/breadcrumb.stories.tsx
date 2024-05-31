@@ -1,6 +1,8 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { colors } from "@css/variables";
 import { ThemeProvider } from "@providers/themeProvider";
+import { HomeIcon } from "@src/assets/icons";
 import { Breadcrumb } from "./breadcrumb";
 import { BreadcrumbItem } from "./breadcrumb.types";
 
@@ -14,6 +16,10 @@ type Story = StoryObj<typeof Breadcrumb>;
 
 const items: BreadcrumbItem[] = [
     {
+        href: "/",
+        title: <HomeIcon color={colors.gray500} />,
+    },
+    {
         href: "/?path=/story/breadcrumb",
         title: "Breadcrumb",
     },
@@ -24,9 +30,9 @@ const items: BreadcrumbItem[] = [
 ];
 
 const breadcrumbMappings = {
-    Home: items.slice(0, 0),
-    Settings: items.slice(0, 1),
-    Teams: items.slice(0, 2),
+    Home: items.slice(0, 1),
+    Settings: items.slice(0, 2),
+    Teams: items.slice(0, 3),
 };
 
 export const PlayGround: Story = {
@@ -67,12 +73,9 @@ export const PlayGround: Story = {
 export const Default: Story = {
     render: () => (
         <ThemeProvider>
-            <Breadcrumb items={items.slice(0, 0)} />
-            <Breadcrumb items={items.slice(0, 1)} />
-            <Breadcrumb items={items.slice(0, 2)} />
-            <Breadcrumb items={items.slice(0, 0)} separator="arrow" />
-            <Breadcrumb items={items.slice(0, 1)} separator="arrow" />
-            <Breadcrumb items={items.slice(0, 2)} separator="arrow" />
+            <Breadcrumb items={items.slice(1, 2)} />
+            <Breadcrumb items={items.slice(1, 3)} />
+            <Breadcrumb items={items.slice(1, 3)} separator="arrow" />
         </ThemeProvider>
     ),
 };
@@ -80,14 +83,9 @@ export const Default: Story = {
 export const HightlightLast: Story = {
     render: () => (
         <ThemeProvider>
-            <Breadcrumb items={items.slice(0, 0)} highlightLast />
             <Breadcrumb items={items.slice(0, 1)} highlightLast />
             <Breadcrumb items={items.slice(0, 2)} highlightLast />
-            <Breadcrumb
-                items={items.slice(0, 0)}
-                separator="arrow"
-                highlightLast
-            />
+            <Breadcrumb items={items.slice(0, 3)} highlightLast />
             <Breadcrumb
                 items={items.slice(0, 1)}
                 separator="arrow"
@@ -98,6 +96,33 @@ export const HightlightLast: Story = {
                 separator="arrow"
                 highlightLast
             />
+            <Breadcrumb
+                items={items.slice(0, 3)}
+                separator="arrow"
+                highlightLast
+            />
         </ThemeProvider>
     ),
+};
+
+export const handleClickEvent: Story = {
+    render: () => {
+        const items: BreadcrumbItem[] = [
+            {
+                href: "/",
+                title: <HomeIcon color={colors.gray500} />,
+            },
+
+            {
+                href: "/?path=/story/breadcrumb",
+                title: "Breadcrumb",
+                onClick: () => alert("I am clicked"),
+            },
+        ];
+        return (
+            <ThemeProvider>
+                <Breadcrumb items={items} />
+            </ThemeProvider>
+        );
+    },
 };
