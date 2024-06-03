@@ -36,7 +36,7 @@ describe("Badge component", () => {
             `color: ${dummyTokenValues.colorPrimary}; 
             border-color: ${dummyTokenValues.colorPrimary};
             font-size: ${dummyTokenValues.fontSize}px; 
-            padding: 2px 10px;
+            padding: 2px 12px;
             `
         );
     });
@@ -76,14 +76,14 @@ describe("Badge component", () => {
     it("applies the correct size styles for: medium", () => {
         const { getByText } = render(<Badge size="medium">Test</Badge>);
         expect(getByText("Test")).toHaveStyle(
-            `font-size: ${dummyTokenValues.fontSize}px; padding: 2px 10px;`
+            `font-size: ${dummyTokenValues.fontSize}px; padding: 2px 12px;`
         );
     });
 
     it("applies the correct size styles for: large", () => {
         const { getByText } = render(<Badge size="large">Test</Badge>);
         expect(getByText("Test")).toHaveStyle(
-            `font-size: ${dummyTokenValues.fontSize}px; padding: 4px 10px;`
+            `font-size: ${dummyTokenValues.fontSize}px; padding: 4px 12px;`
         );
     });
 

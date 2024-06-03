@@ -18,14 +18,14 @@ const getBadgeSize = ({ size, token }: SizeStylesProps) => {
             `;
         case BadgeSize.large:
             return css`
-                padding: 4px 10px;
+                padding: 4px 12px;
                 font-size: ${token.fontSize}px;
                 line-height: ${token.lineHeight};
             `;
         case BadgeSize.medium:
         default:
             return css`
-                padding: 2px 10px;
+                padding: 2px 12px;
                 font-size: ${token.fontSize}px;
                 line-height: ${token.lineHeight};
             `;
