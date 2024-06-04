@@ -214,12 +214,6 @@ export const isVerified: Story = {
     ),
 };
 
-const labelFontSizeMap = {
-    large: "fontSizeLG",
-    default: "fontSizeLG",
-    small: "fontSizeSM",
-};
-
 const AvatarLabelGroupComponent = (size, userDetails, statusIndicator) => {
     const { token } = theme.useToken();
 
@@ -230,17 +224,13 @@ const AvatarLabelGroupComponent = (size, userDetails, statusIndicator) => {
                 src={dummyProfilePicture}
                 statusIcon={statusIndicator}
             ></Avatar>
-            <LabelDiv leftMargin={token["marginXS"]}>
-                <Text
-                    strong
-                    style={{ fontSize: token[labelFontSizeMap[size]] }}
-                >
+            <LabelDiv
+                leftMargin={size === "large" ? token.marginSM : token.marginXS}
+            >
+                <Text strong style={{ fontSize: token.fontSize }}>
                     {userDetails.username}
                 </Text>
-                <Text
-                    type="secondary"
-                    style={{ fontSize: token[labelFontSizeMap[size]] }}
-                >
+                <Text type="secondary" style={{ fontSize: token.fontSize }}>
                     {userDetails.email}
                 </Text>
             </LabelDiv>
@@ -252,17 +242,14 @@ export const withLabel: Story = {
     render: () => (
         <ThemeProvider>
             <CustomRow>
-                {AvatarLabelGroupComponent("small", dummyUser, "none")}
                 {AvatarLabelGroupComponent("default", dummyUser, "none")}
                 {AvatarLabelGroupComponent("large", dummyUser, "none")}
             </CustomRow>
             <CustomRow>
-                {AvatarLabelGroupComponent("small", dummyUser, "online")}
                 {AvatarLabelGroupComponent("default", dummyUser, "online")}
                 {AvatarLabelGroupComponent("large", dummyUser, "online")}
             </CustomRow>
             <CustomRow>
-                {AvatarLabelGroupComponent("small", dummyUser, "verified")}
                 {AvatarLabelGroupComponent("default", dummyUser, "verified")}
                 {AvatarLabelGroupComponent("large", dummyUser, "verified")}
             </CustomRow>
