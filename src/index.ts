@@ -7,7 +7,7 @@ export {
 } from "@components/checkbox";
 export { Radio, RadioProps } from "@components/radio";
 export { Loader, LoaderProps } from "@components/loader";
-export { Toggle, ToggleProps } from "@components/toggle";
+export { Switch, SwitchProps } from "@components/switch";
 export { Link, Text, Title } from "@components/typography";
 export { Toast, ToastConfig, GlobalToastConfig } from "@components/toast";
 export { Modal, ModalProps } from "@components/modal";
