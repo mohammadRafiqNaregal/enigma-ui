@@ -160,6 +160,11 @@ export const StyledHeaderCell = styled.th<{
 `
 );
 
+export const selectBox = css`
+    width: 32px;
+    padding: 0px;
+`;
+
 export const StyledTable = styled.table<{
     isLoading?: boolean;
     isScrollable?: boolean;
@@ -171,6 +176,7 @@ export const StyledTable = styled.table<{
     border-collapse: collapse;
 
     ${!isScrollable && `table-layout: fixed;`}
+   
 `
 );
 
@@ -178,15 +184,17 @@ export const StyledRow = styled.tr<{
     isPseudoLastRow: boolean;
     isInteractiveRow: boolean;
     token: GlobalToken;
+    isRowSelected: boolean;
 }>(
-    ({ isInteractiveRow, isPseudoLastRow, token }) => `
+    ({ isInteractiveRow, isPseudoLastRow, token, isRowSelected }) => `
 
+    background-color: ${isRowSelected && token.colorPrimaryBg};
     &:not(:last-child) {
         border-bottom: 1px solid ${token?.Table?.borderColor};
     }
 
     &:hover {
-        background-color: ${token?.Table?.headerBg};
+        background-color: ${isRowSelected ? token.colorPrimaryBg : token?.Table?.headerBg};
     }
     cursor: ${isInteractiveRow ? "pointer" : "default"};
     ${
@@ -195,7 +203,6 @@ export const StyledRow = styled.tr<{
             border-bottom: 1px solid ${token?.Table?.borderColor};
         `
     }
-
 `
 );
 
@@ -212,7 +219,6 @@ export const StyledCell = styled.div<{
     font-size: ${token?.Table?.cellFontSize}px;
     height: ${rowHeight ? `${rowHeight}px` : "auto"};
     min-height: ${rowHeight ? "auto" : "50px"};
-
     &:not(th) {
         display: flex;
         flex-wrap: nowrap;

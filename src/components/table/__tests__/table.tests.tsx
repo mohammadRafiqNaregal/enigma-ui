@@ -11,6 +11,7 @@ import { mockBrowserWindow } from "@src/utils/testUtils";
 import { EMPTY_VIEW } from "../core/components/tableEmptyState";
 import { IDeveloper, useTableMock } from "../mocks/useTableMock";
 import Table from "../table";
+import { RowSelectionType } from "../table.types";
 
 const TEST_ID = "table";
 
@@ -250,5 +251,42 @@ describe("Table Sorting based on column", () => {
         const sortingIcon = screen.getAllByLabelText("arrow-up")[0];
         if (sortingIcon) fireEvent.click(sortingIcon);
         expect(onSort).toBeCalled();
+    });
+});
+
+describe("Table Row Selection", () => {
+    test("Multi-Row selection", () => {
+        const { result } = renderHook(() => useTableMock());
+        const onSelectionChange = jest.fn();
+        render(
+            <ThemeProvider>
+                <Table<IDeveloper>
+                    scrollable={false}
+                    columns={result.current.columns}
+                    data={result.current.developers}
+                    pagination={result.current.pagination}
+                    rowUniqueKey="id"
+                    data-testid={TEST_ID}
+                    onSelectionChange={onSelectionChange}
+                    selectionMode={RowSelectionType.MULTI}
+                />
+            </ThemeProvider>
+        );
+        const tableElement = screen.getByTestId(TEST_ID);
+        const checkBoxes = tableElement.querySelectorAll(
+            "input[type=checkbox]"
+        );
+        if (checkBoxes) fireEvent.click(checkBoxes[1]);
+        expect(onSelectionChange).toHaveBeenCalledWith(["1"], [{ "1": true }]);
+        if (checkBoxes) fireEvent.click(checkBoxes[2]);
+        expect(onSelectionChange).toHaveBeenCalledWith(
+            ["1", "2"],
+            [
+                {
+                    "2": true,
+                },
+            ]
+        );
+        expect(onSelectionChange).toHaveBeenCalledTimes(2);
     });
 });

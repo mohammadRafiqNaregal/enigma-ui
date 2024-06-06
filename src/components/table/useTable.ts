@@ -1,11 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useReactTable, getCoreRowModel } from "@tanstack/react-table";
+import {
+    useReactTable,
+    getCoreRowModel,
+    RowSelectionState,
+    Table,
+} from "@tanstack/react-table";
 import { isEmpty } from "lodash";
 import {
     getColumnsDefinitions,
     getColumnsVisibility,
 } from "./core/helpers/columnAdapter";
-import { Direction, ITableProps, SortingState } from "./table.types";
+import {
+    Direction,
+    ITableProps,
+    SortingState,
+    RowSelectionType,
+} from "./table.types";
 
 export function useTable<T>({
     data,
@@ -14,6 +24,10 @@ export function useTable<T>({
     pagination,
     onPageChange,
     onSort,
+    selectionMode,
+    onSelectionChange,
+    rowUniqueKey,
+    getCheckBoxState,
 }: Pick<
     ITableProps<T>,
     | "data"
@@ -22,8 +36,13 @@ export function useTable<T>({
     | "onPageChange"
     | "columns"
     | "onSort"
+    | "selectionMode"
+    | "onSelectionChange"
+    | "rowUniqueKey"
+    | "getCheckBoxState"
 >) {
     const [showScrollShadow, setShowScrollShadow] = useState(false);
+    const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
     const [sortingState, setSortingState] = useState<SortingState | null>(
         () => {
             if (onSort)
@@ -37,8 +56,53 @@ export function useTable<T>({
     const { pageSize = 10, totalRows = -1, pageNumber = 1 } = pagination || {};
     const shouldPaginate = !isEmpty(pagination) && totalRows > pageSize;
     const tableContainer = useRef<HTMLDivElement>(null);
+
+    const updateInitalSelectedRows = () => {
+        return getCheckBoxState
+            ? data.reduce((selectedRows, currentRow) => {
+                  selectedRows[currentRow?.[rowUniqueKey]] =
+                      getCheckBoxState(currentRow).isSelected;
+                  return selectedRows;
+              }, {})
+            : {};
+    };
+    const handleRowSelection = (
+        table: Table<T>,
+        actionRow: RowSelectionState
+    ) => {
+        let selectedRowsRecord = table.getState().rowSelection;
+        selectedRowsRecord = { ...selectedRowsRecord, ...actionRow };
+        const selectedRows = Object.keys(selectedRowsRecord).filter(
+            (key) => selectedRowsRecord[key]
+        );
+        onSelectionChange?.(selectedRows, [actionRow]);
+    };
+    const toggleAllRowsSelection = (table: Table<T>, selection: boolean) => {
+        const selectedRowsRecord = table.getState().rowSelection;
+        const selectedRows = Object.keys(selectedRowsRecord).filter(
+            (key) => selectedRowsRecord[key]
+        );
+        const action = table.getRowModel().rows.map((row) => {
+            if (selection) selectedRows.push(row.id);
+            return { [row.id]: selection };
+        });
+        onSelectionChange?.(selectedRows, action);
+    };
+
+    useEffect(() => {
+        setRowSelection((prev) => {
+            return { ...updateInitalSelectedRows(), ...prev };
+        });
+    }, [data]);
+
     const columnsDefinitions = useMemo(
-        () => getColumnsDefinitions<T>(columns),
+        () =>
+            getColumnsDefinitions<T>(
+                columns,
+                handleRowSelection,
+                toggleAllRowsSelection,
+                selectionMode === RowSelectionType.MULTI
+            ),
         [columns]
     );
 
@@ -77,8 +141,13 @@ export function useTable<T>({
         columns: columnsDefinitions,
         state: {
             columnVisibility,
+            rowSelection,
         },
+        enableMultiRowSelection: selectionMode === RowSelectionType.MULTI,
+        enableRowSelection: (row) => !getCheckBoxState?.(row as T).isDisabled,
         getCoreRowModel: getCoreRowModel(),
+        onRowSelectionChange: setRowSelection,
+        getRowId: (originalRow) => originalRow?.[rowUniqueKey],
     });
 
     return {
