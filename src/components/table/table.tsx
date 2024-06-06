@@ -46,6 +46,9 @@ const Table = forwardRef(
             height,
             stickyHeader,
             onSort,
+            selectionMode,
+            onSelectionChange,
+            getCheckBoxState,
             ...nativeTableProps
         }: ITableProps<T>,
         ref: ForwardedRef<HTMLTableElement>
@@ -68,6 +71,10 @@ const Table = forwardRef(
             pagination,
             onPageChange,
             onSort,
+            selectionMode,
+            onSelectionChange,
+            rowUniqueKey,
+            getCheckBoxState,
         });
 
         const { token } = theme.useToken();

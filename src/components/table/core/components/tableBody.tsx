@@ -36,6 +36,7 @@ function TableBody<T>({
                         onClick={() => onRowClick?.(row?.original, index)}
                         className={rowClassName}
                         key={row?.original?.[rowUniqueKey] ?? row.id}
+                        isRowSelected={row.getIsSelected()}
                     >
                         <TableRowCells<T>
                             columnClassName={columnClassName}

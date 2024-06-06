@@ -1,5 +1,7 @@
 import React from "react";
+import { css } from "@emotion/css";
 import type { Meta, StoryObj } from "@storybook/react";
+import { RowSelectionState } from "@tanstack/react-table";
 import { Col, Row } from "antd";
 import { Checkbox } from "@components/checkbox";
 import { Toast } from "@components/toast";
@@ -7,7 +9,12 @@ import Typography from "@components/typography/typography";
 import { ThemeProvider } from "@providers/themeProvider";
 import { IDeveloper, useTableMock } from "./mocks/useTableMock";
 import Table from "./table";
-import { Direction, ITableColumn, ITableProps } from "./table.types";
+import {
+    Direction,
+    ITableColumn,
+    ITableProps,
+    RowSelectionType,
+} from "./table.types";
 
 const meta: Meta<typeof Table> = {
     title: "Table",
@@ -27,6 +34,9 @@ function MockStory({
     height,
     stickyHeader,
     onSort,
+    selectionMode,
+    onSelectionChange,
+    getCheckBoxState,
 }: {
     hasHiddenColumns?: boolean;
     hasPagination?: boolean;
@@ -37,9 +47,16 @@ function MockStory({
         column: ITableColumn<IDeveloper>,
         direction: Direction
     ) => IDeveloper[];
+    enableMultiRowSelection?: boolean;
 } & Pick<
     ITableProps<IDeveloper>,
-    "scrollable" | "rowHeight" | "onRowClick" | "emptyView"
+    | "scrollable"
+    | "rowHeight"
+    | "onRowClick"
+    | "emptyView"
+    | "selectionMode"
+    | "onSelectionChange"
+    | "getCheckBoxState"
 >) {
     const {
         isLoading,
@@ -87,6 +104,12 @@ function MockStory({
                 height={height}
                 stickyHeader={stickyHeader}
                 onSort={handleSort}
+                selectionMode={selectionMode}
+                onSelectionChange={onSelectionChange}
+                getCheckBoxState={getCheckBoxState}
+                columnClassName={css`
+                    ${scrollable ? "min-width:18rem;" : ""}
+                `}
             />
         </ThemeProvider>
     );
@@ -173,5 +196,53 @@ export const SortableTable: Story = {
                   });
         };
         return <MockStory scrollable={false} onSort={onSort} />;
+    },
+};
+
+export const RowSelection: Story = {
+    render: () => {
+        const onSelectionChange = (
+            data: string[],
+            action?: RowSelectionState[]
+        ) => {
+            let message = `Change in selected rows, selected_rows:[ ${data} ]    `;
+            if (action && action.length == 1) {
+                const [[actionRow, actionValue]] = Object.entries(action[0]);
+                message += `
+                    Action: Row with id ${actionRow} is ${actionValue ? "selected" : "deselcted"}`;
+            }
+            Toast.info({
+                message: message,
+            });
+        };
+        const getCheckBoxState = (data: IDeveloper) => {
+            if (data?.id % 2 === 0)
+                return {
+                    isSelected: true,
+                    isDisabled: false,
+                };
+            return {
+                isSelected: false,
+                isDisabled: true,
+            };
+        };
+        return (
+            <>
+                <Typography.Text style={{ margin: "2px" }}>
+                    Multi Row Selection
+                </Typography.Text>
+                <MockStory
+                    onSelectionChange={onSelectionChange}
+                    selectionMode={RowSelectionType.MULTI}
+                />
+                <Typography.Text style={{ margin: "2px" }}>
+                    Setting Inital States for checkboxes
+                </Typography.Text>
+                <MockStory
+                    selectionMode={RowSelectionType.MULTI}
+                    getCheckBoxState={getCheckBoxState}
+                />
+            </>
+        );
     },
 };

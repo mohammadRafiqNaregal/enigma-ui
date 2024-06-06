@@ -1,5 +1,5 @@
 import { ReactNode, TableHTMLAttributes, ThHTMLAttributes } from "react";
-
+import { RowSelectionState } from "@tanstack/react-table";
 export enum Direction {
     ASC = "asc",
     DESC = "desc",
@@ -37,6 +37,10 @@ export type CellRendererWithValue = (
 ) => ReactNode;
 
 export type TextAlign = "left" | "center" | "right";
+
+export enum RowSelectionType {
+    MULTI = "multi",
+}
 
 export interface ITableColumn<T> {
     title: ReactNode;
@@ -79,6 +83,15 @@ export interface ITableProps<T> extends INativeTableProps {
     height?: number;
     stickyHeader?: boolean;
     onSort?: (column: ITableColumn<T>, direction: Direction) => void;
+    selectionMode?: RowSelectionType;
+    onSelectionChange?: (
+        selectedRows: string[],
+        action?: RowSelectionState[]
+    ) => void;
+    getCheckBoxState?: (row: T) => {
+        isSelected?: boolean;
+        isDisabled?: boolean;
+    };
 }
 
 export interface IColumnMeta {
