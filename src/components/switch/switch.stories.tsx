@@ -3,20 +3,20 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Row, Col, Divider, Space, theme } from "antd";
 import { Text } from "@components/typography";
 import { ThemeProvider } from "@providers/themeProvider";
-import { Toggle } from "./toggle";
+import { Switch } from "./switch";
 
-const meta: Meta<typeof Toggle> = {
-    title: "Toggle",
-    component: Toggle,
+const meta: Meta<typeof Switch> = {
+    title: "Switch",
+    component: Switch,
 };
 
 export default meta;
-type Story = StoryObj<typeof Toggle>;
+type Story = StoryObj<typeof Switch>;
 
 export const PlayGround: Story = {
     render: (args) => (
         <ThemeProvider>
-            <Toggle {...args} />
+            <Switch {...args} />
         </ThemeProvider>
     ),
 };
@@ -50,20 +50,20 @@ export const Default: Story = {
                 <Row>
                     <Col span={GridColumnSize}>Enabled</Col>
                     <Col span={GridColumnSize}>
-                        <Toggle />
+                        <Switch />
                     </Col>
                 </Row>
                 <Row>
                     <Col span={GridColumnSize}>Disabled</Col>
                     <Col span={GridColumnSize}>
-                        <Toggle disabled />
+                        <Switch disabled />
                     </Col>
                 </Row>
                 <Divider orientation="left">Simple Label</Divider>
                 <Row>
                     <Col span={GridColumnSize}>Enabled</Col>
                     <Col span={GridColumnSize + 4}>
-                        <Toggle />
+                        <Switch />
                         <Text style={{ marginLeft: "8px" }}>
                             This is Enabled
                         </Text>
@@ -72,7 +72,7 @@ export const Default: Story = {
                 <Row>
                     <Col span={GridColumnSize}>Disabled</Col>
                     <Col span={GridColumnSize + 4}>
-                        <Toggle disabled />
+                        <Switch disabled />
                         <Text style={{ marginLeft: "8px" }}>
                             This is disabled
                         </Text>
@@ -83,7 +83,7 @@ export const Default: Story = {
                     <Col span={GridColumnSize}>Enabled</Col>
                     <Col span={GridColumnSize + 4}>
                         <Row align="top">
-                            <Toggle />
+                            <Switch />
                             <ComplexLabel />
                         </Row>
                     </Col>
@@ -92,7 +92,7 @@ export const Default: Story = {
                     <Col span={GridColumnSize}>Disabled</Col>
                     <Col span={GridColumnSize + 4}>
                         <Row align="top">
-                            <Toggle disabled />
+                            <Switch disabled />
                             <ComplexLabel />
                         </Row>
                     </Col>
@@ -113,20 +113,20 @@ export const Checked: Story = {
                 <Row>
                     <Col span={GridColumnSize}>Enabled</Col>
                     <Col span={GridColumnSize}>
-                        <Toggle checked />
+                        <Switch checked />
                     </Col>
                 </Row>
                 <Row>
                     <Col span={GridColumnSize}>Disabled</Col>
                     <Col span={GridColumnSize}>
-                        <Toggle checked disabled />
+                        <Switch checked disabled />
                     </Col>
                 </Row>
                 <Divider orientation="left">Simple Label</Divider>
                 <Row>
                     <Col span={GridColumnSize}>Enabled</Col>
                     <Col span={GridColumnSize + 4}>
-                        <Toggle checked></Toggle>
+                        <Switch checked></Switch>
                         <Text style={{ marginLeft: "8px" }}>
                             This is Enabled
                         </Text>
@@ -135,7 +135,7 @@ export const Checked: Story = {
                 <Row>
                     <Col span={GridColumnSize}>Disabled</Col>
                     <Col span={GridColumnSize + 4}>
-                        <Toggle checked disabled />
+                        <Switch checked disabled />
                         <Text style={{ marginLeft: "8px" }}>
                             This is disabled
                         </Text>
@@ -146,7 +146,7 @@ export const Checked: Story = {
                     <Col span={GridColumnSize}>Enabled</Col>
                     <Col span={GridColumnSize + 4}>
                         <Row align="top">
-                            <Toggle checked />
+                            <Switch checked />
                             <ComplexLabel />
                         </Row>
                     </Col>
@@ -155,7 +155,7 @@ export const Checked: Story = {
                     <Col span={GridColumnSize}>Disabled</Col>
                     <Col span={GridColumnSize + 4}>
                         <Row align="top">
-                            <Toggle checked disabled />
+                            <Switch checked disabled />
                             <ComplexLabel />
                         </Row>
                     </Col>
