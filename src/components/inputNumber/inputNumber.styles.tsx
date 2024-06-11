@@ -1,6 +1,8 @@
-import styled from "@emotion/styled";
-import { InputNumber } from "antd";
+import styled, { StyledComponent } from "@emotion/styled";
+import { InputNumber, InputNumberProps } from "antd";
 
-export const StyledInputNumber = styled(InputNumber)`
+export const StyledInputNumber: StyledComponent<
+    InputNumberProps & React.RefAttributes<HTMLInputElement>
+> = styled(InputNumber)`
     width: 100%;
 `;

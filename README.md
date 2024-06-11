@@ -49,31 +49,31 @@ By following this process, the development of B2B projects can maintain a strong
 To run a live-reload Storybook server on your local machine:
 
 ```
-yarn run storybook
+pnpm run storybook
 ```
 
 To export your Storybook as static files:
 
 ```
-yarn run build-storybook
+pnpm run build-storybook
 ```
 
 ### Testing
 
 ```
-yarn run test
+pnpm run test
 ```
 
 ### Building
 
 ```
-yarn run build
+pnpm run build
 ```
 
 ### Formatting
 
 ```
-yarn run format
+pnpm run format
 ```
 
 ### Generating New Components
@@ -81,7 +81,7 @@ yarn run format
 We've included a handy NodeJS util file under `util` called `createComponent.js`. Instead of copy pasting components to create a new component, you can instead run this command to generate all the files you need to start building out a new component. To use it:
 
 ```
-yarn run generate YourComponentName
+pnpm run generate YourComponentName
 ```
 
 This will generate:
@@ -104,7 +104,7 @@ Don't forget to add the component to your `index.ts` exports if you want the lib
 ### Testing New Components
 
 ```
-yarn run start
+pnpm run start
 ```
 
 ### Commits
@@ -134,7 +134,7 @@ Now, when you create a Git commit using the git commit command, Git will open th
 Let's say you have another project (`test-app`) on your machine that you want to try installing the component library into without having to first publish the component library. In the `test-app` directory, you can run:
 
 ```
-yarn i --save ../enigma-ui
+pnpm i --save ../enigma-ui
 ```
 
 which will install the local component library as a dependency in `test-app`. It'll then appear as a dependency in `package.json` like:
@@ -166,7 +166,7 @@ This is the most commonly encountered problem people face when installing the li
 Normally when a library is published, dev dependencies are excluded. However, when the library is symlinked, all local dev depdendencies are persisted in the libraries `node_modules` (includes React). Your bundler may see two versions of React, one in the consuming app and one in the symlinked library. The solution is to have the component library use the React version in the consuming app. So from your component library folder, run:
 
 ```
-yarn link ../test-app/node_modules/react
+pnpm link ../test-app/node_modules/react
 ```
 
 **OR**, if you are using Webpack in app you can follow [this GitHub comment](https://github.com/facebook/react/issues/13991#issuecomment-435587809).

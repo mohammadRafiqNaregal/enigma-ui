@@ -1,4 +1,5 @@
-import { ButtonProps as antdButtonProps } from "antd";
+import { ComponentPropsWithRef } from "react";
+import { ButtonProps as antdButtonProps, Button } from "antd";
 const ButtonTypes = [
     "primary",
     "secondary",
@@ -16,3 +17,5 @@ export interface ButtonProps extends Omit<antdButtonProps, "type" | "size"> {
     error?: boolean;
     size?: "small" | "medium" | "large" | "regular";
 }
+
+export type ButtonRef = ComponentPropsWithRef<typeof Button>["ref"];
