@@ -1,6 +1,6 @@
 import React, { forwardRef } from "react";
 import { StyledButton } from "./button.styles";
-import { ButtonProps } from "./button.types";
+import { ButtonProps, ButtonRef } from "./button.types";
 
 const typeMap = {
     tertiary: "text",
@@ -11,10 +11,16 @@ const sizeMap = {
     regular: "regular",
 };
 
-export const Button = forwardRef<HTMLElement, ButtonProps>(
+export const Button = forwardRef(
     (
-        { children, type = "secondary", size = "regular", error, ...rest },
-        ref
+        {
+            children,
+            type = "secondary",
+            size = "regular",
+            error,
+            ...rest
+        }: ButtonProps,
+        ref: ButtonRef
     ) => {
         return (
             <StyledButton

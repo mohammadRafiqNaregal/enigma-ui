@@ -2,15 +2,18 @@ import React, { forwardRef } from "react";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
 import { StyledInputNumber } from "./inputNumber.styles";
-import { InputNumberProps } from "./inputNumber.types";
+import { InputNumberProps, InputRef } from "./inputNumber.types";
 
 const helperTextMap = {
     "": undefined,
     "error": "danger",
 };
 
-export const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>(
-    ({ label, helperText, status = "", required, ...rest }, ref) => {
+export const InputNumber = forwardRef(
+    (
+        { label, helperText, status = "", required, ...rest }: InputNumberProps,
+        ref: InputRef
+    ) => {
         return (
             <div>
                 {label && <InputLabel required={required}>{label}</InputLabel>}

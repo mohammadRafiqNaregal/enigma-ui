@@ -1,4 +1,4 @@
-yarn.lock
+pnpm-lock
 node_modules
 dist
 coverage

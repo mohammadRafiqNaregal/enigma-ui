@@ -35,33 +35,33 @@ eslint:
     <<: [*default_tag, *default_rules]
     allow_failure: true
     script:
-        - yarn
-        - yarn lint
+        - pnpm install
+        - pnpm lint
 
 sonar-scanner:
     stage: quality
     <<: *default_tag
     script:
-        - yarn
-        - yarn test
+        - pnpm install
+        - pnpm test
         - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
 
 artifactory-publish:
     <<: [*default_tag, *publish_rules]
     stage: publish
     script:
-        - yarn
-        - yarn build
+        - pnpm install
+        - pnpm build
         - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
-        - yarn publish
+        - pnpm publish
 
 build-storybook:
     <<: [*default_tag, *publish_rules]
     allow_failure: true
     stage: build
     script:
-        - yarn
-        - yarn build-storybook
+        - pnpm install
+        - pnpm build-storybook
         - export APP_VERSION=$(node -p "require('./package.json').version")
         - DOCKER_TAG="docker.phonepe.com:5000/web-platforms/enigma-ui/storybook:${APP_VERSION}_${CI_PIPELINE_IID}"
         - docker build -t $DOCKER_TAG .

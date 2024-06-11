@@ -1,7 +1,7 @@
 import React, { forwardRef } from "react";
 import { theme as AntdTheme } from "antd";
 import { StyledTooltip, StyledDiv, StyledText } from "./tooltip.styles";
-import { TooltipProps } from "./tooltip.types";
+import { TooltipProps, ToolTipRef } from "./tooltip.types";
 
 const tooltipProps = {
     light: {
@@ -34,7 +34,7 @@ const constructTooltipTitle = (title, supportText, color, token) => {
     );
 };
 
-export const Tooltip = forwardRef<HTMLElement, TooltipProps>(
+export const Tooltip = forwardRef(
     (
         {
             children,
@@ -43,8 +43,8 @@ export const Tooltip = forwardRef<HTMLElement, TooltipProps>(
             theme = "dark",
             className = "",
             ...rest
-        },
-        ref
+        }: TooltipProps,
+        ref: ToolTipRef
     ) => {
         const { token } = AntdTheme.useToken();
         return (
