@@ -2,8 +2,8 @@ export { Button, ButtonProps } from "@components/button";
 export { Input, InputProps } from "@components/input";
 export {
     Checkbox,
-    CheckboxValueType,
     CheckboxProps,
+    CheckboxValueType,
 } from "@components/checkbox";
 export { Radio, RadioProps } from "@components/radio";
 export { Loader, LoaderProps } from "@components/loader";

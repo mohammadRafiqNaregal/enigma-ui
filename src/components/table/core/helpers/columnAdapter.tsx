@@ -5,7 +5,7 @@ import {
     RowSelectionState,
     Table,
 } from "@tanstack/react-table";
-import { isEmpty } from "lodash";
+import isEmpty from "lodash/isEmpty";
 import { Checkbox } from "@components/checkbox";
 import { selectBox } from "@components/table/table.styles";
 import { DataValue, ITableColumn } from "../../table.types";

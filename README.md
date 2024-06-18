@@ -28,7 +28,7 @@ The process for initiating a new B2B project involves several important steps to
 
 ### Design System Reference:
 
-The process begins with the designers referencing the [Design System](https://www.figma.com/file/J3PfBpOw7LSrBrWJ8iafWP/Web-Design-System?node-id=205%3A2&mode=dev). This design system serves as a comprehensive guide that outlines the visual and interactive design elements, standards, and guidelines that should be followed throughout the project. It includes details on typography, color schemes, UI components, layout patterns, and other design-related aspects. POC from design system is `Kunal Sahu <kunal.sahu@phonepe.com>`
+The process begins with the designers referencing the [Design System](https://www.figma.com/file/J3PfBpOw7LSrBrWJ8iafWP/Web-Design-System?node-id=205%3A2&mode=dev). This design system serves as a comprehensive guide that outlines the visual and interactive design elements, standards, and guidelines that should be followed throughout the project. It includes details on typography, color schemes, UI components, layout patterns, and other design-related aspects. POC from design system are `Ishita Sarkar <ishita.sarkar@phonepe.com>` and `Heena Nagpal <heena.nagpal@phonepe.com>`
 
 ### Utilizing Enigma-UI Components:
 
