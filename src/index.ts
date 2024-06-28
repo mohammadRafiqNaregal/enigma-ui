@@ -44,6 +44,7 @@ export {
     BreadcrumbItem,
     BreadcrumbProps,
 } from "@components/breadcrumb";
+export { Progress, ProgressProps } from "@components/progress";
 export { Tag, TagProps } from "@components/tag";
 export { Layout } from "@components/layout";
 export { Skeleton, SkeletonProps } from "@components/skeleton";
