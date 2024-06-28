@@ -1,4 +1,4 @@
-import React, { forwardRef } from "react";
+import React from "react";
 import { Steps as AntdSteps } from "antd";
 import { CurrentMark } from "./core/components/current";
 import { ErrorMark } from "./core/components/error";
@@ -44,28 +44,24 @@ const mapItemsWithClassName = (current, items) => {
     });
 };
 
-export const Steps = forwardRef<HTMLElement, StepsProps>(
-    ({
-        items = [],
-        current = 0,
-        showProgressIcon = false,
-        labelPlacement = "vertical",
-        ...rest
-    }) => {
-        return (
-            <AntdSteps
-                items={
-                    showProgressIcon
-                        ? items
-                        : mapItemsWithClassName(current, items)
-                }
-                progressDot={showProgressIcon && renderProgressDot}
-                current={current}
-                labelPlacement={labelPlacement}
-                {...rest}
-            ></AntdSteps>
-        );
-    }
-);
+export const Steps = ({
+    items = [],
+    current = 0,
+    showProgressIcon = false,
+    labelPlacement = "vertical",
+    ...rest
+}: StepsProps) => {
+    return (
+        <AntdSteps
+            items={
+                showProgressIcon ? items : mapItemsWithClassName(current, items)
+            }
+            progressDot={showProgressIcon && renderProgressDot}
+            current={current}
+            labelPlacement={labelPlacement}
+            {...rest}
+        ></AntdSteps>
+    );
+};
 
 Steps.displayName = "Steps";

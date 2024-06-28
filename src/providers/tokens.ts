@@ -64,6 +64,9 @@ const componentTokens: ThemeConfig["components"] = {
         cellFontSize: 14,
         stickyScrollBarBg: "#EAECF0",
     },
+    Progress: {
+        defaultColor: seedTokens.colorPrimary,
+    },
     Skeleton: {
         paragraphMarginTop: 16,
         blockRadius: 4,
