@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { MailIcon } from "@src/assets/icons";
 import { Input } from "../input";
@@ -48,6 +48,29 @@ describe("Simple input", () => {
             await user.type(inputElement, "t");
             expect(inputElement.value).toBe("test");
             expect(handleChange).toBeCalledTimes(4);
+        }
+    });
+
+    test("Focus should go inside input on clicking label", async () => {
+        const user = userEvent.setup();
+        const handleChange = jest.fn();
+        render(
+            <Input
+                placeholder={INPUT_TEXT}
+                onChange={handleChange}
+                label={INPUT_LABEL_HELPER_TEXT}
+            />
+        );
+        const labelElement = screen.queryByText(INPUT_LABEL_HELPER_TEXT);
+        expect(labelElement).toBeInTheDocument();
+        const inputElement = screen.queryByPlaceholderText(
+            INPUT_TEXT
+        ) as HTMLInputElement;
+        expect(inputElement).not.toBeNull();
+        if (labelElement && inputElement) {
+            fireEvent.click(labelElement);
+            await user.keyboard("test");
+            expect(inputElement.value).toBe("test");
         }
     });
 });

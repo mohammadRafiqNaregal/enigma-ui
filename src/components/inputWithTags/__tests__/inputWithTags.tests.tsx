@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { SizeType } from "antd/es/config-provider/SizeContext";
 import { Size } from "@src/types";
@@ -40,6 +40,29 @@ describe("Simple input", () => {
             />
         );
         expect(screen.queryByText(INPUT_LABEL_HELPER_TEXT)).toBeInTheDocument();
+    });
+
+    test("Focus should go inside input on clicking label", async () => {
+        const user = userEvent.setup();
+        const handleChange = jest.fn();
+        render(
+            <InputWithTags
+                placeholder={INPUT_TEXT}
+                onChange={handleChange}
+                label={INPUT_LABEL_HELPER_TEXT}
+            />
+        );
+        const labelElement = screen.queryByText(INPUT_LABEL_HELPER_TEXT);
+        expect(labelElement).toBeInTheDocument();
+        const inputElement = screen.queryByPlaceholderText(
+            INPUT_TEXT
+        ) as HTMLInputElement;
+        expect(inputElement).not.toBeNull();
+        if (labelElement && inputElement) {
+            fireEvent.click(labelElement);
+            await user.type(inputElement, "Spring{enter}");
+            expect(screen.queryByText("Spring")).toBeInTheDocument();
+        }
     });
 });
 

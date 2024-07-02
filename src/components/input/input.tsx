@@ -1,4 +1,4 @@
-import React, { forwardRef } from "react";
+import React, { forwardRef, useImperativeHandle, useRef } from "react";
 import { Input as AntdInput, InputRef } from "antd";
 import { DescriptionBox as TextArea } from "@components/descriptionBox";
 import { InputHelper } from "@components/inputHelper";
@@ -34,16 +34,27 @@ const InternalInput = forwardRef<InputRef, InputProps>(
         },
         ref
     ) => {
+        const inputRef = useRef<InputRef>({} as InputRef);
+        useImperativeHandle(ref, () => inputRef.current);
         return (
             <>
-                {label && <InputLabel required={required}>{label}</InputLabel>}
+                {label && (
+                    <InputLabel
+                        required={required}
+                        onClick={() => {
+                            inputRef.current.focus({ cursor: "end" });
+                        }}
+                    >
+                        {label}
+                    </InputLabel>
+                )}
 
                 <StyledInputContainer
                     size={size}
                     hasPrefixOrSuffix={Boolean(prefix || suffix)}
                 >
                     <AntdInput
-                        ref={ref}
+                        ref={inputRef}
                         status={status}
                         size={size}
                         suffix={suffix}
