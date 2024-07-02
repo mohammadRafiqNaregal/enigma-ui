@@ -1,9 +1,10 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { InputNumber } from "../inputNumber";
 
 const PLACEHOLDER = "placeholder";
+const INPUT_LABEL_HELPER_TEXT = "Some text";
 
 describe("Default InputNumber", () => {
     test("It should render", () => {
@@ -30,6 +31,29 @@ describe("Default InputNumber", () => {
             await user.type(inputElement, "3");
             expect(inputElement.value).toBe("123");
             expect(handleChange).toBeCalledTimes(2);
+        }
+    });
+
+    test("Focus should go inside input on clicking label", async () => {
+        const user = userEvent.setup();
+        const handleChange = jest.fn();
+        render(
+            <InputNumber
+                placeholder={PLACEHOLDER}
+                onChange={handleChange}
+                label={INPUT_LABEL_HELPER_TEXT}
+            />
+        );
+        const labelElement = screen.queryByText(INPUT_LABEL_HELPER_TEXT);
+        expect(labelElement).toBeInTheDocument();
+        const inputElement = screen.queryByPlaceholderText(
+            PLACEHOLDER
+        ) as HTMLInputElement;
+        expect(inputElement).not.toBeNull();
+        if (labelElement && inputElement) {
+            fireEvent.click(labelElement);
+            await user.keyboard("100");
+            expect(inputElement.value).toBe("100");
         }
     });
 });

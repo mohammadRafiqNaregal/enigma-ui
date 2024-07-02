@@ -1,4 +1,10 @@
-import React, { forwardRef, useEffect, useState } from "react";
+import React, {
+    forwardRef,
+    useEffect,
+    useImperativeHandle,
+    useRef,
+    useState,
+} from "react";
 import { InputRef, theme } from "antd";
 import { Input } from "@components/input/input";
 import { InputHelper } from "@components/inputHelper";
@@ -14,7 +20,8 @@ const helperTextMap = {
 export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
     ({ label, helperText, tags, onTagRemove, required, ...rest }, ref) => {
         const { status = "", size = "middle", onChange } = rest;
-
+        const inputRef = useRef<InputRef>({} as InputRef);
+        useImperativeHandle(ref, () => inputRef.current);
         const [value, setValue] = useState("");
         const [internalTags, setInternalTags] = useState<Array<string>>([]);
         const { token } = theme.useToken();
@@ -69,7 +76,16 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
 
         return (
             <>
-                {label && <InputLabel required={required}>{label}</InputLabel>}
+                {label && (
+                    <InputLabel
+                        required={required}
+                        onClick={() => {
+                            inputRef.current.focus({ cursor: "end" });
+                        }}
+                    >
+                        {label}
+                    </InputLabel>
+                )}
 
                 <StyledInputWithTagsWrapper
                     token={token}
@@ -94,7 +110,7 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
                         value={value}
                         bordered={false}
                         required={required}
-                        ref={ref}
+                        ref={inputRef}
                         onKeyDown={onEnter}
                         size={size}
                         {...rest}

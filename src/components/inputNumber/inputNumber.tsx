@@ -1,4 +1,4 @@
-import React, { forwardRef } from "react";
+import React, { forwardRef, useRef, useImperativeHandle } from "react";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
 import { StyledInputNumber } from "./inputNumber.styles";
@@ -14,11 +14,20 @@ export const InputNumber = forwardRef(
         { label, helperText, status = "", required, ...rest }: InputNumberProps,
         ref: InputRef
     ) => {
+        const inputRef = useRef() as React.MutableRefObject<HTMLInputElement>;
+        useImperativeHandle(ref, () => inputRef.current);
         return (
             <div>
-                {label && <InputLabel required={required}>{label}</InputLabel>}
+                {label && (
+                    <InputLabel
+                        required={required}
+                        onClick={() => inputRef.current.focus()}
+                    >
+                        {label}
+                    </InputLabel>
+                )}
                 <StyledInputNumber
-                    ref={ref}
+                    ref={inputRef}
                     status={status}
                     required={required}
                     {...rest}
