@@ -1,9 +1,9 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { UserIcon, XCloseIcon } from "@assets/icons";
 import { Divider } from "@components/divider";
 import { Title } from "@components/typography";
 import { ThemeProvider } from "@providers/themeProvider";
-import { UserIcon, XCloseIcon } from "@src/assets/icons";
 import { Tag } from "./tag";
 
 const meta: Meta<typeof Tag> = {

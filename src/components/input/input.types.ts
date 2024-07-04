@@ -1,5 +1,5 @@
 import { InputProps as antdInputProps } from "antd";
-import { Size } from "@src/types";
+import { Size } from "@type/sizing";
 
 export type StyledInputProps = {
     size?: keyof typeof Size;

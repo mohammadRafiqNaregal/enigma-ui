@@ -48,3 +48,4 @@ export { Progress, ProgressProps } from "@components/progress";
 export { Tag, TagProps } from "@components/tag";
 export { Layout } from "@components/layout";
 export { Skeleton, SkeletonProps } from "@components/skeleton";
+export { useEnigmaToken } from "@hooks/useEnigmaToken";

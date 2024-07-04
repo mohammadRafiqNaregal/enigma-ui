@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { GlobalToken } from "antd";
+import { EnigmaTokens } from "@type/tokens";
 
 export enum BadgeSize {
     small = "small",
@@ -16,7 +16,7 @@ export interface StyledBadgeProps {
     variant?: keyof typeof BadgeVariant;
     size?: keyof typeof BadgeSize;
     backgroundColor?: string;
-    token: GlobalToken;
+    token: EnigmaTokens;
     color?: string;
     maxWidth?: string;
     className?: string;

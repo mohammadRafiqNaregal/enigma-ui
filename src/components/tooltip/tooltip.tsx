@@ -1,5 +1,5 @@
 import React, { forwardRef } from "react";
-import { theme as AntdTheme } from "antd";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { StyledTooltip, StyledDiv, StyledText } from "./tooltip.styles";
 import { TooltipProps, ToolTipRef } from "./tooltip.types";
 
@@ -46,7 +46,7 @@ export const Tooltip = forwardRef(
         }: TooltipProps,
         ref: ToolTipRef
     ) => {
-        const { token } = AntdTheme.useToken();
+        const token = useEnigmaToken();
         return (
             <StyledTooltip
                 ref={ref}

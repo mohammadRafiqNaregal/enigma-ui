@@ -1,19 +1,22 @@
 import React, { ReactNode } from "react";
 import { ConfigProvider, theme as AntdTheme, ThemeConfig } from "antd";
-import { AliasToken } from "antd/es/theme/interface";
-import { seedTokens, mapTokens, componentTokens } from "./tokens";
+import { ComponentTokens, GlobalTokens } from "@type/tokens";
+import { mergeComponentTokens } from "@utils/themeUtils";
+import { seedTokens, mapTokens, defaultComponentTokens } from "./tokens";
 
 const { defaultAlgorithm, darkAlgorithm } = AntdTheme;
 
 export interface ThemeProviderProps {
     theme?: "default" | "dark";
-    tokens?: Partial<AliasToken>;
+    tokens?: Partial<GlobalTokens>;
+    componentTokens?: ComponentTokens;
     children: ReactNode;
 }
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({
     theme = "default",
     tokens = {},
+    componentTokens = {},
     children,
 }) => {
     /**
@@ -32,7 +35,10 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
     const themeConfig: ThemeConfig = {
         token: designTokens,
         algorithm: theme === "dark" ? darkAlgorithm : defaultAlgorithm,
-        components: componentTokens,
+        components: mergeComponentTokens(
+            defaultComponentTokens,
+            componentTokens
+        ),
     };
 
     return <ConfigProvider theme={themeConfig}>{children}</ConfigProvider>;

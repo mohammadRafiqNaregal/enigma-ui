@@ -1,11 +1,11 @@
 import React from "react";
 import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Space, theme } from "antd";
+import { Space } from "antd";
 import { TitleProps } from "antd/es/typography/Title";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Title, Text, Link } from "./typography";
-const { useToken } = theme;
 
 const CenterAlignedContainer = styled.div`
     margin-top: 150px;
@@ -68,7 +68,7 @@ const TitleWithFontSize: React.FC<TitleProps> = ({
     level,
     ...rest
 }) => {
-    const { token } = useToken();
+    const token = useEnigmaToken();
     return (
         <Title level={level} {...rest}>
             {children} ({token[`fontSizeHeading${level || 1}`]}px)

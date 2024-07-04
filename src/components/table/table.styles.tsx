@@ -1,12 +1,13 @@
 import { css } from "@emotion/css";
 import styled from "@emotion/styled";
-import { GlobalToken, Typography } from "antd";
+import { Typography } from "antd";
+import { EnigmaTokens } from "@type/tokens";
 import { TextAlign } from "./table.types";
 
 export const StyledTableWrapper = styled.div<{
     isLoading: boolean;
     isScrollable: boolean;
-    token: GlobalToken;
+    token: EnigmaTokens;
     height?: number;
 }>(({ isLoading, isScrollable, token, height }) => {
     return `
@@ -99,7 +100,7 @@ export const mainContainer = css`
 `;
 
 export const StyledTableHead = styled.thead<{
-    token: GlobalToken;
+    token: EnigmaTokens;
     stickyHeader?: boolean;
 }>(
     ({ token, stickyHeader }) => `
@@ -113,7 +114,7 @@ export const StyledTableHead = styled.thead<{
 `
 );
 
-export const StyledHeaderRow = styled.tr<{ token: GlobalToken }>(
+export const StyledHeaderRow = styled.tr<{ token: EnigmaTokens }>(
     ({ token }) => `
         border-bottom: 1px solid ${token?.Table?.borderColor};
 `
@@ -132,7 +133,7 @@ export const FixedIcon = css`
 export const StyledHeaderCell = styled.th<{
     textAlign: TextAlign;
     truncate?: boolean;
-    token: GlobalToken;
+    token: EnigmaTokens;
 }>(
     ({ textAlign, truncate = false, token }) =>
         `     
@@ -183,7 +184,7 @@ export const StyledTable = styled.table<{
 export const StyledRow = styled.tr<{
     isPseudoLastRow: boolean;
     isInteractiveRow: boolean;
-    token: GlobalToken;
+    token: EnigmaTokens;
     isRowSelected: boolean;
 }>(
     ({ isInteractiveRow, isPseudoLastRow, token, isRowSelected }) => `
@@ -209,7 +210,7 @@ export const StyledRow = styled.tr<{
 export const StyledCell = styled.div<{
     textAlign: TextAlign;
     truncate?: boolean;
-    token: GlobalToken;
+    token: EnigmaTokens;
     rowHeight?: number;
 }>(
     ({ textAlign, token, rowHeight }) => `
@@ -246,7 +247,7 @@ export const defaultLoader = css`
 `;
 
 export const StyledNoDataLabel = styled(Typography.Text)<{
-    token: GlobalToken;
+    token: EnigmaTokens;
 }>(
     ({ token }) => `
         color: ${token?.colorPrimary}

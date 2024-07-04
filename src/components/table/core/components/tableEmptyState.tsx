@@ -1,5 +1,5 @@
 import React, { isValidElement } from "react";
-import { theme } from "antd";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { TableEmptyIcon } from "./tableEmptyIcon";
 import { StyledNoDataLabel, tableEmptyContainer } from "../../table.styles";
 import { IEmptyView, ITableProps } from "../../table.types";
@@ -12,7 +12,7 @@ export const EMPTY_VIEW = {
 function TableEmptyState<T>({
     emptyView = {},
 }: Pick<ITableProps<T>, "emptyView">) {
-    const { token } = theme.useToken();
+    const token = useEnigmaToken();
     const isNode = isValidElement(emptyView);
 
     if (isNode) {

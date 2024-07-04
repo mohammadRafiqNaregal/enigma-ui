@@ -1,7 +1,7 @@
 import React, { forwardRef } from "react";
+import { CalenderIcon } from "@assets/icons";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
-import { CalenderIcon } from "@src/assets/icons";
 import { StyledDatePicker } from "./datePicker.styles";
 import { DatePickerProps, DatePickerRef } from "./datePicker.types";
 import { useDatePicker } from "./useDatePicker";

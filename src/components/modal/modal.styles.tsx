@@ -1,6 +1,7 @@
 import styled from "@emotion/styled";
-import { Modal as AntdModal, GlobalToken } from "antd";
+import { Modal as AntdModal } from "antd";
 import { Divider } from "@components/divider";
+import { EnigmaTokens } from "@type/tokens";
 
 export const StyledModal = styled(AntdModal)`
     .default-enigma-button-style {
@@ -11,7 +12,7 @@ export const StyledModal = styled(AntdModal)`
     }
 `;
 
-export const StyledDivider = styled(Divider)<{ token: GlobalToken }>`
+export const StyledDivider = styled(Divider)<{ token: EnigmaTokens }>`
     width: calc(100% + ${({ token }) => token.paddingLG * 2}px);
     margin-left: -${({ token }) => token.paddingLG}px;
 `;

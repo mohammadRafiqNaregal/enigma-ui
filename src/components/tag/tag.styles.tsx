@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import styled from "@emotion/styled";
-import { XCloseIcon } from "@src/assets/icons";
-import { Size } from "@src/types";
+import { XCloseIcon } from "@assets/icons";
+import { Size } from "@type/sizing";
 import { StyledTagProps, CloseIconProps, DefaultIconProps } from "./tag.types";
 
 export const StyledTag = styled.span<StyledTagProps>`

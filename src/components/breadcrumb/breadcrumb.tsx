@@ -1,8 +1,8 @@
 import React, { forwardRef, useMemo } from "react";
-import { theme } from "antd";
 import { BreadcrumbItemType } from "antd/es/breadcrumb/Breadcrumb";
+import { ArrowRightIcon, ForwardSlashIcon } from "@assets/icons";
 import { Link } from "@components/typography";
-import { ArrowRightIcon, ForwardSlashIcon } from "@src/assets/icons";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { getStyledBreadcrumb } from "./breadcrumb.styles";
 import { BreadcrumbProps } from "./breadcrumb.types";
 
@@ -19,7 +19,7 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(
         highlightLast = true,
         ...rest
     }) => {
-        const { token } = theme.useToken();
+        const token = useEnigmaToken();
 
         const StyledBreadcrumb = useMemo(() => {
             return getStyledBreadcrumb(highlightLast, token);

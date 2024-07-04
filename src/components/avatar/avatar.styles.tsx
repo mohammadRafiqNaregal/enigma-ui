@@ -1,10 +1,11 @@
 import { css } from "@emotion/react";
 import styled from "@emotion/styled";
-import { Avatar, Badge, theme } from "antd";
-import { UserIcon } from "@src/assets/icons";
+import { Avatar, Badge } from "antd";
+import { UserIcon } from "@assets/icons";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 
 const getAvatarCSS = () => {
-    const { token } = theme.useToken();
+    const token = useEnigmaToken();
     return css`
         background-color: ${token["colorBgLayout"]};
         color: ${token["colorTextSecondary"]};
@@ -12,7 +13,7 @@ const getAvatarCSS = () => {
 };
 
 const getOnlineIconCSS = (dimension) => {
-    const { token } = theme.useToken();
+    const token = useEnigmaToken();
     return css`
         width: ${dimension}px;
         height: ${dimension}px;

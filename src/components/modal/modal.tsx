@@ -1,6 +1,7 @@
 import React from "react";
-import { ButtonProps, theme } from "antd";
-import { XCloseIcon } from "@src/assets/icons";
+import { ButtonProps } from "antd";
+import { XCloseIcon } from "@assets/icons";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { StyledModal, StyledDivider } from "./modal.styles";
 import { ModalProps } from "./modal.types";
 
@@ -30,7 +31,7 @@ export const Modal: React.FC<ModalProps> = ({
         ...rest.cancelButtonProps,
     };
 
-    const { token } = theme.useToken();
+    const token = useEnigmaToken();
 
     return (
         <StyledModal

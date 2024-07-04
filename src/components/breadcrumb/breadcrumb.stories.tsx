@@ -1,8 +1,8 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { HomeIcon } from "@assets/icons";
 import { colors } from "@css/variables";
 import { ThemeProvider } from "@providers/themeProvider";
-import { HomeIcon } from "@src/assets/icons";
 import { Breadcrumb } from "./breadcrumb";
 import { BreadcrumbItem } from "./breadcrumb.types";
 

@@ -1,7 +1,8 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Row, Col, Divider, Space, theme } from "antd";
+import { Row, Col, Divider, Space } from "antd";
 import { Text } from "@components/typography";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Switch } from "./switch";
 
@@ -23,7 +24,7 @@ export const PlayGround: Story = {
 const GridColumnSize = 2;
 
 const ComplexLabel = () => {
-    const { token } = theme.useToken();
+    const token = useEnigmaToken();
 
     const complexLabelStyle: React.CSSProperties = {
         display: "flex",

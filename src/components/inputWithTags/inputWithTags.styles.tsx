@@ -1,9 +1,15 @@
 import styled from "@emotion/styled";
-import { GlobalToken } from "antd";
 import { InputStatus } from "antd/es/_util/statusUtils";
 import { SizeType } from "antd/es/config-provider/SizeContext";
-import { Size } from "@src/types";
-const getRowGap = ({ size, token }: { size: SizeType; token: GlobalToken }) => {
+import { Size } from "@type/sizing";
+import { EnigmaTokens } from "@type/tokens";
+const getRowGap = ({
+    size,
+    token,
+}: {
+    size: SizeType;
+    token: EnigmaTokens;
+}) => {
     switch (size) {
         case Size.small:
             return `${token.Input?.paddingBlockSM}px`;
@@ -21,7 +27,7 @@ const getBorderRadius = ({
     token,
 }: {
     size: SizeType;
-    token: GlobalToken;
+    token: EnigmaTokens;
 }) => {
     switch (size) {
         case Size.small:
@@ -40,7 +46,7 @@ const getPadding = ({
     token,
 }: {
     size: SizeType;
-    token: GlobalToken;
+    token: EnigmaTokens;
 }) => {
     switch (size) {
         case Size.small:
@@ -58,7 +64,7 @@ const getBorderColor = ({
     token,
     status,
 }: {
-    token: GlobalToken;
+    token: EnigmaTokens;
     status: InputStatus;
 }) => {
     switch (status) {
@@ -75,7 +81,7 @@ const getHoveredBorderColor = ({
     token,
     status,
 }: {
-    token: GlobalToken;
+    token: EnigmaTokens;
     status: InputStatus;
 }) => {
     switch (status) {
@@ -89,7 +95,7 @@ const getHoveredBorderColor = ({
 };
 
 export const StyledInputWithTagsWrapper = styled.div<{
-    token: GlobalToken;
+    token: EnigmaTokens;
     size: SizeType;
     status: InputStatus;
 }>`

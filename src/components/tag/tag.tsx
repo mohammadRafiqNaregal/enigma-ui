@@ -1,5 +1,5 @@
 import React from "react";
-import { theme } from "antd";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import {
     StyledTag,
     StyledCloseIconContainer,
@@ -16,7 +16,7 @@ export const Tag: React.FC<TagProps> = ({
     onClick,
     ...rest
 }) => {
-    const { token } = theme.useToken();
+    const token = useEnigmaToken();
     const showDefaultCloseIcon = typeof closeIcon === "boolean";
 
     return (

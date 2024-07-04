@@ -1,8 +1,9 @@
 import React from "react";
 import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Space, Row, theme } from "antd";
+import { Space, Row } from "antd";
 import { Text } from "@components/typography";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Avatar } from "./avatar";
 import { ThemeProvider } from "../../providers/themeProvider";
 
@@ -215,7 +216,7 @@ export const isVerified: Story = {
 };
 
 const AvatarLabelGroupComponent = (size, userDetails, statusIndicator) => {
-    const { token } = theme.useToken();
+    const token = useEnigmaToken();
 
     return (
         <Space>

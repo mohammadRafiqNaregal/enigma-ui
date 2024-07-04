@@ -1,8 +1,8 @@
 import React, { forwardRef } from "react";
-import { Typography as AntDTypography, theme } from "antd";
+import { Typography as AntDTypography } from "antd";
 import { LinkProps as AntDLinkProps } from "antd/es/typography/Link";
 import { TextProps as AntDTextProps } from "antd/es/typography/Text";
-const { useToken } = theme;
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 
 const { Text: AntDText, Link: AntDLink, Title } = AntDTypography;
 
@@ -16,7 +16,7 @@ export interface LinkProps extends AntDLinkProps {
 
 const Text = forwardRef<HTMLSpanElement, TextProps>(
     ({ children, caption, type, style = {}, ...rest }, ref) => {
-        const { token } = useToken();
+        const token = useEnigmaToken();
 
         // TODO: remove inline style
         if (caption)
@@ -42,7 +42,7 @@ Text.displayName = "Text";
 
 const Link = forwardRef<HTMLElement, LinkProps>(
     ({ children, caption, type, style = {}, ...rest }, ref) => {
-        const { token } = useToken();
+        const token = useEnigmaToken();
         if (caption)
             return (
                 <AntDLink
@@ -64,7 +64,7 @@ const Link = forwardRef<HTMLElement, LinkProps>(
 
 const Link2 = forwardRef<HTMLElement, LinkProps>(
     ({ children, style = {}, ...rest }, ref) => {
-        const { token } = useToken();
+        const token = useEnigmaToken();
         return (
             <AntDLink
                 style={{ ...style, fontSize: `${token.fontSizeSM}px` }}
