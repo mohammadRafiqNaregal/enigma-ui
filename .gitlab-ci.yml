@@ -35,14 +35,16 @@ eslint:
     <<: [*default_tag, *default_rules]
     allow_failure: true
     script:
-        - pnpm install --frozen-lockfile
+        - cd apps/enigma-ui
+        - pnpm install --no-frozen-lockfile
         - pnpm lint
 
-sonar-scanner:
+sonar-scanner-enigma:
     stage: quality
     <<: *default_tag
     script:
-        - pnpm install --frozen-lockfile
+        - cd apps/enigma-ui
+        - pnpm install --no-frozen-lockfile
         - pnpm test
         - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
 
@@ -50,7 +52,8 @@ artifactory-publish:
     <<: [*default_tag, *publish_rules]
     stage: publish
     script:
-        - pnpm install --frozen-lockfile
+        - cd apps/enigma-ui
+        - pnpm install --no-frozen-lockfile
         - pnpm build
         - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
         - pnpm publish --git-checks=false --publish-branch=$CI_COMMIT_REF_NAME
@@ -60,11 +63,51 @@ build-storybook:
     allow_failure: true
     stage: build
     script:
-        - pnpm install --frozen-lockfile
+        - cd apps/enigma-ui
+        - pnpm install --no-frozen-lockfile
         - pnpm build-storybook
         - export APP_VERSION=$(node -p "require('./package.json').version")
         - DOCKER_TAG="docker.phonepe.com:5000/web-platforms/enigma-ui/storybook:${APP_VERSION}_${CI_PIPELINE_IID}"
         - docker build -t $DOCKER_TAG .
         - docker push $DOCKER_TAG
         - echo $DOCKER_TAG
-    needs: ["sonar-scanner"]
+    needs: ["sonar-scanner-enigma"]
+
+# For Enigma UI Icons
+sonar-scanner-enigma-icons:
+    <<: *default_tag
+    stage: quality
+    script:
+        - cd apps/enigma-ui-icons
+        - pnpm install --no-frozen-lockfile
+        - pnpm build
+        - pnpm test:coverage
+        - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
+
+publish-snapshot:
+    <<: [*default_tag, *publish_rules]
+    stage: publish
+    script:
+        - cd apps/enigma-ui-icons
+        - pnpm install --no-frozen-lockfile
+        - pnpm build
+        - printf "\n@phonepe:registry=https://artifactory.phonepe.com/repository/npm-snapshots" >> .npmrc
+        - pnpm publish --no-git-checks
+    rules:
+        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+          when: manual
+        - when: never
+
+publish-release:
+    <<: [*default_tag, *publish_rules]
+    stage: publish
+    script:
+        - cd apps/enigma-ui-icons
+        - pnpm install --no-frozen-lockfile
+        - pnpm build
+        - printf "\n@phonepe:registry=https://artifactory.phonepe.com/repository/npm-releases" >> .npmrc
+        - pnpm publish --no-git-checks
+    rules:
+        - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
+          when: manual
+        - when: never

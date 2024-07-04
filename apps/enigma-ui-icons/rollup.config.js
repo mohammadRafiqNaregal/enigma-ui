@@ -1,0 +1,31 @@
+import typescriptPlugin from "@rollup/plugin-typescript";
+import dtsPlugin from "rollup-plugin-dts";
+
+const commonInput = {
+    input: "./src/icons/index.ts",
+    plugins: [typescriptPlugin({ declaration: false })],
+};
+
+const config = [
+    {
+        ...commonInput,
+        output: [
+            {
+                dir: "dist/esm",
+                format: "esm",
+                preserveModules: true,
+            },
+        ],
+        external: ["react/jsx-runtime"],
+    },
+    {
+        ...commonInput,
+        plugins: [dtsPlugin()],
+        output: {
+            file: `dist/types.d.ts`,
+            format: "es",
+        },
+    },
+];
+
+export default config;

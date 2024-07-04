@@ -1,16 +1,16 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules
 /.pnpm
 .pnpm.js
 
 # testing
-/coverage
+coverage
 
 # production
-/build
-/dist
+build
+dist
 storybook-static
 .scannerwork/
 
@@ -21,6 +21,9 @@ storybook-static
 .env.test.local
 .env.production.local
 
+#icons
+/apps/enigma-ui-icons/src/icons
+/apps/enigma-ui-icons/flatIcons
 pnpm-debug.log*
 pnpm-debug.log*
 pnpm-error.log*
