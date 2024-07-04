@@ -1,6 +1,6 @@
 import { StorybookConfig } from "@storybook/react-webpack5";
 import TsconfigPathsPlugin from "tsconfig-paths-webpack-plugin";
-import SvgoConfig from "../svgo.config";
+import SvgoConfig from "../../../svgo.config";
 
 const config: StorybookConfig = {
     stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
