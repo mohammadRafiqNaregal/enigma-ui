@@ -1,10 +1,10 @@
 import React from "react";
-import { GlobalToken } from "antd";
 import { Dayjs } from "dayjs";
+import { EnigmaTokens } from "@type/tokens";
 import { StyledDateCell } from "./datePicker.styles";
 import { CellRenderInfo } from "./datePicker.types";
 
-export const getDateCellAdapter = (token: GlobalToken) => {
+export const getDateCellAdapter = (token: EnigmaTokens) => {
     const dateCellAdapter = (
         current: string | number | Dayjs,
         { today, type, originNode }: CellRenderInfo<Dayjs>

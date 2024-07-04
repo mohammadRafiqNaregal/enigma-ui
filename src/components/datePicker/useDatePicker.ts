@@ -1,10 +1,9 @@
 import { useCallback } from "react";
-import { theme } from "antd";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { getDateCellAdapter } from "./datePicker.adapters";
 
 export const useDatePicker = () => {
-    const { token } = theme.useToken();
-
+    const token = useEnigmaToken();
     const defaultDateCellRenderer = useCallback(getDateCellAdapter(token), [
         token,
     ]);

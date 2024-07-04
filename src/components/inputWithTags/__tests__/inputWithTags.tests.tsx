@@ -2,7 +2,7 @@ import React from "react";
 import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { SizeType } from "antd/es/config-provider/SizeContext";
-import { Size } from "@src/types";
+import { Size } from "@type/sizing";
 import { InputWithTags } from "../inputWithTags";
 
 const INPUT_TEXT = "Enter details";

@@ -1,7 +1,7 @@
 import React from "react";
-import { theme } from "antd";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 export const CurrentMark = (props) => {
-    const { token } = theme.useToken();
+    const token = useEnigmaToken();
     return (
         <svg
             {...props}

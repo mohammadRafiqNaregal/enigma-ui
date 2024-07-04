@@ -1,6 +1,6 @@
 import React from "react";
 import { flexRender, Row } from "@tanstack/react-table";
-import { theme } from "antd";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { StyledCell } from "../../table.styles";
 import { IColumnMeta, ITableProps } from "../../table.types";
 
@@ -9,7 +9,7 @@ function TableRowCells<T>({
     rowHeight,
     columnClassName = "",
 }: Pick<ITableProps<T>, "rowHeight" | "columnClassName"> & { row: Row<T> }) {
-    const { token } = theme.useToken();
+    const token = useEnigmaToken();
     return (
         <>
             {row

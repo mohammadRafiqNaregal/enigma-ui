@@ -1,5 +1,5 @@
 import React from "react";
-import { theme } from "antd";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { StyledSkeleton } from "./skeleton.styles";
 import { SkeletonProps } from "./skeleton.types";
 
@@ -9,7 +9,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({
     active = true,
     ...rest
 }: SkeletonProps) => {
-    const { token } = theme.useToken();
+    const token = useEnigmaToken();
     return (
         <>
             {Array.from({ length: rows }, (_, index) => (

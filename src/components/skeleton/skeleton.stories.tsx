@@ -2,10 +2,10 @@ import React from "react";
 import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Divider } from "antd";
+import { ImageIcon } from "@assets/icons";
 import { Col } from "@components/col";
 import { Row } from "@components/row";
 import { ThemeProvider } from "@providers/themeProvider";
-import { ImageIcon } from "@src/assets/icons";
 import { Skeleton } from "./skeleton";
 
 const RightAlignedContainer = styled.div`

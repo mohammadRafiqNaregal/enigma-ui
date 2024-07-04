@@ -1,7 +1,7 @@
 import React from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { ThemeProvider } from "@providers/themeProvider";
-import { mockBrowserWindow } from "@src/utils/testUtils";
+import { mockBrowserWindow } from "@utils/testUtils";
 import { Pagination } from "../pagination";
 
 mockBrowserWindow();

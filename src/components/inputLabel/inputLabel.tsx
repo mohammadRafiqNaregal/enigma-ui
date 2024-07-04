@@ -1,5 +1,5 @@
 import React from "react";
-import { theme } from "antd";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { StyledLabel } from "./inputLabel.styles";
 import { InputLabelProps } from "./inputLabel.types";
 
@@ -8,7 +8,7 @@ export const InputLabel = ({
     required,
     ...rest
 }: InputLabelProps) => {
-    const { token } = theme.useToken();
+    const token = useEnigmaToken();
     return (
         <StyledLabel token={token} required={required} {...rest}>
             {children}

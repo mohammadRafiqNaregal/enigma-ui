@@ -1,7 +1,7 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { MailIcon } from "@src/assets/icons";
+import { MailIcon } from "@assets/icons";
 import { Input } from "../input";
 
 const INPUT_TEXT = "Enter details";

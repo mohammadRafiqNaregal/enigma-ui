@@ -7,7 +7,7 @@ import {
     waitFor,
 } from "@testing-library/react";
 import { ThemeProvider } from "@providers/themeProvider";
-import { mockBrowserWindow } from "@src/utils/testUtils";
+import { mockBrowserWindow } from "@utils/testUtils";
 import { EMPTY_VIEW } from "../core/components/tableEmptyState";
 import { IDeveloper, useTableMock } from "../mocks/useTableMock";
 import Table from "../table";

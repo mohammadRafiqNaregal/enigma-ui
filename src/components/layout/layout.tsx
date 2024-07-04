@@ -1,5 +1,5 @@
 import React, { forwardRef, HTMLAttributes } from "react";
-import { useHasComponent } from "@src/hooks/useHasComponent";
+import { useHasComponent } from "@hooks/useHasComponent";
 import { StyledContent, StyledLayout, StyledSider } from "./layout.styles";
 import { GeneratorProps } from "./layout.types";
 

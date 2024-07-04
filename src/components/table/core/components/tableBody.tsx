@@ -1,6 +1,6 @@
 import React from "react";
 import { Row } from "@tanstack/react-table";
-import { theme } from "antd";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import TableRowCells from "./tableRowCells";
 import { StyledRow } from "../../table.styles";
 import { ITableProps } from "../../table.types";
@@ -21,7 +21,7 @@ function TableBody<T>({
     | "columnClassName"
     | "rowHeight"
 >) {
-    const { token } = theme.useToken();
+    const token = useEnigmaToken();
     return (
         <tbody>
             {rows.map((row, index, ogRows) => {

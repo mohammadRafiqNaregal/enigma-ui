@@ -1,9 +1,9 @@
 import { ReactNode, MouseEvent, DOMAttributes } from "react";
-import { GlobalToken } from "antd";
-import { Size } from "@src/types";
+import { Size } from "@type/sizing";
+import { EnigmaTokens } from "@type/tokens";
 
 export type StyledTagProps = {
-    token: GlobalToken;
+    token: EnigmaTokens;
     hasPrefix: boolean;
     hasCloseIcon: boolean;
     hasOnClick: boolean;
@@ -13,7 +13,7 @@ export type StyledTagProps = {
 
 export type CloseIconProps = {
     applyDefaultStyles?: boolean;
-    token: GlobalToken;
+    token: EnigmaTokens;
 };
 
 export type DefaultIconProps = {

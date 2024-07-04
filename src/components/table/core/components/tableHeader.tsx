@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo } from "react";
 import { ArrowDownOutlined, ArrowUpOutlined } from "@ant-design/icons";
 import { Header, HeaderGroup, flexRender } from "@tanstack/react-table";
-import { theme } from "antd";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import {
     StyledHeaderCell,
     StyledHeaderRow,
@@ -47,7 +47,7 @@ function TableHeader<T>({
     handleSort: (columnIndex: number) => void;
     sortingState: SortingState | null;
 }) {
-    const { token } = theme.useToken();
+    const token = useEnigmaToken();
 
     const actionColumns = useMemo(() => {
         return headers.map((header) => {

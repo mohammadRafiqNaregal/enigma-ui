@@ -68,15 +68,15 @@ Do not use the values like color and fontSizes directly, instead make use of des
 
 Token values can be modified in - [src/providers/tokens.ts](/src/providers/tokens.ts)
 
-A hook `useToken` is provided to read values into the component
+A hook `useEnigmaToken` is provided to read values into the component
 
 ```javascript
-import { theme } from "antd";
-const { useToken } = theme;
+
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 
 const Link = forwardRef<HTMLElement, LinkProps>(
     ({ children, style = {}, ...rest }, ref) => {
-        const { token } = useToken();
+        const token = useEnigmaToken();
         return (
             <AntDLink
                 style={{ ...style, fontSize: `${token.fontSizeSM}px` }}

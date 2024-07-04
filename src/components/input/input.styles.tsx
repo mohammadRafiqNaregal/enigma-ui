@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 import styled from "@emotion/styled";
-import { Size } from "@src/types";
+import { Size } from "@type/sizing";
 import { StyledInputProps } from "./input.types";
 
 const getSizeBasedStyle = ({ size, hasPrefixOrSuffix }: StyledInputProps) => {

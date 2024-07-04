@@ -1,0 +1,16 @@
+import { ThemeConfig } from "antd";
+import { AliasToken } from "antd/es/theme/internal";
+
+export type ComponentTokens = ThemeConfig["components"] & {
+    // TODO: remove this once custom tokens are added, added for avoiding sonar issue
+    Tabs?: {
+        colorBorder?: string;
+    };
+};
+
+export type GlobalTokens = AliasToken & {
+    // TODO: remove this once custom tokens are added, added for avoiding sonar issue
+    colorPrimaryBg?: string;
+};
+
+export type EnigmaTokens = GlobalTokens & ComponentTokens;

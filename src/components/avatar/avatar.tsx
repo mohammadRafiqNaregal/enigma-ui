@@ -1,5 +1,5 @@
 import React from "react";
-import { theme } from "antd";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import {
     StyledOnlineIcon,
     StyledVerifiedIcon,
@@ -8,7 +8,6 @@ import {
     StyledPlaceholder,
 } from "./avatar.styles";
 import { AvatarProps } from "./avatar.types";
-const { useToken } = theme;
 
 const sizeMap = {
     large: {
@@ -51,7 +50,7 @@ export const Avatar: React.FC<AvatarProps> = (
     { placeholder = "", size = "default", statusIcon = "none", ...rest },
     ref
 ) => {
-    const { token } = useToken();
+    const token = useEnigmaToken();
 
     return (
         <StyledBadge

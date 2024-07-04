@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { GlobalToken } from "antd";
+import { EnigmaTokens } from "@type/tokens";
 
 export interface StyledSkeletonProps {
     /**
@@ -25,7 +25,7 @@ export interface StyledSkeletonProps {
 
     className?: string;
     style?: React.CSSProperties;
-    token?: GlobalToken;
+    token?: EnigmaTokens;
 }
 
 export interface SkeletonProps extends StyledSkeletonProps {

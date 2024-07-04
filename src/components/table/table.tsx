@@ -1,7 +1,7 @@
 import React, { ForwardedRef, ReactElement, forwardRef } from "react";
 import { cx } from "@emotion/css";
-import { theme } from "antd";
 import isEmpty from "lodash/isEmpty";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import TableCore from "./core/components/tableCore";
 import TableEmptyState from "./core/components/tableEmptyState";
 import TableLoader from "./core/components/tableLoader";
@@ -77,7 +77,7 @@ const Table = forwardRef(
             getCheckBoxState,
         });
 
-        const { token } = theme.useToken();
+        const token = useEnigmaToken();
 
         return (
             <div className={mainContainer}>

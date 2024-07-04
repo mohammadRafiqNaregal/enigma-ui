@@ -3,11 +3,11 @@ import { ExclamationCircleOutlined } from "@ant-design/icons";
 import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Image, Select, SelectProps } from "antd";
+import { HelpCircleIcon, MailIcon as InputMailIcon } from "@assets/icons";
 import { Col } from "@components/col";
 import { Row } from "@components/row";
 import { Tooltip } from "@components/tooltip";
 import { ThemeProvider } from "@providers/themeProvider";
-import { HelpCircleIcon, MailIcon as InputMailIcon } from "@src/assets/icons";
 import { Input } from "./input";
 
 const QuestionIcon = styled(HelpCircleIcon)`

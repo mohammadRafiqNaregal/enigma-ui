@@ -8,13 +8,13 @@ import Icon, {
     UserOutlined,
 } from "@ant-design/icons";
 import type { Meta, StoryObj } from "@storybook/react";
-import { theme } from "antd";
 import { Breadcrumb, BreadcrumbItem } from "@components/breadcrumb";
 import { Divider } from "@components/divider";
 import { Input } from "@components/input";
 import { Menu } from "@components/menu";
 import { MenuItem } from "@components/menu/menu.types";
 import { getMenuItem } from "@components/menu/utils";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Layout } from ".";
 
@@ -192,7 +192,7 @@ export const PlayGround: Story = {
 
 export const Examples: Story = {
     render: () => {
-        const { token } = theme.useToken();
+        const token = useEnigmaToken();
 
         return (
             <ThemeProvider>

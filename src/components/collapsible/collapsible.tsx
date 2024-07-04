@@ -1,6 +1,6 @@
 import React from "react";
 import { Collapse as AntdCollapse } from "antd";
-import { ChevronDownIcon, ChevronRightIcon } from "@src/assets/icons";
+import { ChevronDownIcon, ChevronRightIcon } from "@assets/icons";
 import { CollapsibleProps } from "./collapsible.types";
 
 export const Collapsible = ({

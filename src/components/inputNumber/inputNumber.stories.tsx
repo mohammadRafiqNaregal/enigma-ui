@@ -1,10 +1,10 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { SettingsIcon } from "@assets/icons";
 import { Col } from "@components/col";
 import { Row } from "@components/row";
 import { Select } from "@components/select";
 import { ThemeProvider } from "@providers/themeProvider";
-import { SettingsIcon } from "@src/assets/icons";
 import { InputNumber } from "./inputNumber";
 
 const { Option } = Select;

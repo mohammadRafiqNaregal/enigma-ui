@@ -1,6 +1,6 @@
 import React, { forwardRef } from "react";
 import { TimePicker as AntdTimepicker } from "antd";
-import { ClockIcon } from "@src/assets/icons";
+import { ClockIcon } from "@assets/icons";
 import { TimePickerProps } from "./timePicker.types";
 
 export const TimePicker = forwardRef(

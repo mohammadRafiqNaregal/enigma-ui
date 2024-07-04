@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import { ThemeProvider } from "@providers/themeProvider";
-import { mockBrowserWindow } from "@src/utils/testUtils";
+import { mockBrowserWindow } from "@utils/testUtils";
 import { Steps } from "../steps";
 
 mockBrowserWindow();

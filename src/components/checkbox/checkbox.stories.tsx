@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from "react";
 import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Col, Divider, Row, Space, theme } from "antd";
+import { Col, Divider, Row, Space } from "antd";
 import { Text } from "@components/typography";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Checkbox } from "./checkbox";
 import { CheckboxValueType } from "./checkbox.types";
@@ -49,7 +50,7 @@ export const PlayGround: Story = {
 const GridColumnSize = 2;
 
 const ComplexLabel = () => {
-    const { token } = theme.useToken();
+    const token = useEnigmaToken();
 
     const Wrapper = styled.div`
         display: flex;

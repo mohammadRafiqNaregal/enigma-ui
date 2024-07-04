@@ -22,9 +22,11 @@
         "paths": {
             "@components/*": ["src/components/*"],
             "@providers/*": ["src/providers/*"],
+            "@type/*": ["src/types/*"],
             "@css/*": ["src/css/*"],
-            "@utils/*": ["utils/*"],
-            "@src/*": ["src/*"]
+            "@utils/*": ["src/utils/*"],
+            "@hooks/*": ["src/hooks/*"],
+            "@assets/*": ["src/assets/*"]
         },
         "noErrorTruncation": true,
         "plugins": [

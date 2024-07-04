@@ -5,11 +5,12 @@ import React, {
     useRef,
     useState,
 } from "react";
-import { InputRef, theme } from "antd";
+import { InputRef } from "antd";
 import { Input } from "@components/input/input";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
 import { Tag } from "@components/tag";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { StyledInputWithTagsWrapper } from "./inputWithTags.styles";
 import { InputWithTagsProps } from "./inputWithTags.types";
 
@@ -24,7 +25,7 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
         useImperativeHandle(ref, () => inputRef.current);
         const [value, setValue] = useState("");
         const [internalTags, setInternalTags] = useState<Array<string>>([]);
-        const { token } = theme.useToken();
+        const token = useEnigmaToken();
 
         const onEnter:
             | React.KeyboardEventHandler<HTMLInputElement>
