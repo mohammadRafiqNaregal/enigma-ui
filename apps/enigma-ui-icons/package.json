@@ -1,6 +1,6 @@
 {
     "name": "@phonepe/enigma-ui-icons",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Icons library for Enigma UI",
     "module": "dist/esm/index.js",
     "types": "dist/types.d.ts",
@@ -12,7 +12,7 @@
         "format": "prettier . --write",
         "transform": "rimraf flatIcons/* rimraf src/icons && node flattenIcon.cjs && svgr --template ./src/template.cjs flatIcons",
         "build": "rimraf dist && pnpm test:svgs && pnpm transform && rollup -c",
-        "prepack": "pnpm test:coverage",
+        "prepack": "pnpm build && pnpm test:coverage",
         "test:svgs": "node tests/svg.test.js",
         "test:coverage": "jest --coverage"
     },
