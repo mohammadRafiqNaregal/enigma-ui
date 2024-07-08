@@ -34,6 +34,10 @@ The process begins with the designers referencing the [Design System](https://ww
 
 Developers are encouraged to use the components provided by Enigma-UI. Enigma-UI is a prebuilt component library that offers a wide range of components and tools for building user interfaces. These components are designed to be consistent with the design system and are ready for use in production environments. By utilizing Enigma-UI components, developers can maintain design consistency and save development time.
 
+### Utilizing Enigma-UI-Icons:
+
+https://confluence.phonepe.com/confluence/display/WP/Enigma+UI+Icons
+
 ### Requesting Missing Components or Variants:
 
 If a developer encounters a situation where a specific component or variant is required for the project but is not available in the Enigma-UI library, they have the option to raise a Merge Request (MR) or feature request. This MR request should include details about the missing component or variant, its functionality, and how it aligns with the project's requirements. The request will typically go through a review and approval process.
