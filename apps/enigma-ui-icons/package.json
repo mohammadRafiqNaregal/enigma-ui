@@ -21,7 +21,6 @@
         "Icons",
         "SVG"
     ],
-    "author": "Ankur Parihar <ankur.parihar@phonepe.com>",
     "license": "ISC",
     "devDependencies": {
         "@rollup/plugin-typescript": "^11.1.6",
