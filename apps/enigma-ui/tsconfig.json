@@ -1,0 +1,41 @@
+{
+    "compilerOptions": {
+        "target": "esnext",
+        "module": "esnext",
+        "lib": ["ES2017", "ES7", "ES6", "DOM"],
+        "strict": true,
+        "strictNullChecks": true,
+        "noImplicitAny": false,
+        "removeComments": true,
+        "preserveConstEnums": true,
+        "baseUrl": "./",
+        "outDir": "./build",
+        "typeRoots": ["node_modules/@types"],
+        "moduleResolution": "node",
+        "esModuleInterop": true,
+        "sourceMap": true,
+        "declaration": true,
+        "declarationDir": "./build",
+        "noEmitOnError": true,
+        "jsx": "react-jsx",
+        "importHelpers": true,
+        "paths": {
+            "@components/*": ["src/components/*"],
+            "@providers/*": ["src/providers/*"],
+            "@type/*": ["src/types/*"],
+            "@css/*": ["src/css/*"],
+            "@utils/*": ["src/utils/*"],
+            "@hooks/*": ["src/hooks/*"],
+            "@assets/*": ["src/assets/*"]
+        },
+        "noErrorTruncation": true,
+        "plugins": [
+            {
+                "transform": "typescript-transform-paths",
+                "afterDeclarations": true
+            }
+        ]
+    },
+    "include": ["src/**/*.ts", "src/**/*.tsx"],
+    "exclude": ["node_modules", "dist", "**/*.spec.tsx", "**/*.spec.ts"]
+}

@@ -1,0 +1,81 @@
+import React, { forwardRef, useImperativeHandle, useRef } from "react";
+import { Input as AntdInput, InputRef } from "antd";
+import { DescriptionBox as TextArea } from "@components/descriptionBox";
+import { InputHelper } from "@components/inputHelper";
+import { InputLabel } from "@components/inputLabel";
+import { StyledInputContainer } from "./input.styles";
+import { InputProps } from "./input.types";
+
+const helperTextMap = {
+    "": undefined,
+    "error": "danger",
+};
+
+// Define the type for the compounded component
+type CompoundedInputType = React.ForwardRefExoticComponent<
+    // The compounded component's props are the union of the InputProps type and the InputRef type
+    InputProps & React.RefAttributes<InputRef>
+    // The compounded component also has a TextArea property that is of the same type as the DescriptionBox component
+> & {
+    TextArea: typeof TextArea;
+};
+
+const InternalInput = forwardRef<InputRef, InputProps>(
+    (
+        {
+            label,
+            helperText,
+            status = "",
+            required,
+            size,
+            suffix,
+            prefix,
+            ...rest
+        },
+        ref
+    ) => {
+        const inputRef = useRef<InputRef>({} as InputRef);
+        useImperativeHandle(ref, () => inputRef.current);
+        return (
+            <>
+                {label && (
+                    <InputLabel
+                        required={required}
+                        onClick={() => {
+                            inputRef.current.focus({ cursor: "end" });
+                        }}
+                    >
+                        {label}
+                    </InputLabel>
+                )}
+
+                <StyledInputContainer
+                    size={size}
+                    hasPrefixOrSuffix={Boolean(prefix || suffix)}
+                >
+                    <AntdInput
+                        ref={inputRef}
+                        status={status}
+                        size={size}
+                        suffix={suffix}
+                        prefix={prefix}
+                        required={required}
+                        {...rest}
+                    />
+                </StyledInputContainer>
+
+                {helperText && (
+                    <InputHelper type={helperTextMap[status] || status}>
+                        {helperText}
+                    </InputHelper>
+                )}
+            </>
+        );
+    }
+);
+
+export const Input = InternalInput as CompoundedInputType;
+InternalInput.displayName = "InternalInput";
+Input.displayName = "Input";
+// Add the antd TextArea component to the compounded input component
+Input.TextArea = AntdInput.TextArea;

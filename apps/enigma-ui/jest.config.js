@@ -1,0 +1,23 @@
+const pathModuleNameMapper = require("tsconfig-paths-jest");
+const tsconfig = require("./tsconfig.json");
+
+const moduleNameMapper = pathModuleNameMapper(tsconfig);
+
+/** @type {import('jest').Config} */
+module.exports = {
+    preset: "ts-jest",
+    testEnvironment: "jsdom",
+    transform: {
+        "^.+\\.(t)sx?$": "ts-jest",
+    },
+    roots: ["<rootDir>/src"],
+    setupFilesAfterEnv: ["<rootDir>/src/setupTests.ts"],
+    moduleFileExtensions: ["ts", "tsx", "js", "jsx", "json", "node"],
+    coverageDirectory: "./coverage/",
+    testPathIgnorePatterns: ["node_modules", "<rootDir>/build/"],
+    moduleNameMapper: {
+        "\\.svg": "<rootDir>/src/__mocks__/svg.ts",
+        "\\.svg?url": "<rootDir>/src/__mocks__/svg.js?url",
+        ...moduleNameMapper,
+    },
+};
