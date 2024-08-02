@@ -15,6 +15,10 @@ const config = [
                 format: "esm",
                 preserveModules: true,
             },
+            {
+                dir: "dist/cjs",
+                format: "cjs",
+            },
         ],
         external: ["react/jsx-runtime"],
     },

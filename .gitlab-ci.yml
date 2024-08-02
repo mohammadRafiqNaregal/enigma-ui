@@ -48,16 +48,6 @@ sonar-scanner-enigma:
         - pnpm test
         - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
 
-artifactory-publish:
-    <<: [*default_tag, *publish_rules]
-    stage: publish
-    script:
-        - cd apps/enigma-ui
-        - pnpm install --no-frozen-lockfile
-        - pnpm build
-        - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
-        - pnpm publish --git-checks=false --publish-branch=$CI_COMMIT_REF_NAME
-
 build-storybook:
     <<: [*default_tag, *publish_rules]
     allow_failure: true
@@ -84,30 +74,18 @@ sonar-scanner-enigma-icons:
         - pnpm test:coverage
         - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
 
-publish-snapshot:
+#Publish Snapshot
+artifactory-publish:
     <<: [*default_tag, *publish_rules]
     stage: publish
     script:
         - cd apps/enigma-ui-icons
         - pnpm install --no-frozen-lockfile
         - pnpm build
-        - printf "\n@phonepe:registry=https://artifactory.phonepe.com/repository/npm-snapshots" >> .npmrc
+        - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
         - pnpm publish --no-git-checks
-    rules:
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-          when: manual
-        - when: never
-
-publish-release:
-    <<: [*default_tag, *publish_rules]
-    stage: publish
-    script:
-        - cd apps/enigma-ui-icons
+        - cd apps/enigma-ui
         - pnpm install --no-frozen-lockfile
         - pnpm build
-        - printf "\n@phonepe:registry=https://artifactory.phonepe.com/repository/npm-releases" >> .npmrc
-        - pnpm publish --no-git-checks
-    rules:
-        - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
-          when: manual
-        - when: never
+        - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
+        - pnpm publish --git-checks=false --publish-branch=$CI_COMMIT_REF_NAME
