@@ -18,6 +18,7 @@ module.exports = {
     moduleNameMapper: {
         "\\.svg": "<rootDir>/src/__mocks__/svg.ts",
         "\\.svg?url": "<rootDir>/src/__mocks__/svg.js?url",
+        "^@phonepe/enigma-ui-icons": "<rootDir>/src/__mocks__/enigma-icons.ts",
         ...moduleNameMapper,
     },
 };
