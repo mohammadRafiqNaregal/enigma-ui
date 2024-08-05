@@ -74,8 +74,8 @@ sonar-scanner-enigma-icons:
         - pnpm test:coverage
         - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
 
-#Publish Snapshot
-artifactory-publish:
+#Publish Snapshot for icons
+enigma-icons-publish:
     <<: [*default_tag, *publish_rules]
     stage: publish
     script:
@@ -84,6 +84,12 @@ artifactory-publish:
         - pnpm build
         - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
         - pnpm publish --no-git-checks
+
+#Publish Snapshot for enigma ui
+enigma-ui-publish:
+    <<: [*default_tag, *publish_rules]
+    stage: publish
+    script:
         - cd apps/enigma-ui
         - pnpm install --no-frozen-lockfile
         - pnpm build
