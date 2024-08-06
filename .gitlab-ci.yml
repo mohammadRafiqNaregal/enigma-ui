@@ -25,7 +25,7 @@ stages:
               REGISTRY_URL: "https://artifactory.phonepe.com/repository/npm-snapshots"
         - when: never
 
-image: docker.phonepe.com:5000/pp-runner-web:ubuntu-20.04
+image: docker.phonepe.com/web/ci-docker:0724
 
 before_script:
     - n 20
@@ -48,16 +48,6 @@ sonar-scanner-enigma:
         - pnpm test
         - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
 
-artifactory-publish:
-    <<: [*default_tag, *publish_rules]
-    stage: publish
-    script:
-        - cd apps/enigma-ui
-        - pnpm install --no-frozen-lockfile
-        - pnpm build
-        - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
-        - pnpm publish --git-checks=false --publish-branch=$CI_COMMIT_REF_NAME
-
 build-storybook:
     <<: [*default_tag, *publish_rules]
     allow_failure: true
@@ -67,9 +57,8 @@ build-storybook:
         - pnpm install --no-frozen-lockfile
         - pnpm build-storybook
         - export APP_VERSION=$(node -p "require('./package.json').version")
-        - DOCKER_TAG="docker.phonepe.com:5000/web-platforms/enigma-ui/storybook:${APP_VERSION}_${CI_PIPELINE_IID}"
-        - docker build -t $DOCKER_TAG .
-        - docker push $DOCKER_TAG
+        - DOCKER_TAG="${APP_VERSION}_${CI_PIPELINE_IID}"
+        - IMAGE_TAG=${DOCKER_TAG} ci-docker
         - echo $DOCKER_TAG
     needs: ["sonar-scanner-enigma"]
 
@@ -84,30 +73,24 @@ sonar-scanner-enigma-icons:
         - pnpm test:coverage
         - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
 
-publish-snapshot:
+#Publish Snapshot for icons
+enigma-icons-publish:
     <<: [*default_tag, *publish_rules]
     stage: publish
     script:
         - cd apps/enigma-ui-icons
         - pnpm install --no-frozen-lockfile
         - pnpm build
-        - printf "\n@phonepe:registry=https://artifactory.phonepe.com/repository/npm-snapshots" >> .npmrc
+        - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
         - pnpm publish --no-git-checks
-    rules:
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-          when: manual
-        - when: never
 
-publish-release:
+#Publish Snapshot for enigma ui
+enigma-ui-publish:
     <<: [*default_tag, *publish_rules]
     stage: publish
     script:
-        - cd apps/enigma-ui-icons
+        - cd apps/enigma-ui
         - pnpm install --no-frozen-lockfile
         - pnpm build
-        - printf "\n@phonepe:registry=https://artifactory.phonepe.com/repository/npm-releases" >> .npmrc
-        - pnpm publish --no-git-checks
-    rules:
-        - if: "$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH"
-          when: manual
-        - when: never
+        - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
+        - pnpm publish --git-checks=false --publish-branch=$CI_COMMIT_REF_NAME
