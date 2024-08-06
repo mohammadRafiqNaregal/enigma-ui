@@ -3,12 +3,18 @@ import { Input as AntdInput, InputRef } from "antd";
 import { DescriptionBox as TextArea } from "@components/descriptionBox";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
+import { Size } from "@type/sizing";
 import { StyledInputContainer } from "./input.styles";
 import { InputProps } from "./input.types";
 
 const helperTextMap = {
     "": undefined,
     "error": "danger",
+};
+
+const defaultClassNames = {
+    prefix: "enigma-input-prefix",
+    suffix: "enigma-input-suffix",
 };
 
 // Define the type for the compounded component
@@ -27,7 +33,7 @@ const InternalInput = forwardRef<InputRef, InputProps>(
             helperText,
             status = "",
             required,
-            size,
+            size = Size.medium,
             suffix,
             prefix,
             ...rest
@@ -50,13 +56,17 @@ const InternalInput = forwardRef<InputRef, InputProps>(
                 )}
 
                 <StyledInputContainer
-                    size={size}
-                    hasPrefixOrSuffix={Boolean(prefix || suffix)}
+                    size={Size[size]}
+                    hasPrefix={Boolean(prefix)}
+                    hasSuffix={Boolean(suffix)}
                 >
                     <AntdInput
+                        classNames={{
+                            ...defaultClassNames,
+                        }}
                         ref={inputRef}
                         status={status}
-                        size={size}
+                        size={Size[size]}
                         suffix={suffix}
                         prefix={prefix}
                         required={required}

@@ -1,4 +1,5 @@
 import React from "react";
+import { HelpCircleOutlined } from "@phonepe/enigma-ui-icons";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Col } from "@components/col";
 import { Row } from "@components/row";
@@ -17,7 +18,7 @@ export const PlayGround: Story = {
     args: {
         label: "Users",
         helperText: "Please provide your full name",
-        size: "middle",
+        size: "medium",
         disabled: false,
         status: "",
         placeholder: "Add users",
@@ -38,7 +39,13 @@ export const Default: Story = {
         <ThemeProvider>
             <Row>
                 <Col span={12}>
-                    <InputWithTags />
+                    <InputWithTags
+                        label="Users"
+                        helperText="This is a hint text to help user."
+                        placeholder="Add users"
+                        suffix={<HelpCircleOutlined size="small" />}
+                        tags={["John", "Smith"]}
+                    />
                 </Col>
             </Row>
         </ThemeProvider>
@@ -55,7 +62,7 @@ export const Required: Story = {
                         tags={["John", "Smith"]}
                         label="Users"
                         placeholder="Add users"
-                        size="middle"
+                        size="medium"
                     />
                 </Col>
             </Row>
@@ -66,54 +73,41 @@ export const Required: Story = {
 export const Variants: Story = {
     render: () => (
         <ThemeProvider>
-            <Row gutter={16} align="middle">
-                <Col span={8}>
-                    <InputWithTags
-                        tags={["John", "Smith"]}
-                        label="Small"
-                        placeholder="Add users"
-                        size="small"
-                    />
-                </Col>
+            <Col
+                span={8}
+                style={{
+                    height: "400px",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-around",
+                }}
+            >
+                <InputWithTags
+                    tags={["John", "Smith"]}
+                    label="Middle"
+                    placeholder="Add users"
+                    size="medium"
+                />
+                <InputWithTags
+                    tags={["John", "Smith"]}
+                    label="Large"
+                    placeholder="Add users"
+                    size="large"
+                />
+                <InputWithTags
+                    tags={["John", "Smith"]}
+                    label="With error"
+                    placeholder="Add users"
+                    status="error"
+                />
 
-                <Col span={8}>
-                    <InputWithTags
-                        tags={["John", "Smith"]}
-                        label="Middle"
-                        placeholder="Add users"
-                        size="middle"
-                    />
-                </Col>
-
-                <Col span={8}>
-                    <InputWithTags
-                        tags={["John", "Smith"]}
-                        label="Large"
-                        placeholder="Add users"
-                        size="large"
-                    />
-                </Col>
-            </Row>
-
-            <Row gutter={16} align="middle">
-                <Col span={12}>
-                    <InputWithTags
-                        tags={["John", "Smith"]}
-                        label="With error"
-                        placeholder="Add users"
-                        status="error"
-                    />
-                </Col>
-
-                <Col span={12}>
-                    <InputWithTags
-                        tags={["John", "Smith"]}
-                        label="With warning"
-                        placeholder="Add users"
-                        status="warning"
-                    />
-                </Col>
-            </Row>
+                <InputWithTags
+                    tags={["John", "Smith"]}
+                    label="With warning"
+                    placeholder="Add users"
+                    status="warning"
+                />
+            </Col>
         </ThemeProvider>
     ),
 };

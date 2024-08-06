@@ -8,7 +8,7 @@ export type StyledTagProps = {
     hasCloseIcon: boolean;
     hasOnClick: boolean;
     color?: string;
-    size?: keyof typeof Size;
+    size?: Size;
 };
 
 export type CloseIconProps = {
@@ -17,7 +17,7 @@ export type CloseIconProps = {
 };
 
 export type DefaultIconProps = {
-    size?: keyof typeof Size;
+    size?: Size;
 };
 
 export type TagProps = Pick<DOMAttributes<HTMLSpanElement>, "onClick"> &

@@ -1,5 +1,6 @@
 import React from "react";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
+import { Size } from "@type/sizing";
 import {
     StyledTag,
     StyledCloseIconContainer,
@@ -12,7 +13,7 @@ export const Tag: React.FC<TagProps> = ({
     prefix,
     onClose,
     children,
-    size,
+    size = Size.medium,
     onClick,
     ...rest
 }) => {

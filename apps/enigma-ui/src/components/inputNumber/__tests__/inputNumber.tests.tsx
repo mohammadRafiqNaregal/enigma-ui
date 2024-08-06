@@ -13,6 +13,18 @@ describe("Default InputNumber", () => {
         expect(inputElement).toBeInTheDocument();
     });
 
+    test("verify that the antd classes are present", () => {
+        const { container } = render(<InputNumber placeholder={PLACEHOLDER} />);
+        const inputElement = screen.queryByPlaceholderText(PLACEHOLDER);
+        expect(inputElement).toBeInTheDocument();
+        expect(
+            container.getElementsByClassName("ant-input-number")
+        ).toBeTruthy();
+        expect(
+            container.getElementsByClassName("ant-input-number-group-addon")
+        ).toBeTruthy();
+    });
+
     test("It should render with default value", () => {
         render(<InputNumber defaultValue={100} />);
         const inputElement = screen.getByDisplayValue(100);

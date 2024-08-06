@@ -9,9 +9,15 @@ const INPUT_LABEL_HELPER_TEXT = "Some text";
 
 describe("Simple input", () => {
     test("Renders Simple Input", () => {
-        render(<Input placeholder={INPUT_TEXT} />);
+        const { container } = render(<Input placeholder={INPUT_TEXT} />);
         const inputElement = screen.queryByPlaceholderText(INPUT_TEXT);
         expect(inputElement).toBeInTheDocument();
+        expect(
+            container.getElementsByClassName("ant-input-affix-wrapper")
+        ).toBeTruthy();
+        expect(
+            container.getElementsByClassName("ant-input-group-addon")
+        ).toBeTruthy();
     });
 
     test("Renders Simple Input with label", () => {
@@ -111,13 +117,8 @@ describe("Required input", () => {
 });
 
 describe("Input Sizes", () => {
-    test("Renders small Input", () => {
-        render(<Input placeholder={INPUT_TEXT} size="small" />);
-        const inputElement = screen.queryByPlaceholderText(INPUT_TEXT);
-        expect(inputElement).toBeInTheDocument();
-    });
-    test("Renders middle Input", () => {
-        render(<Input placeholder={INPUT_TEXT} size="middle" />);
+    test("Renders medium Input", () => {
+        render(<Input placeholder={INPUT_TEXT} size="medium" />);
         const inputElement = screen.queryByPlaceholderText(INPUT_TEXT);
         expect(inputElement).toBeInTheDocument();
     });

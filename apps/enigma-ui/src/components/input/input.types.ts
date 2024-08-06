@@ -1,12 +1,14 @@
 import { InputProps as antdInputProps } from "antd";
-import { Size } from "@type/sizing";
+import { Size, SizeKeys } from "@type/sizing";
 
 export type StyledInputProps = {
-    size?: keyof typeof Size;
-    hasPrefixOrSuffix: boolean;
+    size?: Exclude<Size, Size.small>;
+    hasPrefix?: boolean;
+    hasSuffix?: boolean;
 };
 
-export interface InputProps extends antdInputProps {
+export interface InputProps extends Omit<antdInputProps, "size"> {
+    size?: Exclude<SizeKeys, "small">;
     label?: string;
     helperText?: string;
 }

@@ -52,10 +52,10 @@ const defaultComponentTokens: ComponentTokens = {
     },
     Input: {
         paddingBlock: 4,
-        paddingBlockLG: 7,
+        paddingBlockLG: 8,
         paddingBlockSM: 0,
-        paddingInline: 11,
-        paddingInlineLG: 11,
+        paddingInline: 8,
+        paddingInlineLG: 12,
     },
     Table: {
         borderColor: "#EAECF0",
@@ -71,6 +71,10 @@ const defaultComponentTokens: ComponentTokens = {
     Skeleton: {
         paragraphMarginTop: 16,
         blockRadius: 4,
+    },
+    InputNumber: {
+        paddingInline: 12,
+        paddingInlineLG: 12,
     },
 };
 
