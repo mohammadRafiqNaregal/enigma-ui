@@ -12,7 +12,7 @@ export const StyledLabel = styled.label<{
     margin-bottom: 6px;
     font-family: ${({ token }) => token.fontFamily};
 
-    &::before {
+    &::after {
         content: "*";
         display: ${({ required }) => (required ? "inline-block" : "none")};
         margin-inline-end: ${({ token }) => token.marginXXS}px;

@@ -1,19 +1,18 @@
 import styled from "@emotion/styled";
+import { Input } from "antd";
 import { InputStatus } from "antd/es/_util/statusUtils";
 import { SizeType } from "antd/es/config-provider/SizeContext";
-import { Size } from "@type/sizing";
+import { Size, SizeHeightMappings } from "@type/sizing";
 import { EnigmaTokens } from "@type/tokens";
 const getRowGap = ({
-    size,
+    size = Size.medium,
     token,
 }: {
     size: SizeType;
     token: EnigmaTokens;
 }) => {
     switch (size) {
-        case Size.small:
-            return `${token.Input?.paddingBlockSM}px`;
-        case Size.middle:
+        case Size.medium:
             return `${token.Input?.paddingBlock}px`;
         case Size.large:
             return `${token.Input?.paddingBlockLG}px`;
@@ -22,41 +21,23 @@ const getRowGap = ({
     }
 };
 
-const getBorderRadius = ({
-    size,
-    token,
-}: {
-    size: SizeType;
-    token: EnigmaTokens;
-}) => {
-    switch (size) {
-        case Size.small:
-            return token.borderRadiusSM;
-        case Size.middle:
-            return token.borderRadius;
-        case Size.large:
-            return token.borderRadiusLG;
-        default:
-            return token.borderRadius;
-    }
+const getBorderRadius = ({ token }: { token: EnigmaTokens }) => {
+    return token.borderRadiusSM;
 };
 
 const getPadding = ({
-    size,
+    size = Size.medium,
     token,
 }: {
     size: SizeType;
     token: EnigmaTokens;
 }) => {
     switch (size) {
-        case Size.small:
-            return `${token.Input?.paddingBlockSM}px ${token.Input?.paddingInlineSM}px`;
-        case Size.middle:
-            return `${token.Input?.paddingBlock}px ${token.Input?.paddingInline}px`;
         case Size.large:
-            return `${token.Input?.paddingBlockLG}px ${token.Input?.paddingInlineLG}px`;
+            return `0 ${token.Input?.paddingInlineLG}px`;
+        case Size.medium:
         default:
-            return `${token.Input?.paddingBlock}px ${token.Input?.paddingInline}px`;
+            return `0 ${token.Input?.paddingInlineLG}px 0 ${token.Input?.paddingInline}px`;
     }
 };
 
@@ -108,6 +89,8 @@ export const StyledInputWithTagsWrapper = styled.div<{
     border-color: ${getBorderColor};
     border-radius: ${getBorderRadius}px;
     padding: ${getPadding};
+    min-height: ${({ size }) => SizeHeightMappings[size || Size.medium]};
+    box-sizing: border-box;
 
     &:hover {
         border-color: ${getHoveredBorderColor};
@@ -115,5 +98,17 @@ export const StyledInputWithTagsWrapper = styled.div<{
 
     & :last-child {
         flex: 1;
+    }
+`;
+
+export const StyledInput = styled(Input)`
+    padding: 0px;
+
+    border-radius: 0px;
+    font-size: 14px;
+
+    .enigma-input-suffix {
+        padding-right: 0px;
+        margin-left: 0;
     }
 `;

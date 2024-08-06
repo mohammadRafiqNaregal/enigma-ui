@@ -1,5 +1,6 @@
 import React from "react";
 import { render, fireEvent, cleanup } from "@testing-library/react";
+import { Size } from "@type/sizing";
 import { Tag } from "../tag";
 
 const customCloseIcon = "custom-close-icon";
@@ -16,17 +17,17 @@ describe("Tag", () => {
 
     it("renders for different sizes without crashing", () => {
         render(
-            <Tag size="small" closeIcon>
+            <Tag size={Size.small} closeIcon>
                 Test
             </Tag>
         );
         render(
-            <Tag size="middle" closeIcon>
+            <Tag size={Size.medium} closeIcon>
                 Test
             </Tag>
         );
         render(
-            <Tag size="large" closeIcon>
+            <Tag size={Size.large} closeIcon>
                 Test
             </Tag>
         );
