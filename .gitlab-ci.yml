@@ -25,7 +25,7 @@ stages:
               REGISTRY_URL: "https://artifactory.phonepe.com/repository/npm-snapshots"
         - when: never
 
-image: docker.phonepe.com:5000/pp-runner-web:ubuntu-20.04
+image: docker.phonepe.com/web/ci-docker:0724
 
 before_script:
     - n 20
@@ -57,9 +57,8 @@ build-storybook:
         - pnpm install --no-frozen-lockfile
         - pnpm build-storybook
         - export APP_VERSION=$(node -p "require('./package.json').version")
-        - DOCKER_TAG="docker.phonepe.com:5000/web-platforms/enigma-ui/storybook:${APP_VERSION}_${CI_PIPELINE_IID}"
-        - docker build -t $DOCKER_TAG .
-        - docker push $DOCKER_TAG
+        - DOCKER_TAG="${APP_VERSION}_${CI_PIPELINE_IID}"
+        - IMAGE_TAG=${DOCKER_TAG} ci-docker
         - echo $DOCKER_TAG
     needs: ["sonar-scanner-enigma"]
 
