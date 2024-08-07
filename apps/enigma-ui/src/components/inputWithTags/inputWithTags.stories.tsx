@@ -1,9 +1,9 @@
 import React from "react";
 import { HelpCircleOutlined } from "@phonepe/enigma-ui-icons";
 import type { Meta, StoryObj } from "@storybook/react";
+import { ThemeProvider } from "@providers/themeProvider";
 import { Col } from "@components/col";
 import { Row } from "@components/row";
-import { ThemeProvider } from "@providers/themeProvider";
 import { InputWithTags } from "./inputWithTags";
 
 const meta: Meta<typeof InputWithTags> = {

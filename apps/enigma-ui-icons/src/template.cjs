@@ -6,6 +6,7 @@ const template = (
 
 ${interfaces};
 
+import React from 'react';
 import { EnigmaIconProps } from '@src/icon.types';
 
 const sizeMap = {

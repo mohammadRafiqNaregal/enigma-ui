@@ -1,10 +1,10 @@
 import React from "react";
 import { SettingsOutlined } from "@phonepe/enigma-ui-icons";
 import type { Meta, StoryObj } from "@storybook/react";
+import { ThemeProvider } from "@providers/themeProvider";
 import { Col } from "@components/col";
 import { Row } from "@components/row";
 import { Select } from "@components/select";
-import { ThemeProvider } from "@providers/themeProvider";
 import { InputNumber } from "./inputNumber";
 
 const { Option } = Select;

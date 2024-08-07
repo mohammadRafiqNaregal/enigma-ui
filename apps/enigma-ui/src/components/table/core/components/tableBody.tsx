@@ -1,9 +1,9 @@
 import React from "react";
 import { Row } from "@tanstack/react-table";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
-import TableRowCells from "./tableRowCells";
 import { StyledRow } from "../../table.styles";
 import { ITableProps } from "../../table.types";
+import TableRowCells from "./tableRowCells";
 
 function TableBody<T>({
     rows,

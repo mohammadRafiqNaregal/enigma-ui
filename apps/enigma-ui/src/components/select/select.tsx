@@ -1,9 +1,9 @@
 import React, { forwardRef } from "react";
 import { Select as AntdSelect } from "antd";
 import { BaseSelectRef } from "rc-select";
-import { ChevronDownIcon } from "@assets/icons";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
+import { ChevronDownIcon } from "@assets/icons";
 import { StyledSelect } from "./select.styles";
 import { OptionProps, SelectProps } from "./select.types";
 

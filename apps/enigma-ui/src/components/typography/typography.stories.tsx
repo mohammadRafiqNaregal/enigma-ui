@@ -3,8 +3,8 @@ import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Space } from "antd";
 import { TitleProps } from "antd/es/typography/Title";
-import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { ThemeProvider } from "@providers/themeProvider";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Title, Text, Link } from "./typography";
 
 const CenterAlignedContainer = styled.div`

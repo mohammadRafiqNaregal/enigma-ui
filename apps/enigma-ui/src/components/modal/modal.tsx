@@ -1,7 +1,7 @@
 import React from "react";
 import { ButtonProps } from "antd";
-import { XCloseIcon } from "@assets/icons";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
+import { XCloseIcon } from "@assets/icons";
 import { StyledModal, StyledDivider } from "./modal.styles";
 import { ModalProps } from "./modal.types";
 

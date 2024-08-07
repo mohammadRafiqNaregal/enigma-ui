@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Image } from "antd";
+import { ThemeProvider } from "@providers/themeProvider";
 import { Button } from "@components/button";
 import { Title, Text } from "@components/typography";
 import { Modal } from "./modal";
-import { ThemeProvider } from "../../providers/themeProvider";
 
 type Story = StoryObj<typeof Modal>;
 

@@ -1,8 +1,8 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Col } from "antd";
+import { ThemeProvider } from "@providers/themeProvider";
 import { AvatarGroup } from "./avatar.group";
-import { ThemeProvider } from "../../providers/themeProvider";
 
 const meta: Meta<typeof AvatarGroup> = {
     title: "Avatar/Groups",

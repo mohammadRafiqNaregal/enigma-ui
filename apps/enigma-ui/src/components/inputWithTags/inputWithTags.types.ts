@@ -1,6 +1,6 @@
 import React from "react";
-import { InputProps } from "@components/input/input.types";
 import { SizeKeys } from "@type/sizing";
+import { InputProps } from "@components/input/input.types";
 
 type TagEvent =
     | React.KeyboardEvent<HTMLInputElement>

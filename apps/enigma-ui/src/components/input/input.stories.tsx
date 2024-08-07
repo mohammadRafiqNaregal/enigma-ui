@@ -6,10 +6,10 @@ import {
 } from "@phonepe/enigma-ui-icons";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Image, Select, SelectProps } from "antd";
+import { ThemeProvider } from "@providers/themeProvider";
 import { Col } from "@components/col";
 import { Row } from "@components/row";
 import { Tooltip } from "@components/tooltip";
-import { ThemeProvider } from "@providers/themeProvider";
 import { Input } from "./input";
 
 const HelpTooltip = (

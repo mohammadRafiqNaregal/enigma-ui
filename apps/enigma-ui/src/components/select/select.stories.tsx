@@ -3,8 +3,8 @@ import { UserOutlined } from "@ant-design/icons";
 import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Avatar, Divider, Space } from "antd";
-import { Text } from "@components/typography";
 import { ThemeProvider } from "@providers/themeProvider";
+import { Text } from "@components/typography";
 import { Select } from "./select";
 import { BaseOptionProps } from "./select.types";
 

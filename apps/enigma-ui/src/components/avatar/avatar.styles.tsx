@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
 import styled from "@emotion/styled";
 import { Avatar, Badge } from "antd";
-import { UserIcon } from "@assets/icons";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
+import { UserIcon } from "@assets/icons";
 
 const getAvatarCSS = () => {
     const token = useEnigmaToken();
