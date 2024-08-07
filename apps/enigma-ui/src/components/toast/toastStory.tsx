@@ -1,6 +1,6 @@
 import React from "react";
-import { Button } from "@components/button";
 import { ThemeProvider } from "@providers/themeProvider";
+import { Button } from "@components/button";
 import { Toast } from "./toast";
 import { ToastConfig } from "./toast.types";
 

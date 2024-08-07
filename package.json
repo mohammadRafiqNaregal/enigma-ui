@@ -5,11 +5,12 @@
     "main": "index.js",
     "scripts": {
         "test": "pnpm -F @phonepe/enigma-ui test && pnpm -F @phonepe/enigma-ui-icons test:svgs",
-        "enigma": "pnpm -F @phonepe/enigma-ui",
+        "enigma-ui": "pnpm -F @phonepe/enigma-ui",
         "enigma-icons": "pnpm -F @phonepe/enigma-ui-icons",
         "prepare": "husky install",
         "format": "prettier . --write",
-        "storybook": "pnpm -F @phonepe/enigma-ui storybook"
+        "storybook": "pnpm -F @phonepe/enigma-ui storybook",
+        "postinstall": "pnpm enigma-icons build"
     },
     "keywords": [],
     "author": "",
@@ -21,10 +22,9 @@
     "devDependencies": {
         "@phonepe/enigma-ui": "workspace:*",
         "@phonepe/enigma-ui-icons": "workspace:*",
-        "husky": "^9.0.11",
-        "lint-staged": "^15.2.4",
-        "nx": "^19.0.6",
-        "prettier": "^3.2.5"
+        "husky": "9.0.11",
+        "lint-staged": "15.2.4",
+        "prettier": "3.2.5"
     },
     "lint-staged": {
         "**/*.{js,ts,tsx}": [

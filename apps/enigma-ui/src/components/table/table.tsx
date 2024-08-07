@@ -2,6 +2,8 @@ import React, { ForwardedRef, ReactElement, forwardRef } from "react";
 import { cx } from "@emotion/css";
 import isEmpty from "lodash/isEmpty";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
+import { Loader } from "../loader/loader";
+import { Pagination } from "../pagination/pagination";
 import TableCore from "./core/components/tableCore";
 import TableEmptyState from "./core/components/tableEmptyState";
 import TableLoader from "./core/components/tableLoader";
@@ -13,8 +15,6 @@ import {
 } from "./table.styles";
 import { ITableProps } from "./table.types";
 import { useTable } from "./useTable";
-import { Loader } from "../loader/loader";
-import { Pagination } from "../pagination/pagination";
 
 /**
  * @description Table component

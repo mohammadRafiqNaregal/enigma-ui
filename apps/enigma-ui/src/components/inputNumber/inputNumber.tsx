@@ -1,7 +1,7 @@
 import React, { forwardRef, useRef, useImperativeHandle } from "react";
+import { Size } from "@type/sizing";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
-import { Size } from "@type/sizing";
 import { StyledInputNumber } from "./inputNumber.styles";
 import { InputNumberProps, InputRef } from "./inputNumber.types";
 

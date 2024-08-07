@@ -1,9 +1,9 @@
 import React, { forwardRef, useImperativeHandle, useRef } from "react";
 import { Input as AntdInput, InputRef } from "antd";
+import { Size } from "@type/sizing";
 import { DescriptionBox as TextArea } from "@components/descriptionBox";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
-import { Size } from "@type/sizing";
 import { StyledInputContainer } from "./input.styles";
 import { InputProps } from "./input.types";
 

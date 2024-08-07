@@ -7,11 +7,11 @@ import React, {
 } from "react";
 import { XOutlined } from "@phonepe/enigma-ui-icons";
 import { InputRef } from "antd";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
+import { Size } from "@type/sizing";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
 import { Tag } from "@components/tag";
-import { useEnigmaToken } from "@hooks/useEnigmaToken";
-import { Size } from "@type/sizing";
 import {
     StyledInputWithTagsWrapper,
     StyledInput,

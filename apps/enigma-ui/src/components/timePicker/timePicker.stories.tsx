@@ -2,8 +2,8 @@ import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Space } from "antd";
 import dayjs from "dayjs";
-import { Link } from "@components/typography";
 import { ThemeProvider } from "@providers/themeProvider";
+import { Link } from "@components/typography";
 import { TimePicker } from "./timePicker";
 
 const meta: Meta<typeof TimePicker> = {

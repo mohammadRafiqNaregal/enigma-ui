@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Col, Row } from "antd";
+import { ThemeProvider } from "@providers/themeProvider";
 import { Button } from "@components/button";
 import { Title } from "@components/typography";
-import { ThemeProvider } from "@providers/themeProvider";
 import { Progress } from "./progress";
 
 const meta: Meta<typeof Progress> = {

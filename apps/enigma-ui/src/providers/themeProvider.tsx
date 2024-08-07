@@ -1,7 +1,7 @@
 import React, { ReactNode } from "react";
 import { ConfigProvider, theme as AntdTheme, ThemeConfig } from "antd";
-import { ComponentTokens, GlobalTokens } from "@type/tokens";
 import { mergeComponentTokens } from "@utils/themeUtils";
+import { ComponentTokens, GlobalTokens } from "@type/tokens";
 import { seedTokens, mapTokens, defaultComponentTokens } from "./tokens";
 
 const { defaultAlgorithm, darkAlgorithm } = AntdTheme;

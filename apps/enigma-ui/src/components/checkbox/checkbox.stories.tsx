@@ -2,9 +2,9 @@ import React, { useMemo, useState } from "react";
 import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Col, Divider, Row, Space } from "antd";
-import { Text } from "@components/typography";
-import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { ThemeProvider } from "@providers/themeProvider";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
+import { Text } from "@components/typography";
 import { Checkbox } from "./checkbox";
 import { CheckboxValueType } from "./checkbox.types";
 

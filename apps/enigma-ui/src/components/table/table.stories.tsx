@@ -3,10 +3,10 @@ import { css } from "@emotion/css";
 import type { Meta, StoryObj } from "@storybook/react";
 import { RowSelectionState } from "@tanstack/react-table";
 import { Col, Row } from "antd";
+import { ThemeProvider } from "@providers/themeProvider";
 import { Checkbox } from "@components/checkbox";
 import { Toast } from "@components/toast";
 import Typography from "@components/typography/typography";
-import { ThemeProvider } from "@providers/themeProvider";
 import { IDeveloper, useTableMock } from "./mocks/useTableMock";
 import Table from "./table";
 import {

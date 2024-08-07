@@ -1,9 +1,9 @@
 import React, { ForwardedRef } from "react";
 import { Table as ReactTable } from "@tanstack/react-table";
-import TableBody from "./tableBody";
-import TableHeader from "./tableHeader";
 import { StyledTable } from "../../table.styles";
 import { ITableProps, SortingState } from "../../table.types";
+import TableBody from "./tableBody";
+import TableHeader from "./tableHeader";
 
 function TableCore<T>({
     table,

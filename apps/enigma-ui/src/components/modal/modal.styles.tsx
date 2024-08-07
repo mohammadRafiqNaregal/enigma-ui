@@ -1,7 +1,7 @@
 import styled from "@emotion/styled";
 import { Modal as AntdModal } from "antd";
-import { Divider } from "@components/divider";
 import { EnigmaTokens } from "@type/tokens";
+import { Divider } from "@components/divider";
 
 export const StyledModal = styled(AntdModal)`
     .default-enigma-button-style {

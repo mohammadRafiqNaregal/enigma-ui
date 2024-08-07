@@ -2,10 +2,10 @@ import React from "react";
 import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Space, Row } from "antd";
-import { Text } from "@components/typography";
+import { ThemeProvider } from "@providers/themeProvider";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
+import { Text } from "@components/typography";
 import { Avatar } from "./avatar";
-import { ThemeProvider } from "../../providers/themeProvider";
 
 const meta: Meta<typeof Avatar> = {
     title: "Avatar",

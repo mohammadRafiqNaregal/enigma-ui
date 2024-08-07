@@ -45,19 +45,54 @@
                     "builtin",
                     "external",
                     "internal",
-                    ["parent", "sibling"]
+                    "parent",
+                    "sibling",
                 ],
                 "pathGroups": [
                     {
                         "pattern": "react",
                         "group": "external",
                         "position": "before"
+                    },
+                    {
+                        "pattern": "@providers/**",
+                        "group": "internal",
+                        "position": "before"
+                    },
+                    {
+                        "pattern": "@utils/**",
+                        "group": "internal",
+                        "position": "before"
+                    },
+                    {
+                        "pattern": "@hooks/**",
+                        "group": "internal",
+                        "position": "before"
+                    },
+                    {
+                        "pattern": "@type/**",
+                        "group": "internal",
+                        "position": "before"
+                    },
+                    {
+                        "pattern": "@components/**",
+                        "group": "internal",
+                        "position": "before"
+                    },
+                    {
+                        "pattern": "@assets/**",
+                        "group": "internal",
+                        "position": "before"
+                    },
+                    {
+                        "pattern": "@css/**",
+                        "group": "internal",
+                        "position": "before"
                     }
                 ],
                 "pathGroupsExcludedImportTypes": ["builtin"],
                 "newlines-between": "never",
                 "alphabetize": {
-                    "order": "asc",
                     "caseInsensitive": true
                 }
             }
@@ -69,6 +104,7 @@
         },
         "import/resolver": {
             "typescript": {
+                "project": ["**/tsconfig.json"],
                 "alwaysTryTypes": true // always try to resolve types under `<root>@types` directory even it doesn't contain any source code, like `@types/unist`
             }
         }
