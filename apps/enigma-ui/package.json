@@ -28,6 +28,7 @@
         "@emotion/css": "11.11.2",
         "@emotion/react": "11.11.4",
         "@emotion/styled": "11.11.5",
+        "@phonepe/enigma-ui-icons": "workspace:^",
         "@tanstack/react-table": "8.17.3",
         "antd": "5.18.3",
         "lodash": "4.17.21",
