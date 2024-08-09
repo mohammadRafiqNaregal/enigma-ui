@@ -27,9 +27,9 @@ describe("Default Modal", () => {
         expect(modalElement).toBeInTheDocument();
     });
 
-    test("It should render a 3 buttons", async () => {
+    test("It should render a 2 buttons", async () => {
         const buttonElements = screen.getAllByRole("button");
-        expect(buttonElements.length).toBe(3);
+        expect(buttonElements.length).toBe(2);
     });
 
     test("It should render default ok and cancel button", async () => {
@@ -90,10 +90,65 @@ describe("Modal with custom click handlers", () => {
         const user = userEvent.setup();
         const buttonElements = screen.getAllByRole("button");
 
-        await user.click(buttonElements[2]);
+        await user.click(buttonElements[1]);
         expect(onOkClicked).toBeCalledTimes(1);
 
-        await user.click(buttonElements[1]);
+        await user.click(buttonElements[0]);
         expect(onCancelClicked).toBeCalledTimes(1);
+    });
+});
+
+describe("Modal with Footer as null", () => {
+    beforeEach(() => {
+        act(() => {
+            render(
+                <ThemeProvider>
+                    <Modal open={true} title="Custom Modal" footer={null}>
+                        <div className="modal-content">Some custom content</div>
+                    </Modal>
+                </ThemeProvider>
+            );
+        });
+    });
+
+    test("It should render a Modal with custom title", () => {
+        expect(screen.queryByText("Custom Modal")).toBeInTheDocument();
+    });
+
+    test("It should not render the footer", () => {
+        expect(
+            screen.queryByRole("button", { name: "Cancel" })
+        ).not.toBeInTheDocument();
+        expect(
+            screen.queryByRole("button", { name: "Confirm" })
+        ).not.toBeInTheDocument();
+    });
+});
+
+describe("Render modal of size large", () => {
+    beforeEach(() => {
+        act(() => {
+            render(
+                <ThemeProvider>
+                    <Modal open={true} title="Custom Modal" size="large">
+                        <div className="modal-content">
+                            Content of Large Modal
+                        </div>
+                    </Modal>
+                </ThemeProvider>
+            );
+        });
+    });
+
+    test("render a Modal with custom title", () => {
+        expect(screen.queryByText("Custom Modal")).toBeInTheDocument();
+    });
+
+    test("render a Modal with custom content", () => {
+        expect(screen.getByText("Content of Large Modal")).toBeInTheDocument();
+    });
+
+    test("render a Modal with a divider", () => {
+        expect(screen.queryByRole("separator")).toBeTruthy();
     });
 });
