@@ -68,6 +68,17 @@ const defaultComponentTokens: ComponentTokens = {
     Progress: {
         defaultColor: seedTokens.colorPrimary,
     },
+    Select: {
+        optionHeight: 40,
+        multipleItemHeightLG: 24,
+        multipleItemBg: "#FFF",
+        multipleItemBorderColor: "#D0D5DD",
+        optionActiveBg: "#F9FAFB",
+        optionSelectedBg: "#F9FAFB",
+        optionPadding: "8px 16px 8px 8px",
+        optionSelectedFontWeight: "normal",
+        colorBgFillSubtle: "#EAECF0",
+    },
     Skeleton: {
         paragraphMarginTop: 16,
         blockRadius: 4,
