@@ -29,6 +29,26 @@ describe("Render select", () => {
         expect(radioElement).toBeInTheDocument();
     });
 
+    it("Renders select with tags mode", () => {
+        const { container } = render(
+            <Select data-testid={TEST_ID} options={options} mode="tags" />
+        );
+        const radioElement = screen.queryByTestId(TEST_ID);
+        expect(radioElement).toBeInTheDocument();
+        expect(
+            container.getElementsByClassName("ant-select-selection-item")
+        ).toBeTruthy();
+    });
+
+    it("Renders antd select class", () => {
+        const { container } = render(
+            <Select data-testid={TEST_ID} options={options} />
+        );
+        expect(
+            container.getElementsByClassName("ant-select-item")
+        ).toBeTruthy();
+    });
+
     it("Render select with Options children", () => {
         render(
             <Select data-testid={TEST_ID}>

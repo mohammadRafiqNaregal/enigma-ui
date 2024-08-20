@@ -6,6 +6,9 @@ export type ComponentTokens = ThemeConfig["components"] & {
     Tabs?: {
         colorBorder?: string;
     };
+    Select?: {
+        colorBgFillSubtle?: string;
+    };
 };
 
 export type GlobalTokens = AliasToken & {
