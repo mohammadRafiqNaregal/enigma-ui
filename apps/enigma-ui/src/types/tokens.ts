@@ -9,6 +9,15 @@ export type ComponentTokens = ThemeConfig["components"] & {
     Select?: {
         colorBgFillSubtle?: string;
     };
+    Button?: {
+        colorTextPrimary?: string;
+        colorFillPrimaryHover?: string;
+        colorFillHover?: string;
+        colorBorder?: string;
+        colorText?: string;
+        colorFillDisabled?: string;
+        colorTextDisabled?: string;
+    };
 };
 
 export type GlobalTokens = AliasToken & {
