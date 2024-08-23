@@ -4,12 +4,12 @@
     "description": "",
     "main": "index.js",
     "scripts": {
-        "test": "pnpm -F @phonepe/enigma-ui test && pnpm -F @phonepe/enigma-ui-icons test:svgs",
         "enigma-ui": "pnpm -F @phonepe/enigma-ui",
         "enigma-icons": "pnpm -F @phonepe/enigma-ui-icons",
         "prepare": "husky install",
         "format": "prettier . --write",
-        "storybook": "pnpm -F @phonepe/enigma-ui storybook",
+        "storybook": "pnpm enigma-ui storybook",
+        "test": "pnpm enigma-ui test && pnpm enigma-icons test:svgs",
         "postinstall": "pnpm enigma-icons build"
     },
     "keywords": [],
