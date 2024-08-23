@@ -33,16 +33,17 @@ before_script:
 eslint:
     stage: quality
     <<: [*default_tag, *default_rules]
-    allow_failure: true
+    allow_failure: false
     script:
         - pnpm enigma-ui install --frozen-lockfile
-        - pnpm lint
+        - pnpm eslint $(git diff --name-only origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME} -- '*.js' '*.jsx' '*.ts' '*.tsx')
 
 sonar-scanner-enigma:
     stage: quality
     <<: *default_tag
     script:
-        - pnpm enigma-ui install --frozen-lockfile
+        - cd apps/enigma-ui
+        - pnpm install --frozen-lockfile
         - pnpm test
         - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
 
@@ -52,8 +53,8 @@ build-storybook:
     stage: build
     script:
         - pnpm enigma-ui install --frozen-lockfile
-        - pnpm build-storybook
-        - export APP_VERSION=$(node -p "require('./package.json').version")
+        - pnpm enigma-ui build-storybook
+        - export APP_VERSION=$(node -p "require('./apps/enigma-ui/package.json').version")
         - DOCKER_TAG="${APP_VERSION}_${CI_PIPELINE_IID}"
         - IMAGE_TAG=${DOCKER_TAG} ci-docker
         - echo $DOCKER_TAG
@@ -64,7 +65,8 @@ sonar-scanner-enigma-icons:
     <<: *default_tag
     stage: quality
     script:
-        - pnpm enigma-icons install --frozen-lockfile
+        - cd apps/enigma-ui-icons
+        - pnpm install --frozen-lockfile
         - pnpm build
         - pnpm test:coverage
         - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
@@ -75,7 +77,7 @@ enigma-icons-publish:
     stage: publish
     script:
         - pnpm enigma-icons install --frozen-lockfile
-        - pnpm build
+        - pnpm enigma-icons build
         - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
         - pnpm publish --no-git-checks
 
@@ -85,6 +87,6 @@ enigma-ui-publish:
     stage: publish
     script:
         - pnpm enigma-ui install --frozen-lockfile
-        - pnpm build
+        - pnpm enigma-ui build
         - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
         - pnpm publish --git-checks=false --publish-branch=$CI_COMMIT_REF_NAME
