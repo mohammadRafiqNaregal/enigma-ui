@@ -1,23 +1,22 @@
 import React, { forwardRef } from "react";
-import { StyledButton } from "./button.styles";
-import { ButtonProps, ButtonRef } from "./button.types";
-
-const typeMap = {
-    tertiary: "text",
-    secondary: "default",
-};
-
-const sizeMap = {
-    regular: "regular",
-};
+import { Size } from "../../types/sizing";
+import { StyledButton, StyledSpanContainer } from "./button.styles";
+import {
+    ButtonProps,
+    ButtonRef,
+    ButtonTypes,
+    IconPosition,
+} from "./button.types";
 
 export const Button = forwardRef(
     (
         {
             children,
-            type = "secondary",
-            size = "regular",
-            error,
+            type = ButtonTypes.primary,
+            size = "medium",
+            iconPosition = IconPosition.start,
+            loading,
+            icon,
             ...rest
         }: ButtonProps,
         ref: ButtonRef
@@ -25,12 +24,19 @@ export const Button = forwardRef(
         return (
             <StyledButton
                 ref={ref}
-                type={typeMap[type] || type}
-                size={sizeMap[size] || size}
-                danger={error}
+                type={ButtonTypes[type]}
+                size={Size[size]}
+                iconPosition={iconPosition}
+                loading={loading}
+                icon={icon}
+                className={`${ButtonTypes[type]}-custom`}
                 {...rest}
             >
-                {children}
+                {loading && !icon ? (
+                    <StyledSpanContainer>{children}</StyledSpanContainer>
+                ) : (
+                    children
+                )}
             </StyledButton>
         );
     }

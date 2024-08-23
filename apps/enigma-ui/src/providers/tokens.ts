@@ -12,8 +12,8 @@ const { defaultSeed: seedTokens } = theme;
  * For more refer: https://ant.design/docs/react/customize-theme#design-token
  */
 
-seedTokens.colorPrimary = "#5f259f";
-seedTokens.colorLink = "#5f259f";
+seedTokens.colorPrimary = "#873AE3";
+seedTokens.colorLink = "#873AE3";
 
 /**
  * Derived from seed token
@@ -86,6 +86,15 @@ const defaultComponentTokens: ComponentTokens = {
     InputNumber: {
         paddingInline: 12,
         paddingInlineLG: 12,
+    },
+    Button: {
+        colorFillPrimaryHover: "#9D5BF1",
+        colorBorder: "#D0D5DD",
+        colorFillHover: "#F9FAFB",
+        colorText: "#3D3D3D",
+        colorTextPrimary: "#7228C8",
+        colorFillDisabled: "#0000001A",
+        colorTextDisabled: "#00000033",
     },
 };
 
