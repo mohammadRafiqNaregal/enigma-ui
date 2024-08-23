@@ -52,9 +52,10 @@ build-storybook:
     allow_failure: true
     stage: build
     script:
-        - pnpm enigma-ui install --frozen-lockfile
-        - pnpm enigma-ui build-storybook
-        - export APP_VERSION=$(node -p "require('./apps/enigma-ui/package.json').version")
+        - cd apps/enigma-ui
+        - pnpm install --frozen-lockfile
+        - pnpm build-storybook
+        - export APP_VERSION=$(node -p "require('./package.json').version")
         - DOCKER_TAG="${APP_VERSION}_${CI_PIPELINE_IID}"
         - IMAGE_TAG=${DOCKER_TAG} ci-docker
         - echo $DOCKER_TAG
