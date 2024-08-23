@@ -18,6 +18,15 @@ export type ComponentTokens = ThemeConfig["components"] & {
         colorFillDisabled?: string;
         colorTextDisabled?: string;
     };
+    Chips?: {
+        colorBorder?: string;
+        colorText?: string;
+        colorTextFgDisabled?: string;
+        colorBorderPrimaryBold?: string;
+        colorBgFillPrimarySubtler?: string;
+        colorBorderDisabled?: string;
+        colorBgFillDisabled?: string;
+    };
 };
 
 export type GlobalTokens = AliasToken & {

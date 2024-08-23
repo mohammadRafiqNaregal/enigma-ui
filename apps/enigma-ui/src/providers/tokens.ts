@@ -96,6 +96,15 @@ const defaultComponentTokens: ComponentTokens = {
         colorFillDisabled: "#0000001A",
         colorTextDisabled: "#00000033",
     },
+    Chips: {
+        colorBorder: "#D0D5DD",
+        colorText: "#3D3D3D",
+        colorTextFgDisabled: "#98A2B3",
+        colorBorderPrimaryBold: "#7228C8",
+        colorBgFillPrimarySubtler: "#F9F5FF",
+        colorBorderDisabled: "#0000001A",
+        colorBgFillDisabled: "#0000001A",
+    },
 };
 
 export { seedTokens, mapTokens, defaultComponentTokens };
