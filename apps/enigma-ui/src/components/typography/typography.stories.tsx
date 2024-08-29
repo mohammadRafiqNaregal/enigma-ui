@@ -25,7 +25,7 @@ type LinkStory = StoryObj<typeof Link>;
 type TitleStory = StoryObj<typeof Title>;
 type TextStory = StoryObj<typeof Text>;
 
-const LinkStory: LinkStory = {
+export const LinkSimple: LinkStory = {
     render: () => (
         <ThemeProvider>
             <Space direction="vertical">
@@ -36,7 +36,7 @@ const LinkStory: LinkStory = {
     ),
 };
 
-const TextStory: TextStory = {
+export const TextSimple: TextStory = {
     render: () => (
         <ThemeProvider>
             <Space direction="vertical">
@@ -63,7 +63,7 @@ const TextStory: TextStory = {
 /**
  * Display rendered font size along with text
  */
-const TitleWithFontSize: React.FC<TitleProps> = ({
+export const TitleWithFontSize: React.FC<TitleProps> = ({
     children,
     level,
     ...rest
@@ -76,7 +76,7 @@ const TitleWithFontSize: React.FC<TitleProps> = ({
     );
 };
 
-const TitleStory: TitleStory = {
+export const TitleSimple: TitleStory = {
     render: () => (
         <ThemeProvider>
             <Space direction="vertical">
@@ -150,7 +150,7 @@ const CommonArgs = {
     hidden: false,
 };
 
-const LinkInteractive: LinkStory = {
+export const LinkInteractive: LinkStory = {
     argTypes: {
         ...CommonArgTypes,
         type: {
@@ -194,7 +194,7 @@ const LinkInteractive: LinkStory = {
     ),
 };
 
-const TextInteractive: TextStory = {
+export const TextInteractive: TextStory = {
     argTypes: {
         ...CommonArgTypes,
         type: {
@@ -238,7 +238,7 @@ const TextInteractive: TextStory = {
     ),
 };
 
-const TitleInteractive: TitleStory = {
+export const TitleInteractive: TitleStory = {
     argTypes: {
         level: {
             control: {
@@ -257,13 +257,4 @@ const TitleInteractive: TitleStory = {
             <TitleWithFontSize {...args}>This is a header</TitleWithFontSize>
         </ThemeProvider>
     ),
-};
-
-export {
-    LinkStory as Link,
-    TextStory as Text,
-    TitleStory as Title,
-    LinkInteractive,
-    TextInteractive,
-    TitleInteractive,
 };
