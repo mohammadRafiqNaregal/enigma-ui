@@ -131,7 +131,7 @@ export const Sizes: Story = {
         <ThemeProvider>
             <Space direction="vertical" size={12}>
                 <DatePicker size="small" />
-                <DatePicker size="middle" />
+                <DatePicker size="medium" />
                 <DatePicker size="large" />
             </Space>
         </ThemeProvider>

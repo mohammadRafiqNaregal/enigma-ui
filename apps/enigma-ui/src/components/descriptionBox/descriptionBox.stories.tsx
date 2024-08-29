@@ -12,6 +12,9 @@ export default meta;
 type Story = StoryObj<typeof DescriptionBox>;
 
 export const PlayGround: Story = {
+    args: {
+        size: "medium",
+    },
     render: (args) => (
         <ThemeProvider>
             <DescriptionBox {...args} />

@@ -38,7 +38,7 @@ const Table = forwardRef(
             rowClassName,
             wrapperClassName,
             isLoading = false,
-            loader = <Loader size="default" tip="" />,
+            loader = <Loader size="medium" tip="" />,
             scrollable = true,
             emptyView = {},
             columnClassName = "",

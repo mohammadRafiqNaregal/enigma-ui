@@ -1,7 +1,8 @@
 import React, { forwardRef, useImperativeHandle, useRef } from "react";
 import { Input as AntdInput, InputRef } from "antd";
+import { TextAreaProps } from "antd/es/input";
+import { TextAreaRef } from "antd/es/input/TextArea";
 import { Size } from "@type/sizing";
-import { DescriptionBox as TextArea } from "@components/descriptionBox";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
 import { StyledInputContainer } from "./input.styles";
@@ -23,7 +24,13 @@ type CompoundedInputType = React.ForwardRefExoticComponent<
     InputProps & React.RefAttributes<InputRef>
     // The compounded component also has a TextArea property that is of the same type as the DescriptionBox component
 > & {
-    TextArea: typeof TextArea;
+    TextArea: React.ForwardRefExoticComponent<
+        TextAreaProps & {
+            label?: string;
+            helperText?: string;
+            required?: boolean;
+        } & React.RefAttributes<TextAreaRef>
+    >;
 };
 
 const InternalInput = forwardRef<InputRef, InputProps>(

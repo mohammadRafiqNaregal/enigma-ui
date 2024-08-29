@@ -1,10 +1,11 @@
 import { AvatarProps as antdavatarProps } from "antd";
+import { SizeKeys } from "@type/sizing";
 
 export interface AvatarProps extends Omit<antdavatarProps, "size"> {
     // Add any additional props
     statusIcon?: "none" | "online" | "verified";
     placeholder?: string;
-    size?: "small" | "default" | "large";
+    size?: SizeKeys;
     src?: string;
 }
 
@@ -15,5 +16,5 @@ export interface ProfilePicture {
 
 export interface AvatarGroupProps extends Omit<antdavatarProps, "size"> {
     profilePictures?: Array<ProfilePicture>;
-    size?: "small" | "default" | "large";
+    size?: SizeKeys;
 }

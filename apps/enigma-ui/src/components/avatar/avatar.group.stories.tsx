@@ -49,7 +49,7 @@ export const Default: Story = {
             </Col>
             <Col span={6}>
                 <AvatarGroup
-                    size="default"
+                    size="medium"
                     profilePictures={dummyProfilePictures}
                 />
             </Col>

@@ -51,7 +51,7 @@ const getTagStylesBySize = ({
                 font-size: ${fontSize}px;
                 line-height: ${lineHeight};
             `;
-        case Size.medium:
+        case "medium":
         default:
             return css`
                 padding: 2px ${paddingRight} 2px ${paddingLeft};
@@ -97,7 +97,7 @@ const getIconSize = ({ size }: DefaultIconProps) => {
                 width: 20px;
                 height: 20px;
             `;
-        case Size.medium:
+        case "medium":
         default:
             return css`
                 width: 16px;

@@ -1,5 +1,6 @@
 import React from "react";
 import { Steps as AntdSteps } from "antd";
+import { MappedSizeDefault } from "@type/sizing";
 import { CurrentMark } from "./core/components/current";
 import { ErrorMark } from "./core/components/error";
 import { FinishedMark } from "./core/components/finished";
@@ -49,6 +50,7 @@ export const Steps = ({
     current = 0,
     showProgressIcon = false,
     labelPlacement = "vertical",
+    size = "medium",
     ...rest
 }: StepsProps) => {
     return (
@@ -59,6 +61,7 @@ export const Steps = ({
             progressDot={showProgressIcon && renderProgressDot}
             current={current}
             labelPlacement={labelPlacement}
+            size={MappedSizeDefault[size]}
             {...rest}
         ></AntdSteps>
     );

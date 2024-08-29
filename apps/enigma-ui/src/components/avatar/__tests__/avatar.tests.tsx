@@ -26,7 +26,7 @@ describe("Avatar Tests", () => {
     });
 
     it("Renders default avatar", () => {
-        render(<Avatar size="default" data-testid={TEST_ID} />);
+        render(<Avatar size="medium" data-testid={TEST_ID} />);
         const avatarElement = screen.getByTestId(TEST_ID);
         expect(avatarElement).toBeInTheDocument();
     });
@@ -66,7 +66,7 @@ describe("Avatar Tests", () => {
     it("Renders default avatar with placeholder as text", () => {
         render(
             <Avatar
-                size="default"
+                size="medium"
                 data-testid={TEST_ID}
                 placeholder={CUSTOM_PLACEHOLDER}
             />
@@ -99,7 +99,7 @@ describe("Avatar Tests", () => {
 describe("Avatar with badge Tests", () => {
     it("renders avatar with onlineIndicator badge", () => {
         const { container } = render(
-            <Avatar size="default" statusIcon="online" data-testid={TEST_ID} />
+            <Avatar size="medium" statusIcon="online" data-testid={TEST_ID} />
         );
         const avatarElement = screen.getByTestId(TEST_ID);
         expect(avatarElement).toBeInTheDocument();
@@ -109,11 +109,7 @@ describe("Avatar with badge Tests", () => {
 
     it("render avatar with verified badge", () => {
         const { container } = render(
-            <Avatar
-                size="default"
-                data-testid={TEST_ID}
-                statusIcon="verified"
-            />
+            <Avatar size="medium" data-testid={TEST_ID} statusIcon="verified" />
         );
         const avatarElement = screen.getByTestId(TEST_ID);
         expect(avatarElement).toBeInTheDocument();
@@ -142,10 +138,7 @@ describe("Avatar Group Tests", () => {
     ];
     it("render Avatar Group", () => {
         const { container } = render(
-            <AvatarGroup
-                size="default"
-                profilePictures={dummyProfilePictures}
-            />
+            <AvatarGroup size="medium" profilePictures={dummyProfilePictures} />
         );
         const avatarElement = screen.getByText("+5");
         expect(avatarElement).toBeInTheDocument();

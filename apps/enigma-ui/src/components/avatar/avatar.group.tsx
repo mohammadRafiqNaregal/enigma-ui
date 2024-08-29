@@ -11,7 +11,7 @@ const returnDisplayAvatars = (profilePictures: ProfilePicture[], size) => {
 
 export const AvatarGroup: React.FC<AvatarGroupProps> = ({
     profilePictures = [],
-    size = "default",
+    size = "medium",
     ...rest
 }) => {
     return (

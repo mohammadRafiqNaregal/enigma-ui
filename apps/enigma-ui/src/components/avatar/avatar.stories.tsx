@@ -51,7 +51,7 @@ export const Default: Story = {
             >
                 <Space size={16} wrap>
                     <Avatar size="small" src={dummyProfilePicture}></Avatar>
-                    <Avatar size="default" src={dummyProfilePicture}></Avatar>
+                    <Avatar size="medium" src={dummyProfilePicture}></Avatar>
                     <Avatar size="large" src={dummyProfilePicture}></Avatar>
                 </Space>
             </Row>
@@ -63,7 +63,7 @@ export const Default: Story = {
             >
                 <Space size={16} wrap>
                     <Avatar size="small"></Avatar>
-                    <Avatar size="default"></Avatar>
+                    <Avatar size="medium"></Avatar>
                     <Avatar size="large"></Avatar>
                 </Space>
             </Row>
@@ -75,7 +75,7 @@ export const Default: Story = {
             >
                 <Space size={16} wrap>
                     <Avatar size="small" placeholder="OR"></Avatar>
-                    <Avatar size="default" placeholder="OR"></Avatar>
+                    <Avatar size="medium" placeholder="OR"></Avatar>
                     <Avatar size="large" placeholder="OR"></Avatar>
                 </Space>
             </Row>
@@ -98,7 +98,7 @@ export const isOnline: Story = {
                         statusIcon="online"
                     ></Avatar>
                     <Avatar
-                        size="default"
+                        size="medium"
                         src={dummyProfilePicture}
                         statusIcon="online"
                     ></Avatar>
@@ -117,7 +117,7 @@ export const isOnline: Story = {
             >
                 <Space size={16} wrap>
                     <Avatar size="small" statusIcon="online"></Avatar>
-                    <Avatar size="default" statusIcon="online"></Avatar>
+                    <Avatar size="medium" statusIcon="online"></Avatar>
                     <Avatar size="large" statusIcon="online"></Avatar>
                 </Space>
             </Row>
@@ -134,7 +134,7 @@ export const isOnline: Story = {
                         statusIcon="online"
                     ></Avatar>
                     <Avatar
-                        size="default"
+                        size="medium"
                         placeholder="OR"
                         statusIcon="online"
                     ></Avatar>
@@ -164,7 +164,7 @@ export const isVerified: Story = {
                         statusIcon="verified"
                     ></Avatar>
                     <Avatar
-                        size="default"
+                        size="medium"
                         src={dummyProfilePicture}
                         statusIcon="verified"
                     ></Avatar>
@@ -183,7 +183,7 @@ export const isVerified: Story = {
             >
                 <Space size={16} wrap>
                     <Avatar size="small" statusIcon="verified"></Avatar>
-                    <Avatar size="default" statusIcon="verified"></Avatar>
+                    <Avatar size="medium" statusIcon="verified"></Avatar>
                     <Avatar size="large" statusIcon="verified"></Avatar>
                 </Space>
             </Row>
@@ -200,7 +200,7 @@ export const isVerified: Story = {
                         statusIcon="verified"
                     ></Avatar>
                     <Avatar
-                        size="default"
+                        size="medium"
                         placeholder="OR"
                         statusIcon="verified"
                     ></Avatar>
@@ -243,15 +243,15 @@ export const withLabel: Story = {
     render: () => (
         <ThemeProvider>
             <CustomRow>
-                {AvatarLabelGroupComponent("default", dummyUser, "none")}
+                {AvatarLabelGroupComponent("medium", dummyUser, "none")}
                 {AvatarLabelGroupComponent("large", dummyUser, "none")}
             </CustomRow>
             <CustomRow>
-                {AvatarLabelGroupComponent("default", dummyUser, "online")}
+                {AvatarLabelGroupComponent("medium", dummyUser, "online")}
                 {AvatarLabelGroupComponent("large", dummyUser, "online")}
             </CustomRow>
             <CustomRow>
-                {AvatarLabelGroupComponent("default", dummyUser, "verified")}
+                {AvatarLabelGroupComponent("medium", dummyUser, "verified")}
                 {AvatarLabelGroupComponent("large", dummyUser, "verified")}
             </CustomRow>
         </ThemeProvider>
