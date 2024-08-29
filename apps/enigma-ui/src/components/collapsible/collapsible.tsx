@@ -1,10 +1,12 @@
 import React from "react";
 import { Collapse as AntdCollapse } from "antd";
+import { Size } from "@type/sizing";
 import { ChevronDownIcon, ChevronRightIcon } from "@assets/icons";
 import { CollapsibleProps } from "./collapsible.types";
 
 export const Collapsible = ({
     disabled = false,
+    size = "medium",
     ...rest
 }: CollapsibleProps) => {
     return (
@@ -18,6 +20,7 @@ export const Collapsible = ({
                     <ChevronRightIcon width={16} height={16} />
                 )
             }
+            size={Size[size]}
         />
     );
 };

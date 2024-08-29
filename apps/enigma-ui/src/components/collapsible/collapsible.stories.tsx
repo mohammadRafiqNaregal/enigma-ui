@@ -36,7 +36,7 @@ const items: CollapsibleProps["items"] = [
     },
 ];
 
-export const Primary: Story = {
+export const PlayGround: Story = {
     render: (args) => (
         <ThemeProvider>
             <Collapsible items={items} {...args} />

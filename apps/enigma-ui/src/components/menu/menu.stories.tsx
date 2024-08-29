@@ -106,6 +106,39 @@ const getItems = (options: { useAntdIcons?: boolean } = {}) => {
 const MenuItemsSVGIcons = getItems();
 const MenuItemsAntIcons = getItems({ useAntdIcons: true });
 
+export const PlayGround: Story = {
+    argTypes: {
+        mode: {
+            control: {
+                type: "radio",
+            },
+            options: ["vertical", "inline", "horizontal"],
+        },
+        inlineCollapsed: {
+            control: {
+                type: "boolean",
+            },
+        },
+    },
+    args: {
+        mode: "inline",
+        inlineCollapsed: false,
+    },
+    render: (args) => {
+        return (
+            <ThemeProvider>
+                <Menu
+                    {...args}
+                    style={{
+                        maxWidth: args.mode === "horizontal" ? "unset" : 250,
+                    }}
+                    items={MenuItemsSVGIcons}
+                />
+            </ThemeProvider>
+        );
+    },
+};
+
 export const Default: Story = {
     render: () => (
         <ThemeProvider>
@@ -249,39 +282,6 @@ export const Groups: Story = {
                         inlineCollapsed={false}
                     />
                 </Space>
-            </ThemeProvider>
-        );
-    },
-};
-
-export const PlayGround: Story = {
-    argTypes: {
-        mode: {
-            control: {
-                type: "radio",
-            },
-            options: ["vertical", "inline", "horizontal"],
-        },
-        inlineCollapsed: {
-            control: {
-                type: "boolean",
-            },
-        },
-    },
-    args: {
-        mode: "inline",
-        inlineCollapsed: false,
-    },
-    render: (args) => {
-        return (
-            <ThemeProvider>
-                <Menu
-                    {...args}
-                    style={{
-                        maxWidth: args.mode === "horizontal" ? "unset" : 250,
-                    }}
-                    items={MenuItemsSVGIcons}
-                />
             </ThemeProvider>
         );
     },

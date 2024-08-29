@@ -32,7 +32,7 @@ export const Default: Story = {
     render: () => (
         <ThemeProvider>
             <Loader size="small" />
-            <Loader size="default" />
+            <Loader size="medium" />
             <Loader size="large" />
         </ThemeProvider>
     ),

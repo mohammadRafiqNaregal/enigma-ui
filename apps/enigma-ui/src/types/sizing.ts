@@ -4,6 +4,12 @@ export enum Size {
     large = "large",
 }
 
+export enum MappedSizeDefault {
+    small = "small",
+    medium = "default",
+    large = "large",
+}
+
 export type SizeKeys = keyof typeof Size;
 
 export const SizeHeightMappings: { [key in Size]: string } = {
