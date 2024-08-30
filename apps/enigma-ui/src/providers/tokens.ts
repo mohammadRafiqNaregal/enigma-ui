@@ -105,6 +105,24 @@ const defaultComponentTokens: ComponentTokens = {
         colorBorderDisabled: "#0000001A",
         colorBgFillDisabled: "#0000001A",
     },
+    Alert: {
+        colorSuccessIcon: "#039855",
+        colorSuccessBorder: "#32D583",
+        colorSuccessText: "#027A48",
+        colorSuccessBg: "#ECFDF3",
+        colorWarningIcon: "#DC6803",
+        colorWarningBorder: "#FDB022",
+        colorWarningText: "#B54708",
+        colorWarningBg: "#FFFAEB",
+        colorErrorIcon: "#D92D20",
+        colorErrorBorder: "#F97066",
+        colorErrorText: "#B42318",
+        colorErrorBg: "#FEF3F2",
+        colorInfoIcon: "#7228C8",
+        colorInfoBorder: "#B888F8",
+        colorInfoText: "#7228C8",
+        colorInfoBg: "#F9F5FF",
+    },
 };
 
 export { seedTokens, mapTokens, defaultComponentTokens };

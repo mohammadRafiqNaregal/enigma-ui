@@ -27,6 +27,12 @@ export type ComponentTokens = ThemeConfig["components"] & {
         colorBorderDisabled?: string;
         colorBgFillDisabled?: string;
     };
+    Alert?: {
+        colorWarningIcon?: string;
+        colorSuccessIcon?: string;
+        colorErrorIcon?: string;
+        colorInfoIcon?: string;
+    };
 };
 
 export type GlobalTokens = AliasToken & {
