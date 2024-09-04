@@ -20,7 +20,12 @@ export const DescriptionBox = forwardRef<TextAreaRef, DescriptionBoxProps>(
         return (
             <>
                 {label && <InputLabel required={required}>{label}</InputLabel>}
-                <TextArea ref={ref} size={Size[size]} {...rest} />
+                <TextArea
+                    ref={ref}
+                    size={Size[size]}
+                    status={status}
+                    {...rest}
+                />
                 {helperText && (
                     <InputHelper type={helperTextMap[status] || status}>
                         {helperText}
