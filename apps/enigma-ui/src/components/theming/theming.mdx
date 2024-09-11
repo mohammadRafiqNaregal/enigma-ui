@@ -1,0 +1,141 @@
+import { Canvas, Meta, Source, Subtitle } from '@storybook/blocks';
+ 
+import * as ThemingStories from './theming.stories';
+ 
+<Meta of={ThemingStories} />
+ 
+# Customize Theming in Enigma
+ 
+## Overview
+
+Theming is an essential feature for customizing the look and feel of your application. Enigma provides a powerful theming capability that allows you to apply both global and component-specific customizations using predefined tokens.
+
+## Available tokens
+
+The design system offers a variety of tokens that you can use to tailor the appearance of your application. Below is a list of available tokens
+
+<Canvas of={ThemingStories.ThemeTokens} />
+
+## Theme Provider Usage
+
+To apply a custom theme to your application, wrap your component tree with the ThemeProvider and pass your theme configuration as shown below
+
+<Canvas of={ThemingStories.BasicUsage} />
+
+## Types of Tokens
+
+### Global Tokens
+
+Global tokens are applied across all components in the application. They provide a consistent look and feel by defining global styles like colors, typography, and spacing.
+
+#### Global Tokens Example
+
+<Canvas of={ThemingStories.GlobalTokensUsage} />
+
+### Component Tokens
+
+Component tokens are specific to individual components and allow for more granular customization. These tokens override global tokens and are applied only to the targeted components.
+
+#### Component Tokens Example
+
+<Canvas of={ThemingStories.ComponentTokensUsage} />
+
+## Nested Theme
+
+For advanced use cases, you can nest themes within your application. This allows you to apply different themes to different parts of your application.
+
+<Canvas of={ThemingStories.NestedThemeUsage} />
+
+## useToken hook
+
+This hook can be used to access the design tokens in the current context.
+
+<Source
+    code={`
+    // By hook
+    const App = () => {
+        const { token } = useToken();
+        return null;
+    };
+
+    // Example for rendering
+    createRoot(document.getElementById('#app')).render(
+            <ThemeProvider tokens={{
+                            color: {
+                                core: {
+                                    primary: "red",
+                                },
+                            },
+                        }}>
+                <App />
+            </ThemeProvider>
+    )`}
+    format="dedent"
+
+/>
+
+## Things to Avoid
+
+### Avoid Inefficient ThemeProvider Usage
+
+Be cautious about passing a new tokens object directly to ThemeProvider on each render, as this creates a new reference every time, triggering unnecessary re-parsing of tokens.
+
+#### Inefficient Example
+
+<Source
+    code={`<ThemeProvider tokens={{
+                    color: {
+                        core: {
+                            primary: "red",
+                        },
+                    },
+                }}>
+                <Checkbox>Check me!</Checkbox>
+            </ThemeProvider>`}
+    format="dedent"
+/>
+
+This approach is acceptable as long as ThemeProvider is at the top level of your component tree. However, avoid this in nested or frequently re-rendered components to prevent performance degradation.
+
+#### Efficient Example
+
+<Source
+    code={`
+    const tokens = {
+                    color: {
+                        core: {
+                            primary: "red",
+                        },
+                    },
+                };
+    const App = () => (
+            <ThemeProvider tokens={tokens}>
+                <Checkbox>Check me!</Checkbox>
+            </ThemeProvider>
+        )
+            `}
+    format="dedent"
+/>
+
+## Generate tokens from json
+
+<Subtitle>index.mjs</Subtitle>
+<Source
+    code={`
+        import { generateDesignTokens } from '@phonepe/enigma-ui/utils';
+        import { resolve } from 'path';
+
+        const __dirname = import.meta.dirname;
+
+        generateDesignTokens({
+            buildPaths: {
+            tokensType: resolve(__dirname, 'types', 'baseTokens.ts'),
+            tokens: resolve(__dirname, 'baseTokens.ts'),
+            },
+            sources: resolve(__dirname, 'tokens.json'),
+        });
+
+            `}
+    format="dedent"
+
+/>

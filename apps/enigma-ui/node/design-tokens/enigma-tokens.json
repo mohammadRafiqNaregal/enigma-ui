@@ -1,0 +1,679 @@
+{
+    "Color": {
+        "core": {
+            "brand": {
+                "$type": "color",
+                "$value": "{Color.Purple.800}",
+                "$description": "Main brand colour for the product. Use for elements that must represent the original brand accurately."
+            },
+            "primary": {
+                "$type": "color",
+                "$value": "{Color.Purple.600}",
+                "$description": "Color to be used in primary UI elements. Use this for most interactive elements that should represent the brand. Can be an alternative color derived from the main brand."
+            },
+            "primary-subtle": {
+                "$type": "color",
+                "$value": "{Color.Purple.100}",
+                "$description": "Light tint of primary color. Can be used for elements that need a lighter treatment of the primary color."
+            },
+            "primary-subtler": {
+                "$type": "color",
+                "$value": "{Color.Purple.50}",
+                "$description": "Even lighter tint of primary color. Can be used for elements that need an even lighter treatment of the primary color."
+            },
+            "primary-bold": {
+                "$type": "color",
+                "$value": "{Color.Purple.700}",
+                "$description": "Stronger shade of the primary color for use with icons, text, etc. that should represent the primary brand/action."
+            }
+        },
+        "bg": {
+            "bg": {
+                "$type": "color",
+                "$value": "{Color.Gray.50}",
+                "$description": "Default background color. This is the lowest level of the the UI."
+            },
+            "surface": {
+                "surface": {
+                    "$type": "color",
+                    "$value": "{Color.Neutral.White}",
+                    "$description": "The background color for elements with the highest level of prominence, like a card."
+                },
+                "surface-layer2": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.50}",
+                    "$description": "The background color for elements with a secondary level of prominence."
+                },
+                "surface-layer3": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.100}",
+                    "$description": "The background color for elements with a tertiary level of prominence."
+                },
+                "surface-layer4": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.200}",
+                    "$description": "The background color for elements with a beyond-tertiary level of prominence."
+                },
+                "surface-inverse": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.900}",
+                    "$description": "Use for high contrast page or component backgrounds."
+                },
+                "surface-disabled": {
+                    "$type": "color",
+                    "$value": "{Color.Black-alpha.a05}"
+                },
+                "surface-primary": {
+                    "$type": "color",
+                    "$value": "{Color.core.primary-subtler}",
+                    "$description": "Use to apply the primary color to elements."
+                },
+                "surface-caution": {
+                    "$type": "color",
+                    "$value": "{Color.Amber.50}",
+                    "$description": "Use for backgrounds communicating caution, like banners."
+                },
+                "surface-danger": {
+                    "$type": "color",
+                    "$value": "{Color.Red.50}",
+                    "$description": "Use for backgrounds communicating critical information, like banners or input errors."
+                },
+                "surface-success": {
+                    "$type": "color",
+                    "$value": "{Color.Green.50}",
+                    "$description": "Use for backgrounds communicating success, like banners."
+                },
+                "surface-info": {
+                    "$type": "color",
+                    "$value": "{Color.Blue.50}",
+                    "$description": "Use for backgrounds communicating important information, like banners."
+                },
+                "surface-brand": {
+                    "$type": "color",
+                    "$value": "{Color.Purple.50}",
+                    "$description": "Use to apply to elements that should reflect the brand color (if different from the primary ui color)."
+                }
+            },
+            "fill": {
+                "fill": {
+                    "$type": "color",
+                    "$value": "{Color.Neutral.White}",
+                    "$description": "The background color of contained elements with a smaller surface area, like a button."
+                },
+                "fill-hover": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.50}",
+                    "$description": "The hover state color of contained elements with a smaller surface area, like a button."
+                },
+                "fill-active": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.50}",
+                    "$description": "The active state (on press) color of contained elements with a smaller surface area, like a button."
+                },
+                "fill-selected": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.100}",
+                    "$description": "The selected state color of contained elements with a smaller surface area, like a button or checkbox."
+                },
+                "fill-disabled": {
+                    "$type": "color",
+                    "$value": "{Color.Black-alpha.a10}",
+                    "$description": "The disabled state color of contained elements with a smaller surface area, like a button."
+                },
+                "fill-subtle": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.200}",
+                    "$description": "The background color of elements with a smaller surface area and a secondary level of prominence."
+                },
+                "fill-subtler": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.50}",
+                    "$description": "The background color of elements with a smaller surface area and a third level of prominence."
+                },
+                "fill-primary": {
+                    "$type": "color",
+                    "$value": "{Color.core.primary}",
+                    "$description": "The background color of main actions, like primary buttons."
+                },
+                "fill-primary-hover": {
+                    "$type": "color",
+                    "$value": "{Color.Purple.500}",
+                    "$description": "The hover state color of main actions, like primary buttons."
+                },
+                "fill-primary-active": {
+                    "$type": "color",
+                    "$value": "{Color.Purple.700}",
+                    "$description": "The active state (on press) color of main actions, like primary buttons."
+                },
+                "fill-primary-selected": {
+                    "$type": "color",
+                    "$value": "{Color.core.primary}",
+                    "$description": "The selected state color of main actions, like primary buttons."
+                },
+                "fill-primary-disabled": {
+                    "$type": "color",
+                    "$value": "{Color.Black-alpha.a10}",
+                    "$description": "The disabled state color of main actions, like primary buttons."
+                },
+                "fill-primary-subtle": {
+                    "$type": "color",
+                    "$value": "{Color.core.primary-subtle}",
+                    "$description": "The background color of secondary actions, like tonal buttons ,chips, etc. that should reflect the primary color."
+                },
+                "fill-primary-subtler": {
+                    "$type": "color",
+                    "$value": "{Color.core.primary-subtler}",
+                    "$description": "A second level of background color of secondary actions, like tonal buttons ,chips, etc. that should reflect the primary color."
+                },
+                "fill-danger": {
+                    "$type": "color",
+                    "$value": "{Color.Red.600}",
+                    "$description": "Use for backgrounds communicating critical information on elements with a smaller surface area, like a badge or a banner."
+                },
+                "fill-danger-subtle": {
+                    "$type": "color",
+                    "$value": "{Color.Red.100}",
+                    "$description": "Use for backgrounds communicating critical information on elements with a smaller surface area, with a secondary level of prominence."
+                },
+                "fill-danger-subtler": {
+                    "$type": "color",
+                    "$value": "{Color.Red.50}",
+                    "$description": "Use for backgrounds communicating critical information on elements with a smaller surface area, with a third level of prominence."
+                },
+                "fill-caution": {
+                    "$type": "color",
+                    "$value": "{Color.Amber.600}",
+                    "$description": "Use for backgrounds communicating caution on elements with a smaller surface area, like a badge or a banner."
+                },
+                "fill-caution-subtle": {
+                    "$type": "color",
+                    "$value": "{Color.Amber.100}",
+                    "$description": "Use for backgrounds communicating caution on elements with a smaller surface area, with a secondary level of prominence."
+                },
+                "fill-caution-subtler": {
+                    "$type": "color",
+                    "$value": "{Color.Amber.50}",
+                    "$description": "Use for backgrounds communicating caution on elements with a smaller surface area, with a third  level of prominence."
+                },
+                "fill-info": {
+                    "$type": "color",
+                    "$value": "{Color.Blue.600}",
+                    "$description": "Use for backgrounds communicating important information on elements with a smaller surface area, like a badge or button."
+                },
+                "fill-info-subtle": {
+                    "$type": "color",
+                    "$value": "{Color.Blue.100}",
+                    "$description": "Use for backgrounds communicating important information on elements with a smaller surface area, with a secondary level of prominence."
+                },
+                "fill-info-subtler": {
+                    "$type": "color",
+                    "$value": "{Color.Blue.50}",
+                    "$description": "Use for backgrounds communicating important information on elements with a smaller surface area, with a third level of prominence."
+                },
+                "fill-success": {
+                    "$type": "color",
+                    "$value": "{Color.Green.600}",
+                    "$description": "Use for backgrounds communicating success on elements with a smaller surface area, like a badge or a banner."
+                },
+                "fill-success-subtle": {
+                    "$type": "color",
+                    "$value": "{Color.Green.100}",
+                    "$description": "Use for backgrounds communicating success on elements with a smaller surface area, with a secondary level of prominence."
+                },
+                "fill-success-subtler": {
+                    "$type": "color",
+                    "$value": "{Color.Green.50}",
+                    "$description": "Use for backgrounds communicating success on elements with a smaller surface area, with a third  level of prominence."
+                },
+                "fill-brand": {
+                    "$type": "color",
+                    "$value": "{Color.core.brand}",
+                    "$description": "Use to apply to elements with smaller surface area like badge, buttons, etc. that should reflect the brand color (if different from the primary ui color)."
+                }
+            },
+            "overlay": {
+                "$type": "color",
+                "$value": "{Color.Black-alpha.a50}",
+                "$description": "For scrims and overlays behind modals etc."
+            }
+        },
+        "text": {
+            "text": {
+                "$type": "color",
+                "$value": "{Color.Neutral.900}",
+                "$description": "The default text color."
+            },
+            "text-secondary": {
+                "$type": "color",
+                "$value": "{Color.Neutral.700}",
+                "$description": "Use for text with a secondary level of prominence."
+            },
+            "text-tertiary": {
+                "$type": "color",
+                "$value": "{Color.Neutral.400}",
+                "$description": "Use for text with a third level of prominence."
+            },
+            "text-disabled": {
+                "$type": "color",
+                "$value": "{Color.Black-alpha.a20}"
+            },
+            "text-inverse": {
+                "$type": "color",
+                "$value": "{Color.Neutral.White}",
+                "$description": "Use for text on an inverse/colored background."
+            },
+            "text-inverse-secondary": {
+                "$type": "color",
+                "$value": "{Color.Neutral.100}",
+                "$description": "Use for text of secondary level of prominence on an inverse/colored background."
+            },
+            "text-inverse-tertiary": {
+                "$type": "color",
+                "$value": "{Color.Neutral.300}",
+                "$description": "Use for text of third level of prominence on an inverse/colored background."
+            },
+            "text-inverse-disabled": {
+                "$type": "color",
+                "$value": "{Color.White-alpha.a20}"
+            },
+            "text-link": {
+                "$type": "color",
+                "$value": "{Color.Blue.700}"
+            },
+            "text-link-hover": {
+                "$type": "color",
+                "$value": "{Color.Blue.600}"
+            },
+            "text-link-active": {
+                "$type": "color",
+                "$value": "{Color.Blue.800}"
+            },
+            "text-primary": {
+                "$type": "color",
+                "$value": "{Color.core.primary-bold}",
+                "$description": "Use for text that needs to be primary ui color."
+            },
+            "text-success": {
+                "$type": "color",
+                "$value": "{Color.Green.700}",
+                "$description": "Use for text communicating success."
+            },
+            "text-caution": {
+                "$type": "color",
+                "$value": "{Color.Amber.700}",
+                "$description": "Use for text communicating caution/warning."
+            },
+            "text-danger": {
+                "$type": "color",
+                "$value": "{Color.Red.700}",
+                "$description": "Use for text communicating critical information."
+            },
+            "text-info": {
+                "$type": "color",
+                "$value": "{Color.Blue.700}",
+                "$description": "Use for text communicating important information."
+            },
+            "text-brand": {
+                "$type": "color",
+                "$value": "{Color.core.brand}",
+                "$description": "Use for text that needs to represent the brand."
+            }
+        },
+        "icon": {
+            "icon": {
+                "$type": "color",
+                "$value": "{Color.Neutral.800}",
+                "$description": "Default icon color"
+            },
+            "icon-hover": {
+                "$type": "color",
+                "$value": "{Color.Neutral.900}"
+            },
+            "icon-active": {
+                "$type": "color",
+                "$value": "{Color.Neutral.Black}"
+            },
+            "icon-secondary": {
+                "$type": "color",
+                "$value": "{Color.Neutral.600}"
+            },
+            "icon-tertiary": {
+                "$type": "color",
+                "$value": "{Color.Neutral.200}"
+            },
+            "icon-disabled": {
+                "$type": "color",
+                "$value": "{Color.Black-alpha.a10}"
+            },
+            "icon-inverse": {
+                "$type": "color",
+                "$value": "{Color.Neutral.White}"
+            },
+            "icon-inverse-secondary": {
+                "$type": "color",
+                "$value": "{Color.Neutral.100}"
+            },
+            "icon-primary": {
+                "$type": "color",
+                "$value": "{Color.core.primary-bold}"
+            },
+            "icon-success": {
+                "$type": "color",
+                "$value": "{Color.Green.600}"
+            },
+            "icon-caution": {
+                "$type": "color",
+                "$value": "{Color.Amber.600}"
+            },
+            "icon-danger": {
+                "$type": "color",
+                "$value": "{Color.Red.600}"
+            },
+            "icon-info": {
+                "$type": "color",
+                "$value": "{Color.Blue.600}"
+            },
+            "icon-brand": {
+                "$type": "color",
+                "$value": "{Color.core.brand}"
+            },
+            "accent": {
+                "accent-gray1": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.100}",
+                    "$description": "Use for gray icons when there is no meaning tied to the color, for decorative purposes."
+                },
+                "accent-gray2": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.50}"
+                },
+                "accent-blue1": {
+                    "$type": "color",
+                    "$value": "{Color.Blue.100}",
+                    "$description": "Use for blue icons when there is no meaning tied to the color, for decorative purposes."
+                },
+                "accent-blue2": {
+                    "$type": "color",
+                    "$value": "{Color.Blue.50}"
+                },
+                "accent-red1": {
+                    "$type": "color",
+                    "$value": "{Color.Red.100}",
+                    "$description": "Use for red icons when there is no meaning tied to the color, for decorative purposes."
+                },
+                "accent-red2": {
+                    "$type": "color",
+                    "$value": "{Color.Red.50}"
+                },
+                "accent-amber1": {
+                    "$type": "color",
+                    "$value": "{Color.Amber.200}",
+                    "$description": "Use for amber icons when there is no meaning tied to the color, for decorative purposes."
+                },
+                "accent-amber2": {
+                    "$type": "color",
+                    "$value": "{Color.Amber.100}"
+                },
+                "accent-green1": {
+                    "$type": "color",
+                    "$value": "{Color.Green.100}",
+                    "$description": "Use for green icons when there is no meaning tied to the color, for decorative purposes."
+                },
+                "accent-green2": {
+                    "$type": "color",
+                    "$value": "{Color.Green.50}"
+                },
+                "accent-cyan1": {
+                    "$type": "color",
+                    "$value": "{Color.Cyan.100}",
+                    "$description": "Use for cyan icons when there is no meaning tied to the color, for decorative purposes."
+                },
+                "accent-cyan2": {
+                    "$type": "color",
+                    "$value": "{Color.Cyan.50}"
+                },
+                "accent-pink1": {
+                    "$type": "color",
+                    "$value": "{Color.Pink.100}",
+                    "$description": "Use for pink icons when there is no meaning tied to the color, for decorative purposes."
+                },
+                "accent-pink2": {
+                    "$type": "color",
+                    "$value": "{Color.Pink.50}"
+                },
+                "accent-orange1": {
+                    "$type": "color",
+                    "$value": "{Color.Orange.100}",
+                    "$description": "Use for orange icons when there is no meaning tied to the color, for decorative purposes."
+                },
+                "accent-orange2": {
+                    "$type": "color",
+                    "$value": "{Color.Orange.50}"
+                }
+            }
+        },
+        "border": {
+            "border": {
+                "$type": "color",
+                "$value": "{Color.Gray.300}",
+                "$description": "The default color for borders on any element."
+            },
+            "border-secondary": {
+                "$type": "color",
+                "$value": "{Color.Gray.200}",
+                "$description": "The color for borders of secondary prominence. Can be used on any visual dividers."
+            },
+            "border-inverse": {
+                "$type": "color",
+                "$value": "{Color.White-alpha.a30}",
+                "$description": "Border color on inverse/colored backgrounds."
+            },
+            "border-disabled": {
+                "$type": "color",
+                "$value": "{Color.Black-alpha.a10}"
+            },
+            "border-bold": {
+                "$type": "color",
+                "$value": "{Color.Gray.500}",
+                "$description": "Border color for elements that need higher emphasis."
+            },
+            "border-focus": {
+                "$type": "color",
+                "$value": "{Color.Blue.500}"
+            },
+            "border-primary": {
+                "$type": "color",
+                "$value": "{Color.Purple.400}",
+                "$description": "Border color for elements that need to reflect primary UI color."
+            },
+            "border-primary-bold": {
+                "$type": "color",
+                "$value": "{Color.core.primary-bold}",
+                "$description": "Bolder variant of border color for elements that need to reflect primary UI color."
+            },
+            "border-success": {
+                "$type": "color",
+                "$value": "{Color.Green.400}",
+                "$description": "Use for borders communicating success."
+            },
+            "border-success-bold": {
+                "$type": "color",
+                "$value": "{Color.Green.600}"
+            },
+            "border-caution": {
+                "$type": "color",
+                "$value": "{Color.Amber.400}",
+                "$description": "Use for borders communicating caution."
+            },
+            "border-caution-bold": {
+                "$type": "color",
+                "$value": "{Color.Amber.600}"
+            },
+            "border-danger": {
+                "$type": "color",
+                "$value": "{Color.Red.400}",
+                "$description": "Use for borders communicating critical info."
+            },
+            "border-danger-bold": {
+                "$type": "color",
+                "$value": "{Color.Red.600}"
+            },
+            "border-info": {
+                "$type": "color",
+                "$value": "{Color.Blue.400}",
+                "$description": "Use for borders communicating information."
+            },
+            "border-info-bold": {
+                "$type": "color",
+                "$value": "{Color.Blue.600}"
+            },
+            "border-brand": {
+                "$type": "color",
+                "$value": "{Color.core.brand}",
+                "$description": "Use for borders paired with brand colors."
+            }
+        },
+        "component": {
+            "nav": {
+                "nav-bg": {
+                    "$type": "color",
+                    "$value": "{Color.Neutral.White}",
+                    "$description": "Default background color for side navigation."
+                },
+                "nav-bg-surface": {
+                    "$type": "color",
+                    "$value": "{Color.Neutral.100}",
+                    "$description": "Default background color for list-items on the top-level of side navigation."
+                },
+                "nav-bg-surface-hover": {
+                    "$type": "color",
+                    "$value": "{Color.Black-alpha.a05}",
+                    "$description": "Hover state color for nav list-items"
+                },
+                "nav-bg-surface-selected": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.100}",
+                    "$description": "Selected/active state color for nav list-items"
+                }
+            },
+            "input": {
+                "input-bg-surface": {
+                    "$type": "color",
+                    "$value": "{Color.Neutral.White}"
+                },
+                "input-bg-surface-hover": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.25}"
+                },
+                "input-bg-surface-active": {
+                    "$type": "color",
+                    "$value": "{Color.Neutral.White}"
+                },
+                "input-bg-surface-disabled": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.100}"
+                },
+                "input-border": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.300}"
+                },
+                "input-border-active": {
+                    "$type": "color",
+                    "$value": "{Color.border.border-primary}"
+                },
+                "input-border-disabled": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.200}"
+                }
+            },
+            "selection": {
+                "selection-bg-fill": {
+                    "$type": "color",
+                    "$value": "{Color.core.primary-subtler}"
+                },
+                "selection-bg-fill-selected": {
+                    "$type": "color",
+                    "$value": "{Color.core.primary}"
+                },
+                "selection-border-active": {
+                    "$type": "color",
+                    "$value": "{Color.core.primary}"
+                }
+            },
+            "toggle": {
+                "toggle-track-bg": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.200}"
+                },
+                "toggle-track-bg-hover": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.300}"
+                },
+                "toggle-track-bg-active": {
+                    "$type": "color",
+                    "$value": "{Color.core.primary}"
+                },
+                "toggle-track-bg-disabled": {
+                    "$type": "color",
+                    "$value": "{Color.bg.fill.fill-disabled}"
+                },
+                "toggle-knob-surface-disabled": {
+                    "$type": "color",
+                    "$value": "{Color.Neutral.50}"
+                }
+            },
+            "avatar": {
+                "avatar-bg-fill1": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.100}"
+                },
+                "avatar-bg-fill2": {
+                    "$type": "color",
+                    "$value": "{Color.Red.100}"
+                },
+                "avatar-bg-fill3": {
+                    "$type": "color",
+                    "$value": "{Color.Green.100}"
+                },
+                "avatar-bg-fill4": {
+                    "$type": "color",
+                    "$value": "{Color.Cyan.100}"
+                },
+                "avatar-bg-fill5": {
+                    "$type": "color",
+                    "$value": "{Color.Amber.100}"
+                },
+                "avatar-text-on-bg-fill": {
+                    "$type": "color",
+                    "$value": "{Color.Gray.600}"
+                },
+                "avatar-text-on-bg-fill-inverse": {
+                    "$type": "color",
+                    "$value": "{Color.Neutral.White}"
+                }
+            }
+        },
+        "code": {
+            "code1": {
+                "$type": "color",
+                "$value": "{Color.Indigo.700}"
+            },
+            "code2": {
+                "$type": "color",
+                "$value": "{Color.Orange.700}"
+            },
+            "code3": {
+                "$type": "color",
+                "$value": "{Color.Fuchsia.700}"
+            },
+            "code4": {
+                "$type": "color",
+                "$value": "{Color.Green.700}"
+            },
+            "code5": {
+                "$type": "color",
+                "$value": "{Color.Purple.700}"
+            }
+        }
+    }
+}

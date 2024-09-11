@@ -1,0 +1,18 @@
+{
+    "compilerOptions": {
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "target": "es6",
+        "noImplicitAny": false,
+        "outDir": "../build",
+        "rootDir": "./",
+        "declaration": true,
+        "skipLibCheck": true,
+        "allowJs": true
+    },
+    "files": ["./utils/index.mts"],
+    "include": ["./utils/**/*.js"],
+    "exclude": ["./design-tokens/**", "../node_modules"]
+}

@@ -49,4 +49,4 @@ export { Tag, TagProps } from "@components/tag";
 export { Layout } from "@components/layout";
 export { Skeleton, SkeletonProps } from "@components/skeleton";
 export { Chip, ChipProps, ChipGroupProps } from "@components/chip";
-export { useEnigmaToken } from "@hooks/useEnigmaToken";
+export { useConsumerToken as useToken } from "@hooks/useConsumerToken";

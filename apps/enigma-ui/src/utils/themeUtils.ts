@@ -1,9 +1,5 @@
 import merge from "lodash/merge";
-import { ComponentTokens } from "@type/tokens";
 
-export function mergeComponentTokens(
-    defaultTokens: ComponentTokens,
-    customTokens: ComponentTokens = {}
-): ComponentTokens {
-    return merge(defaultTokens, customTokens);
+export function deepMergeTokens<T extends object>(...tokens: object[]): T {
+    return merge({}, ...tokens);
 }
