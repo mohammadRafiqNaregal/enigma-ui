@@ -36,7 +36,7 @@ eslint:
     allow_failure: false
     script:
         - pnpm enigma-ui install --frozen-lockfile
-        - pnpm eslint $(git diff --name-only origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME} -- '*.js' '*.jsx' '*.ts' '*.tsx')
+        - pnpm eslint $(git diff --name-only --diff-filter=d origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME} -- '*.js' '*.jsx' '*.ts' '*.tsx')
 
 sonar-scanner-enigma:
     stage: quality

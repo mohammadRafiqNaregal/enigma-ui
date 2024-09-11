@@ -15,10 +15,11 @@
         "esModuleInterop": true,
         "sourceMap": true,
         "declaration": true,
-        "declarationDir": "./build",
+        "declarationDir": "./build/typings/",
         "noEmitOnError": true,
         "jsx": "react-jsx",
         "importHelpers": true,
+        "experimentalDecorators": true,
         "paths": {
             "@components/*": ["src/components/*"],
             "@providers/*": ["src/providers/*"],
@@ -26,6 +27,7 @@
             "@css/*": ["src/css/*"],
             "@utils/*": ["src/utils/*"],
             "@hooks/*": ["src/hooks/*"],
+            "@constants/*": ["src/constants/*"],
             "@assets/*": ["src/assets/*"]
         },
         "noErrorTruncation": true,
