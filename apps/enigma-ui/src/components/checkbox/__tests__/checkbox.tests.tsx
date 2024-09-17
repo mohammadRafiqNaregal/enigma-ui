@@ -14,6 +14,22 @@ describe("Simple checkbox", () => {
         expect(checkboxElement).toBeInTheDocument();
     });
 
+    test("Renders checkbox of large size", () => {
+        render(<Checkbox size="large" />);
+        const checkboxElement = screen.queryByRole("checkbox");
+        expect(checkboxElement).toBeInTheDocument();
+    });
+
+    test("antd class should be present", () => {
+        const { container } = render(<Checkbox size="large" />);
+        const checkboxClass =
+            container.getElementsByClassName("ant-checkbox-inner");
+        expect(checkboxClass.length).toBe(1);
+        expect(
+            container.getElementsByClassName("ant-checkbox-input")
+        ).toBeTruthy();
+    });
+
     test("allow check", async () => {
         const user = userEvent.setup();
 
