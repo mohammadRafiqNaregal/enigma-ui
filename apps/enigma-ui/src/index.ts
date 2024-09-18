@@ -38,7 +38,6 @@ export { ThemeProvider } from "@providers/themeProvider";
 export * from "@components/pagination";
 export * from "@components/table";
 export { Badge, BadgeProps } from "@components/badge";
-export { Steps, StepsProps } from "@components/steps";
 export {
     Breadcrumb,
     BreadcrumbItem,
@@ -49,4 +48,13 @@ export { Tag, TagProps } from "@components/tag";
 export { Layout } from "@components/layout";
 export { Skeleton, SkeletonProps } from "@components/skeleton";
 export { Chip, ChipProps, ChipGroupProps } from "@components/chip";
+export { useEnigmaToken } from "@hooks/useEnigmaToken";
+export {
+    Stepper,
+    IStepperItemProps,
+    ITimelineItemProps,
+    IStepperProps,
+    Timeline,
+    ITimelineProps,
+} from "@components/stepper";
 export { useConsumerToken as useToken } from "@hooks/useConsumerToken";
