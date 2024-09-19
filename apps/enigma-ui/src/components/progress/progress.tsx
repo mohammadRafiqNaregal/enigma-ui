@@ -1,6 +1,6 @@
 import React, { forwardRef, useEffect, useMemo, useState } from "react";
-import { theme } from "antd";
 import { Line, Circle } from "rc-progress";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { StyledProgress } from "./progress.styles";
 import { ProgressProps, Status } from "./progress.types";
 import useProgressInfo from "./useProgressInfo";
@@ -23,8 +23,10 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
         } = props;
         const { percent = 0 } = rest;
 
-        const { token } = theme.useToken();
-        const [strokeColor, setStrokeColor] = useState(token.colorPrimary);
+        const tokens = useEnigmaToken();
+        const [strokeColor, setStrokeColor] = useState(
+            tokens.color.core.primary
+        );
 
         const progressStatus = useMemo<Status>(() => {
             if (percent >= 100) {
@@ -46,14 +48,14 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
         useEffect(() => {
             switch (progressStatus) {
                 case "success":
-                    setStrokeColor(token.colorSuccess);
+                    setStrokeColor(tokens.color.border.borderSuccess);
                     break;
                 case "exception":
-                    setStrokeColor(token.colorError);
+                    setStrokeColor(tokens.color.border.borderDanger);
                     break;
                 case "normal":
                 default:
-                    setStrokeColor(token.colorPrimary);
+                    setStrokeColor(tokens.color.core.primary);
                     break;
             }
         }, [progressStatus]);

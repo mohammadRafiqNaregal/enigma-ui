@@ -1,6 +1,6 @@
 import { resolve } from "path";
 import Lodash from "lodash";
-import { compile } from "json-schema-to-typescript";
+import { compile, JSONSchema } from "json-schema-to-typescript";
 import StyleDictionary, { TransformedToken } from "style-dictionary";
 import { getTypeScriptType } from "style-dictionary/utils";
 import { getFormattedContent } from "./formatting.js";
@@ -36,6 +36,15 @@ function getBuildDirectoryAndFileName(path: string = "") {
         directory: pathFragments.join("/"),
         fileName,
     };
+}
+
+function markAllPropertiesRequired(typesJson: JSONSchema): JSONSchema {
+    if (typesJson?.type !== "object") return typesJson;
+    for (const typeJson of Object.values(typesJson.properties || {})) {
+        markAllPropertiesRequired(typeJson);
+    }
+    typesJson.required = Object.keys(typesJson.properties || {});
+    return typesJson;
 }
 
 function getProcessedTokens(
@@ -132,11 +141,11 @@ StyleDictionary.registerFormat({
         );
 
         const tsSchema = await compile(
-            {
+            markAllPropertiesRequired({
                 type: "object",
                 properties: tokensTypeSchema,
                 additionalProperties: false,
-            },
+            }),
             `I${upperFirst(file.destination?.replace(".ts", ""))}`
         );
         return await getFormattedContent(tsSchema, ".ts");

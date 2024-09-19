@@ -4,6 +4,7 @@ import { flatten } from "flat";
 import { ThemeProvider } from "@providers/themeProvider";
 import { EnigmaContext } from "@providers/enigmaContext";
 import { ConsumerTokens } from "@type/tokens";
+import { DeepPartial } from "@type/utils";
 import { ITableColumn, Table } from "@components/table";
 import { Checkbox } from "@components/checkbox";
 
@@ -58,7 +59,7 @@ const tableColumns: ITableColumn<IToken>[] = [
     },
 ];
 
-const globalTokens: ConsumerTokens = {
+const globalTokens: DeepPartial<ConsumerTokens> = {
     color: {
         core: {
             primary: "red",
@@ -66,7 +67,7 @@ const globalTokens: ConsumerTokens = {
     },
 };
 
-const componentTokens: ConsumerTokens = {
+const componentTokens: DeepPartial<ConsumerTokens> = {
     color: {
         Avatar: {
             avatarBgFill1: "blue",
