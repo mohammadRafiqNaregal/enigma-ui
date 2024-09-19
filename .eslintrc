@@ -38,6 +38,13 @@
         "prettier/prettier": "error",
         "@typescript-eslint/no-var-requires": "off",
         "sonarjs/no-duplicate-string": "warn",
+        "no-restricted-imports": [
+            "error",
+            {
+                "name": "@hooks/useConsumerToken",
+                "message": "Please use useEnigmaToken hook",
+            },
+        ],
         "import/order": [
             "error",
             {

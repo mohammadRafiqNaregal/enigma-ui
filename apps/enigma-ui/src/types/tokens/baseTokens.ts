@@ -6,418 +6,418 @@
  */
 
 export interface IBaseTokens {
-    color?: {
-        core?: {
+    color: {
+        core: {
             /**
              * Main brand colour for the product. Use for elements that must represent the original brand accurately.
              */
-            brand?: string;
+            brand: string;
             /**
              * Color to be used in primary UI elements. Use this for most interactive elements that should represent the brand. Can be an alternative color derived from the main brand.
              */
-            primary?: string;
+            primary: string;
             /**
              * Light tint of primary color. Can be used for elements that need a lighter treatment of the primary color.
              */
-            primarySubtle?: string;
+            primarySubtle: string;
             /**
              * Even lighter tint of primary color. Can be used for elements that need an even lighter treatment of the primary color.
              */
-            primarySubtler?: string;
+            primarySubtler: string;
             /**
              * Stronger shade of the primary color for use with icons, text, etc. that should represent the primary brand/action.
              */
-            primaryBold?: string;
+            primaryBold: string;
         };
-        bg?: {
+        bg: {
             /**
              * Default background color. This is the lowest level of the the UI.
              */
-            default?: string;
-            surface?: {
+            default: string;
+            surface: {
                 /**
                  * The background color for elements with the highest level of prominence, like a card.
                  */
-                default?: string;
+                default: string;
                 /**
                  * The background color for elements with a secondary level of prominence.
                  */
-                surfaceLayer2?: string;
+                surfaceLayer2: string;
                 /**
                  * The background color for elements with a tertiary level of prominence.
                  */
-                surfaceLayer3?: string;
+                surfaceLayer3: string;
                 /**
                  * The background color for elements with a beyond-tertiary level of prominence.
                  */
-                surfaceLayer4?: string;
+                surfaceLayer4: string;
                 /**
                  * Use for high contrast page or component backgrounds.
                  */
-                surfaceInverse?: string;
-                surfaceDisabled?: string;
+                surfaceInverse: string;
+                surfaceDisabled: string;
                 /**
                  * Use to apply the primary color to elements.
                  */
-                surfacePrimary?: string;
+                surfacePrimary: string;
                 /**
                  * Use for backgrounds communicating caution, like banners.
                  */
-                surfaceCaution?: string;
+                surfaceCaution: string;
                 /**
                  * Use for backgrounds communicating critical information, like banners or input errors.
                  */
-                surfaceDanger?: string;
+                surfaceDanger: string;
                 /**
                  * Use for backgrounds communicating success, like banners.
                  */
-                surfaceSuccess?: string;
+                surfaceSuccess: string;
                 /**
                  * Use for backgrounds communicating important information, like banners.
                  */
-                surfaceInfo?: string;
+                surfaceInfo: string;
                 /**
                  * Use to apply to elements that should reflect the brand color (if different from the primary ui color).
                  */
-                surfaceBrand?: string;
+                surfaceBrand: string;
             };
-            fill?: {
+            fill: {
                 /**
                  * The background color of contained elements with a smaller surface area, like a button.
                  */
-                default?: string;
+                default: string;
                 /**
                  * The hover state color of contained elements with a smaller surface area, like a button.
                  */
-                fillHover?: string;
+                fillHover: string;
                 /**
                  * The active state (on press) color of contained elements with a smaller surface area, like a button.
                  */
-                fillActive?: string;
+                fillActive: string;
                 /**
                  * The selected state color of contained elements with a smaller surface area, like a button or checkbox.
                  */
-                fillSelected?: string;
+                fillSelected: string;
                 /**
                  * The disabled state color of contained elements with a smaller surface area, like a button.
                  */
-                fillDisabled?: string;
+                fillDisabled: string;
                 /**
                  * The background color of elements with a smaller surface area and a secondary level of prominence.
                  */
-                fillSubtle?: string;
+                fillSubtle: string;
                 /**
                  * The background color of elements with a smaller surface area and a third level of prominence.
                  */
-                fillSubtler?: string;
+                fillSubtler: string;
                 /**
                  * The background color of main actions, like primary buttons.
                  */
-                fillPrimary?: string;
+                fillPrimary: string;
                 /**
                  * The hover state color of main actions, like primary buttons.
                  */
-                fillPrimaryHover?: string;
+                fillPrimaryHover: string;
                 /**
                  * The active state (on press) color of main actions, like primary buttons.
                  */
-                fillPrimaryActive?: string;
+                fillPrimaryActive: string;
                 /**
                  * The selected state color of main actions, like primary buttons.
                  */
-                fillPrimarySelected?: string;
+                fillPrimarySelected: string;
                 /**
                  * The disabled state color of main actions, like primary buttons.
                  */
-                fillPrimaryDisabled?: string;
+                fillPrimaryDisabled: string;
                 /**
                  * The background color of secondary actions, like tonal buttons ,chips, etc. that should reflect the primary color.
                  */
-                fillPrimarySubtle?: string;
+                fillPrimarySubtle: string;
                 /**
                  * A second level of background color of secondary actions, like tonal buttons ,chips, etc. that should reflect the primary color.
                  */
-                fillPrimarySubtler?: string;
+                fillPrimarySubtler: string;
                 /**
                  * Use for backgrounds communicating critical information on elements with a smaller surface area, like a badge or a banner.
                  */
-                fillDanger?: string;
+                fillDanger: string;
                 /**
                  * Use for backgrounds communicating critical information on elements with a smaller surface area, with a secondary level of prominence.
                  */
-                fillDangerSubtle?: string;
+                fillDangerSubtle: string;
                 /**
                  * Use for backgrounds communicating critical information on elements with a smaller surface area, with a third level of prominence.
                  */
-                fillDangerSubtler?: string;
+                fillDangerSubtler: string;
                 /**
                  * Use for backgrounds communicating caution on elements with a smaller surface area, like a badge or a banner.
                  */
-                fillCaution?: string;
+                fillCaution: string;
                 /**
                  * Use for backgrounds communicating caution on elements with a smaller surface area, with a secondary level of prominence.
                  */
-                fillCautionSubtle?: string;
+                fillCautionSubtle: string;
                 /**
                  * Use for backgrounds communicating caution on elements with a smaller surface area, with a third  level of prominence.
                  */
-                fillCautionSubtler?: string;
+                fillCautionSubtler: string;
                 /**
                  * Use for backgrounds communicating important information on elements with a smaller surface area, like a badge or button.
                  */
-                fillInfo?: string;
+                fillInfo: string;
                 /**
                  * Use for backgrounds communicating important information on elements with a smaller surface area, with a secondary level of prominence.
                  */
-                fillInfoSubtle?: string;
+                fillInfoSubtle: string;
                 /**
                  * Use for backgrounds communicating important information on elements with a smaller surface area, with a third level of prominence.
                  */
-                fillInfoSubtler?: string;
+                fillInfoSubtler: string;
                 /**
                  * Use for backgrounds communicating success on elements with a smaller surface area, like a badge or a banner.
                  */
-                fillSuccess?: string;
+                fillSuccess: string;
                 /**
                  * Use for backgrounds communicating success on elements with a smaller surface area, with a secondary level of prominence.
                  */
-                fillSuccessSubtle?: string;
+                fillSuccessSubtle: string;
                 /**
                  * Use for backgrounds communicating success on elements with a smaller surface area, with a third  level of prominence.
                  */
-                fillSuccessSubtler?: string;
+                fillSuccessSubtler: string;
                 /**
                  * Use to apply to elements with smaller surface area like badge, buttons, etc. that should reflect the brand color (if different from the primary ui color).
                  */
-                fillBrand?: string;
+                fillBrand: string;
             };
             /**
              * For scrims and overlays behind modals etc.
              */
-            overlay?: string;
+            overlay: string;
         };
-        text?: {
+        text: {
             /**
              * The default text color.
              */
-            default?: string;
+            default: string;
             /**
              * Use for text with a secondary level of prominence.
              */
-            textSecondary?: string;
+            textSecondary: string;
             /**
              * Use for text with a third level of prominence.
              */
-            textTertiary?: string;
-            textDisabled?: string;
+            textTertiary: string;
+            textDisabled: string;
             /**
              * Use for text on an inverse/colored background.
              */
-            textInverse?: string;
+            textInverse: string;
             /**
              * Use for text of secondary level of prominence on an inverse/colored background.
              */
-            textInverseSecondary?: string;
+            textInverseSecondary: string;
             /**
              * Use for text of third level of prominence on an inverse/colored background.
              */
-            textInverseTertiary?: string;
-            textInverseDisabled?: string;
-            textLink?: string;
-            textLinkHover?: string;
-            textLinkActive?: string;
+            textInverseTertiary: string;
+            textInverseDisabled: string;
+            textLink: string;
+            textLinkHover: string;
+            textLinkActive: string;
             /**
              * Use for text that needs to be primary ui color.
              */
-            textPrimary?: string;
+            textPrimary: string;
             /**
              * Use for text communicating success.
              */
-            textSuccess?: string;
+            textSuccess: string;
             /**
              * Use for text communicating caution/warning.
              */
-            textCaution?: string;
+            textCaution: string;
             /**
              * Use for text communicating critical information.
              */
-            textDanger?: string;
+            textDanger: string;
             /**
              * Use for text communicating important information.
              */
-            textInfo?: string;
+            textInfo: string;
             /**
              * Use for text that needs to represent the brand.
              */
-            textBrand?: string;
+            textBrand: string;
         };
-        icon?: {
+        icon: {
             /**
              * Default icon color
              */
-            default?: string;
-            iconHover?: string;
-            iconActive?: string;
-            iconSecondary?: string;
-            iconTertiary?: string;
-            iconDisabled?: string;
-            iconInverse?: string;
-            iconInverseSecondary?: string;
-            iconPrimary?: string;
-            iconSuccess?: string;
-            iconCaution?: string;
-            iconDanger?: string;
-            iconInfo?: string;
-            iconBrand?: string;
-            accent?: {
+            default: string;
+            iconHover: string;
+            iconActive: string;
+            iconSecondary: string;
+            iconTertiary: string;
+            iconDisabled: string;
+            iconInverse: string;
+            iconInverseSecondary: string;
+            iconPrimary: string;
+            iconSuccess: string;
+            iconCaution: string;
+            iconDanger: string;
+            iconInfo: string;
+            iconBrand: string;
+            accent: {
                 /**
                  * Use for gray icons when there is no meaning tied to the color, for decorative purposes.
                  */
-                accentGray1?: string;
-                accentGray2?: string;
+                accentGray1: string;
+                accentGray2: string;
                 /**
                  * Use for blue icons when there is no meaning tied to the color, for decorative purposes.
                  */
-                accentBlue1?: string;
-                accentBlue2?: string;
+                accentBlue1: string;
+                accentBlue2: string;
                 /**
                  * Use for red icons when there is no meaning tied to the color, for decorative purposes.
                  */
-                accentRed1?: string;
-                accentRed2?: string;
+                accentRed1: string;
+                accentRed2: string;
                 /**
                  * Use for amber icons when there is no meaning tied to the color, for decorative purposes.
                  */
-                accentAmber1?: string;
-                accentAmber2?: string;
+                accentAmber1: string;
+                accentAmber2: string;
                 /**
                  * Use for green icons when there is no meaning tied to the color, for decorative purposes.
                  */
-                accentGreen1?: string;
-                accentGreen2?: string;
+                accentGreen1: string;
+                accentGreen2: string;
                 /**
                  * Use for cyan icons when there is no meaning tied to the color, for decorative purposes.
                  */
-                accentCyan1?: string;
-                accentCyan2?: string;
+                accentCyan1: string;
+                accentCyan2: string;
                 /**
                  * Use for pink icons when there is no meaning tied to the color, for decorative purposes.
                  */
-                accentPink1?: string;
-                accentPink2?: string;
+                accentPink1: string;
+                accentPink2: string;
                 /**
                  * Use for orange icons when there is no meaning tied to the color, for decorative purposes.
                  */
-                accentOrange1?: string;
-                accentOrange2?: string;
+                accentOrange1: string;
+                accentOrange2: string;
             };
         };
-        border?: {
+        border: {
             /**
              * The default color for borders on any element.
              */
-            default?: string;
+            default: string;
             /**
              * The color for borders of secondary prominence. Can be used on any visual dividers.
              */
-            borderSecondary?: string;
+            borderSecondary: string;
             /**
              * Border color on inverse/colored backgrounds.
              */
-            borderInverse?: string;
-            borderDisabled?: string;
+            borderInverse: string;
+            borderDisabled: string;
             /**
              * Border color for elements that need higher emphasis.
              */
-            borderBold?: string;
-            borderFocus?: string;
+            borderBold: string;
+            borderFocus: string;
             /**
              * Border color for elements that need to reflect primary UI color.
              */
-            borderPrimary?: string;
+            borderPrimary: string;
             /**
              * Bolder variant of border color for elements that need to reflect primary UI color.
              */
-            borderPrimaryBold?: string;
+            borderPrimaryBold: string;
             /**
              * Use for borders communicating success.
              */
-            borderSuccess?: string;
-            borderSuccessBold?: string;
+            borderSuccess: string;
+            borderSuccessBold: string;
             /**
              * Use for borders communicating caution.
              */
-            borderCaution?: string;
-            borderCautionBold?: string;
+            borderCaution: string;
+            borderCautionBold: string;
             /**
              * Use for borders communicating critical info.
              */
-            borderDanger?: string;
-            borderDangerBold?: string;
+            borderDanger: string;
+            borderDangerBold: string;
             /**
              * Use for borders communicating information.
              */
-            borderInfo?: string;
-            borderInfoBold?: string;
+            borderInfo: string;
+            borderInfoBold: string;
             /**
              * Use for borders paired with brand colors.
              */
-            borderBrand?: string;
+            borderBrand: string;
         };
-        Nav?: {
+        Nav: {
             /**
              * Default background color for side navigation.
              */
-            navBg?: string;
+            navBg: string;
             /**
              * Default background color for list-items on the top-level of side navigation.
              */
-            navBgSurface?: string;
+            navBgSurface: string;
             /**
              * Hover state color for nav list-items
              */
-            navBgSurfaceHover?: string;
+            navBgSurfaceHover: string;
             /**
              * Selected/active state color for nav list-items
              */
-            navBgSurfaceSelected?: string;
+            navBgSurfaceSelected: string;
         };
-        Input?: {
-            inputBgSurface?: string;
-            inputBgSurfaceHover?: string;
-            inputBgSurfaceActive?: string;
-            inputBgSurfaceDisabled?: string;
-            inputBorder?: string;
-            inputBorderActive?: string;
-            inputBorderDisabled?: string;
+        Input: {
+            inputBgSurface: string;
+            inputBgSurfaceHover: string;
+            inputBgSurfaceActive: string;
+            inputBgSurfaceDisabled: string;
+            inputBorder: string;
+            inputBorderActive: string;
+            inputBorderDisabled: string;
         };
-        Selection?: {
-            selectionBgFill?: string;
-            selectionBgFillSelected?: string;
-            selectionBorderActive?: string;
+        Selection: {
+            selectionBgFill: string;
+            selectionBgFillSelected: string;
+            selectionBorderActive: string;
         };
-        Toggle?: {
-            toggleTrackBg?: string;
-            toggleTrackBgHover?: string;
-            toggleTrackBgActive?: string;
-            toggleTrackBgDisabled?: string;
-            toggleKnobSurfaceDisabled?: string;
+        Toggle: {
+            toggleTrackBg: string;
+            toggleTrackBgHover: string;
+            toggleTrackBgActive: string;
+            toggleTrackBgDisabled: string;
+            toggleKnobSurfaceDisabled: string;
         };
-        Avatar?: {
-            avatarBgFill1?: string;
-            avatarBgFill2?: string;
-            avatarBgFill3?: string;
-            avatarBgFill4?: string;
-            avatarBgFill5?: string;
-            avatarTextOnBgFill?: string;
-            avatarTextOnBgFillInverse?: string;
+        Avatar: {
+            avatarBgFill1: string;
+            avatarBgFill2: string;
+            avatarBgFill3: string;
+            avatarBgFill4: string;
+            avatarBgFill5: string;
+            avatarTextOnBgFill: string;
+            avatarTextOnBgFillInverse: string;
         };
-        code?: {
-            code1?: string;
-            code2?: string;
-            code3?: string;
-            code4?: string;
-            code5?: string;
+        code: {
+            code1: string;
+            code2: string;
+            code3: string;
+            code4: string;
+            code5: string;
         };
     };
 }

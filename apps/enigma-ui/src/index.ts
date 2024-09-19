@@ -57,4 +57,4 @@ export {
     Timeline,
     ITimelineProps,
 } from "@components/stepper";
-export { useConsumerToken as useToken } from "@hooks/useConsumerToken";
+export { useConsumerToken as useToken } from "./hooks/useConsumerToken";

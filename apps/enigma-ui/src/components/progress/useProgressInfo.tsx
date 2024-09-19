@@ -5,13 +5,14 @@ import {
     CloseCircleFilled,
     CloseOutlined,
 } from "@ant-design/icons";
-import { GlobalToken, theme } from "antd";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
+import { EnigmaTokens } from "@type/tokens";
 import { StyledInfo } from "./progress.styles";
 import { InfoPosition, ProgressType, Status } from "./progress.types";
 import { validProgress } from "./utils";
 
 const renderInfo = (
-    token: GlobalToken,
+    tokens: EnigmaTokens,
     progressStatus: Status,
     text: ReactNode,
     infoPosition: InfoPosition,
@@ -20,7 +21,7 @@ const renderInfo = (
 ): ReactNode => {
     return (
         <StyledInfo
-            token={token}
+            tokens={tokens}
             status={progressStatus}
             title={typeof text === "string" ? text : undefined}
             infoPosition={infoPosition}
@@ -41,7 +42,7 @@ const useProgressInfo = (
     format: (percent: number) => string | ReactNode,
     size: number
 ) => {
-    const { token } = theme.useToken();
+    const tokens = useEnigmaToken();
 
     return useMemo<ReactNode>(() => {
         let text: ReactNode;
@@ -64,7 +65,7 @@ const useProgressInfo = (
         }
 
         return renderInfo(
-            token,
+            tokens,
             progressStatus,
             text,
             infoPosition,

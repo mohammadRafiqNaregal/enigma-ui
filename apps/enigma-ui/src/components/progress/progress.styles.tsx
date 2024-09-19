@@ -1,9 +1,9 @@
 import styled from "@emotion/styled";
-import { GlobalToken } from "antd";
+import { EnigmaTokens } from "@type/tokens";
 import { InfoPosition, ProgressType, Status } from "./progress.types";
 
 export const StyledInfo = styled.div<{
-    token: GlobalToken;
+    tokens: EnigmaTokens;
     status: Status;
     infoPosition: InfoPosition;
     type: ProgressType;
@@ -16,14 +16,14 @@ export const StyledInfo = styled.div<{
 
         return "end";
     }};
-    color: ${({ token, status }) => {
+    color: ${({ tokens, status }) => {
         switch (status) {
             case "success":
-                return token.colorSuccess;
+                return tokens.color.border.borderSuccess;
             case "exception":
-                return token.colorError;
+                return tokens.color.border.borderDanger;
             default:
-                return token.colorText;
+                return tokens.color.text.default;
         }
     }};
     line-height: 1;

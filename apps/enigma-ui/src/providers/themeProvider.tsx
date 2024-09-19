@@ -2,11 +2,12 @@ import React, { ReactNode, useContext, useMemo } from "react";
 import { ConfigProvider } from "antd";
 import { deepMergeTokens } from "@utils/themeUtils";
 import { ConsumerTokens } from "@type/tokens";
+import { DeepPartial } from "@type/utils";
 import { EnigmaContext } from "./enigmaContext";
 import { getAntdThemeConfig } from "./antdTokensAdapter";
 
 export interface ThemeProviderProps {
-    tokens?: ConsumerTokens;
+    tokens?: DeepPartial<ConsumerTokens>;
     children: ReactNode;
 }
 
