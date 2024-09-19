@@ -143,6 +143,21 @@ StyleDictionary.registerFormat({
     },
 });
 
+StyleDictionary.registerTransform({
+    name: "color/hex",
+    type: "value",
+    transitive: true,
+    filter: (token: TransformedToken) => {
+        return (
+            token.attributes?.category === "Color" &&
+            /^#[0-9a-zA-Z]{8}$/.test(token.original["$value"])
+        );
+    },
+    transform: (token: TransformedToken) => {
+        return token.original["$value"];
+    },
+});
+
 export async function generateDesignTokensFromJson({
     buildPaths,
     sources,
@@ -165,6 +180,7 @@ export async function generateDesignTokensFromJson({
     const platforms = {
         js: {
             transformGroup: "js",
+            transforms: ["color/hex"],
             buildPath: `${tokensDir}/`,
             files: [
                 {
@@ -186,6 +202,7 @@ export async function generateDesignTokensFromJson({
     if (tokensTypeDir && tokensTypeFileName) {
         platforms["ts"] = {
             transformGroup: "js",
+            transforms: ["color/hex"],
             buildPath: `${tokensTypeDir}/`,
             files: [
                 {

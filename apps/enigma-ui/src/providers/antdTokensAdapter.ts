@@ -6,12 +6,6 @@ const getAntdCustomTokens = (tokens: ConsumerTokens): ICustomTokens => ({
     Select: {
         colorBgFillSubtle: "#EAECF0",
     },
-    Button: {
-        colorFillPrimaryHover: tokens?.color?.bg?.fill?.fillPrimaryHover,
-        colorFillHover: "#F9FAFB",
-        colorTextPrimary: tokens?.color?.text?.textPrimary,
-        colorFillDisabled: "#0000001A",
-    },
     Alert: {
         colorSuccessIcon: "#039855",
         colorWarningIcon: "#DC6803",
@@ -50,12 +44,7 @@ const getMapTokens = (consumerTokens: ConsumerTokens): Partial<MapToken> => ({
 const getDefaultComponentTokens = (
     tokens: ConsumerTokens
 ): ThemeConfig["components"] & ICustomTokens => {
-    const {
-        Alert = {},
-        Button = {},
-        Chips = {},
-        Select = {},
-    } = getAntdCustomTokens(tokens);
+    const { Alert = {}, Chips = {}, Select = {} } = getAntdCustomTokens(tokens);
 
     return {
         /**
@@ -131,15 +120,6 @@ const getDefaultComponentTokens = (
         InputNumber: {
             paddingInline: 12,
             paddingInlineLG: 12,
-        },
-        /**
-         * @deprecated
-         */
-        Button: {
-            colorBorder: "#D0D5DD",
-            colorText: "#3D3D3D",
-            colorTextDisabled: "#00000033",
-            ...Button,
         },
         /**
          * @deprecated

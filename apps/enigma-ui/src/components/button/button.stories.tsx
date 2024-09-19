@@ -18,7 +18,7 @@ type Story = StoryObj<typeof Button>;
 export const PlayGround: Story = {
     argTypes: {
         type: {
-            options: ["hyperlink", "primary", "tertiary", "secondary"],
+            options: ["hyperlink", "primary", "tertiary", "secondary", "tonal"],
         },
         size: {
             options: ["medium", "large"],
@@ -48,6 +48,8 @@ const ButtonLarge = () => {
         primaryIcon: false,
         secondaryDefault: false,
         secondaryIcon: false,
+        tonalDefault: false,
+        tonalIcon: false,
     });
 
     const showLoading = (type) => {
@@ -83,6 +85,15 @@ const ButtonLarge = () => {
                         marginBottom: "10px",
                     }}
                 >
+                    TONAL
+                </div>
+                <div
+                    style={{
+                        color: "#667085",
+                        marginBottom: "10px",
+                        marginLeft: "30px",
+                    }}
+                >
                     TERTIARY
                 </div>
                 <div
@@ -108,6 +119,9 @@ const ButtonLarge = () => {
                     Text Here
                 </Button>
                 <Button size={Size.large} type="secondary">
+                    Text Here
+                </Button>
+                <Button size={Size.large} type="tonal">
                     Text Here
                 </Button>
                 <Button size={Size.large} type="tertiary">
@@ -140,6 +154,14 @@ const ButtonLarge = () => {
                     type="secondary"
                     icon={<StarOutlined size={26} />}
                     style={{ marginLeft: "-40px" }}
+                >
+                    Text Here
+                </Button>
+                <Button
+                    size={Size.large}
+                    type="tonal"
+                    icon={<StarOutlined size={26} />}
+                    style={{ marginLeft: "-50px" }}
                 >
                     Text Here
                 </Button>
@@ -190,6 +212,15 @@ const ButtonLarge = () => {
                 </Button>
                 <Button
                     size={Size.large}
+                    type="tonal"
+                    icon={<RightOutlined size={26} />}
+                    iconPosition="end"
+                    style={{ marginLeft: "-50px" }}
+                >
+                    Text Here
+                </Button>
+                <Button
+                    size={Size.large}
                     type="tertiary"
                     icon={<RightOutlined size={26} />}
                     iconPosition="end"
@@ -221,6 +252,9 @@ const ButtonLarge = () => {
                     Text Here
                 </Button>
                 <Button size={Size.large} disabled type="secondary">
+                    Text Here
+                </Button>
+                <Button size={Size.large} disabled type="tonal">
                     Text Here
                 </Button>
                 <Button size={Size.large} disabled type="tertiary">
@@ -256,6 +290,14 @@ const ButtonLarge = () => {
                 >
                     Text Here
                 </Button>
+                <Button
+                    size={Size.large}
+                    type="tonal"
+                    onClick={() => showLoading("tonalDefault")}
+                    loading={loader.tonalDefault}
+                >
+                    Text Here
+                </Button>
             </Flex>
             <Flex gap="70px">
                 <div
@@ -284,6 +326,15 @@ const ButtonLarge = () => {
                     iconPosition="end"
                     loading={loader.secondaryIcon}
                 ></Button>
+                <Button
+                    size={Size.large}
+                    style={{ marginLeft: "70px" }}
+                    onClick={() => showLoading("tonalIcon")}
+                    type="tonal"
+                    icon={<StarOutlined size={26} />}
+                    iconPosition="end"
+                    loading={loader.tonalIcon}
+                ></Button>
             </Flex>
         </Flex>
     );
@@ -295,6 +346,8 @@ const ButtonMedium = () => {
         primaryIcon: false,
         secondaryDefault: false,
         secondaryIcon: false,
+        tonalDefault: false,
+        tonalIcon: false,
     });
 
     const showLoading = (type) => {
@@ -330,6 +383,14 @@ const ButtonMedium = () => {
                         marginBottom: "10px",
                     }}
                 >
+                    TONAL
+                </div>
+                <div
+                    style={{
+                        color: "#667085",
+                        marginBottom: "10px",
+                    }}
+                >
                     TERTIARY
                 </div>
                 <div
@@ -353,6 +414,7 @@ const ButtonMedium = () => {
                 </div>
                 <Button type="primary">Text Here</Button>
                 <Button type="secondary">Text Here</Button>
+                <Button type="tonal">Text Here</Button>
                 <Button type="tertiary">Text Here</Button>
                 <Button type="hyperlink">Text Here</Button>
             </Flex>
@@ -373,7 +435,18 @@ const ButtonMedium = () => {
                 >
                     Text Here
                 </Button>
-                <Button type="secondary" icon={<StarOutlined size={26} />}>
+                <Button
+                    type="secondary"
+                    style={{ marginLeft: "-5px" }}
+                    icon={<StarOutlined size={26} />}
+                >
+                    Text Here
+                </Button>
+                <Button
+                    type="tonal"
+                    style={{ marginLeft: "-5px" }}
+                    icon={<StarOutlined size={26} />}
+                >
                     Text Here
                 </Button>
                 <Button type="tertiary" icon={<StarOutlined size={26} />}>
@@ -405,6 +478,15 @@ const ButtonMedium = () => {
                     type="secondary"
                     icon={<RightOutlined size={26} />}
                     iconPosition="end"
+                    style={{ marginLeft: "-5px" }}
+                >
+                    Text Here
+                </Button>
+                <Button
+                    type="tonal"
+                    icon={<RightOutlined size={26} />}
+                    iconPosition="end"
+                    style={{ marginLeft: "-5px" }}
                 >
                     Text Here
                 </Button>
@@ -433,10 +515,13 @@ const ButtonMedium = () => {
                 >
                     DISABLED
                 </div>
-                <Button disabled type={"primary"}>
+                <Button disabled type="primary">
                     Text Here
                 </Button>
                 <Button disabled type="secondary">
+                    Text Here
+                </Button>
+                <Button disabled type="tonal">
                     Text Here
                 </Button>
                 <Button disabled type="tertiary">
@@ -470,6 +555,13 @@ const ButtonMedium = () => {
                 >
                     Text Here
                 </Button>
+                <Button
+                    type="tonal"
+                    onClick={() => showLoading("tonalDefault")}
+                    loading={loader.tonalDefault}
+                >
+                    Text Here
+                </Button>
             </Flex>
             <Flex gap="70px">
                 <div
@@ -495,6 +587,14 @@ const ButtonMedium = () => {
                     icon={<StarOutlined size={26} />}
                     iconPosition="end"
                     loading={loader.secondaryIcon}
+                ></Button>
+                <Button
+                    style={{ marginLeft: "70px" }}
+                    onClick={() => showLoading("tonalIcon")}
+                    type="tonal"
+                    icon={<StarOutlined size={26} />}
+                    iconPosition="end"
+                    loading={loader.tonalIcon}
                 ></Button>
             </Flex>
         </Flex>

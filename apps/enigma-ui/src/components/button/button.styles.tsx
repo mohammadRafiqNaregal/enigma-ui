@@ -79,42 +79,51 @@ const buttonCSS = (size, icon, iconPosition, children) => {
 const customColor = () => {
     const token = useEnigmaToken();
     return css`
-        &.default-custom {
-            color: ${token?.Button?.colorText};
+        &.enigma-default-button {
+            color: ${token?.color?.text?.default};
         }
-        &.link-custom {
-            color: ${token?.Button?.colorTextPrimary};
+        &.enigma-link-button {
+            color: ${token?.color?.text?.textSecondary};
         }
-        &.primary-custom:hover {
-            background: ${token?.Button?.colorFillPrimaryHover} !important;
+        &.enigma-tonal-button {
+            background: ${token?.color?.bg?.fill
+                ?.fillPrimarySubtler} !important;
+            color: ${token?.color?.text?.textSecondary} !important;
         }
-        &.primary-custom:disabled {
-            background: ${token?.Button?.colorFillDisabled} !important;
+        &.enigma-tonal-button:hover {
+            background: ${token?.color?.bg?.fill?.fillPrimarySubtle} !important;
+        }
+        &.enigma-primary-button:hover {
+            background: ${token?.color?.bg?.fill?.fillPrimaryHover} !important;
+        }
+        &.enigma-tonal-button:focus,
+        &.enigma-primary-button:focus {
+            border: 1px solid ${token?.color?.border?.borderPrimary} !important;
+        }
+        &.enigma-primary-button:disabled,
+        &.enigma-tonal-button:disabled,
+        &.enigma-default-button:disabled {
+            background: ${token?.color?.bg?.fill?.fillDisabled} !important;
             border: none;
-            color: ${token?.Button?.colorTextDisabled} !important;
+            color: ${token?.color?.text?.textDisabled} !important;
         }
-        &.default-custom:hover {
-            background: ${token?.Button?.colorFillHover} !important;
-            border-color: ${token?.Button?.colorBorder} !important;
-            color: ${token?.Button?.colorText} !important;
+        &.enigma-default-button:hover {
+            background: ${token?.color?.bg?.fill?.fillSubtler} !important;
+            border: 1px solid ${token?.color?.border?.default};
+            color: ${token?.color?.text} !important;
         }
-        &.default-custom:disabled {
-            background: ${token?.Button?.colorFillDisabled} !important;
-            border-color: ${token?.Button?.colorBorder} !important;
-            color: ${token?.Button?.colorTextDisabled} !important;
+        &.enigma-text-button:hover {
+            background: ${token?.color?.bg?.fill?.fillSubtler} !important;
         }
-        &.text-custom:hover {
-            background: ${token?.Button?.colorFillHover} !important;
+        &.enigma-text-button:disabled {
+            color: ${token?.color?.text?.textDisabled} !important;
         }
-        &.text-custom:disabled {
-            color: ${token?.Button?.colorTextDisabled} !important;
-        }
-        &.link-custom:hover {
+        &.enigma-link-button:hover {
             text-decoration: underline;
-            color: ${token?.Button?.colorTextPrimary} !important;
+            color: ${token?.color?.text?.textSecondary} !important;
         }
-        &.link-custom:disabled {
-            color: ${token?.Button?.colorTextDisabled} !important;
+        &.enigma-link-button:disabled {
+            color: ${token?.color?.text?.textDisabled} !important;
         }
         box-shadow: none;
     `;

@@ -21,6 +21,8 @@ export const Button = forwardRef(
         }: ButtonProps,
         ref: ButtonRef
     ) => {
+        const ENIGMA_BUTTON_CLASS = `enigma-${ButtonTypes[type]}-button`;
+        if (type == ButtonTypes.tonal) type = ButtonTypes.primary;
         return (
             <StyledButton
                 ref={ref}
@@ -29,7 +31,7 @@ export const Button = forwardRef(
                 iconPosition={iconPosition}
                 loading={loading}
                 icon={icon}
-                className={`${ButtonTypes[type]}-custom`}
+                className={ENIGMA_BUTTON_CLASS}
                 {...rest}
             >
                 {loading && !icon ? (
