@@ -8,15 +8,6 @@ export interface ICustomTokens {
     /**
      * @deprecated
      */
-    Button?: {
-        colorFillPrimaryHover?: string;
-        colorFillHover?: string;
-        colorTextPrimary?: string;
-        colorFillDisabled?: string;
-    };
-    /**
-     * @deprecated
-     */
     Alert?: {
         colorSuccessIcon?: string;
         colorWarningIcon?: string;

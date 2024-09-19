@@ -27,6 +27,12 @@ describe("render button variants", () => {
         expect(buttonElement).toBeInTheDocument();
     });
 
+    test("Renders Tonal button", () => {
+        render(<Button type="tonal" />);
+        const buttonElement = screen.getByRole("button");
+        expect(buttonElement).toBeInTheDocument();
+    });
+
     test("Renders Link button", () => {
         render(<Button type="hyperlink" />);
         const buttonElement = screen.getByRole("button");

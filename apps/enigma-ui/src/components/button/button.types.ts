@@ -7,6 +7,7 @@ export enum ButtonTypes {
     hyperlink = "link",
     tertiary = "text",
     secondary = "default",
+    tonal = "tonal",
 }
 
 export enum IconPosition {
