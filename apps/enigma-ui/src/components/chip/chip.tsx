@@ -1,41 +1,46 @@
-import React, { ForwardedRef, forwardRef, useState } from "react";
+import React, { forwardRef, useEffect, useState } from "react";
 import { CloseOutlined } from "@phonepe/enigma-ui-icons";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
-import { StyledChip, StyledCloseIconContainer } from "./chip.styles";
+import { StyledChip, StyledSuffixContainer } from "./chip.styles";
 import { ChipProps } from "./chip.types";
 
-export const Chip = forwardRef(
+export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
     (
         {
-            defaultSelected,
+            selected: selectedExternal = false,
+            selectableWhenSuffix = false,
             children,
             prefix,
-            closeIcon,
+            suffix,
             onClick,
-            onClose,
+            onSuffixClick,
             disabled,
             ...rest
-        }: ChipProps,
-        ref: ForwardedRef<HTMLButtonElement>
+        },
+        ref
     ) => {
-        const [selected, setSelected] = useState(defaultSelected);
+        const [selected, setSelected] = useState(selectedExternal);
         const token = useEnigmaToken();
-        const showDefaultCloseIcon = typeof closeIcon === "boolean";
+        const showDefaultSuffix = typeof suffix === "boolean";
+
+        useEffect(() => {
+            setSelected(selectedExternal);
+        }, [selectedExternal]);
 
         return (
             <StyledChip
                 token={token}
                 onClick={(e) => {
-                    if (!closeIcon) {
+                    if (!suffix || selectableWhenSuffix) {
                         setSelected(!selected);
                         onClick?.(e, !selected);
                     } else {
                         onClick?.(e);
                     }
                 }}
-                selected={!closeIcon && selected}
+                selected={(!suffix || selectableWhenSuffix) && selected}
                 hasPrefix={Boolean(prefix)}
-                hasCloseIcon={Boolean(closeIcon)}
+                hasSuffix={Boolean(suffix)}
                 hasOnClick={Boolean(onClick)}
                 disabled={disabled}
                 ref={ref}
@@ -43,20 +48,20 @@ export const Chip = forwardRef(
             >
                 {prefix}
                 {children}
-                {closeIcon && (
-                    <StyledCloseIconContainer
+                {suffix && (
+                    <StyledSuffixContainer
                         onClick={(e) => {
                             e.stopPropagation();
-                            onClose?.(e);
+                            onSuffixClick?.(e);
                         }}
                         disabled={disabled}
                     >
-                        {showDefaultCloseIcon ? (
+                        {showDefaultSuffix ? (
                             <CloseOutlined size="small" />
                         ) : (
-                            closeIcon
+                            suffix
                         )}
-                    </StyledCloseIconContainer>
+                    </StyledSuffixContainer>
                 )}
             </StyledChip>
         );

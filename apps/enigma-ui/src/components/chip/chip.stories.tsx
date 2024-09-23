@@ -5,6 +5,7 @@ import { XCircleOutlined } from "@phonepe/enigma-ui-icons";
 import { ThemeProvider } from "@providers/themeProvider";
 import Typography from "@components/typography/typography";
 import { UserIcon } from "@assets/icons";
+import { OptionType } from "./chip.types";
 import { Chip } from "./index";
 
 const ChipGroup = Chip.Group;
@@ -18,7 +19,7 @@ export default meta;
 type Story = StoryObj<typeof Chip>;
 
 const chipClicked = "Chip Clicked";
-const closeClicked = "Close Clicked";
+const suffixClicked = "Suffix Clicked";
 
 export const PlayGround: Story = {
     args: {
@@ -48,7 +49,7 @@ export const States: Story = {
                 onClick={() => {
                     alert(chipClicked);
                 }}
-                defaultSelected
+                selected
             >
                 Label
             </Chip>
@@ -63,13 +64,11 @@ export const States: Story = {
                 Label
             </Chip>
             <Divider />
-            <Typography.Title level={3}>
-                With default closeIcon
-            </Typography.Title>
+            <Typography.Title level={3}>With default suffix</Typography.Title>
             <Chip
-                closeIcon
-                onClose={() => {
-                    alert(closeClicked);
+                suffix
+                onSuffixClick={() => {
+                    alert(suffixClicked);
                 }}
             >
                 Label
@@ -79,51 +78,66 @@ export const States: Story = {
             <Chip prefix={<UserIcon width={16} height={16} />}>Label</Chip>
             <Divider />
             <Typography.Title level={3}>
-                With closeIcon and prefix
+                With suffix and prefix
             </Typography.Title>
             <Chip
-                closeIcon
+                suffix
                 prefix={<UserIcon width={16} height={16} />}
-                onClose={() => {
-                    alert(closeClicked);
+                onSuffixClick={() => {
+                    alert(suffixClicked);
                 }}
             >
                 Label
             </Chip>
             <Divider />
             <Typography.Title level={3}>
-                With custom closeIcon and prefix
+                With custom suffix and prefix
             </Typography.Title>
             <Chip
-                closeIcon={<XCircleOutlined width={16} height={16} />}
+                suffix={<XCircleOutlined width={16} height={16} />}
                 prefix={<UserIcon width={16} height={16} />}
-                onClose={() => {
-                    alert(closeClicked);
+                onSuffixClick={() => {
+                    alert(suffixClicked);
                 }}
             >
                 Label
             </Chip>
             <Divider />
             <Typography.Title level={3}>
-                With onClick and onClose on chip and closeIcon respectively
+                With onClick and onSuffixClick on chip and suffix respectively
             </Typography.Title>
             <Chip
                 onClick={() => {
                     alert(chipClicked);
                 }}
-                onClose={() => {
-                    alert(closeClicked);
+                onSuffixClick={() => {
+                    alert(suffixClicked);
                 }}
-                closeIcon
+                suffix
             >
                 Label
             </Chip>
             <Divider />
+            <Typography.Title level={3}>
+                Selected Chip with suffix
+            </Typography.Title>
+            <Chip
+                onClick={() => {
+                    alert(chipClicked);
+                }}
+                onSuffixClick={() => {
+                    alert(suffixClicked);
+                }}
+                suffix
+                selectableWhenSuffix
+            >
+                Label
+            </Chip>
         </ThemeProvider>
     ),
 };
 
-const options = [
+const options: OptionType[] = [
     { label: "Apple", value: "Apple" },
     { label: "Pear", value: "Pear" },
     { label: "Orange", value: "Orange" },
@@ -134,6 +148,14 @@ export const Group: Story = {
         const [smallSelected, setSmallSelected] = useState([]);
         const [mediumSelected, setMediumSelected] = useState([]);
         const [largeSelected, setLargeSelected] = useState([]);
+        const [multiple, setMultiple] = useState([]);
+        const defaultOptions = options.map((item) => ({
+            ...item,
+            selected: true,
+        }));
+        const [defaultSelected, setDefaultSelected] = useState(
+            defaultOptions.map((item) => item.value)
+        );
 
         return (
             <ThemeProvider>
@@ -174,6 +196,35 @@ export const Group: Story = {
                 <Typography.Title
                     level={5}
                 >{`Options selected: [ ${largeSelected.join(", ")} ]`}</Typography.Title>
+
+                <Divider />
+
+                <Typography.Title level={3}>
+                    multiSelectable is false
+                </Typography.Title>
+                <ChipGroup
+                    options={options.map((item) => ({
+                        ...item,
+                    }))}
+                    multiple={false}
+                    onChange={(e, values) => setMultiple(values)}
+                />
+                <Typography.Title
+                    level={5}
+                >{`Options selected: [ ${multiple.join(", ")} ]`}</Typography.Title>
+
+                <Divider />
+
+                <Typography.Title level={3}>
+                    chips selected as default
+                </Typography.Title>
+                <ChipGroup
+                    options={defaultOptions}
+                    onChange={(e, values) => setDefaultSelected(values)}
+                />
+                <Typography.Title
+                    level={5}
+                >{`Options selected: [ ${defaultSelected.join(", ")} ]`}</Typography.Title>
             </ThemeProvider>
         );
     },
