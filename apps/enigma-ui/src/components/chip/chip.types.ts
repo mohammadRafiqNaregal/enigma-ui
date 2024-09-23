@@ -1,31 +1,48 @@
-import { ReactNode, MouseEvent } from "react";
+import {
+    ReactNode,
+    MouseEvent,
+    ButtonHTMLAttributes,
+    HTMLAttributes,
+} from "react";
 import { SizeKeys } from "@type/sizing";
 import { EnigmaTokens } from "@type/tokens";
 
-export interface ChipProps {
+export interface ChipProps
+    extends Omit<
+        ButtonHTMLAttributes<HTMLButtonElement>,
+        "prefix" | "onClick"
+    > {
     disabled?: boolean;
-    defaultSelected?: boolean;
+    selected?: boolean;
+    selectableWhenSuffix?: boolean;
     size?: SizeKeys;
-    closeIcon?: ReactNode | boolean;
+    suffix?: ReactNode | boolean;
     prefix?: ReactNode;
     children: ReactNode;
     onClick?: (e: MouseEvent<HTMLElement>, selected?: boolean) => void;
-    onClose?: (e: MouseEvent<HTMLElement>) => void;
+    onSuffixClick?: (e: MouseEvent<HTMLElement>) => void;
 }
 
 export interface StyledChipProps {
     token: EnigmaTokens;
     hasPrefix: boolean;
-    hasCloseIcon: boolean;
+    hasSuffix: boolean;
     hasOnClick: boolean;
     disabled?: boolean;
     selected?: boolean;
     size?: SizeKeys;
 }
 
-export interface ChipGroupProps {
-    options: { value: string; label: ReactNode; size?: SizeKeys }[];
+export type OptionType = {
+    value: string;
+    label: ReactNode;
+} & Omit<ChipProps, "children">;
+
+export interface ChipGroupProps
+    extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
+    options: OptionType[];
+    multiple?: boolean;
     onChange?: (e: MouseEvent<HTMLElement>, arr: []) => void;
 }
 
-export type StyledCloseIconContainerProps = Pick<StyledChipProps, "disabled">;
+export type StyledSuffixContainerProps = Pick<StyledChipProps, "disabled">;

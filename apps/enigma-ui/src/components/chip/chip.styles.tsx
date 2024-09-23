@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import styled from "@emotion/styled";
 import { Size, SizeHeightMappings } from "@type/sizing";
-import { StyledChipProps, StyledCloseIconContainerProps } from "./chip.types";
+import { StyledChipProps, StyledSuffixContainerProps } from "./chip.types";
 
 export const StyledChip = styled.button<StyledChipProps>`
     display: inline-flex;
@@ -11,11 +11,13 @@ export const StyledChip = styled.button<StyledChipProps>`
     border-radius: 4px;
     height: ${({ size }) =>
         SizeHeightMappings[size ? Size[size] : Size.medium]};
-    padding-inline: ${({ hasPrefix, hasCloseIcon }) => {
-        const paddingLeft = hasPrefix || hasCloseIcon ? "8px" : "16px";
-        const paddingRight = hasCloseIcon ? "4px" : hasPrefix ? "8px" : "16px";
+    padding-inline: ${({ hasPrefix, hasSuffix }) => {
+        const paddingLeft = hasPrefix || hasSuffix ? "8px" : "16px";
+        const paddingRight = hasSuffix ? "4px" : hasPrefix ? "8px" : "16px";
         return `${paddingLeft} ${paddingRight}`;
     }};
+    min-width: max-content;
+
     ${({ token }) => {
         return css`
             background: ${token.colorWhite};
@@ -26,7 +28,7 @@ export const StyledChip = styled.button<StyledChipProps>`
             line-height: ${token.lineHeightLG};
         `;
     }}
-    ${({ hasCloseIcon, hasOnClick, disabled, selected, token }) => {
+    ${({ hasSuffix, hasOnClick, disabled, selected, token }) => {
         if (disabled) {
             return css`
                 color: ${token.Chips?.colorTextFgDisabled};
@@ -43,7 +45,7 @@ export const StyledChip = styled.button<StyledChipProps>`
             `;
         }
 
-        if (hasCloseIcon && !hasOnClick) {
+        if (hasSuffix && !hasOnClick) {
             return css`
                 cursor: default;
             `;
@@ -57,7 +59,7 @@ export const StyledChip = styled.button<StyledChipProps>`
     }};
 `;
 
-export const StyledCloseIconContainer = styled.span<StyledCloseIconContainerProps>`
+export const StyledSuffixContainer = styled.span<StyledSuffixContainerProps>`
     display: inline-flex;
     align-items: center;
     cursor: pointer;

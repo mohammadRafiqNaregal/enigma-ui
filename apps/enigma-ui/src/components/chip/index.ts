@@ -11,4 +11,4 @@ export const Chip = InternalChip as CompoundedComponent;
 
 Chip.Group = Group;
 
-export { ChipProps, ChipGroupProps } from "./chip.types";
+export { ChipProps, ChipGroupProps, OptionType } from "./chip.types";

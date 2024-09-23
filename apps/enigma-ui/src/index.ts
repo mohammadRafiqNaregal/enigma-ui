@@ -47,7 +47,7 @@ export { Progress, ProgressProps } from "@components/progress";
 export { Tag, TagProps } from "@components/tag";
 export { Layout } from "@components/layout";
 export { Skeleton, SkeletonProps } from "@components/skeleton";
-export { Chip, ChipProps, ChipGroupProps } from "@components/chip";
+export { Chip, ChipProps, ChipGroupProps, OptionType } from "@components/chip";
 export { useEnigmaToken } from "@hooks/useEnigmaToken";
 export {
     Stepper,
