@@ -1,10 +1,10 @@
 import React from "react";
+import { SettingsOutlined } from "@phonepe/enigma-ui-icons";
 import type { Meta, StoryObj } from "@storybook/react";
-import { SettingsIcon } from "@assets/icons";
+import { ThemeProvider } from "@providers/themeProvider";
 import { Col } from "@components/col";
 import { Row } from "@components/row";
 import { Select } from "@components/select";
-import { ThemeProvider } from "@providers/themeProvider";
 import { InputNumber } from "./inputNumber";
 
 const { Option } = Select;
@@ -40,7 +40,7 @@ export const PlayGround: Story = {
     args: {
         label: "Age",
         helperText: "Please fill your age",
-        size: "large",
+        size: "medium",
         disabled: false,
         status: "",
         placeholder: "Enter age",
@@ -76,7 +76,7 @@ export const PrePost: Story = {
                 </Col>
                 <Col span={12}>
                     <InputNumber
-                        addonAfter={<SettingsIcon width={16} height={16} />}
+                        addonAfter={<SettingsOutlined size="small" />}
                         defaultValue={100}
                     />
                 </Col>
@@ -149,6 +149,32 @@ export const Disabled: Story = {
                         max={100}
                         formatter={(value) => `${value}%`}
                         parser={(value) => value!.replace("%", "")}
+                    />
+                </Col>
+            </Row>
+        </ThemeProvider>
+    ),
+};
+
+export const Error: Story = {
+    render: () => (
+        <ThemeProvider>
+            <Row gutter={[16, 24]}>
+                <Col span={8}>
+                    <InputNumber
+                        defaultValue={100}
+                        status="error"
+                        label="Age"
+                        helperText="Please input your age"
+                    />
+                </Col>
+                <Col span={8}>
+                    <InputNumber
+                        defaultValue={100}
+                        status="error"
+                        label="Amount (in USD)"
+                        helperText="Please enter correct Amount"
+                        addonBefore="$"
                     />
                 </Col>
             </Row>

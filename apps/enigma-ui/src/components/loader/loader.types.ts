@@ -1,7 +1,6 @@
 import { SpinProps as antdLoaderProps } from "antd";
+import { SizeKeys } from "@type/sizing";
 
-const SpinSizes = ["small", "default", "large"] as const;
-type SpinSize = (typeof SpinSizes)[number];
-export interface LoaderProps extends antdLoaderProps {
-    size: SpinSize;
+export interface LoaderProps extends Omit<antdLoaderProps, "size"> {
+    size: SizeKeys;
 }

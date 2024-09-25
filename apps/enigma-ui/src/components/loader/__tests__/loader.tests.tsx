@@ -25,9 +25,9 @@ describe("Simple Children Large Loader", () => {
 });
 
 describe("Render Loader", () => {
-    type SpinSizes = "small" | "default" | "large";
+    type SpinSizes = "small" | "medium" | "large";
     const loaders = [
-        { size: "default" as SpinSizes },
+        { size: "medium" as SpinSizes },
         { size: "small" as SpinSizes },
         { size: "large" as SpinSizes },
     ];

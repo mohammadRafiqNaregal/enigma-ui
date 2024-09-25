@@ -1,10 +1,12 @@
 import React from "react";
-import { UserOutlined } from "@ant-design/icons";
 import styled from "@emotion/styled";
+import { UserOutlined } from "@phonepe/enigma-ui-icons";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Avatar, Divider, Space } from "antd";
-import { Text } from "@components/typography";
+import { Divider, Space } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
+import { Size } from "@type/sizing";
+import { Avatar } from "@components/avatar";
+import { Text } from "@components/typography";
 import { Select } from "./select";
 import { BaseOptionProps } from "./select.types";
 
@@ -26,6 +28,17 @@ const DotIcon = styled.span`
     background-color: #12b76a;
     border-radius: 50%;
 `;
+
+const CustomUserIcon = () => (
+    <div
+        style={{
+            display: "flex",
+            alignItems: "center",
+        }}
+    >
+        <UserOutlined size="small" />
+    </div>
+);
 
 const Users: BaseOptionProps[] = [
     {
@@ -74,7 +87,7 @@ const PlayGroundOptions = {
     simple: "simple",
     handles: Users.map(({ label, value }) => (
         <Option key={value} label={label} value={value}>
-            <Space>
+            <Space align="center" style={{ height: "100%" }}>
                 {label} <Text type="secondary">{value}</Text>
             </Space>
         </Option>
@@ -87,7 +100,7 @@ export const PlayGround: Story = {
             control: {
                 type: "radio",
             },
-            options: ["small", "middle", "large"],
+            options: ["medium", "large"],
         },
         disabled: {
             control: {
@@ -113,9 +126,8 @@ export const PlayGround: Story = {
         },
     },
     args: {
-        defaultOpen: true,
-        options: PlayGroundOptions.simple,
-        size: "middle",
+        options: PlayGroundOptions.handles,
+        size: Size.medium,
         disabled: false,
         showSearch: false,
         tags: false,
@@ -166,7 +178,6 @@ export const Default: Story = {
                 >
                     <Divider>Default</Divider>
                     <Select options={Users} />
-                    <Select options={Users} open />
                 </Space>
                 <Space
                     direction="vertical"
@@ -175,7 +186,6 @@ export const Default: Story = {
                 >
                     <Divider>With initial value</Divider>
                     <Select options={Users} defaultValue="@john.wick" />
-                    <Select options={Users} defaultValue="@john.wick" open />
                 </Space>
                 <Space
                     direction="vertical"
@@ -184,20 +194,6 @@ export const Default: Story = {
                 >
                     <Divider>With handles</Divider>
                     <Select defaultValue="@john.wick" optionLabelProp="label">
-                        {Users.map(({ label, value }) => (
-                            <Option key={value} label={label} value={value}>
-                                <Space>
-                                    {label}{" "}
-                                    <Text type="secondary">{value}</Text>
-                                </Space>
-                            </Option>
-                        ))}
-                    </Select>
-                    <Select
-                        defaultValue="@john.wick"
-                        optionLabelProp="label"
-                        open
-                    >
                         {Users.map(({ label, value }) => (
                             <Option key={value} label={label} value={value}>
                                 <Space>
@@ -228,12 +224,6 @@ export const Labels: Story = {
                         helperText="Select users who love animals"
                         options={Users}
                     />
-                    <Select
-                        label="Select users"
-                        helperText="Select users who love animals"
-                        options={Users}
-                        open
-                    />
                 </Space>
                 <Space
                     direction="vertical"
@@ -246,14 +236,6 @@ export const Labels: Story = {
                         helperText="Select users who definitely love animals"
                         options={Users}
                         defaultValue="@john.wick"
-                        required
-                    />
-                    <Select
-                        label="Select users"
-                        helperText="Select users who definitely love animals"
-                        options={Users}
-                        defaultValue="@john.wick"
-                        open
                         required
                     />
                 </Space>
@@ -276,17 +258,7 @@ export const Icons: Story = {
                         {Users.map(({ label, value }) => (
                             <Option key={value} label={label} value={value}>
                                 <Space>
-                                    <UserOutlined />
-                                    {label}
-                                </Space>
-                            </Option>
-                        ))}
-                    </Select>
-                    <Select optionLabelProp="label" open>
-                        {Users.map(({ label, value }) => (
-                            <Option key={value} label={label} value={value}>
-                                <Space>
-                                    <UserOutlined />
+                                    <CustomUserIcon />
                                     {label}
                                 </Space>
                             </Option>
@@ -309,16 +281,6 @@ export const Icons: Story = {
                             </Option>
                         ))}
                     </Select>
-                    <Select optionLabelProp="label" open>
-                        {Users.map(({ label, value }) => (
-                            <Option key={value} label={label} value={value}>
-                                <Space>
-                                    <DotIcon />
-                                    {label}
-                                </Space>
-                            </Option>
-                        ))}
-                    </Select>
                 </Space>
                 <Space
                     direction="vertical"
@@ -332,24 +294,6 @@ export const Icons: Story = {
                                 <Space>
                                     <Avatar
                                         size="small"
-                                        icon={<UserOutlined />}
-                                        src={`https://github.com/${value
-                                            ?.toString()
-                                            .substring(1)}.png?size=24`}
-                                    />
-                                    {label}{" "}
-                                    <Text type="secondary">{value}</Text>
-                                </Space>
-                            </Option>
-                        ))}
-                    </Select>
-                    <Select optionLabelProp="label" open>
-                        {Users.map(({ label, value }) => (
-                            <Option key={value} label={label} value={value}>
-                                <Space>
-                                    <Avatar
-                                        size="small"
-                                        icon={<UserOutlined />}
                                         src={`https://github.com/${value
                                             ?.toString()
                                             .substring(1)}.png?size=24`}
@@ -378,7 +322,6 @@ export const Icons: Story = {
                                     <Space>
                                         <Avatar
                                             size="small"
-                                            icon={<UserOutlined />}
                                             src={`https://github.com/${value
                                                 ?.toString()
                                                 .substring(1)}.png?size=24`}
@@ -390,33 +333,11 @@ export const Icons: Story = {
                             >
                                 <Avatar
                                     size="small"
-                                    icon={<UserOutlined />}
                                     src={`https://github.com/${value
                                         ?.toString()
                                         .substring(1)}.png?size=24`}
                                 />
                                 {label} <Text type="secondary">{value}</Text>
-                            </Option>
-                        ))}
-                    </Select>
-                    <Select
-                        optionLabelProp="label"
-                        defaultValue="@ankurparihar"
-                        open
-                    >
-                        {Users.map(({ label, value }) => (
-                            <Option key={value} label={label} value={value}>
-                                <Space>
-                                    <Avatar
-                                        size="small"
-                                        icon={<UserOutlined />}
-                                        src={`https://github.com/${value
-                                            ?.toString()
-                                            .substring(1)}.png?size=24`}
-                                    />
-                                    {label}{" "}
-                                    <Text type="secondary">{value}</Text>
-                                </Space>
                             </Option>
                         ))}
                     </Select>
@@ -442,24 +363,6 @@ export const Search: Story = {
                                 <Space>
                                     <Avatar
                                         size="small"
-                                        icon={<UserOutlined />}
-                                        src={`https://github.com/${value
-                                            ?.toString()
-                                            .substring(1)}.png?size=24`}
-                                    />
-                                    {label}{" "}
-                                    <Text type="secondary">{value}</Text>
-                                </Space>
-                            </Option>
-                        ))}
-                    </Select>
-                    <Select optionLabelProp="label" open showSearch>
-                        {Users.map(({ label, value }) => (
-                            <Option key={value} label={label} value={value}>
-                                <Space>
-                                    <Avatar
-                                        size="small"
-                                        icon={<UserOutlined />}
                                         src={`https://github.com/${value
                                             ?.toString()
                                             .substring(1)}.png?size=24`}
@@ -489,7 +392,6 @@ export const Search: Story = {
                                     <Space>
                                         <Avatar
                                             size="small"
-                                            icon={<UserOutlined />}
                                             src={`https://github.com/${value
                                                 ?.toString()
                                                 .substring(1)}.png?size=24`}
@@ -502,44 +404,6 @@ export const Search: Story = {
                                 <Space>
                                     <Avatar
                                         size="small"
-                                        icon={<UserOutlined />}
-                                        src={`https://github.com/${value
-                                            ?.toString()
-                                            .substring(1)}.png?size=24`}
-                                    />
-                                    {label}{" "}
-                                    <Text type="secondary">{value}</Text>
-                                </Space>
-                            </Option>
-                        ))}
-                    </Select>
-                    <Select
-                        optionLabelProp="label"
-                        defaultValue="@malkeet.singh"
-                        open
-                        showSearch
-                    >
-                        {Users.map(({ label, value }) => (
-                            <Option
-                                key={value}
-                                label={
-                                    <Space>
-                                        <Avatar
-                                            size="small"
-                                            icon={<UserOutlined />}
-                                            src={`https://github.com/${value
-                                                ?.toString()
-                                                .substring(1)}.png?size=24`}
-                                        />
-                                        {label}
-                                    </Space>
-                                }
-                                value={value}
-                            >
-                                <Space>
-                                    <Avatar
-                                        size="small"
-                                        icon={<UserOutlined />}
                                         src={`https://github.com/${value
                                             ?.toString()
                                             .substring(1)}.png?size=24`}
@@ -570,17 +434,7 @@ export const Tags: Story = {
                         {Users.map(({ label, value }) => (
                             <Option key={value} label={label} value={value}>
                                 <Space>
-                                    <UserOutlined />
-                                    {label}
-                                </Space>
-                            </Option>
-                        ))}
-                    </Select>
-                    <Select optionLabelProp="label" open>
-                        {Users.map(({ label, value }) => (
-                            <Option key={value} label={label} value={value}>
-                                <Space>
-                                    <UserOutlined />
+                                    <CustomUserIcon />
                                     {label}
                                 </Space>
                             </Option>
@@ -601,21 +455,7 @@ export const Tags: Story = {
                         {Users.map(({ label, value }) => (
                             <Option key={value} label={label} value={value}>
                                 <Space>
-                                    <UserOutlined />
-                                    {label}
-                                </Space>
-                            </Option>
-                        ))}
-                    </Select>
-                    <Select
-                        optionLabelProp="label"
-                        defaultValue={["@ankurparihar", "@heeriye", "october"]}
-                        open
-                    >
-                        {Users.map(({ label, value }) => (
-                            <Option key={value} label={label} value={value}>
-                                <Space>
-                                    <UserOutlined />
+                                    <CustomUserIcon />
                                     {label}
                                 </Space>
                             </Option>
@@ -641,26 +481,7 @@ export const Tags: Story = {
                         {Users.map(({ label, value }) => (
                             <Option key={value} label={label} value={value}>
                                 <Space>
-                                    <UserOutlined />
-                                    {label}
-                                </Space>
-                            </Option>
-                        ))}
-                    </Select>
-                    <Select
-                        optionLabelProp="label"
-                        defaultValue={[
-                            "@malkeet.singh",
-                            "@rohit.singh3",
-                            "@lusan",
-                            "@sravya",
-                        ]}
-                        open
-                    >
-                        {Users.map(({ label, value }) => (
-                            <Option key={value} label={label} value={value}>
-                                <Space>
-                                    <UserOutlined />
+                                    <CustomUserIcon />
                                     {label}
                                 </Space>
                             </Option>
@@ -687,27 +508,7 @@ export const Tags: Story = {
                         {Users.map(({ label, value }) => (
                             <Option key={value} label={label} value={value}>
                                 <Space>
-                                    <UserOutlined />
-                                    {label}
-                                </Space>
-                            </Option>
-                        ))}
-                    </Select>
-                    <Select
-                        optionLabelProp="label"
-                        maxTagCount="responsive"
-                        defaultValue={[
-                            "@malkeet.singh",
-                            "@rohit.singh3",
-                            "@lusan",
-                            "@sravya",
-                        ]}
-                        open
-                    >
-                        {Users.map(({ label, value }) => (
-                            <Option key={value} label={label} value={value}>
-                                <Space>
-                                    <UserOutlined />
+                                    <CustomUserIcon />
                                     {label}
                                 </Space>
                             </Option>

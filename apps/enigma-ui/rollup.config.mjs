@@ -7,6 +7,7 @@ import peerDepsExternal from "rollup-plugin-peer-deps-external";
 import typescript from "rollup-plugin-typescript2";
 import url from "rollup-plugin-url";
 import ttsc from "ttypescript";
+import copy from "rollup-plugin-copy";
 import pkg from "./package.json" assert { type: "json" };
 import SvgoConfig from "./svgo.config.js";
 
@@ -43,6 +44,9 @@ export default [
             }),
             commonjs(),
             typescript({ typescript: ttsc, useTsconfigDeclarationDir: true }),
+            copy({
+                targets: [{ src: ["node/assets"], dest: "build" }],
+            }),
             analyze && analyzer(),
         ],
     },

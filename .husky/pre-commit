@@ -2,6 +2,6 @@
 . "$(dirname -- "$0")/_/husky.sh"
 
 pnpm test
-pnpm enigma format
+pnpm enigma-ui format
 pnpm enigma-icons prepack
-npx lint-staged
+pnpm exec lint-staged

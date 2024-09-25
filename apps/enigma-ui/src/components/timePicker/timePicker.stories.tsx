@@ -2,8 +2,8 @@ import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Space } from "antd";
 import dayjs from "dayjs";
-import { Link } from "@components/typography";
 import { ThemeProvider } from "@providers/themeProvider";
+import { Link } from "@components/typography";
 import { TimePicker } from "./timePicker";
 
 const meta: Meta<typeof TimePicker> = {
@@ -33,7 +33,7 @@ export const Sizes: Story = {
         <ThemeProvider>
             <Space wrap>
                 <TimePicker format="h:mm:ss" size="large" />
-                <TimePicker format="h:mm:ss" size="middle" />
+                <TimePicker format="h:mm:ss" size="medium" />
                 <TimePicker format="h:mm:ss" size="small" />
             </Space>
         </ThemeProvider>

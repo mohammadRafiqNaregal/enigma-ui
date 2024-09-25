@@ -12,7 +12,7 @@ export const Tag: React.FC<TagProps> = ({
     prefix,
     onClose,
     children,
-    size,
+    size = "medium",
     onClick,
     ...rest
 }) => {

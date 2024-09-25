@@ -1,17 +1,31 @@
 import React from "react";
+import { XOutlined } from "@phonepe/enigma-ui-icons";
 import { ButtonProps } from "antd";
-import { XCloseIcon } from "@assets/icons";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
-import { StyledModal, StyledDivider } from "./modal.styles";
+import { Size } from "@type/sizing";
+import {
+    StyledModal,
+    StyledDivider,
+    StyledHeader,
+    StyledCancelButton,
+} from "./modal.styles";
 import { ModalProps } from "./modal.types";
+
+export const ModalWidthMappings = {
+    small: 416,
+    medium: 572,
+    large: 640,
+};
 
 const DEFAULT_FOOTER_BUTTON_PROPS: ButtonProps = {
     size: "large",
-    className: "default-enigma-button-style",
+    className: "enigma-modal-button",
 };
 
 const DEFAULT_CLASSNAMES: ModalProps["classNames"] = {
-    footer: "default-enigma-footer-style",
+    footer: "enigma-modal-footer",
+    content: "enigma-modal-content",
+    header: "enigma-modal-header",
 };
 
 export const Modal: React.FC<ModalProps> = ({
@@ -19,6 +33,13 @@ export const Modal: React.FC<ModalProps> = ({
     okText = "Confirm",
     cancelText = "Cancel",
     classNames,
+    title = "",
+    footer,
+    onCancel,
+    closable = true,
+    closeIcon = <XOutlined />,
+    size = "medium",
+    width = null,
     ...rest
 }) => {
     const okButtonProps = {
@@ -41,11 +62,24 @@ export const Modal: React.FC<ModalProps> = ({
             okButtonProps={okButtonProps}
             cancelButtonProps={cancelButtonProps}
             classNames={{ ...DEFAULT_CLASSNAMES, ...classNames }}
-            closeIcon={<XCloseIcon />}
+            closeIcon={null}
+            onCancel={onCancel}
+            width={width ?? ModalWidthMappings[size]}
+            title={
+                <StyledHeader token={token}>
+                    {closable && (
+                        <StyledCancelButton onClick={onCancel}>
+                            {closeIcon}
+                        </StyledCancelButton>
+                    )}
+                    {title}
+                </StyledHeader>
+            }
+            footer={footer}
+            size={size}
         >
-            <StyledDivider token={token} />
             {children}
-            <StyledDivider token={token} />
+            {size === Size.large ? <StyledDivider token={token} /> : null}
         </StyledModal>
     );
 };

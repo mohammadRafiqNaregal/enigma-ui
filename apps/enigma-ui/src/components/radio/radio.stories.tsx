@@ -1,9 +1,10 @@
 import React, { useState, useMemo } from "react";
 import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Col, Divider, Row, Space } from "antd";
-import { Text } from "@components/typography";
+import { Col, Divider, Row, Space, theme } from "antd";
+import { useArgs } from "@storybook/preview-api";
 import { ThemeProvider } from "@providers/themeProvider";
+import { Text } from "@components/typography";
 import { Radio } from "./radio";
 
 const meta: Meta<typeof Radio> = {
@@ -14,6 +15,18 @@ const meta: Meta<typeof Radio> = {
 export default meta;
 
 type Story = StoryObj<typeof Radio>;
+
+const PlaygroundRadio = ({ ...args }) => {
+    const { checked, updateArgs } = args;
+
+    return (
+        <Radio
+            checked={checked}
+            onClick={() => updateArgs({ checked: !checked })}
+            {...args}
+        />
+    );
+};
 
 export const PlayGround: Story = {
     argTypes: {
@@ -32,82 +45,162 @@ export const PlayGround: Story = {
         checked: false,
         disabled: false,
     },
-    render: (args) => (
-        <ThemeProvider>
-            <Radio {...args} />
-        </ThemeProvider>
-    ),
+    render: (defaultArgs) => {
+        const [args, updateArgs] = useArgs<typeof defaultArgs>();
+        return (
+            <ThemeProvider>
+                <PlaygroundRadio {...args} updateArgs={updateArgs} />
+            </ThemeProvider>
+        );
+    },
 };
 
-const GridColumnSize = 2;
+const GridColumnSize = 5;
+const GridLabelColumnSize = 11;
 
-const ComplexLabel = () => {
+const ComplexLabel = ({ size }) => {
+    const { token } = theme.useToken();
     const Wrapper = styled.div`
         display: flex;
         flex-direction: column;
+        margin-left: 4px;
     `;
-
+    const fontSize = size === "medium" ? token.fontSize : token.fontSizeLG;
     return (
         <Wrapper>
-            <Text strong>Remember me</Text>
-            <Text type="secondary">Save my login details for next time.</Text>
+            <Text strong style={{ fontSize: fontSize }}>
+                Remember me
+            </Text>
+            <Text type="secondary" style={{ fontSize: fontSize }}>
+                Save my login details for next time.
+            </Text>
         </Wrapper>
     );
 };
 
+ComplexLabel.propTypes = {
+    size: "medium",
+};
+
+const StyledRow = styled(Row)`
+    flex-flow: nowrap;
+`;
+
 export const Default: Story = {
     render: () => (
         <ThemeProvider>
-            <Space
-                direction="vertical"
-                size="small"
-                style={{ display: "flex" }}
-            >
-                <Row>
-                    <Col span={GridColumnSize}>Enabled</Col>
-                    <Col span={GridColumnSize}>
-                        <Radio />
-                    </Col>
-                </Row>
-                <Row>
-                    <Col span={GridColumnSize}>Disabled</Col>
-                    <Col span={GridColumnSize}>
-                        <Radio disabled />
-                    </Col>
-                </Row>
-                <Divider orientation="left">Simple Label</Divider>
-                <Row>
-                    <Col span={GridColumnSize}>Enabled</Col>
-                    <Col span={GridColumnSize + 4}>
-                        <Radio>opt in for updates</Radio>
-                    </Col>
-                </Row>
-                <Row>
-                    <Col span={GridColumnSize}>Disabled</Col>
-                    <Col span={GridColumnSize + 4}>
-                        <Radio disabled>uncheck me if you can</Radio>
-                    </Col>
-                </Row>
-                <Divider orientation="left">Complex Label</Divider>
-                <Row>
-                    <Col span={GridColumnSize}>Enabled</Col>
-                    <Col span={GridColumnSize + 4}>
-                        <Row align="top">
-                            <Radio />
-                            <ComplexLabel />
-                        </Row>
-                    </Col>
-                </Row>
-                <Row>
-                    <Col span={GridColumnSize}>Disabled</Col>
-                    <Col span={GridColumnSize + 4}>
-                        <Row align="top">
-                            <Radio disabled />
-                            <ComplexLabel />
-                        </Row>
-                    </Col>
-                </Row>
-            </Space>
+            <div style={{ display: "flex" }}>
+                <Space
+                    direction="vertical"
+                    size="small"
+                    style={{ display: "flex", width: "50%" }}
+                >
+                    <Row>
+                        <Col span={GridColumnSize}>Enabled</Col>
+                        <Col span={GridColumnSize}>
+                            <Radio checked={false} />
+                        </Col>
+                    </Row>
+                    <Row>
+                        <Col span={GridColumnSize}>Disabled</Col>
+                        <Col span={GridColumnSize}>
+                            <Radio checked={false} disabled />
+                        </Col>
+                    </Row>
+                    <Divider orientation="left">Simple Label</Divider>
+                    <Row>
+                        <Col span={GridColumnSize}>Enabled</Col>
+                        <Col span={GridColumnSize + 4}>
+                            <Radio checked={false}>opt in for updates</Radio>
+                        </Col>
+                    </Row>
+                    <Row>
+                        <Col span={GridColumnSize}>Disabled</Col>
+                        <Col span={GridColumnSize + 4}>
+                            <Radio checked={false} disabled>
+                                uncheck me if you can
+                            </Radio>
+                        </Col>
+                    </Row>
+                    <Divider orientation="left">Complex Label</Divider>
+                    <Row>
+                        <Col span={GridColumnSize}>Enabled</Col>
+                        <Col span={GridLabelColumnSize}>
+                            <StyledRow align="top">
+                                <Radio checked={false} />
+                                <ComplexLabel />
+                            </StyledRow>
+                        </Col>
+                    </Row>
+                    <Row>
+                        <Col span={GridColumnSize}>Disabled</Col>
+                        <Col span={GridLabelColumnSize}>
+                            <StyledRow align="top">
+                                <Radio checked={false} disabled />
+                                <ComplexLabel />
+                            </StyledRow>
+                        </Col>
+                    </Row>
+                </Space>
+                <Space
+                    direction="vertical"
+                    size="small"
+                    style={{ display: "flex", width: "50%" }}
+                >
+                    <Row>
+                        <Col span={GridColumnSize}>Enabled</Col>
+                        <Col span={GridColumnSize}>
+                            <Radio checked={false} size="large" />
+                        </Col>
+                    </Row>
+                    <Row>
+                        <Col span={GridColumnSize}>Disabled</Col>
+                        <Col span={GridColumnSize}>
+                            <Radio checked={false} disabled size="large" />
+                        </Col>
+                    </Row>
+                    <Divider orientation="left">
+                        Simple Label (With Large Radio)
+                    </Divider>
+                    <Row>
+                        <Col span={GridColumnSize}>Enabled</Col>
+                        <Col span={GridColumnSize + 4}>
+                            <Radio checked={false} size="large">
+                                opt in for updates
+                            </Radio>
+                        </Col>
+                    </Row>
+                    <Row>
+                        <Col span={GridColumnSize}>Disabled</Col>
+                        <Col span={GridColumnSize + 4}>
+                            <Radio checked={false} disabled size="large">
+                                uncheck me if you can
+                            </Radio>
+                        </Col>
+                    </Row>
+                    <Divider orientation="left">
+                        Complex Label (With Large Radio)
+                    </Divider>
+                    <Row>
+                        <Col span={GridColumnSize}>Enabled</Col>
+                        <Col span={GridLabelColumnSize}>
+                            <StyledRow align="top">
+                                <Radio checked={false} size="large" />
+                                <ComplexLabel size="large" />
+                            </StyledRow>
+                        </Col>
+                    </Row>
+                    <Row>
+                        <Col span={GridColumnSize}>Disabled</Col>
+                        <Col span={GridLabelColumnSize}>
+                            <StyledRow align="top">
+                                <Radio checked={false} size="large" disabled />
+                                <ComplexLabel size="large" />
+                            </StyledRow>
+                        </Col>
+                    </Row>
+                </Space>
+            </div>
         </ThemeProvider>
     ),
 };
@@ -115,63 +208,123 @@ export const Default: Story = {
 export const Checked: Story = {
     render: () => (
         <ThemeProvider>
-            <Space
-                direction="vertical"
-                size="small"
-                style={{ display: "flex" }}
-            >
-                <Row>
-                    <Col span={GridColumnSize}>Enabled</Col>
-                    <Col span={GridColumnSize}>
-                        <Radio checked />
-                    </Col>
-                </Row>
-                <Row>
-                    <Col span={GridColumnSize}>Disabled</Col>
-                    <Col span={GridColumnSize}>
-                        <Radio checked disabled />
-                    </Col>
-                </Row>
-                <Divider orientation="left">Simple Label</Divider>
-                <Row>
-                    <Col span={GridColumnSize}>Enabled</Col>
-                    <Col span={GridColumnSize + 4}>
-                        <Radio checked>opt in for updates</Radio>
-                    </Col>
-                </Row>
-                <Row>
-                    <Col span={GridColumnSize}>Disabled</Col>
-                    <Col span={GridColumnSize + 4}>
-                        <Radio checked disabled>
-                            uncheck me if you can
-                        </Radio>
-                    </Col>
-                </Row>
-                <Divider orientation="left">Complex Label</Divider>
-                <Row>
-                    <Col span={GridColumnSize}>Enabled</Col>
-                    <Col span={GridColumnSize + 4}>
-                        <Row align="top">
+            <div style={{ display: "flex" }}>
+                <Space
+                    direction="vertical"
+                    size="small"
+                    style={{ display: "flex", width: "50%" }}
+                >
+                    <Row>
+                        <Col span={GridColumnSize}>Enabled</Col>
+                        <Col span={GridColumnSize}>
                             <Radio checked />
-                            <ComplexLabel />
-                        </Row>
-                    </Col>
-                </Row>
-                <Row>
-                    <Col span={GridColumnSize}>Disabled</Col>
-                    <Col span={GridColumnSize + 4}>
-                        <Row align="top">
+                        </Col>
+                    </Row>
+                    <Row>
+                        <Col span={GridColumnSize}>Disabled</Col>
+                        <Col span={GridColumnSize}>
                             <Radio checked disabled />
-                            <ComplexLabel />
-                        </Row>
-                    </Col>
-                </Row>
-            </Space>
+                        </Col>
+                    </Row>
+                    <Divider orientation="left">Simple Label</Divider>
+                    <Row>
+                        <Col span={GridColumnSize}>Enabled</Col>
+                        <Col span={GridColumnSize + 4}>
+                            <Radio>opt in for updates</Radio>
+                        </Col>
+                    </Row>
+                    <Row>
+                        <Col span={GridColumnSize}>Disabled</Col>
+                        <Col span={GridColumnSize + 4}>
+                            <Radio checked disabled>
+                                uncheck me if you can
+                            </Radio>
+                        </Col>
+                    </Row>
+                    <Divider orientation="left">Complex Label</Divider>
+                    <Row>
+                        <Col span={GridColumnSize}>Enabled</Col>
+                        <Col span={GridLabelColumnSize}>
+                            <StyledRow align="top">
+                                <Radio checked />
+                                <ComplexLabel />
+                            </StyledRow>
+                        </Col>
+                    </Row>
+                    <Row>
+                        <Col span={GridColumnSize}>Disabled</Col>
+                        <Col span={GridLabelColumnSize}>
+                            <StyledRow align="top">
+                                <Radio checked disabled />
+                                <ComplexLabel />
+                            </StyledRow>
+                        </Col>
+                    </Row>
+                </Space>
+                <Space
+                    direction="vertical"
+                    size="small"
+                    style={{ display: "flex", width: "50%" }}
+                >
+                    <Row>
+                        <Col span={GridColumnSize}>Enabled</Col>
+                        <Col span={GridColumnSize}>
+                            <Radio checked size="large" />
+                        </Col>
+                    </Row>
+                    <Row>
+                        <Col span={GridColumnSize}>Disabled</Col>
+                        <Col span={GridColumnSize}>
+                            <Radio checked disabled size="large" />
+                        </Col>
+                    </Row>
+                    <Divider orientation="left">
+                        Simple Label (With Large Radio)
+                    </Divider>
+                    <Row>
+                        <Col span={GridColumnSize}>Enabled</Col>
+                        <Col span={GridColumnSize + 4}>
+                            <Radio checked size="large">
+                                opt in for updates
+                            </Radio>
+                        </Col>
+                    </Row>
+                    <Row>
+                        <Col span={GridColumnSize}>Disabled</Col>
+                        <Col span={GridColumnSize + 4}>
+                            <Radio checked disabled size="large">
+                                uncheck me if you can
+                            </Radio>
+                        </Col>
+                    </Row>
+                    <Divider orientation="left">
+                        Complex Label (With Large Radio)
+                    </Divider>
+                    <Row>
+                        <Col span={GridColumnSize}>Enabled</Col>
+                        <Col span={GridLabelColumnSize}>
+                            <StyledRow align="top">
+                                <Radio checked size="large" />
+                                <ComplexLabel size="large" />
+                            </StyledRow>
+                        </Col>
+                    </Row>
+                    <Row>
+                        <Col span={GridColumnSize}>Disabled</Col>
+                        <Col span={GridLabelColumnSize}>
+                            <StyledRow align="top">
+                                <Radio checked size="large" disabled />
+                                <ComplexLabel size="large" />
+                            </StyledRow>
+                        </Col>
+                    </Row>
+                </Space>
+            </div>
         </ThemeProvider>
     ),
 };
 
-export const RadioApplication = ({ isDisabled }: { isDisabled: boolean }) => {
+const RadioApplication = ({ isDisabled }: { isDisabled: boolean }) => {
     const options = useMemo(() => ["Apple", "Banana", "Cherry"], []);
     const [value1, setValue1] = useState<string>();
     const [value2, setValue2] = useState<string>();
@@ -244,14 +397,6 @@ export const Group: Story = {
     render: () => (
         <ThemeProvider>
             <RadioApplication isDisabled={false} />
-        </ThemeProvider>
-    ),
-};
-
-export const DisabledGroup: Story = {
-    render: () => (
-        <ThemeProvider>
-            <RadioApplication isDisabled={true} />
         </ThemeProvider>
     ),
 };

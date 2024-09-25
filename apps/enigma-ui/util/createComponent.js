@@ -1,37 +1,17 @@
 const fs = require("fs");
 const path = require("path");
-const { ESLint } = require("eslint");
 const { camelCase } = require("lodash");
-const { format, resolveConfig } = require("prettier");
+const { ESLint } = require("eslint");
+const { getFormattedContent } = require("../node/utils/formatting");
 
-function getPrettierParser(extension) {
-    if (/\.tsx?$/.test(extension)) {
-        return "typescript";
-    } else if (/\.jsx?$/.test(extension)) {
-        return "babel";
-    }
-    return null;
-}
-
-async function getFormattedContent(content, extension) {
-    const parser = getPrettierParser(extension);
-    const prettierConfig = await resolveConfig("./.prettierrc");
-    return parser
-        ? await format(content, {
-              ...prettierConfig,
-              parser,
-          })
-        : content;
-}
-
-async function lintGeneratedFiles(filesPath) {
+async function lintGeneratedFiles(...filesPath) {
     const eslint = new ESLint({
         useEslintrc: true,
         fix: true,
     });
 
     // Lint files. This doesn't modify target files.
-    const results = await eslint.lintFiles([filesPath]);
+    const results = await eslint.lintFiles(filesPath);
 
     // Modify the files with the fixed code.
     await ESLint.outputFixes(results);

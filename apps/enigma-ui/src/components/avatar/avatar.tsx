@@ -1,5 +1,6 @@
 import React from "react";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
+import { MappedSizeDefault } from "@type/sizing";
 import {
     StyledOnlineIcon,
     StyledVerifiedIcon,
@@ -14,7 +15,7 @@ const sizeMap = {
         badge: "sizeMS",
         placeholder: 24,
     },
-    default: {
+    medium: {
         badge: "sizeSM",
         placeholder: 20,
     },
@@ -47,7 +48,7 @@ const getStatusIconComponent = (statusIcon, dimension) => {
 };
 
 export const Avatar: React.FC<AvatarProps> = (
-    { placeholder = "", size = "default", statusIcon = "none", ...rest },
+    { placeholder = "", size = "medium", statusIcon = "none", ...rest },
     ref
 ) => {
     const token = useEnigmaToken();
@@ -60,7 +61,7 @@ export const Avatar: React.FC<AvatarProps> = (
             )}
             className={`${statusIconMap[statusIcon]}`}
         >
-            <StyledAvatar ref={ref} {...rest} size={size}>
+            <StyledAvatar ref={ref} {...rest} size={MappedSizeDefault[size]}>
                 {placeholder === "" ? (
                     <StyledPlaceholder
                         width={sizeMap[size].placeholder}

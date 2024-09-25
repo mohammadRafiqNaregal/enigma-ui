@@ -5,22 +5,30 @@ import React, {
     useRef,
     useState,
 } from "react";
+import { XOutlined } from "@phonepe/enigma-ui-icons";
 import { InputRef } from "antd";
-import { Input } from "@components/input/input";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
+import { Size } from "@type/sizing";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
 import { Tag } from "@components/tag";
-import { useEnigmaToken } from "@hooks/useEnigmaToken";
-import { StyledInputWithTagsWrapper } from "./inputWithTags.styles";
+import {
+    StyledInputWithTagsWrapper,
+    StyledInput,
+} from "./inputWithTags.styles";
 import { InputWithTagsProps } from "./inputWithTags.types";
 
 const helperTextMap = {
     error: "danger",
 };
 
+const defaultInputClassNames = {
+    suffix: "enigma-input-suffix",
+};
+
 export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
     ({ label, helperText, tags, onTagRemove, required, ...rest }, ref) => {
-        const { status = "", size = "middle", onChange } = rest;
+        const { status = "", size = Size.medium, onChange } = rest;
         const inputRef = useRef<InputRef>({} as InputRef);
         useImperativeHandle(ref, () => inputRef.current);
         const [value, setValue] = useState("");
@@ -33,7 +41,9 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
             if (e.key === "Enter") {
                 setValue("");
                 setInternalTags((prevValues) => {
-                    const newTags = [...prevValues, value];
+                    let newTags: string[] = [];
+                    if (prevValues.includes(value)) newTags = [...prevValues];
+                    else newTags = [...prevValues, value];
 
                     if (onChange) onChange(newTags, e);
 
@@ -90,7 +100,7 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
 
                 <StyledInputWithTagsWrapper
                     token={token}
-                    size={size}
+                    size={Size[size]}
                     status={status}
                 >
                     {
@@ -98,25 +108,32 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
                             {internalTags.map((value) => (
                                 <Tag
                                     key={value}
-                                    closeIcon
+                                    closeIcon={
+                                        <XOutlined
+                                            size="small"
+                                            color="#98A2B3"
+                                        />
+                                    }
                                     onClose={(e) => onRemove(value, e)}
-                                    size={size}
                                 >
                                     {value}
                                 </Tag>
                             ))}
                         </>
                     }
-                    <Input
+                    <StyledInput
                         value={value}
                         bordered={false}
                         required={required}
                         ref={inputRef}
                         onKeyDown={onEnter}
-                        size={size}
+                        size={Size[size]}
                         {...rest}
                         onChange={(e) => {
                             setValue(e.target.value);
+                        }}
+                        classNames={{
+                            ...defaultInputClassNames,
                         }}
                     />
                 </StyledInputWithTagsWrapper>

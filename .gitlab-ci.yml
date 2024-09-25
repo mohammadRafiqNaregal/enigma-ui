@@ -33,18 +33,17 @@ before_script:
 eslint:
     stage: quality
     <<: [*default_tag, *default_rules]
-    allow_failure: true
+    allow_failure: false
     script:
-        - cd apps/enigma-ui
-        - pnpm install --no-frozen-lockfile
-        - pnpm lint
+        - pnpm enigma-ui install --frozen-lockfile
+        - pnpm eslint $(git diff --name-only --diff-filter=d origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME} -- '*.js' '*.jsx' '*.ts' '*.tsx')
 
 sonar-scanner-enigma:
     stage: quality
     <<: *default_tag
     script:
         - cd apps/enigma-ui
-        - pnpm install --no-frozen-lockfile
+        - pnpm install --frozen-lockfile
         - pnpm test
         - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
 
@@ -54,7 +53,7 @@ build-storybook:
     stage: build
     script:
         - cd apps/enigma-ui
-        - pnpm install --no-frozen-lockfile
+        - pnpm install --frozen-lockfile
         - pnpm build-storybook
         - export APP_VERSION=$(node -p "require('./package.json').version")
         - DOCKER_TAG="${APP_VERSION}_${CI_PIPELINE_IID}"
@@ -68,7 +67,7 @@ sonar-scanner-enigma-icons:
     stage: quality
     script:
         - cd apps/enigma-ui-icons
-        - pnpm install --no-frozen-lockfile
+        - pnpm install --frozen-lockfile
         - pnpm build
         - pnpm test:coverage
         - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
@@ -79,7 +78,7 @@ enigma-icons-publish:
     stage: publish
     script:
         - cd apps/enigma-ui-icons
-        - pnpm install --no-frozen-lockfile
+        - pnpm install --frozen-lockfile
         - pnpm build
         - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
         - pnpm publish --no-git-checks
@@ -90,7 +89,7 @@ enigma-ui-publish:
     stage: publish
     script:
         - cd apps/enigma-ui
-        - pnpm install --no-frozen-lockfile
+        - pnpm install --frozen-lockfile
         - pnpm build
         - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
         - pnpm publish --git-checks=false --publish-branch=$CI_COMMIT_REF_NAME

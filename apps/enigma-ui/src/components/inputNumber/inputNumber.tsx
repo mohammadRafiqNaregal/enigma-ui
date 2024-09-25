@@ -1,4 +1,5 @@
 import React, { forwardRef, useRef, useImperativeHandle } from "react";
+import { Size } from "@type/sizing";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
 import { StyledInputNumber } from "./inputNumber.styles";
@@ -11,7 +12,14 @@ const helperTextMap = {
 
 export const InputNumber = forwardRef(
     (
-        { label, helperText, status = "", required, ...rest }: InputNumberProps,
+        {
+            label,
+            helperText,
+            status = "",
+            required,
+            size = "medium",
+            ...rest
+        }: InputNumberProps,
         ref: InputRef
     ) => {
         const inputRef = useRef() as React.MutableRefObject<HTMLInputElement>;
@@ -27,6 +35,7 @@ export const InputNumber = forwardRef(
                     </InputLabel>
                 )}
                 <StyledInputNumber
+                    size={Size[size]}
                     ref={inputRef}
                     status={status}
                     required={required}

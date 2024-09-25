@@ -13,12 +13,8 @@ const dummyTokenValues = {
     fontFamily: "sans-serif",
 };
 
-jest.mock("antd", () => ({
-    theme: {
-        useToken: () => ({
-            token: dummyTokenValues,
-        }),
-    },
+jest.mock("@hooks/useEnigmaToken", () => ({
+    useEnigmaToken: () => dummyTokenValues,
 }));
 
 describe("Badge component", () => {

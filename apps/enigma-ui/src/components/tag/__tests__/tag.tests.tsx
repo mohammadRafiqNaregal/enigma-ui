@@ -21,7 +21,7 @@ describe("Tag", () => {
             </Tag>
         );
         render(
-            <Tag size="middle" closeIcon>
+            <Tag size="medium" closeIcon>
                 Test
             </Tag>
         );

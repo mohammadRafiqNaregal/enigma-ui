@@ -1,17 +1,15 @@
 import React from "react";
 import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { SizeType } from "antd/es/config-provider/SizeContext";
-import { Size } from "@type/sizing";
+import { Size, SizeKeys } from "@type/sizing";
 import { InputWithTags } from "../inputWithTags";
 
 const INPUT_TEXT = "Enter details";
 const INPUT_LABEL_HELPER_TEXT = "Some text";
 const TAGS = ["Summer", "Winter"];
 
-const inputs: Array<{ size: SizeType }> = [
-    { size: "small" },
-    { size: "middle" },
+const inputs: Array<{ size: Exclude<SizeKeys, "small"> }> = [
+    { size: "medium" },
     { size: "large" },
 ];
 
@@ -112,9 +110,8 @@ describe("InputWithTags with values", () => {
                         inputElement.closest("div") as Element
                     );
                     let radius = "4px";
-                    if (size === Size.small) radius = "4px";
-                    if (size === Size.middle) radius = "8px";
-                    if (size === Size.large) radius = "12px";
+                    if (Size[size] === Size.medium) radius = "8px";
+                    if (Size[size] === Size.large) radius = "12px";
 
                     expect(parentStyle.borderRadius).toBe(radius);
                 }

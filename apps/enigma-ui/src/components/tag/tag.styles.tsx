@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import styled from "@emotion/styled";
-import { XCloseIcon } from "@assets/icons";
 import { Size } from "@type/sizing";
+import { XCloseIcon } from "@assets/icons";
 import { StyledTagProps, CloseIconProps, DefaultIconProps } from "./tag.types";
 
 export const StyledTag = styled.span<StyledTagProps>`
@@ -51,7 +51,7 @@ const getTagStylesBySize = ({
                 font-size: ${fontSize}px;
                 line-height: ${lineHeight};
             `;
-        case Size.middle:
+        case "medium":
         default:
             return css`
                 padding: 2px ${paddingRight} 2px ${paddingLeft};
@@ -97,7 +97,7 @@ const getIconSize = ({ size }: DefaultIconProps) => {
                 width: 20px;
                 height: 20px;
             `;
-        case Size.middle:
+        case "medium":
         default:
             return css`
                 width: 16px;

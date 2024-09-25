@@ -1,11 +1,12 @@
 import React, { useState } from "react";
+import { useArgs } from "@storybook/preview-api";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Image } from "antd";
+import { ThemeProvider } from "@providers/themeProvider";
+import { Size } from "@type/sizing";
 import { Button } from "@components/button";
 import { Title, Text } from "@components/typography";
 import { Modal } from "./modal";
-import { ThemeProvider } from "../../providers/themeProvider";
-
 type Story = StoryObj<typeof Modal>;
 
 const meta: Meta<typeof Modal> = {
@@ -15,20 +16,21 @@ const meta: Meta<typeof Modal> = {
 
 export default meta;
 
-const DefaultModal = () => {
-    const [isModalOpen, setIsModalOpen] = useState(false);
-
+const PlaygroundModal = ({ ...args }) => {
+    const { open, updateArgs } = args;
     const showModal = () => {
-        setIsModalOpen(true);
+        updateArgs({ open: !open });
     };
 
     const handleOk = () => {
-        setIsModalOpen(false);
+        updateArgs({ open: !open });
     };
 
     const handleCancel = () => {
-        setIsModalOpen(false);
+        updateArgs({ open: !open });
     };
+
+    const handleClose = () => updateArgs({ open: !open });
 
     return (
         <>
@@ -36,10 +38,11 @@ const DefaultModal = () => {
                 Open Modal
             </Button>
             <Modal
-                title="Basic Modal"
-                open={isModalOpen}
                 onOk={handleOk}
                 onCancel={handleCancel}
+                open={open}
+                onClose={handleClose}
+                {...args}
             >
                 <p>Some contents...</p>
                 <p>Some contents...</p>
@@ -50,82 +53,145 @@ const DefaultModal = () => {
 };
 
 export const PlayGround: Story = {
-    argTypes: {
-        open: {
-            control: {
-                type: "boolean",
-            },
-        },
-        title: {
-            control: {
-                type: "text",
-            },
-        },
-    },
     args: {
-        open: false,
-        title: "Default title",
+        title: "Basic Modal",
     },
-    render: (args) => (
-        <ThemeProvider>
-            <Modal {...args} />
-        </ThemeProvider>
-    ),
+    render: (defaultArgs) => {
+        const [args, updateArgs] = useArgs<typeof defaultArgs>();
+        return (
+            <ThemeProvider>
+                <PlaygroundModal updateArgs={updateArgs} {...args} />
+            </ThemeProvider>
+        );
+    },
 };
 
-export const Default: Story = {
-    render: () => (
-        <ThemeProvider>
-            <DefaultModal />
-        </ThemeProvider>
-    ),
+const ModalWithCustomHeader = ({ size, open, onCancel, onConfirm }) => {
+    return (
+        <Modal
+            size={size}
+            open={open}
+            onCancel={onCancel}
+            onOk={onConfirm}
+            title={
+                <div
+                    style={{
+                        gap: "12px",
+                        display: "flex",
+                        flexDirection: "column",
+                    }}
+                >
+                    <Image src="/check-circle.svg" preview={false} width={56} />
+                    <Title level={4} style={{ marginBlockStart: "0px" }}>
+                        Blog post published!!
+                    </Title>
+                </div>
+            }
+        >
+            <Text type="secondary">
+                This blog post has been published. Team members will be able to
+                edit this post and republish changes.
+            </Text>
+        </Modal>
+    );
 };
 
-const ModalWithCustomHeader = () => {
-    const [isModalOpen, setIsModalOpen] = useState(false);
+ModalWithCustomHeader.propTypes = {
+    size: "medium",
+    open: false,
+    onCancel: () => {},
+    onConfirm: () => {},
+};
 
-    const showModal = () => {
-        setIsModalOpen(true);
-    };
+export const CustomModal: Story = {
+    render: () => {
+        const [isModalOpen, setIsModalOpen] = useState(false);
+        const [size, setSize] = useState("");
 
-    const handleCancel = () => {
-        setIsModalOpen(false);
-    };
+        const handleCancel = () => {
+            setIsModalOpen(false);
+        };
 
+        const handleConfirm = () => {
+            setIsModalOpen(false);
+        };
+
+        const onButtonClick = (size) => {
+            setSize(size);
+            setIsModalOpen(true);
+        };
+        return (
+            <ThemeProvider>
+                <div
+                    style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "20px",
+                        width: "250px",
+                    }}
+                >
+                    <Button
+                        type="primary"
+                        onClick={() => onButtonClick("small")}
+                    >
+                        Open Modal with size small
+                    </Button>
+                    <Button
+                        type="primary"
+                        onClick={() => onButtonClick("medium")}
+                    >
+                        Open Modal with size medium
+                    </Button>
+                    <Button
+                        type="primary"
+                        onClick={() => onButtonClick("large")}
+                    >
+                        Open Modal with size large
+                    </Button>
+                </div>
+                <ModalWithCustomHeader
+                    size={size}
+                    open={size !== Size.large && isModalOpen}
+                    onCancel={handleCancel}
+                    onConfirm={handleConfirm}
+                />
+                <LargeModal
+                    open={size === Size.large && isModalOpen}
+                    onCancel={handleCancel}
+                    onConfirm={handleConfirm}
+                />
+            </ThemeProvider>
+        );
+    },
+};
+
+const LargeModal = ({ open, onCancel, onConfirm }) => {
     return (
         <>
-            <Button type="primary" onClick={showModal}>
-                Open Modal
-            </Button>
             <Modal
+                size="large"
+                open={open}
+                onCancel={onCancel}
+                onOk={onConfirm}
                 title={
-                    <div>
-                        <Image src="/check-circle.svg" preview={false} />
-                    </div>
+                    <Text style={{ fontSize: "20px" }}>
+                        Title will come here
+                    </Text>
                 }
-                footer={
-                    <div key="footer">
-                        <Button type="primary">Delete</Button>
-                        <Button type="secondary">Cancel</Button>
-                    </div>
-                }
-                open={isModalOpen}
-                onCancel={handleCancel}
             >
-                <Title level={4}>Blog post published!!</Title>
-                <Text type="secondary">
-                    This blog post has been published. Team members will be able
-                    to edit this post and republish changes.
-                </Text>
+                <div style={{ height: "400px", paddingTop: "8px" }}>
+                    <Text type="secondary">
+                        Sub Title will come here. It can be in one line or two
+                        lines.
+                    </Text>
+                </div>
             </Modal>
         </>
     );
 };
 
-export const Custom: Story = {
-    render: () => (
-        <ThemeProvider>
-            <ModalWithCustomHeader />
-        </ThemeProvider>
-    ),
+LargeModal.propTypes = {
+    open: false,
+    onCancel: () => {},
+    onConfirm: () => {},
 };

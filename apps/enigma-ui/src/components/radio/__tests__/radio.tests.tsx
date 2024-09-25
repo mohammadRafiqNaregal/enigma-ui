@@ -15,6 +15,21 @@ describe("Simple radio", () => {
         expect(radioElement).toBeInTheDocument();
     });
 
+    test("Renders radio of large size", () => {
+        render(<Radio size="large" />);
+        const radioElement = screen.queryByRole("radio");
+        expect(radioElement).toBeInTheDocument();
+    });
+
+    test("antd class should be present", () => {
+        const { container } = render(<Radio />);
+        const radioClass = container.getElementsByClassName("ant-radio-inner");
+        expect(radioClass.length).toBe(1);
+        expect(
+            container.getElementsByClassName("ant-radio-input")
+        ).toBeTruthy();
+    });
+
     test("allow check", async () => {
         const user = userEvent.setup();
 

@@ -1,5 +1,5 @@
 import { ReactNode, MouseEvent, DOMAttributes } from "react";
-import { Size } from "@type/sizing";
+import { SizeKeys } from "@type/sizing";
 import { EnigmaTokens } from "@type/tokens";
 
 export type StyledTagProps = {
@@ -8,7 +8,7 @@ export type StyledTagProps = {
     hasCloseIcon: boolean;
     hasOnClick: boolean;
     color?: string;
-    size?: keyof typeof Size;
+    size?: SizeKeys;
 };
 
 export type CloseIconProps = {
@@ -17,7 +17,7 @@ export type CloseIconProps = {
 };
 
 export type DefaultIconProps = {
-    size?: keyof typeof Size;
+    size?: SizeKeys;
 };
 
 export type TagProps = Pick<DOMAttributes<HTMLSpanElement>, "onClick"> &

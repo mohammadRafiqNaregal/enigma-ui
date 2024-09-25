@@ -1,5 +1,6 @@
 import React from "react";
 import { Tabs as AntdTabs } from "antd";
+import { Size } from "@type/sizing";
 import { TabsProps } from "./tabs.types";
 
 const typeMap = {
@@ -7,8 +8,14 @@ const typeMap = {
     secondary: "card",
     tertiary: "editable-card",
 };
-export const Tabs = ({ type = "primary", ...rest }: TabsProps) => {
-    return <AntdTabs type={typeMap[type] || type} {...rest} />;
+export const Tabs = ({
+    type = "primary",
+    size = "medium",
+    ...rest
+}: TabsProps) => {
+    return (
+        <AntdTabs type={typeMap[type] || type} size={Size[size]} {...rest} />
+    );
 };
 
 Tabs.displayName = "Tabs";

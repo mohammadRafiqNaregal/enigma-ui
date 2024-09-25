@@ -1,45 +1,35 @@
-import React, { ReactNode } from "react";
-import { ConfigProvider, theme as AntdTheme, ThemeConfig } from "antd";
-import { ComponentTokens, GlobalTokens } from "@type/tokens";
-import { mergeComponentTokens } from "@utils/themeUtils";
-import { seedTokens, mapTokens, defaultComponentTokens } from "./tokens";
-
-const { defaultAlgorithm, darkAlgorithm } = AntdTheme;
+import React, { ReactNode, useContext, useMemo } from "react";
+import { ConfigProvider } from "antd";
+import { deepMergeTokens } from "@utils/themeUtils";
+import { ConsumerTokens } from "@type/tokens";
+import { DeepPartial } from "@type/utils";
+import { EnigmaContext } from "./enigmaContext";
+import { getAntdThemeConfig } from "./antdTokensAdapter";
 
 export interface ThemeProviderProps {
-    theme?: "default" | "dark";
-    tokens?: Partial<GlobalTokens>;
-    componentTokens?: ComponentTokens;
+    tokens?: DeepPartial<ConsumerTokens>;
     children: ReactNode;
 }
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({
-    theme = "default",
     tokens = {},
-    componentTokens = {},
     children,
 }) => {
-    /**
-     * Combine tokens precedence
-     * User > Design system > AntD
-     *
-     * seedTokens, mapTokens are values provided by this design-system based on general PhonePe use case
-     * tokens are provided by user of this design system like PhonePe merchant team to modify based on their use case
-     */
-    const designTokens = {
-        ...seedTokens,
-        ...mapTokens,
-        ...tokens,
-    };
+    const currentConsumerTokens = useContext(EnigmaContext);
 
-    const themeConfig: ThemeConfig = {
-        token: designTokens,
-        algorithm: theme === "dark" ? darkAlgorithm : defaultAlgorithm,
-        components: mergeComponentTokens(
-            defaultComponentTokens,
-            componentTokens
-        ),
-    };
+    const newConsumerTokens = useMemo(
+        () => deepMergeTokens<ConsumerTokens>(currentConsumerTokens, tokens),
+        [currentConsumerTokens, tokens]
+    );
 
-    return <ConfigProvider theme={themeConfig}>{children}</ConfigProvider>;
+    const antdTheme = useMemo(
+        () => getAntdThemeConfig(newConsumerTokens),
+        [newConsumerTokens]
+    );
+
+    return (
+        <EnigmaContext.Provider value={newConsumerTokens}>
+            <ConfigProvider theme={antdTheme}>{children}</ConfigProvider>
+        </EnigmaContext.Provider>
+    );
 };

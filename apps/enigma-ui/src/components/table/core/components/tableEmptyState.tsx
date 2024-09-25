@@ -1,8 +1,8 @@
 import React, { isValidElement } from "react";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
-import { TableEmptyIcon } from "./tableEmptyIcon";
 import { StyledNoDataLabel, tableEmptyContainer } from "../../table.styles";
 import { IEmptyView, ITableProps } from "../../table.types";
+import { TableEmptyIcon } from "./tableEmptyIcon";
 
 export const EMPTY_VIEW = {
     text: "No data found",

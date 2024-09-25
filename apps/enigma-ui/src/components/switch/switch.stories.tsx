@@ -1,9 +1,9 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Row, Col, Divider, Space } from "antd";
-import { Text } from "@components/typography";
-import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { ThemeProvider } from "@providers/themeProvider";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
+import { Text } from "@components/typography";
 import { Switch } from "./switch";
 
 const meta: Meta<typeof Switch> = {

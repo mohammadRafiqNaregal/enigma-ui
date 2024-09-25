@@ -1,9 +1,9 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { ThemeProvider } from "@providers/themeProvider";
 import { Col } from "@components/col";
 import { Divider } from "@components/divider";
 import { Row } from "@components/row";
-import { ThemeProvider } from "@providers/themeProvider";
 import { Badge } from "./badge";
 import { BadgeSize, BadgeVariant } from "./badge.types";
 

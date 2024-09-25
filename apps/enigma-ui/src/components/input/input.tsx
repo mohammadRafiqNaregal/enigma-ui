@@ -1,6 +1,8 @@
 import React, { forwardRef, useImperativeHandle, useRef } from "react";
 import { Input as AntdInput, InputRef } from "antd";
-import { DescriptionBox as TextArea } from "@components/descriptionBox";
+import { TextAreaProps } from "antd/es/input";
+import { TextAreaRef } from "antd/es/input/TextArea";
+import { Size } from "@type/sizing";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
 import { StyledInputContainer } from "./input.styles";
@@ -11,13 +13,24 @@ const helperTextMap = {
     "error": "danger",
 };
 
+const defaultClassNames = {
+    prefix: "enigma-input-prefix",
+    suffix: "enigma-input-suffix",
+};
+
 // Define the type for the compounded component
 type CompoundedInputType = React.ForwardRefExoticComponent<
     // The compounded component's props are the union of the InputProps type and the InputRef type
     InputProps & React.RefAttributes<InputRef>
     // The compounded component also has a TextArea property that is of the same type as the DescriptionBox component
 > & {
-    TextArea: typeof TextArea;
+    TextArea: React.ForwardRefExoticComponent<
+        TextAreaProps & {
+            label?: string;
+            helperText?: string;
+            required?: boolean;
+        } & React.RefAttributes<TextAreaRef>
+    >;
 };
 
 const InternalInput = forwardRef<InputRef, InputProps>(
@@ -27,7 +40,7 @@ const InternalInput = forwardRef<InputRef, InputProps>(
             helperText,
             status = "",
             required,
-            size,
+            size = Size.medium,
             suffix,
             prefix,
             ...rest
@@ -50,13 +63,17 @@ const InternalInput = forwardRef<InputRef, InputProps>(
                 )}
 
                 <StyledInputContainer
-                    size={size}
-                    hasPrefixOrSuffix={Boolean(prefix || suffix)}
+                    size={Size[size]}
+                    hasPrefix={Boolean(prefix)}
+                    hasSuffix={Boolean(suffix)}
                 >
                     <AntdInput
+                        classNames={{
+                            ...defaultClassNames,
+                        }}
                         ref={inputRef}
                         status={status}
-                        size={size}
+                        size={Size[size]}
                         suffix={suffix}
                         prefix={prefix}
                         required={required}

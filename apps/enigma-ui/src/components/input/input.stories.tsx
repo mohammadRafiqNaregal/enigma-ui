@@ -1,28 +1,26 @@
 import React from "react";
-import { ExclamationCircleOutlined } from "@ant-design/icons";
-import styled from "@emotion/styled";
+import {
+    MailOutlined,
+    HelpCircleOutlined,
+    InfoCircleOutlined,
+} from "@phonepe/enigma-ui-icons";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Image, Select, SelectProps } from "antd";
-import { HelpCircleIcon, MailIcon as InputMailIcon } from "@assets/icons";
+import { ThemeProvider } from "@providers/themeProvider";
 import { Col } from "@components/col";
 import { Row } from "@components/row";
 import { Tooltip } from "@components/tooltip";
-import { ThemeProvider } from "@providers/themeProvider";
 import { Input } from "./input";
-
-const QuestionIcon = styled(HelpCircleIcon)`
-    color: rgba(0, 0, 0, 0.45);
-`;
 
 const HelpTooltip = (
     <Tooltip title="Extra information">
-        <QuestionIcon width={16} height={16} />
+        <HelpCircleOutlined size="small" />
     </Tooltip>
 );
 
 const ExclamationTooltip = (
     <Tooltip title="Extra information">
-        <ExclamationCircleOutlined />
+        <InfoCircleOutlined size="small" />
     </Tooltip>
 );
 
@@ -41,11 +39,6 @@ const CurrencySelect = ({ ...rest }: SelectProps) => (
 );
 
 const MasterCardImage = <Image src="/mastercard.png" preview={false} />;
-
-const MailIcon = styled(InputMailIcon)`
-    color: inherit;
-    margin-right: 4px;
-`;
 
 const AddonsBefore = {
     none: undefined,
@@ -89,11 +82,10 @@ export const PlayGround: Story = {
             },
         },
     },
-
     args: {
         label: "Name",
         helperText: "Please provide your full name",
-        size: "middle",
+        size: "medium",
         disabled: false,
         status: "",
         placeholder: "Enter details",
@@ -122,7 +114,7 @@ export const Default: Story = {
                     <Input
                         label="Email"
                         placeholder="john.doe@example.com"
-                        prefix={<MailIcon width={16} height={16} />}
+                        prefix={<MailOutlined size="small" />}
                         suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                     />
@@ -177,7 +169,7 @@ export const Filled: Story = {
                     <Input
                         label="Name"
                         placeholder="John Doe"
-                        value="John Doe"
+                        defaultValue="John Doe"
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -185,8 +177,8 @@ export const Filled: Story = {
                     <Input
                         label="Email"
                         placeholder="john.doe@example.com"
-                        value="john.doe@example.com"
-                        prefix={<MailIcon />}
+                        defaultValue="john.doe@example.com"
+                        prefix={<MailOutlined size="small" />}
                         suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                     />
@@ -195,7 +187,7 @@ export const Filled: Story = {
                     <Input
                         label="Phone number"
                         placeholder="+91 (987) 654-3210"
-                        value="+91 (987) 654-3210"
+                        defaultValue="+91 (987) 654-3210"
                         addonBefore={<CountrySelect />}
                         suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
@@ -205,7 +197,7 @@ export const Filled: Story = {
                     <Input
                         label="Sale amount"
                         placeholder="Enter amount"
-                        value="1,000"
+                        defaultValue="1,000"
                         prefix="₹"
                         suffix={HelpTooltip}
                         addonAfter={<CurrencySelect />}
@@ -216,7 +208,7 @@ export const Filled: Story = {
                     <Input
                         label="Website"
                         placeholder="www.example.com"
-                        value="www.example.com"
+                        defaultValue="www.example.com"
                         addonBefore="https://"
                         suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
@@ -226,7 +218,7 @@ export const Filled: Story = {
                     <Input
                         label="Card number"
                         placeholder="XXXX-XXXX-XXXX"
-                        value="1234-5678-9000"
+                        defaultValue="1234-5678-9000"
                         prefix={MasterCardImage}
                         suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
@@ -246,7 +238,7 @@ export const Required: Story = {
                         required
                         label="Name"
                         placeholder="John Doe"
-                        value="John Doe"
+                        defaultValue="John Doe"
                         helperText="This is a hint text to help user."
                     />
                 </Col>
@@ -255,8 +247,8 @@ export const Required: Story = {
                         required
                         label="Email"
                         placeholder="john.doe@example.com"
-                        value="john.doe@example.com"
-                        prefix={<MailIcon />}
+                        defaultValue="john.doe@example.com"
+                        prefix={<MailOutlined size="small" />}
                         suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                     />
@@ -266,7 +258,7 @@ export const Required: Story = {
                         required
                         label="Phone number"
                         placeholder="+91 (987) 654-3210"
-                        value="+91 (987) 654-3210"
+                        defaultValue="+91 (987) 654-3210"
                         addonBefore={<CountrySelect />}
                         suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
@@ -277,7 +269,7 @@ export const Required: Story = {
                         required
                         label="Sale amount"
                         placeholder="Enter amount"
-                        value="1,000"
+                        defaultValue="1,000"
                         prefix="₹"
                         suffix={HelpTooltip}
                         addonAfter={<CurrencySelect />}
@@ -289,7 +281,7 @@ export const Required: Story = {
                         required
                         label="Website"
                         placeholder="www.example.com"
-                        value="www.example.com"
+                        defaultValue="www.example.com"
                         addonBefore="https://"
                         suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
@@ -300,7 +292,7 @@ export const Required: Story = {
                         required
                         label="Card number"
                         placeholder="XXXX-XXXX-XXXX"
-                        value="1234-5678-9000"
+                        defaultValue="1234-5678-9000"
                         prefix={MasterCardImage}
                         suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
@@ -329,7 +321,7 @@ export const Disabled: Story = {
                         label="Email"
                         placeholder="john.doe@example.com"
                         value="john.doe@example.com"
-                        prefix={<MailIcon />}
+                        prefix={<MailOutlined size="small" />}
                         suffix={HelpTooltip}
                         helperText="This is a hint text to help user."
                         disabled
@@ -401,7 +393,7 @@ export const Error: Story = {
                     <Input
                         label="Email"
                         placeholder="john.doe@example.com"
-                        prefix={<MailIcon />}
+                        prefix={<MailOutlined size="small" />}
                         suffix={ExclamationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
@@ -461,7 +453,7 @@ export const ErrorFilled: Story = {
                     <Input
                         label="Name"
                         placeholder="John Doe"
-                        value="John Doe"
+                        defaultValue="John Doe"
                         helperText="This is a hint text to help user."
                         status="error"
                     />
@@ -470,8 +462,8 @@ export const ErrorFilled: Story = {
                     <Input
                         label="Email"
                         placeholder="john.doe@example.com"
-                        value="john.doe@example.com"
-                        prefix={<MailIcon />}
+                        defaultValue="john.doe@example.com"
+                        prefix={<MailOutlined size="small" />}
                         suffix={ExclamationTooltip}
                         helperText="This is a hint text to help user."
                         status="error"
@@ -481,7 +473,7 @@ export const ErrorFilled: Story = {
                     <Input
                         label="Phone number"
                         placeholder="+91 (987) 654-3210"
-                        value="+91 (987) 654-3210"
+                        defaultValue="+91 (987) 654-3210"
                         addonBefore={<CountrySelect />}
                         suffix={ExclamationTooltip}
                         helperText="This is a hint text to help user."
@@ -492,7 +484,7 @@ export const ErrorFilled: Story = {
                     <Input
                         label="Sale amount"
                         placeholder="Enter amount"
-                        value="1,000"
+                        defaultValue="1,000"
                         prefix="₹"
                         suffix={ExclamationTooltip}
                         addonAfter={<CurrencySelect />}
@@ -504,7 +496,7 @@ export const ErrorFilled: Story = {
                     <Input
                         label="Website"
                         placeholder="www.example.com"
-                        value="www.example.com"
+                        defaultValue="www.example.com"
                         addonBefore="https://"
                         suffix={ExclamationTooltip}
                         helperText="This is a hint text to help user."
@@ -515,7 +507,7 @@ export const ErrorFilled: Story = {
                     <Input
                         label="Card number"
                         placeholder="1234-5678-9000"
-                        value="1234-5678-9000"
+                        defaultValue="1234-5678-9000"
                         helperText="This is a hint text to help user."
                         status="error"
                         prefix={MasterCardImage}

@@ -1,8 +1,8 @@
 import React, { forwardRef, useMemo } from "react";
 import { BreadcrumbItemType } from "antd/es/breadcrumb/Breadcrumb";
-import { ArrowRightIcon, ForwardSlashIcon } from "@assets/icons";
-import { Link } from "@components/typography";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
+import { Link } from "@components/typography";
+import { ArrowRightIcon, ForwardSlashIcon } from "@assets/icons";
 import { getStyledBreadcrumb } from "./breadcrumb.styles";
 import { BreadcrumbProps } from "./breadcrumb.types";
 

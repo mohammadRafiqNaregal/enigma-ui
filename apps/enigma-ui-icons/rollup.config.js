@@ -3,7 +3,17 @@ import dtsPlugin from "rollup-plugin-dts";
 
 const commonInput = {
     input: "./src/icons/index.ts",
-    plugins: [typescriptPlugin({ declaration: false })],
+    plugins: [
+        typescriptPlugin({ declaration: false }),
+        {
+            closeBundle() {
+                if (!process.env.ROLLUP_WATCH) {
+                    setTimeout(() => process.exit(0));
+                }
+            },
+            name: "force-close",
+        },
+    ],
 };
 
 const config = [

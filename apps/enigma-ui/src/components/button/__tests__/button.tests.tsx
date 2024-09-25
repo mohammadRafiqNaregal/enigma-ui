@@ -1,56 +1,100 @@
 import React from "react";
+import { StarFilled } from "@ant-design/icons";
 import { render, screen } from "@testing-library/react";
 import {
     PointerEventsCheckLevel,
     userEvent,
 } from "@testing-library/user-event";
 import "@testing-library/jest-dom";
+import { Size } from "../../../types/sizing";
 import { Button } from "../button";
+import { ButtonTypes } from "../button.types";
 
 describe("render button variants", () => {
-    test("Renders Primary button with regular size", () => {
-        render(<Button type="primary" size="regular" />);
+    test("Renders Primary button with large size", () => {
+        render(<Button type={ButtonTypes.primary} size={Size.large} />);
         const buttonElement = screen.getByRole("button");
         expect(buttonElement).toBeInTheDocument();
     });
-    test("Renders Primary button with medium size", () => {
-        render(<Button type="primary" size="medium" />);
+    test("Renders Primary button with default size", () => {
+        render(<Button type={ButtonTypes.primary} size="medium" />);
         const buttonElement = screen.getByRole("button");
         expect(buttonElement).toBeInTheDocument();
     });
-    test("Renders Primary button with small size", () => {
-        render(<Button type="primary" size="small" />);
-        const buttonElement = screen.getByRole("button");
-        expect(buttonElement).toBeInTheDocument();
-    });
-    test("Renders Secondary button", () => {
-        render(<Button />);
+    test("Renders default button with large size", () => {
+        render(<Button type="secondary" size={Size.large} />);
         const buttonElement = screen.getByRole("button");
         expect(buttonElement).toBeInTheDocument();
     });
 
-    test("Renders Tertiary button", () => {
-        render(<Button type="tertiary" />);
-        const buttonElement = screen.getByRole("button");
-        expect(buttonElement).toBeInTheDocument();
-    });
-
-    test("Renders Dashed button", () => {
-        render(<Button type="dashed" />);
+    test("Renders Tonal button", () => {
+        render(<Button type="tonal" />);
         const buttonElement = screen.getByRole("button");
         expect(buttonElement).toBeInTheDocument();
     });
 
     test("Renders Link button", () => {
-        render(<Button type="link" />);
+        render(<Button type="hyperlink" />);
         const buttonElement = screen.getByRole("button");
         expect(buttonElement).toBeInTheDocument();
     });
 
     test("Renders Text button", () => {
-        render(<Button type="text" />);
+        render(<Button type="tertiary" />);
         const buttonElement = screen.getByRole("button");
         expect(buttonElement).toBeInTheDocument();
+    });
+
+    test("Renders Primary button with icon", () => {
+        render(
+            <Button
+                type={ButtonTypes.primary}
+                size="medium"
+                icon={<StarFilled />}
+            >
+                Icon
+            </Button>
+        );
+        const buttonElement = screen.getByRole("button");
+        expect(buttonElement).toBeInTheDocument();
+
+        const textElement = screen.getByText("Icon");
+        expect(textElement).toBeInTheDocument();
+
+        const iconElement = screen.getByRole("img");
+        expect(iconElement).toBeInTheDocument();
+    });
+
+    test("Renders Primary button with icon loading", () => {
+        render(
+            <Button
+                type={ButtonTypes.primary}
+                size="medium"
+                icon={<StarFilled />}
+                loading
+            />
+        );
+        const buttonElement = screen.getByRole("button");
+        expect(buttonElement).toBeInTheDocument();
+
+        const iconElement = screen.getByRole("img", { name: /loading/ });
+        expect(iconElement).toBeInTheDocument();
+    });
+
+    test("Renders Primary button with loading no icon", () => {
+        render(
+            <Button type={ButtonTypes.primary} size="medium" loading>
+                Loading
+            </Button>
+        );
+        const buttonElement = screen.getByRole("button");
+        expect(buttonElement).toBeInTheDocument();
+
+        const textElement = screen.queryByText("Loading");
+        expect(textElement).not.toBeVisible();
+
+        const iconElement = screen.getByRole("img", { name: /loading/ });
+        expect(iconElement).toBeInTheDocument();
     });
 
     test("Click event handling", async () => {
