@@ -29,8 +29,7 @@
         "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
         "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx --fix",
         "check:size": "size-limit",
-        "prepare": "husky install",
-        "preinstall": "npx only-allow pnpm"
+        "prepare": "husky install"
     },
     "dependencies": {
         "@ant-design/icons": "5.3.7",
