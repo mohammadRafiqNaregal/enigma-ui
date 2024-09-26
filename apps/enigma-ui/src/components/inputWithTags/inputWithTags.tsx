@@ -11,7 +11,7 @@ import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Size } from "@type/sizing";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
-import { Tag } from "@components/tag";
+import { Chip } from "@components/chip";
 import {
     StyledInputWithTagsWrapper,
     StyledInput,
@@ -106,18 +106,19 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
                     {
                         <>
                             {internalTags.map((value) => (
-                                <Tag
+                                <Chip
                                     key={value}
-                                    closeIcon={
+                                    size="small"
+                                    suffix={
                                         <XOutlined
                                             size="small"
                                             color="#98A2B3"
                                         />
                                     }
-                                    onClose={(e) => onRemove(value, e)}
+                                    onSuffixClick={(e) => onRemove(value, e)}
                                 >
                                     {value}
-                                </Tag>
+                                </Chip>
                             ))}
                         </>
                     }

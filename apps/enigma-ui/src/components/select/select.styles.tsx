@@ -24,6 +24,7 @@ export const StyledSelect = styled(Select)<SelectProps>`
 
     .ant-select-selection-item.ant-select-selection-item {
         margin-inline-end: 8px;
+        padding-right: 8px;
     }
 `;
 
@@ -33,7 +34,7 @@ const getScrollBarCSS = () => {
         .rc-virtual-list-scrollbar {
             padding: 4px;
             > div {
-                background: ${token.Select?.colorBgFillSubtle} !important;
+                background: ${token.color?.bg?.fill?.fillSubtle} !important;
                 width: 8px !important;
             }
         }

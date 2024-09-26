@@ -5,8 +5,9 @@ import {
     InfoCircleOutlined,
 } from "@phonepe/enigma-ui-icons";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Image, Select, SelectProps } from "antd";
+import { Image } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
+import { Select, SelectProps } from "@components/select";
 import { Col } from "@components/col";
 import { Row } from "@components/row";
 import { Tooltip } from "@components/tooltip";
@@ -25,14 +26,24 @@ const ExclamationTooltip = (
 );
 
 const CountrySelect = ({ ...rest }: SelectProps) => (
-    <Select defaultValue="IN" {...rest}>
+    <Select
+        defaultValue="IN"
+        menuItemSelectedIcon={null}
+        style={{ width: "auto" }}
+        {...rest}
+    >
         <Select.Option value="IN">IN</Select.Option>
         <Select.Option value="US">US</Select.Option>
     </Select>
 );
 
 const CurrencySelect = ({ ...rest }: SelectProps) => (
-    <Select defaultValue="INR" {...rest}>
+    <Select
+        defaultValue="INR"
+        menuItemSelectedIcon={null}
+        style={{ width: "auto" }}
+        {...rest}
+    >
         <Select.Option value="INR">INR</Select.Option>
         <Select.Option value="USD">USD</Select.Option>
     </Select>
@@ -74,11 +85,10 @@ export const PlayGround: Story = {
         },
         addonAfter: {
             control: "radio",
-            options: ["None", "Currency", "Tooltip"],
+            options: ["None", "Currency"],
             mapping: {
                 None: AddonsBefore.none,
                 Currency: AddonsAfter.currency,
-                Tooltip: AddonsAfter.tooltip,
             },
         },
     },
@@ -90,7 +100,7 @@ export const PlayGround: Story = {
         status: "",
         placeholder: "Enter details",
         addonBefore: AddonsBefore.none,
-        addonAfter: AddonsAfter.currency,
+        addonAfter: AddonsAfter.none,
     },
     render: (args) => (
         <ThemeProvider>
