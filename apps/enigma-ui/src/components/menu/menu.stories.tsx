@@ -1,12 +1,12 @@
 import React from "react";
-import Icon, {
-    CheckSquareOutlined,
-    DashboardOutlined,
-    HomeOutlined,
+import {
+    UsersOutlined,
     PieChartOutlined,
-    ProjectOutlined,
-    UserOutlined,
-} from "@ant-design/icons";
+    HomeOutlined,
+    BarChartSquareOutlined as DashboardOutlined,
+    WidgetsOutlined,
+    ListOutlined,
+} from "@phonepe/enigma-ui-icons";
 import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Space } from "antd";
@@ -14,14 +14,6 @@ import { ThemeProvider } from "@providers/themeProvider";
 import { Menu } from "./menu";
 import { MenuItem } from "./menu.types";
 import { getMenuItem } from "./utils";
-
-interface MenuIconProps {
-    src?: string;
-}
-
-const SVGIcon = ({ src }: MenuIconProps) => (
-    <Icon component={() => <img src={src} width={14} height={14} />} />
-);
 
 const MenuWithBackground = styled(Menu)`
     background-color: #f9fafb;
@@ -36,75 +28,37 @@ const meta: Meta<typeof Menu> = {
 export default meta;
 type Story = StoryObj<typeof Menu>;
 
-const getItems = (options: { useAntdIcons?: boolean } = {}) => {
-    const { useAntdIcons = false } = options;
+const getItems = () => {
     const items: MenuItem[] = [
-        getMenuItem(
-            "Home",
-            "home",
-            useAntdIcons ? <HomeOutlined /> : <SVGIcon src="/home.svg" />
-        ),
+        getMenuItem("Home", "home", <HomeOutlined size="small" />),
 
         getMenuItem(
             "Dashboard",
             "dashboard",
-            useAntdIcons ? (
-                <DashboardOutlined />
-            ) : (
-                <SVGIcon src="/bar-chart-square.svg" />
-            ),
+            <DashboardOutlined size="small" />,
             [
                 getMenuItem("Notifications", "notifications"),
                 getMenuItem("Analytics", "analytics"),
                 getMenuItem("Reports", "reports"),
             ]
         ),
-
-        // { type: "divider" },
-
-        getMenuItem(
-            "Projects",
-            "projects",
-            useAntdIcons ? (
-                <ProjectOutlined />
-            ) : (
-                <SVGIcon src="/layers-three.svg" />
-            ),
-            [
-                getMenuItem("Mickey Mouse", "mickey-mouse"),
-                getMenuItem("Doraemon", "doraemon"),
-                getMenuItem("Pokémon", "pokemon"),
-            ]
-        ),
-        getMenuItem(
-            "Tasks",
-            "tasks",
-            useAntdIcons ? (
-                <CheckSquareOutlined />
-            ) : (
-                <SVGIcon src="/check-done.svg" />
-            )
-        ),
+        getMenuItem("Projects", "projects", <WidgetsOutlined size="small" />, [
+            getMenuItem("Mickey Mouse", "mickey-mouse"),
+            getMenuItem("Doraemon", "doraemon"),
+            getMenuItem("Pokémon", "pokemon"),
+        ]),
+        getMenuItem("Tasks", "tasks", <ListOutlined size="small" />),
         getMenuItem(
             "Reporting",
             "reporting",
-            useAntdIcons ? (
-                <PieChartOutlined />
-            ) : (
-                <SVGIcon src="/pie-chart.svg" />
-            )
+            <PieChartOutlined size="small" />
         ),
-        getMenuItem(
-            "Users",
-            "users",
-            useAntdIcons ? <UserOutlined /> : <SVGIcon src="/users.svg" />
-        ),
+        getMenuItem("Users", "users", <UsersOutlined size="small" />),
     ];
     return items;
 };
 
 const MenuItemsSVGIcons = getItems();
-const MenuItemsAntIcons = getItems({ useAntdIcons: true });
 
 export const PlayGround: Story = {
     argTypes: {
@@ -145,7 +99,7 @@ export const Default: Story = {
             <Menu
                 style={{ width: 256 }}
                 mode="inline"
-                items={MenuItemsAntIcons}
+                items={MenuItemsSVGIcons}
             />
         </ThemeProvider>
     ),
@@ -155,7 +109,7 @@ export const WithBackgroundColor: Story = {
     render: () => (
         <ThemeProvider>
             <Space direction="vertical" size="middle">
-                <MenuWithBackground mode="inline" items={MenuItemsAntIcons} />
+                <MenuWithBackground mode="inline" items={MenuItemsSVGIcons} />
             </Space>
         </ThemeProvider>
     ),
@@ -167,7 +121,7 @@ export const Vertical: Story = {
             <Menu
                 style={{ width: 256 }}
                 mode="vertical"
-                items={MenuItemsAntIcons}
+                items={MenuItemsSVGIcons}
             />
         </ThemeProvider>
     ),
@@ -178,7 +132,7 @@ export const Collapsed: Story = {
         <ThemeProvider>
             <Menu
                 mode="inline"
-                items={MenuItemsAntIcons}
+                items={MenuItemsSVGIcons}
                 inlineCollapsed={true}
             />
         </ThemeProvider>

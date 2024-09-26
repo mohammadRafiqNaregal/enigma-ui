@@ -1,22 +1,15 @@
 import React from "react";
-import { SettingsOutlined } from "@phonepe/enigma-ui-icons";
 import type { Meta, StoryObj } from "@storybook/react";
+import styled from "@emotion/styled";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Col } from "@components/col";
-import { Row } from "@components/row";
 import { Select } from "@components/select";
+import Typography from "@components/typography/typography";
 import { InputNumber } from "./inputNumber";
 
 const { Option } = Select;
 
 const currencyFormatRegex = /\B(?=(\d{3})+(?!\d))/g;
-
-const SelectBefore = (
-    <Select defaultValue="add" style={{ width: 60 }}>
-        <Option value="add">+</Option>
-        <Option value="minus">-</Option>
-    </Select>
-);
 
 const SelectAfter = (
     <Select defaultValue="USD" style={{ width: 60 }}>
@@ -31,6 +24,19 @@ const meta: Meta<typeof InputNumber> = {
     title: "InputNumber",
     component: InputNumber,
 };
+
+const StyledDiv = styled.div`
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+`;
+
+const StyledCol = styled(Col)`
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 20px;
+`;
 
 type Story = StoryObj<typeof InputNumber>;
 
@@ -53,34 +59,69 @@ export const PlayGround: Story = {
     ),
 };
 
-export const PrePost: Story = {
+export const Variants: Story = {
     render: () => (
         <ThemeProvider>
-            <Row gutter={[16, 24]}>
-                <Col span={12}>
-                    <InputNumber prefix="￥" />
-                </Col>
-                <Col span={12}>
-                    <InputNumber
-                        addonBefore="+"
-                        addonAfter="$"
-                        defaultValue={100}
-                    />
-                </Col>
-                <Col span={12}>
-                    <InputNumber
-                        addonBefore={SelectBefore}
-                        addonAfter={SelectAfter}
-                        defaultValue={100}
-                    />
-                </Col>
-                <Col span={12}>
-                    <InputNumber
-                        addonAfter={<SettingsOutlined size="small" />}
-                        defaultValue={100}
-                    />
-                </Col>
-            </Row>
+            <div style={{ display: "flex", gap: "10%" }}>
+                <StyledCol span={8}>
+                    <StyledDiv>
+                        <Typography.Title level={5}>
+                            With Prefix
+                        </Typography.Title>
+                        <InputNumber prefix="￥" />
+                    </StyledDiv>
+                    <StyledDiv>
+                        <Typography.Title level={5}>
+                            With Add On Object After Input Bar
+                        </Typography.Title>
+                        <InputNumber addonAfter="$" defaultValue={100} />
+                    </StyledDiv>
+                    <StyledDiv>
+                        <Typography.Title level={5}>
+                            Add On Object having Select Menu
+                        </Typography.Title>
+                        <InputNumber
+                            addonAfter={SelectAfter}
+                            defaultValue={100}
+                        />
+                    </StyledDiv>
+                </StyledCol>
+                <StyledCol span={8}>
+                    <StyledDiv>
+                        <Typography.Title level={5}>
+                            Required Variant
+                        </Typography.Title>
+                        <InputNumber
+                            required
+                            label="Amount"
+                            addonAfter={SelectAfter}
+                            defaultValue={100}
+                        />
+                    </StyledDiv>
+                    <StyledDiv>
+                        <Typography.Title level={5}>
+                            Disabled Variant
+                        </Typography.Title>
+                        <InputNumber
+                            disabled
+                            addonAfter="$"
+                            defaultValue={100}
+                        />
+                    </StyledDiv>
+                    <StyledDiv>
+                        <Typography.Title level={5}>
+                            Error Variant
+                        </Typography.Title>
+                        <InputNumber
+                            defaultValue={100}
+                            status="error"
+                            label="Amount (in USD)"
+                            helperText="Please enter correct Amount"
+                            addonBefore="$"
+                        />
+                    </StyledDiv>
+                </StyledCol>
+            </div>
         </ThemeProvider>
     ),
 };
@@ -88,8 +129,11 @@ export const PrePost: Story = {
 export const Formatter: Story = {
     render: () => (
         <ThemeProvider>
-            <Row gutter={[16, 24]}>
-                <Col span={12}>
+            <StyledCol span={8}>
+                <StyledDiv>
+                    <Typography.Title level={5}>
+                        Comma Separated Value
+                    </Typography.Title>
                     <InputNumber
                         defaultValue={1000}
                         formatter={(value) =>
@@ -97,8 +141,11 @@ export const Formatter: Story = {
                         }
                         parser={(value) => value!.replace(/\$\s?|(,*)/g, "")}
                     />
-                </Col>
-                <Col span={12}>
+                </StyledDiv>
+                <StyledDiv>
+                    <Typography.Title level={5}>
+                        Percentage variant
+                    </Typography.Title>
                     <InputNumber
                         defaultValue={100}
                         min={0}
@@ -106,78 +153,8 @@ export const Formatter: Story = {
                         formatter={(value) => `${value}%`}
                         parser={(value) => value!.replace("%", "")}
                     />
-                </Col>
-            </Row>
-        </ThemeProvider>
-    ),
-};
-
-export const Required: Story = {
-    render: () => (
-        <ThemeProvider>
-            <InputNumber
-                required
-                label="Amount"
-                addonBefore={SelectBefore}
-                addonAfter={SelectAfter}
-                defaultValue={100}
-            />
-        </ThemeProvider>
-    ),
-};
-
-export const Disabled: Story = {
-    render: () => (
-        <ThemeProvider>
-            <Row gutter={[16, 24]}>
-                <Col span={8}>
-                    <InputNumber disabled defaultValue={100} />
-                </Col>
-                <Col span={8}>
-                    <InputNumber
-                        disabled
-                        addonBefore="+"
-                        addonAfter="$"
-                        defaultValue={100}
-                    />
-                </Col>
-                <Col span={8}>
-                    <InputNumber
-                        disabled
-                        defaultValue={100}
-                        min={0}
-                        max={100}
-                        formatter={(value) => `${value}%`}
-                        parser={(value) => value!.replace("%", "")}
-                    />
-                </Col>
-            </Row>
-        </ThemeProvider>
-    ),
-};
-
-export const Error: Story = {
-    render: () => (
-        <ThemeProvider>
-            <Row gutter={[16, 24]}>
-                <Col span={8}>
-                    <InputNumber
-                        defaultValue={100}
-                        status="error"
-                        label="Age"
-                        helperText="Please input your age"
-                    />
-                </Col>
-                <Col span={8}>
-                    <InputNumber
-                        defaultValue={100}
-                        status="error"
-                        label="Amount (in USD)"
-                        helperText="Please enter correct Amount"
-                        addonBefore="$"
-                    />
-                </Col>
-            </Row>
+                </StyledDiv>
+            </StyledCol>
         </ThemeProvider>
     ),
 };

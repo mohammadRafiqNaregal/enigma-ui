@@ -35,6 +35,7 @@ export const Select: any = forwardRef<BaseSelectRef, SelectProps>(
             menuItemSelectedIcon = <CheckOutlined />,
             listHeight = 320,
             dropdownStyle = { padding: "4px 0" },
+            disabled,
             // Adding the above style inside select class does not reflect in the actual dropdown due to the dropdown being in the different scope.
             ...rest
         },
@@ -43,7 +44,11 @@ export const Select: any = forwardRef<BaseSelectRef, SelectProps>(
         const token = useEnigmaToken();
         return (
             <>
-                {label && <InputLabel required={required}>{label}</InputLabel>}
+                {label && (
+                    <InputLabel required={required} disabled={disabled}>
+                        {label}
+                    </InputLabel>
+                )}
                 <StyledSelect
                     ref={ref}
                     size={Size[size] || size}
@@ -54,9 +59,14 @@ export const Select: any = forwardRef<BaseSelectRef, SelectProps>(
                     suffixIcon={
                         <ChevronDownOutlined
                             size="small"
-                            color={token.colorText}
+                            color={
+                                !disabled
+                                    ? token.color?.icon?.default
+                                    : token.color?.icon?.iconDisabled
+                            }
                         />
                     }
+                    disabled={disabled}
                     dropdownRender={(children) => (
                         <StyledDropdown>{children}</StyledDropdown>
                     )}
@@ -65,7 +75,10 @@ export const Select: any = forwardRef<BaseSelectRef, SelectProps>(
                     {children}
                 </StyledSelect>
                 {helperText && (
-                    <InputHelper type={helperTextMap[status] || status}>
+                    <InputHelper
+                        type={helperTextMap[status] || status}
+                        disabled={disabled}
+                    >
                         {helperText}
                     </InputHelper>
                 )}

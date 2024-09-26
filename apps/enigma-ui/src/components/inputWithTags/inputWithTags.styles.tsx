@@ -16,8 +16,6 @@ const getRowGap = ({
             return `${token.Input?.paddingBlock}px`;
         case Size.large:
             return `${token.Input?.paddingBlockLG}px`;
-        default:
-            return `${token.Input?.paddingBlock}px`;
     }
 };
 
@@ -32,13 +30,8 @@ const getPadding = ({
     size: SizeType;
     token: EnigmaTokens;
 }) => {
-    switch (size) {
-        case Size.large:
-            return `0 ${token.Input?.paddingInlineLG}px`;
-        case Size.medium:
-        default:
-            return `0 ${token.Input?.paddingInlineLG}px 0 ${token.Input?.paddingInline}px`;
-    }
+    const paddingTopBottom = size === Size.medium ? "3px" : "4px";
+    return `${paddingTopBottom} ${token.Input?.paddingInline}px`;
 };
 
 const getBorderColor = ({
@@ -91,6 +84,7 @@ export const StyledInputWithTagsWrapper = styled.div<{
     padding: ${getPadding};
     min-height: ${({ size }) => SizeHeightMappings[size || Size.medium]};
     box-sizing: border-box;
+    column-gap: 8px;
 
     &:hover {
         border-color: ${getHoveredBorderColor};
@@ -106,6 +100,7 @@ export const StyledInput = styled(Input)`
 
     border-radius: 0px;
     font-size: 14px;
+    box-sizing: border-box !important;
 
     .enigma-input-suffix {
         padding-right: 0px;

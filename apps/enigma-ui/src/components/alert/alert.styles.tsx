@@ -6,28 +6,28 @@ import { AlertProps } from "./alert.types";
 
 export const colorMappings = {
     success: {
-        borderColor: "colorSuccessBorder",
-        bgColor: "colorSuccessBg",
-        iconColor: "colorSuccessIcon",
-        textColor: "colorSuccessText",
+        borderColor: "borderSuccess",
+        bgColor: "surfaceSuccess",
+        iconColor: "iconSuccess",
+        textColor: "textSuccess",
     },
     info: {
-        borderColor: "colorInfoBorder",
-        bgColor: "colorInfoBg",
-        iconColor: "colorInfoIcon",
-        textColor: "colorInfoText",
+        borderColor: "borderPrimary",
+        bgColor: "surfacePrimary",
+        iconColor: "iconPrimary",
+        textColor: "textPrimary",
     },
     warning: {
-        borderColor: "colorWarningBorder",
-        bgColor: "colorWarningBg",
-        iconColor: "colorWarningIcon",
-        textColor: "colorWarningText",
+        borderColor: "borderCaution",
+        bgColor: "surfaceCaution",
+        iconColor: "iconCaution",
+        textColor: "textCaution",
     },
     error: {
-        borderColor: "colorErrorBorder",
-        bgColor: "colorErrorBg",
-        iconColor: "colorErrorIcon",
-        textColor: "colorErrorText",
+        borderColor: "borderDanger",
+        bgColor: "surfaceDanger",
+        iconColor: "iconDanger",
+        textColor: "textCaution",
     },
 };
 
@@ -50,8 +50,8 @@ const getComponentCss = (type) => {
     const borderColor = colorMappings[type].borderColor;
     const bgColor = colorMappings[type].bgColor;
     return css`
-        border-color: ${token.Alert?.[borderColor]};
-        background-color: ${token.Alert?.[bgColor]};
+        border-color: ${token.color.border?.[borderColor]};
+        background-color: ${token.color.bg?.surface?.[bgColor]};
     `;
 };
 
@@ -75,7 +75,7 @@ export const StyledDescription = styled.div<{ type; token }>`
     .enigma-alert-description {
         color: ${({ type, token }) => {
             const descriptionColor = colorMappings[type].textColor;
-            return token.Alert?.[descriptionColor];
+            return token.color.text?.[descriptionColor];
         }};
     }
 `;
@@ -83,7 +83,7 @@ export const StyledDescription = styled.div<{ type; token }>`
 export const StyledMessage = styled.div<{ type; token }>`
     color: ${({ type, token }) => {
         const descriptionColor = colorMappings[type].textColor;
-        return token.Alert?.[descriptionColor];
+        return token.color.text?.[descriptionColor];
     }};
     font-weight: 500;
 `;

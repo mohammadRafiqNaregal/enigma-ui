@@ -58,3 +58,4 @@ export {
     ITimelineProps,
 } from "@components/stepper";
 export { useConsumerToken as useToken } from "./hooks/useConsumerToken";
+export { Alert, AlertProps } from "@components/alert";

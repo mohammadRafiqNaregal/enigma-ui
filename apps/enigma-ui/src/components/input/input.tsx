@@ -43,6 +43,7 @@ const InternalInput = forwardRef<InputRef, InputProps>(
             size = Size.medium,
             suffix,
             prefix,
+            disabled,
             ...rest
         },
         ref
@@ -77,12 +78,16 @@ const InternalInput = forwardRef<InputRef, InputProps>(
                         suffix={suffix}
                         prefix={prefix}
                         required={required}
+                        disabled={disabled}
                         {...rest}
                     />
                 </StyledInputContainer>
 
                 {helperText && (
-                    <InputHelper type={helperTextMap[status] || status}>
+                    <InputHelper
+                        type={helperTextMap[status] || status}
+                        disabled={disabled}
+                    >
                         {helperText}
                     </InputHelper>
                 )}
