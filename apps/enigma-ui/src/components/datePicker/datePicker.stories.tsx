@@ -53,7 +53,6 @@ export const Labels: Story = {
                     <DatePicker
                         label="Pick Date"
                         helperText="This field is not required"
-                        open
                     />
                 </Space>
                 <Space
@@ -70,7 +69,6 @@ export const Labels: Story = {
                     <DatePicker
                         label="Pick a Date"
                         helperText="This field is required"
-                        open
                         required
                     />
                 </Space>

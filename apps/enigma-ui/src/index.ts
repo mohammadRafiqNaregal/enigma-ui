@@ -57,5 +57,9 @@ export {
     Timeline,
     ITimelineProps,
 } from "@components/stepper";
-export { useConsumerToken as useToken } from "./hooks/useConsumerToken";
+
+export { RangePicker, RangePickerProps } from "@components/rangePicker";
 export { Alert, AlertProps } from "@components/alert";
+
+// Hooks
+export { useConsumerToken as useToken } from "./hooks/useConsumerToken";
