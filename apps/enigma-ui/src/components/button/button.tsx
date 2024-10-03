@@ -18,7 +18,7 @@ export const Button = forwardRef(
             iconPosition = IconPosition.start,
             loading,
             icon,
-            className,
+            className = "",
             ...rest
         }: ButtonProps,
         ref: ButtonRef
@@ -33,7 +33,7 @@ export const Button = forwardRef(
                 iconPosition={iconPosition}
                 loading={loading}
                 icon={icon}
-                className={cx(ENIGMA_BUTTON_CLASS, className)}
+                className={`${className} ${ENIGMA_BUTTON_CLASS}`}
                 {...rest}
             >
                 {loading && !icon ? (

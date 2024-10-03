@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { RightOutlined, StarOutlined } from "@ant-design/icons";
+import { TimeIcon } from "@storybook/icons";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Flex, Space } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
@@ -424,7 +425,7 @@ const ButtonMedium = () => {
                 </div>
                 <Button
                     type={"primary"}
-                    icon={<StarOutlined size={26} />}
+                    icon={<TimeIcon size={26} />}
                     style={{ marginLeft: "10px" }}
                 >
                     Text Here
