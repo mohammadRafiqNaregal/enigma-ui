@@ -4,37 +4,38 @@ import { InputLabel } from "@components/inputLabel";
 import { CalenderIcon } from "@assets/icons";
 import { StyledDatePicker } from "./datePicker.styles";
 import { DatePickerProps, DatePickerRef } from "./datePicker.types";
-import { useDatePicker } from "./useDatePicker";
 
 const helperTextMap = {
-    "": undefined,
-    "error": "danger",
+    error: "danger",
 };
 
 export const DatePicker = forwardRef(
     (
         {
-            cellRender,
             label,
             required,
             status = "",
             helperText,
+            disabled,
             ...rest
         }: DatePickerProps,
         ref: DatePickerRef
     ) => {
-        const { defaultDateCellRenderer } = useDatePicker();
         return (
             <>
                 {label && <InputLabel required={required}>{label}</InputLabel>}
                 <StyledDatePicker
                     ref={ref}
                     suffixIcon={<CalenderIcon width={16} height={16} />}
-                    cellRender={defaultDateCellRenderer || cellRender}
+                    status={status}
+                    disabled={disabled}
                     {...rest}
                 ></StyledDatePicker>
                 {helperText && (
-                    <InputHelper type={helperTextMap[status] || status}>
+                    <InputHelper
+                        type={helperTextMap[status] || status}
+                        disabled={disabled}
+                    >
                         {helperText}
                     </InputHelper>
                 )}

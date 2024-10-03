@@ -33,7 +33,17 @@ const config: StorybookConfig = {
     typescript: {
         reactDocgen: "react-docgen-typescript",
         reactDocgenTypescriptOptions: {
-            propFilter: () => true, // can apply filters to only allow props from antd and our sourcecode
+            propFilter: (props) => {
+                if (
+                    props?.parent?.name &&
+                    /(DOMAttributes|AriaAttributes|HTMLAttributes)/g.test(
+                        props.parent.name
+                    )
+                ) {
+                    return false;
+                }
+                return true;
+            }, // can apply filters to only allow props from antd and our sourcecode
 
             // The following 2 options turns string types into string literals
             shouldExtractLiteralValuesFromEnum: true,
