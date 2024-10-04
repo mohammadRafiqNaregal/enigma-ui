@@ -1,4 +1,5 @@
 import React, { forwardRef } from "react";
+import { cx } from "@emotion/css";
 import { Size } from "../../types/sizing";
 import { StyledButton, StyledSpanContainer } from "./button.styles";
 import {
@@ -17,6 +18,7 @@ export const Button = forwardRef(
             iconPosition = IconPosition.start,
             loading,
             icon,
+            className,
             ...rest
         }: ButtonProps,
         ref: ButtonRef
@@ -31,7 +33,7 @@ export const Button = forwardRef(
                 iconPosition={iconPosition}
                 loading={loading}
                 icon={icon}
-                className={ENIGMA_BUTTON_CLASS}
+                className={cx(ENIGMA_BUTTON_CLASS, className)}
                 {...rest}
             >
                 {loading && !icon ? (

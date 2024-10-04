@@ -19,9 +19,9 @@ export const StyledInfo = styled.div<{
     color: ${({ tokens, status }) => {
         switch (status) {
             case "success":
-                return tokens.color.border.borderSuccess;
+                return tokens.color.bg.fill.fillSuccess;
             case "exception":
-                return tokens.color.border.borderDanger;
+                return tokens.color.bg.fill.fillDanger;
             default:
                 return tokens.color.text.default;
         }
