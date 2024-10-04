@@ -56,54 +56,51 @@ const defaultItems: IStepperItemProps[] = [
     },
     {
         label: "Title 1",
-        status: "default",
-        description: "Default State",
-    },
-    {
-        label: "Title 1",
         status: "active",
         description: "Active State",
     },
+    {
+        label: "Title 1",
+        status: "default",
+        description: "Default State",
+    },
+];
+
+const defaultItemsWithoutStatus: IStepperItemProps[] = [
+    {
+        label: "Title 1",
+        description: "Description",
+    },
+    {
+        label: "Title 2",
+        description: "Description",
+    },
+    {
+        label: "Title 1",
+        description: "Description",
+    },
+    {
+        label: "Title 1",
+        description: "Description",
+    },
+    {
+        label: "Title 1",
+        description: "Description",
+    },
 ];
 export const PlayGround: Story = {
-    parameters: {
-        controls: {
-            include: ["title", "orientation", "className", "style", "items"],
-        },
-    },
-
     argTypes: {
-        title: {
-            description: "Title of the step",
-        },
         items: {
             description:
                 "Individual step in the component containing the following properties:\n\n" +
-                "- `key?`: React.Key\n" +
-                "- `className?`: string\n" +
-                "- `label?`: string\n" +
+                "- `label?`: ReactNode\n" +
                 "- `description?`: ReactNode\n" +
                 "- `icon?`: ReactNode\n" +
+                "- `key?`: React.Key\n" +
                 "- `onClick`:()=>void\n" +
-                "- `style?`: CSSProperties\n" +
-                "- `status?`:active,default,pending,error,completed\n",
-        },
-        orientation: {
-            description: "To specify the direction of the stepper",
-            control: {
-                type: "radio",
-            },
-            options: [
-                StepperOrientation.horizontal,
-                StepperOrientation.vertical,
-            ],
-            defaultValue: { summary: StepperOrientation.horizontal },
-        },
-        className: {
-            description: "Additional class to Steps	",
-        },
-        style: {
-            description: "Additional styles to Steps",
+                "- `status?`:active,default,pending,error,completed\n" +
+                "- `className?`: string\n" +
+                "- `style?`: CSSProperties\n",
         },
     },
     args: {
@@ -128,6 +125,12 @@ export const Custom: Story = {
             <Row>
                 <Divider>Stepper Horizontal Layout with custom icons</Divider>
                 <Stepper {...args} items={itemsWithCustomIcons} />
+                <Divider>Stepper Horizontal Layout with active step</Divider>
+                <Stepper
+                    {...args}
+                    items={defaultItemsWithoutStatus}
+                    activeStep={3}
+                />
             </Row>
         </ThemeProvider>
     ),
@@ -141,7 +144,7 @@ export const Vertical: Story = {
         <ThemeProvider>
             <Row>
                 <Divider>Stepper Vertical Layout</Divider>
-                <Stepper {...args} orientation="vertical" />
+                <Stepper {...args} orientation={StepperOrientation.vertical} />
             </Row>
         </ThemeProvider>
     ),
