@@ -48,10 +48,10 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
         useEffect(() => {
             switch (progressStatus) {
                 case "success":
-                    setStrokeColor(tokens.color.border.borderSuccess);
+                    setStrokeColor(tokens.color.bg.fill.fillSuccess);
                     break;
                 case "exception":
-                    setStrokeColor(tokens.color.border.borderDanger);
+                    setStrokeColor(tokens.color.bg.fill.fillDanger);
                     break;
                 case "normal":
                 default:

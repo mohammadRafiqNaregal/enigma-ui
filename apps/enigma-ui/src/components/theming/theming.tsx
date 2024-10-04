@@ -3,6 +3,7 @@ import { ThemeProvider } from "@providers/themeProvider";
 import { ConsumerTokens } from "@type/tokens";
 import { AppTheme } from "./theming.types";
 import { APP_THEMES } from "./appThemes";
+import { themeContainerClass } from "./themeing.styles";
 
 interface IThemingProps {
     children: ReactNode;
@@ -15,5 +16,9 @@ function getThemeTokens(appTheme: AppTheme): ConsumerTokens {
 
 export const Theming = ({ children, appTheme }: IThemingProps) => {
     const tokens = getThemeTokens(appTheme);
-    return <ThemeProvider tokens={tokens}>{children}</ThemeProvider>;
+    return (
+        <div className={themeContainerClass}>
+            <ThemeProvider tokens={tokens}>{children}</ThemeProvider>
+        </div>
+    );
 };

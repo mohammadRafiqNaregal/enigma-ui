@@ -17,12 +17,6 @@ type Story = StoryObj<typeof Button>;
 
 export const PlayGround: Story = {
     argTypes: {
-        type: {
-            options: ["hyperlink", "primary", "tertiary", "secondary", "tonal"],
-        },
-        size: {
-            options: ["medium", "large"],
-        },
         disabled: {
             control: {
                 type: "boolean",
