@@ -1,8 +1,10 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Space } from "antd";
+import { Button, Space } from "antd";
+import { ThemeProvider } from "@providers/themeProvider";
 import { ToastConfig } from "./toast.types";
 import { ToastStory } from "./toastStory";
+import { Toast } from "./toast";
 
 const meta: Meta<typeof ToastStory> = {
     component: ToastStory,
@@ -22,13 +24,65 @@ export const PlayGround: Story = {
 export const ToastTypes: Story = {
     render: () => {
         return (
-            <Space size={10} direction="horizontal">
+            <Space size={10} direction="vertical">
                 <ToastStory type="success" />
                 <ToastStory type="error" />
                 <ToastStory type="info" />
                 <ToastStory type="warning" />
+                <ToastStory type="brand" />
                 <ToastStory type="custom" />
             </Space>
+        );
+    },
+};
+
+export const MultipleThemes: Story = {
+    render: () => {
+        return (
+            <ThemeProvider providerId="theme-1">
+                <ThemeProvider
+                    providerId="theme-2"
+                    tokens={{
+                        color: {
+                            border: {
+                                borderSuccess: "#dc6803",
+                            },
+                            bg: {
+                                surface: {
+                                    surfaceSuccess: "#fffaeb",
+                                },
+                            },
+                            text: {
+                                textSuccess: "#dc6803",
+                            },
+                        },
+                    }}
+                >
+                    <Space size={10} direction="horizontal">
+                        <Button
+                            onClick={() =>
+                                Toast.success({
+                                    content: "Theme 1 toast",
+                                    providerId: "theme-1",
+                                })
+                            }
+                        >
+                            Open Toast with theme 1
+                        </Button>
+
+                        <Button
+                            onClick={() =>
+                                Toast.success({
+                                    content: "Theme 2 toast",
+                                    providerId: "theme-2",
+                                })
+                            }
+                        >
+                            Open Toast with theme 2
+                        </Button>
+                    </Space>
+                </ThemeProvider>
+            </ThemeProvider>
         );
     },
 };
@@ -44,7 +98,7 @@ export const ToastPlacements: Story = {
             "bottom",
         ];
         return (
-            <Space size={10} direction="horizontal">
+            <Space size={10} direction="vertical">
                 {placements.map((placement) => (
                     <ToastStory
                         key={placement}
@@ -52,6 +106,55 @@ export const ToastPlacements: Story = {
                         placement={placement as ToastConfig["placement"]}
                     />
                 ))}
+            </Space>
+        );
+    },
+};
+
+export const DisableAutoDismiss: Story = {
+    render: () => {
+        return (
+            <Space size={10} direction="vertical">
+                <Button
+                    onClick={() =>
+                        Toast.success({
+                            duration: -1,
+                            content:
+                                "This toast will not dismiss automatically!",
+                        })
+                    }
+                >
+                    Open Toast
+                </Button>
+            </Space>
+        );
+    },
+};
+
+export const CloseToastProgrammatically: Story = {
+    render: () => {
+        const toastId = "my-toast";
+
+        return (
+            <Space size={10} direction="horizontal">
+                <Button
+                    onClick={() => {
+                        Toast.success({
+                            duration: -1,
+                            content: "Please close me!",
+                            key: toastId,
+                        });
+                    }}
+                >
+                    Open Toast
+                </Button>
+                <Button
+                    onClick={() => {
+                        Toast.destroy(toastId);
+                    }}
+                >
+                    Close Toast
+                </Button>
             </Space>
         );
     },

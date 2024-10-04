@@ -8,37 +8,20 @@ Toast.setDefaults({
 });
 
 describe("renders Toast", () => {
-    const toasts = [
-        {
-            type: "success",
-            icon: "check-circle",
-        },
-        {
-            type: "warning",
-            icon: "exclamation-circle",
-        },
-        {
-            type: "error",
-            icon: "close-circle",
-        },
-        {
-            type: "info",
-            icon: "info-circle",
-        },
-    ];
+    const toasts = ["success", "warning", "error", "info", "brand"];
 
     test(`Custom Toast`, async () => {
         const toastText = `This is custom toast!`;
         act(() => {
             Toast.custom({
-                message: toastText,
+                content: toastText,
             });
         });
         const ToastElement = await screen.findByText(toastText);
         expect(ToastElement).toBeInTheDocument();
     });
 
-    test.each(toasts)(`$type Toast`, async ({ icon, type }) => {
+    test.each(toasts)(`$type Toast`, async (type) => {
         act(() => {
             Toast[type]({
                 message: `This is ${type} toast!`,
@@ -46,7 +29,7 @@ describe("renders Toast", () => {
         });
         waitFor(() => {
             const ToastElement = document.querySelector(
-                `[aria-label='${icon}']`
+                `[aria-label='icon-${type}']`
             );
             expect(ToastElement).toBeInTheDocument();
         });
@@ -102,7 +85,7 @@ describe("Toast placements", () => {
         async ({ placement, styles }) => {
             act(() => {
                 Toast.custom({
-                    message: `This is ${placement} toast!`,
+                    content: `This is ${placement} toast!`,
                     props: {
                         "data-testid": placement,
                     },
@@ -116,4 +99,25 @@ describe("Toast placements", () => {
             );
         }
     );
+});
+
+describe("Toast lifecycle", () => {
+    test(`Render and destroy toast`, async () => {
+        const toastId = "test-toast";
+        const toastText = `This is a test toast!`;
+
+        act(() => {
+            Toast.success({
+                content: toastText,
+                key: toastId,
+            });
+        });
+
+        Toast.destroy(toastId);
+
+        waitFor(async () => {
+            const ToastElement = await screen.findByText(toastText);
+            expect(ToastElement).not.toBeInTheDocument();
+        });
+    });
 });
