@@ -1,11 +1,13 @@
 import { useMemo } from "react";
 import { theme } from "antd";
 import { deepMergeTokens } from "@utils/themeUtils";
-import { EnigmaTokens } from "@type/tokens";
-import { internalTokens } from "@constants/tokens";
+import { ConsumerTokens, EnigmaTokens } from "@type/tokens";
+import { baseTokens, internalTokens } from "@constants/tokens";
 import { useConsumerToken } from "./useConsumerToken";
 
 const { useToken: useAntdToken } = theme;
+
+const TOKENS = new Map<string, ConsumerTokens>();
 
 export const useEnigmaToken = (): EnigmaTokens => {
     const { token: antdToken } = useAntdToken();
@@ -21,4 +23,19 @@ export const useEnigmaToken = (): EnigmaTokens => {
             ),
         [consumerTokens]
     );
+};
+
+useEnigmaToken.getDesignToken = (providerId = "default"): EnigmaTokens =>
+    deepMergeTokens<EnigmaTokens>(
+        {},
+        theme.getDesignToken(),
+        TOKENS.get(providerId) || baseTokens,
+        internalTokens
+    );
+
+useEnigmaToken.setDesignToken = (
+    providerId = "default",
+    tokens: ConsumerTokens
+) => {
+    TOKENS.set(providerId, tokens);
 };

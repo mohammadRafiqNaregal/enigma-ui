@@ -136,7 +136,7 @@ export const RowClick: Story = {
         <MockStory
             onRowClick={(developer) =>
                 Toast.info({
-                    message: `Row clicked: ${developer.name}`,
+                    content: `Row clicked: ${developer.name}`,
                 })
             }
         />
@@ -212,7 +212,7 @@ export const RowSelection: Story = {
                     Action: Row with id ${actionRow} is ${actionValue ? "selected" : "deselcted"}`;
             }
             Toast.info({
-                message: message,
+                content: message,
             });
         };
         const getCheckBoxState = (data: IDeveloper) => {

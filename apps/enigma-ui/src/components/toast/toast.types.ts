@@ -1,4 +1,24 @@
-import { ArgsProps } from "antd/es/notification/interface";
+import { ReactNode } from "react";
+import { ArgsProps } from "antd/es/notification";
 
-export type ToastConfig = Omit<ArgsProps, "type">;
 export { GlobalConfigProps as GlobalToastConfig } from "antd/es/notification/interface";
+
+export enum ToastType {
+    ERROR = "error",
+    INFO = "info",
+    WARNING = "warning",
+    SUCCESS = "success",
+    CUSTOM = "custom",
+    BRAND = "brand",
+}
+
+export type ToastConfig = {
+    providerId?: string;
+    content?: ReactNode;
+    icon?: ReactNode;
+    className?: string;
+    closable?: boolean;
+} & Pick<
+    ArgsProps,
+    "onClose" | "onClick" | "placement" | "style" | "props" | "key" | "duration"
+>;
