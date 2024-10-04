@@ -31,7 +31,7 @@ export const StepperItem = ({
     className,
     style,
     orientation = StepperOrientation.horizontal,
-    prevItemStatus,
+    nextItemStatus,
     type = StepperType.stepper,
     ...props
 }: IStepperItemBaseProps) => {
@@ -44,7 +44,7 @@ export const StepperItem = ({
                     <RadioButtonCheckedFilled
                         color={token?.color?.icon?.iconSuccess}
                         size="large"
-                        data-icon="radio-button-check-filled"
+                        aria-label={`icon-${status}`}
                     />
                 );
             case StepperStatus.pending:
@@ -52,7 +52,7 @@ export const StepperItem = ({
                     <AccessTimeFilled
                         color={token?.color?.icon?.iconCaution}
                         size="large"
-                        data-icon="access-time-filled"
+                        aria-label={`icon-${status}`}
                     />
                 );
             case StepperStatus.error:
@@ -60,7 +60,7 @@ export const StepperItem = ({
                     <ErrorFilled
                         color={token?.color?.icon?.iconDanger}
                         size="large"
-                        data-icon="error-filled"
+                        aria-label={`icon-${status}`}
                     />
                 );
             case StepperStatus.active:
@@ -69,7 +69,7 @@ export const StepperItem = ({
                     <StepBaseActive
                         width={32}
                         height={32}
-                        data-icon="error-filled"
+                        aria-label={`icon-${status}`}
                     />
                 );
             case StepperStatus.default:
@@ -77,14 +77,13 @@ export const StepperItem = ({
                     <StepBaseDefault
                         color={token.color?.border?.default}
                         size="large"
-                        data-icon="error-filled"
+                        aria-label={`icon-${status}`}
                     />
                 );
             default:
                 return <StepBaseDefault size="large" />;
         }
     };
-
     return (
         <>
             <StyledStepperItemContainer
@@ -98,17 +97,17 @@ export const StepperItem = ({
                 style={style}
                 orientation={orientation}
                 type={type}
-                prevItemStatus={prevItemStatus}
+                nextItemStatus={nextItemStatus}
                 {...props}
             >
                 <StyledStepperIconContainer
                     orientation={orientation}
                     status={status}
-                    prevItemStatus={prevItemStatus}
+                    nextItemStatus={nextItemStatus}
                     token={token}
                     className="enigma-stepper-icon-container"
                 >
-                    <StyledStepperIcon icon={icon} status={status}>
+                    <StyledStepperIcon icon={icon} status={status} type={type}>
                         {!icon ? getStatusWiseIcon(status) : <>{icon}</>}
                     </StyledStepperIcon>
                 </StyledStepperIconContainer>
@@ -117,6 +116,7 @@ export const StepperItem = ({
                     <StyledStepperItemTitle
                         token={token}
                         orientation={orientation}
+                        type={type}
                     >
                         {label}
                     </StyledStepperItemTitle>

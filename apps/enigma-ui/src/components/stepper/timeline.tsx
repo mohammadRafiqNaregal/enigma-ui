@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { StyledStepperContainer } from "./stepper.styles";
 import {
@@ -7,28 +7,32 @@ import {
     StepperType,
 } from "./stepper.types";
 import { StepperItem } from "./stepperItem";
-import { getPrevItemStatus } from "./stepperBase.util";
+import { getNextItemStatus, getStatus } from "./stepperBase.util";
 export const Timeline = ({
     items = [],
     orientation = StepperOrientation.horizontal,
-    className = "",
-    style,
+    activeStep = 0,
     ...props
 }: ITimelineProps) => {
     const token = useEnigmaToken();
-
+    const timelineItems = useMemo(
+        () =>
+            items.map((item, index) => ({
+                ...item,
+                status: item.status ?? getStatus(index, items, activeStep),
+            })),
+        [items, activeStep]
+    );
     return (
         <StyledStepperContainer
-            className={className}
-            style={style}
             orientation={orientation}
             token={token}
             items={items}
             {...props}
         >
-            {items.map(
+            {timelineItems.map(
                 (
-                    { label, description, icon, status, className, style, key },
+                    { label, description, icon, key, status, ...props },
                     index
                 ) => (
                     <StepperItem
@@ -37,11 +41,10 @@ export const Timeline = ({
                         description={description}
                         icon={icon}
                         status={status}
-                        className={className}
-                        style={style}
                         orientation={orientation}
-                        prevItemStatus={getPrevItemStatus(index, items)}
+                        nextItemStatus={getNextItemStatus(index, timelineItems)}
                         type={StepperType.timeline}
+                        {...props}
                     />
                 )
             )}

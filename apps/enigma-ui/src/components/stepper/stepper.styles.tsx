@@ -11,6 +11,7 @@ import {
     IStyledStepperIconContainerProps,
     StepperOrientation,
     StatusType,
+    StepperType,
 } from "./stepper.types";
 import { spacing } from "./stepperVariables";
 
@@ -80,6 +81,11 @@ export const StyledStepperContainer = styled.ul<IStyledStepperProps>`
             background-color: transparent;
         }
     }
+    > li:first-of-type .enigma-stepper-icon-container {
+        &:before {
+            background-color: transparent;
+        }
+    }
 `;
 export const StyledStepperContent = styled.div<IStyledStepperContentProps>`
     display: flex;
@@ -88,7 +94,7 @@ export const StyledStepperContent = styled.div<IStyledStepperContentProps>`
     justify-content: ${({ orientation }) =>
         getCSSValueByOrientation(orientation, "center", "flex-start")};
     width: 90%;
-    word-break: break-word;
+    overflow-wrap: break-word;
     padding: 4px 10px;
 `;
 export const StyledStepperItemTitle = styled.div<IStyledStepperContentProps>`
@@ -98,6 +104,8 @@ export const StyledStepperItemTitle = styled.div<IStyledStepperContentProps>`
     font-size: ${({ token }) => token?.fontSizeLG}px;
     font-weight: ${fontWeight.fontMedium};
     margin-bottom: 8px;
+    cursor: ${({ type }) =>
+        type === StepperType.stepper ? "pointer" : "auto"};
 `;
 export const StyledStepperItemDescription = styled.div<IStyledStepperContentProps>`
     align-self: center;
@@ -111,17 +119,17 @@ export const StyledStepperIconContainer = styled.div<IStyledStepperIconContainer
         getCSSValueByOrientation(orientation, "row", "column")};
     position: relative;
     align-items: center;
-    ${({ orientation, token, prevItemStatus = "none" }) =>
+    ${({ orientation, token, status = StepperStatus.default }) =>
         orientation === StepperOrientation.horizontal &&
-        getLayoutForHorizontalStepper(orientation, prevItemStatus, token)};
+        getLayoutForHorizontalStepper(orientation, status, token)};
     ::after {
         content: "";
         width: ${({ orientation }) =>
             getCSSValueByOrientation(orientation, "100%", "2px")};
         height: ${({ orientation }) =>
             getCSSValueByOrientation(orientation, "2px", "100%")};
-        ${({ status = StepperStatus.default, token }) =>
-            getLineColor(status, token)};
+        ${({ nextItemStatus = StepperStatus.default, token }) =>
+            getLineColor(nextItemStatus, token)};
         left: ${({ orientation }) =>
             getCSSValueByOrientation(
                 orientation,
@@ -139,6 +147,8 @@ export const StyledStepperIconContainer = styled.div<IStyledStepperIconContainer
 `;
 export const StyledStepperIcon = styled.div<IStyledStepperIconProps>`
     margin: 8px;
+    cursor: ${({ type }) =>
+        type === StepperType.stepper ? "pointer" : "auto"};
     ${({ icon, status }) =>
         icon &&
         status === StepperStatus.default &&
@@ -150,7 +160,6 @@ export const StyledStepperItemContainer = styled.li<IStyledStepperItemProps>`
     position: relative;
     display: flex;
     flex: 1;
-    cursor: ${({ type }) => (type === "stepper" ? "pointer" : "auto")};
     min-width: ${({ orientation }) =>
         getCSSValueByOrientation(orientation, "50px", "none")};
     flex-direction: ${({ orientation }) =>

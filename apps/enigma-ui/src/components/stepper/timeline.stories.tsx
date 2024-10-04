@@ -6,9 +6,9 @@ import { Divider } from "@components/divider";
 import { Row } from "@components/row";
 import { Timeline } from "./timeline";
 import {
-    StepperOrientation,
     StepperStatus,
     ITimelineItemProps,
+    StepperOrientation,
 } from "./stepper.types";
 const meta: Meta<typeof Timeline> = {
     title: "Timeline",
@@ -54,43 +54,42 @@ const defaultItems: ITimelineItemProps[] = [
         description: "Default State",
     },
 ];
-export const PlayGround: Story = {
-    parameters: {
-        controls: {
-            include: ["title", "orientation", "className", "style", "items"],
-        },
+
+const defaultItemsWithoutStatus: ITimelineItemProps[] = [
+    {
+        label: "Title 1",
+        description: "Description",
     },
+    {
+        label: "Title 2",
+        description: "Description",
+    },
+    {
+        label: "Title 1",
+        description: "Description",
+    },
+    {
+        label: "Title 1",
+        description: "Description",
+    },
+    {
+        label: "Title 1",
+        description: "Description",
+    },
+];
+
+export const PlayGround: Story = {
     argTypes: {
-        title: {
-            description: "Title of the step",
-        },
         items: {
             description:
                 "Individual step in the component containing the following properties:\n\n" +
-                "- `key?`: React.Key\n" +
-                "- `className?`: string\n" +
-                "- `label?`: string\n" +
+                "- `label?`: ReactNode\n" +
                 "- `description?`: ReactNode\n" +
                 "- `icon?`: ReactNode\n" +
-                "- `style?`: CSSProperties\n" +
-                "- `status?`:active,default,completed\n",
-        },
-        orientation: {
-            description: "To specify the direction of the timeline",
-            control: {
-                type: "radio",
-            },
-            options: [
-                StepperOrientation.horizontal,
-                StepperOrientation.vertical,
-            ],
-            defaultValue: { summary: "horizontal" },
-        },
-        className: {
-            description: "Additional class to Timeline	",
-        },
-        style: {
-            description: "Additional styles to Timeline",
+                "- `status?`:active,default,completed\n" +
+                "- `key?`: React.Key\n" +
+                "- `className?`: string\n" +
+                "- `style?`: CSSProperties\n",
         },
     },
     args: {
@@ -115,6 +114,12 @@ export const Custom: Story = {
             <Row>
                 <Divider>Timeline Horizontal Layout with custom icons</Divider>
                 <Timeline {...args} items={itemsWithCustomIcons} />
+                <Divider>Timeline Horizontal Layout with active step</Divider>
+                <Timeline
+                    {...args}
+                    items={defaultItemsWithoutStatus}
+                    activeStep={3}
+                />
             </Row>
         </ThemeProvider>
     ),
@@ -128,7 +133,7 @@ export const Vertical: Story = {
         <ThemeProvider>
             <Row>
                 <Divider>Timeline Vertical Layout</Divider>
-                <Timeline {...args} orientation="vertical" />
+                <Timeline {...args} orientation={StepperOrientation.vertical} />
             </Row>
         </ThemeProvider>
     ),
