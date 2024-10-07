@@ -1,29 +1,47 @@
-import { ReactNode, MouseEvent, DOMAttributes } from "react";
-import { SizeKeys } from "@type/sizing";
-import { EnigmaTokens } from "@type/tokens";
+import { ConsumerTokens } from "@type/tokens";
 
-export type StyledTagProps = {
-    token: EnigmaTokens;
-    hasPrefix: boolean;
-    hasCloseIcon: boolean;
-    hasOnClick: boolean;
-    color?: string;
-    size?: SizeKeys;
-};
+export enum TagSize {
+    small = "24px",
+    xs = "16px",
+}
 
-export type CloseIconProps = {
-    applyDefaultStyles?: boolean;
-    token: EnigmaTokens;
-};
+export enum TagTypes {
+    success = "success",
+    error = "error",
+    pending = "pending",
+    info = "info",
+    // disabled = "disabled",
+    // primary = "primary",
+    // brand = "brand",
+}
 
-export type DefaultIconProps = {
-    size?: SizeKeys;
-};
+export enum TagVariants {
+    outlined = "outlined",
+    solid = "solid",
+    cornerStuck = "cornerStuck",
+}
 
-export type TagProps = Pick<DOMAttributes<HTMLSpanElement>, "onClick"> &
-    Pick<StyledTagProps, "color" | "size"> & {
-        children: ReactNode;
-        onClose?: (e: MouseEvent<HTMLElement>) => void;
-        closeIcon?: boolean | ReactNode;
-        prefix?: ReactNode;
-    };
+type RequiredSpanProps = Pick<
+    React.HTMLAttributes<HTMLSpanElement>,
+    "aria-label" | "className" | "style" | "id"
+>;
+
+export interface TagProps extends RequiredSpanProps {
+    children: React.ReactNode;
+    /**
+     * Defines the types of tags that can be used to communicate different statuses or messages
+     */
+    type?: keyof typeof TagTypes;
+    /**
+     * Specifies predefined size options for tags
+     */
+    size?: keyof typeof TagSize;
+    /**
+     * Specifies different visual styles that a tag can adopt
+     */
+    variant?: keyof typeof TagVariants;
+}
+
+export interface IStyledTagProps extends TagProps {
+    token: ConsumerTokens;
+}

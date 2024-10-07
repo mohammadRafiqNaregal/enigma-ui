@@ -6,4 +6,5 @@ export const colors = {
 export const fontWeight = {
     fontNormal: "400",
     fontMedium: "500",
+    fontBold: "700",
 };

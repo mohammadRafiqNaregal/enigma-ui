@@ -1,9 +1,10 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { UserOutlined } from "@phonepe/enigma-ui-icons";
 import { ThemeProvider } from "@providers/themeProvider";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Divider } from "@components/divider";
 import { Title } from "@components/typography";
-import { UserIcon, XCloseIcon } from "@assets/icons";
 import { Tag } from "./tag";
 
 const meta: Meta<typeof Tag> = {
@@ -14,15 +15,12 @@ const meta: Meta<typeof Tag> = {
 export default meta;
 
 type Story = StoryObj<typeof Tag>;
+
 const sampleText = "Label";
-const closeAlertText = "Close icon clicked";
-const tags = ["enigma", "mysterious", "puzzling"];
 
 export const PlayGround: Story = {
     args: {
-        closeIcon: true,
-        onClose: () => alert(closeAlertText),
-        prefix: <UserIcon width={16} height={16} />,
+        type: "success",
     },
     render: (args) => (
         <ThemeProvider>
@@ -36,61 +34,86 @@ export const PlayGround: Story = {
 export const States: Story = {
     render: () => (
         <ThemeProvider>
-            <Title level={3}>Default</Title>
-            {tags.map((tag) => (
-                <Tag key={`default-${tag}`}>{tag}</Tag>
-            ))}
+            <Title level={3}>Outlined</Title>
+            <div style={{ display: "flex", gap: "8px" }}>
+                <Tag type="success">Success</Tag>
+                <Tag type="error">Error</Tag>
+                <Tag type="pending">In Progress</Tag>
+                <Tag type="info">Info</Tag>
+            </div>
 
             <Divider></Divider>
 
-            <Title level={3}>With Closable</Title>
-            {tags.map((tag) => (
-                <Tag
-                    key={`closable-${tag}`}
-                    closeIcon
-                    onClose={() => alert(closeAlertText)}
-                >
-                    {tag}
+            <Title level={3}>Solid</Title>
+            <div style={{ display: "flex", gap: "8px" }}>
+                <Tag variant="solid" type="success">
+                    Success
                 </Tag>
-            ))}
-
-            <Divider></Divider>
-
-            <Title level={3}>With Prefix</Title>
-            {tags.map((tag) => (
-                <Tag
-                    key={`prefix-${tag}`}
-                    closeIcon
-                    onClose={() => alert(closeAlertText)}
-                    prefix={<UserIcon width={16} height={16} />}
-                >
-                    {tag}
+                <Tag variant="solid" type="error">
+                    Error
                 </Tag>
-            ))}
-
-            <Divider></Divider>
-
-            <Title level={3}>With Custom closeIcon</Title>
-            {tags.map((tag) => (
-                <Tag
-                    key={`custom-close-${tag}`}
-                    closeIcon={<XCloseIcon width={14} height={14} />}
-                    onClose={() => alert(closeAlertText)}
-                    prefix={<UserIcon width={16} height={16} />}
-                >
-                    {tag}
+                <Tag variant="solid" type="pending">
+                    In Progress
                 </Tag>
-            ))}
+                <Tag variant="solid" type="info">
+                    Info
+                </Tag>
+            </div>
+
             <Divider></Divider>
 
-            <Title level={3}>With onClick Callback</Title>
-            <Tag
-                closeIcon
-                prefix={<UserIcon width={16} height={16} />}
-                onClose={() => alert(closeAlertText)}
-                onClick={() => alert("Clicked")}
-            >
-                enigma
+            <Title level={3}>Sizes</Title>
+            <Title level={5}>Extra Small</Title>
+            <div style={{ display: "flex", gap: "8px" }}>
+                <Tag size="xs" variant="solid" type="success">
+                    Success Solid
+                </Tag>
+                <Tag size="xs" type="success">
+                    Success Outline
+                </Tag>
+            </div>
+            <Title level={5}>Small</Title>
+            <div style={{ display: "flex", gap: "8px" }}>
+                <Tag size="small" variant="solid" type="success">
+                    Success Solid
+                </Tag>
+                <Tag size="small" type="success">
+                    Success Outline
+                </Tag>
+            </div>
+
+            <Divider></Divider>
+
+            <Title level={3}>Corner Stuck</Title>
+            <Title level={5}>Extra Small</Title>
+            <div style={{ display: "flex", gap: "8px" }}>
+                <Tag variant="cornerStuck" size="xs" type="info">
+                    Recommended
+                </Tag>
+                <Tag variant="cornerStuck" size="xs" type="error">
+                    Required
+                </Tag>
+            </div>
+            <Title level={5}>Small</Title>
+            <div style={{ display: "flex", gap: "8px" }}>
+                <Tag variant="cornerStuck" size="small" type="info">
+                    Recommended
+                </Tag>
+                <Tag variant="cornerStuck" size="small" type="error">
+                    Required
+                </Tag>
+            </div>
+
+            <Divider></Divider>
+
+            <Title level={3}>With Prefix Icon</Title>
+            <Tag type="success">
+                <UserOutlined
+                    color={useEnigmaToken().color.text.textSuccess}
+                    width={16}
+                    height={16}
+                />
+                <span>With Prefix</span>
             </Tag>
         </ThemeProvider>
     ),
