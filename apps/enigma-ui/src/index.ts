@@ -37,7 +37,6 @@ export {
 export { ThemeProvider } from "@providers/themeProvider";
 export * from "@components/pagination";
 export * from "@components/table";
-export { Badge, BadgeProps } from "@components/badge";
 export {
     Breadcrumb,
     BreadcrumbItem,
