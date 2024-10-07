@@ -16,10 +16,10 @@ export const getNextItemStatus = (
 export const getStatus = (
     index: number,
     items: IStepperItemProps[] | ITimelineItemProps[],
-    activeStep: number
+    current: number
 ) => {
     if (items[index].status) return items[index].status;
-    if (index < activeStep) return StepperStatus.complete;
-    if (index === activeStep) return StepperStatus.active;
+    if (index < current) return StepperStatus.complete;
+    if (index === current) return StepperStatus.active;
     return StepperStatus.default;
 };

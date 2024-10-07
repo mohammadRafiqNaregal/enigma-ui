@@ -39,42 +39,48 @@ const itemsWithCustomIcons: ITimelineItemProps[] = [
 
 const defaultItems: ITimelineItemProps[] = [
     {
-        label: "Title 1",
+        label: "Objective",
         status: "complete",
-        description: "Completed State",
+        description: "Involves defining the overall goals and objectives.",
     },
     {
-        label: "Title 2",
+        label: "Campaign Setup",
         status: "active",
-        description: "Active State",
+        description: "Set up the basic parameters and structure.",
+    },
+
+    {
+        label: "Build Experience",
+        status: "active",
+        description: "Create the content and design for your campaign.",
     },
     {
-        label: "Title 1",
+        label: "Review & Publish",
         status: "default",
-        description: "Default State",
+        description: "Review and finalize your campaign before publishing it.",
     },
 ];
 
 const defaultItemsWithoutStatus: ITimelineItemProps[] = [
     {
-        label: "Title 1",
-        description: "Description",
+        label: "Objective",
+        description: "Involves defining the overall goals and objectives.",
     },
     {
-        label: "Title 2",
-        description: "Description",
+        label: "Campaign Setup",
+        description: "Set up the basic parameters and structure.",
     },
     {
-        label: "Title 1",
-        description: "Description",
+        label: "Targeting",
+        description: "Define your target audience and demographics.",
     },
     {
-        label: "Title 1",
-        description: "Description",
+        label: "Build Experience",
+        description: "Create the content and design.",
     },
     {
-        label: "Title 1",
-        description: "Description",
+        label: "Review & Publish",
+        description: "Review and finalize your campaign before publishing it.",
     },
 ];
 
@@ -98,7 +104,7 @@ export const PlayGround: Story = {
     render: (args) => (
         <ThemeProvider>
             <Row>
-                <Divider>Timeline Horizontal Layout</Divider>
+                <Divider>Timeline </Divider>
                 <Timeline {...args} />
             </Row>
         </ThemeProvider>
@@ -113,25 +119,18 @@ export const Custom: Story = {
         <ThemeProvider>
             <Row>
                 <Divider>Timeline Horizontal Layout with custom icons</Divider>
-                <Timeline {...args} items={itemsWithCustomIcons} />
+                <Timeline
+                    {...args}
+                    items={itemsWithCustomIcons}
+                    orientation={StepperOrientation.horizontal}
+                />
                 <Divider>Timeline Horizontal Layout with active step</Divider>
                 <Timeline
                     {...args}
                     items={defaultItemsWithoutStatus}
-                    activeStep={3}
+                    current={3}
+                    orientation={StepperOrientation.horizontal}
                 />
-            </Row>
-        </ThemeProvider>
-    ),
-};
-
-export const Vertical: Story = {
-    args: {
-        items: defaultItems,
-    },
-    render: (args) => (
-        <ThemeProvider>
-            <Row>
                 <Divider>Timeline Vertical Layout</Divider>
                 <Timeline {...args} orientation={StepperOrientation.vertical} />
             </Row>

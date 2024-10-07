@@ -76,11 +76,7 @@ export const StyledStepperContainer = styled.ul<IStyledStepperProps>`
     font-family: ${({ token }) => token?.fontFamily};
     height: fit-content;
     width: 100%;
-    > li:last-of-type .enigma-stepper-icon-container {
-        &:after {
-            background-color: transparent;
-        }
-    }
+
     > li:first-of-type .enigma-stepper-icon-container {
         &:before {
             background-color: transparent;
