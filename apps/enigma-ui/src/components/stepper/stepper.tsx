@@ -12,7 +12,7 @@ import { getNextItemStatus, getStatus } from "./stepperBase.util";
 export const Stepper = ({
     items = [],
     orientation = StepperOrientation.horizontal,
-    activeStep = 0,
+    current = 0,
     ...props
 }: IStepperProps) => {
     const token = useEnigmaToken();
@@ -21,9 +21,9 @@ export const Stepper = ({
         () =>
             items.map((item, index) => ({
                 ...item,
-                status: item.status ?? getStatus(index, items, activeStep),
+                status: item.status ?? getStatus(index, items, current),
             })),
-        [items, activeStep]
+        [items, current]
     );
 
     return (

@@ -40,52 +40,52 @@ const itemsWithCustomIcons: IStepperItemProps[] = [
 
 const defaultItems: IStepperItemProps[] = [
     {
-        label: "Title 1",
-        status: "error",
-        description: "Error State",
-    },
-    {
-        label: "Title 2",
-        status: "pending",
-        description: "Pending State",
-    },
-    {
-        label: "Title 1",
+        label: "Objective",
         status: "complete",
-        description: "Completed State",
+        description: "Involves defining the overall goals and objectives.",
     },
     {
-        label: "Title 1",
+        label: "Campaign Setup",
+        status: "pending",
+        description: "Set up the basic parameters and structure.",
+    },
+    {
+        label: "Targeting",
+        status: "error",
+        description: "Define your target audience and demographics.",
+    },
+    {
+        label: "Build Experience",
         status: "active",
-        description: "Active State",
+        description: "Create the content and design for your campaign.",
     },
     {
-        label: "Title 1",
+        label: "Review & Publish",
         status: "default",
-        description: "Default State",
+        description: "Review and finalize your campaign before publishing it.",
     },
 ];
 
 const defaultItemsWithoutStatus: IStepperItemProps[] = [
     {
-        label: "Title 1",
-        description: "Description",
+        label: "Objective",
+        description: "Involves defining the overall goals and objectives.",
     },
     {
-        label: "Title 2",
-        description: "Description",
+        label: "Campaign Setup",
+        description: "Set up the basic parameters and structure.",
     },
     {
-        label: "Title 1",
-        description: "Description",
+        label: "Targeting",
+        description: "Define your target audience and demographics.",
     },
     {
-        label: "Title 1",
-        description: "Description",
+        label: "Build Experience",
+        description: "Create the content and design.",
     },
     {
-        label: "Title 1",
-        description: "Description",
+        label: "Review & Publish",
+        description: "Review and finalize your campaign before publishing it.",
     },
 ];
 export const PlayGround: Story = {
@@ -129,7 +129,7 @@ export const Custom: Story = {
                 <Stepper
                     {...args}
                     items={defaultItemsWithoutStatus}
-                    activeStep={3}
+                    current={3}
                 />
             </Row>
         </ThemeProvider>

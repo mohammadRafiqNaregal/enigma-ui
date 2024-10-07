@@ -10,8 +10,8 @@ import { StepperItem } from "./stepperItem";
 import { getNextItemStatus, getStatus } from "./stepperBase.util";
 export const Timeline = ({
     items = [],
-    orientation = StepperOrientation.horizontal,
-    activeStep = 0,
+    orientation = StepperOrientation.vertical,
+    current = 0,
     ...props
 }: ITimelineProps) => {
     const token = useEnigmaToken();
@@ -19,9 +19,9 @@ export const Timeline = ({
         () =>
             items.map((item, index) => ({
                 ...item,
-                status: item.status ?? getStatus(index, items, activeStep),
+                status: item.status ?? getStatus(index, items, current),
             })),
-        [items, activeStep]
+        [items, current]
     );
     return (
         <StyledStepperContainer

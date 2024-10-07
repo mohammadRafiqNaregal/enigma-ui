@@ -135,7 +135,7 @@ describe("Stepper Component", () => {
             },
         ];
         const { container } = render(
-            <Stepper items={customItems} activeStep={5} />
+            <Stepper items={customItems} current={5} />
         );
         const iconElement = container.querySelector(
             "[aria-label='icon-complete']"

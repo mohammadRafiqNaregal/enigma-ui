@@ -100,7 +100,7 @@ describe("Timeline Component", () => {
             },
         ];
         const { container } = render(
-            <Timeline items={customItems} activeStep={5} />
+            <Timeline items={customItems} current={5} />
         );
         const iconElement = container.querySelector(
             "[aria-label='icon-complete']"

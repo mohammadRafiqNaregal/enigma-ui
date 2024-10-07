@@ -54,7 +54,7 @@ export interface IStepperProps extends React.OlHTMLAttributes<HTMLElement> {
     /**
      * the current active step
      */
-    activeStep?: number;
+    current?: number;
 }
 
 export interface ITimelineProps extends Omit<IStepperProps, "items"> {
