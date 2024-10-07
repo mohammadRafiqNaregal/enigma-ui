@@ -6,7 +6,6 @@ module.exports = (componentFileName) => {
         content: `
   import type { Meta, StoryObj } from "@storybook/react";
   import React from "react";
-  import { ThemeProvider } from "@providers/themeProvider";
   import { ${componentName} } from "./${componentFileName}";
   
   const meta: Meta<typeof ${componentName}> = {
@@ -19,9 +18,7 @@ module.exports = (componentFileName) => {
   
   export const Primary: Story = {
     render: () => (
-      <ThemeProvider>
         <${componentName}></${componentName}>
-      </ThemeProvider>
     ),
   };
   
