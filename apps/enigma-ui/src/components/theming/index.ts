@@ -1,5 +1,7 @@
 export * from "./theming";
 
-export * from "./ThemeSwitcher";
+export * from "./themeSwitcher";
+
+export * from "./tokensUsageTable";
 
 export * from "./theming.types";

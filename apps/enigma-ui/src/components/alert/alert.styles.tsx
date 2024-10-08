@@ -2,6 +2,7 @@ import { css } from "@emotion/react";
 import styled from "@emotion/styled";
 import { Alert } from "antd";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
+import { EnigmaTokens } from "@type/tokens";
 import { AlertProps } from "./alert.types";
 
 export const colorMappings = {
@@ -29,7 +30,7 @@ export const colorMappings = {
         iconColor: "iconDanger",
         textColor: "textCaution",
     },
-};
+} as const;
 
 const enum ActionPlacement {
     RIGHT = "right",
@@ -45,12 +46,12 @@ const getActionPlacementCSS = (actionPlacement) => {
     return css``;
 };
 
-const getComponentCss = (type) => {
+const getComponentCss = (type: AlertProps["type"]) => {
+    if (!type) return css``;
     const token = useEnigmaToken();
-    const borderColor = colorMappings[type].borderColor;
-    const bgColor = colorMappings[type].bgColor;
+    const { borderColor, bgColor } = colorMappings[type];
     return css`
-        border-color: ${token.color.border?.[borderColor]};
+        border-color: ${token.color.border[borderColor]};
         background-color: ${token.color.bg?.surface?.[bgColor]};
     `;
 };
@@ -68,21 +69,27 @@ export const StyledIcon = styled.div`
     }
 `;
 
-export const StyledDescription = styled.div<{ type; token }>`
+export const StyledDescription = styled.div<{
+    type: AlertProps["type"];
+    token: EnigmaTokens;
+}>`
     display: flex;
     flex-direction: column;
     gap: 12px;
     .enigma-alert-description {
         color: ${({ type, token }) => {
-            const descriptionColor = colorMappings[type].textColor;
+            const descriptionColor = colorMappings[type!].textColor;
             return token.color.text?.[descriptionColor];
         }};
     }
 `;
 
-export const StyledMessage = styled.div<{ type; token }>`
+export const StyledMessage = styled.div<{
+    type: AlertProps["type"];
+    token: EnigmaTokens;
+}>`
     color: ${({ type, token }) => {
-        const descriptionColor = colorMappings[type].textColor;
+        const descriptionColor = colorMappings[type!].textColor;
         return token.color.text?.[descriptionColor];
     }};
     font-weight: 500;
