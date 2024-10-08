@@ -1,11 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Divider } from "antd";
+import { AccessTimeFilled } from "@phonepe/enigma-ui-icons";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Col } from "@components/col";
 import { Row } from "@components/row";
-import { ImageIcon } from "@assets/icons";
+import { Switch } from "@components/switch";
+import { Title, Text } from "@components/typography";
 import { Skeleton } from "./skeleton";
 
 const RightAlignedContainer = styled.div`
@@ -24,11 +26,6 @@ type Story = StoryObj<typeof Skeleton>;
 
 export const PlayGround: Story = {
     argTypes: {
-        color: {
-            description:
-                "Background/Base colour of the Skeleton, on top of which the Shimmer Effect will take place.",
-            control: { type: "color" },
-        },
         active: {
             description: "Show shimmer effect",
             control: { type: "boolean" },
@@ -38,6 +35,14 @@ export const PlayGround: Story = {
             description: "Number of Skeleton Rows",
             control: { type: "number" },
             defaultValue: 1,
+        },
+        variant: {
+            description:
+                "Sets variant of Skeleton \n\n" +
+                "default is <b>rectangular</b> \n\n" +
+                "when variant  = text, height of skeleton will be 80%",
+            control: { type: "radio" },
+            defaultValue: "rectangular",
         },
     },
     render: (args) => (
@@ -121,7 +126,7 @@ export const Children: Story = {
             </Divider>
             <Row>
                 <Skeleton {...args} style={{ height: "100px", width: "100px" }}>
-                    <ImageIcon
+                    <AccessTimeFilled
                         color="#b8b8b8"
                         style={{ width: "50%", height: "auto" }}
                     />
@@ -129,4 +134,61 @@ export const Children: Story = {
             </Row>
         </ThemeProvider>
     ),
+};
+
+export const TextVariant: Story = {
+    render: (args) => {
+        const [isLoading, setIsLoading] = useState(false);
+        return (
+            <ThemeProvider>
+                <Divider>
+                    Skeleton with variant=text adjusts its height dynamically
+                    when used inside elements like (h1, h2, p, span etc...)
+                </Divider>
+                <Switch onChange={setIsLoading} /> &nbsp; <Text>LOADING</Text>
+                <Title level={1}>
+                    {isLoading ? (
+                        <Skeleton variant="text" {...args} />
+                    ) : (
+                        "I am Title level = 1 (h1)"
+                    )}
+                </Title>
+                <Title level={2}>
+                    {isLoading ? (
+                        <Skeleton variant="text" {...args} />
+                    ) : (
+                        "I am Title level = 2 (h2)"
+                    )}
+                </Title>
+                <Title level={3}>
+                    {isLoading ? (
+                        <Skeleton variant="text" {...args} />
+                    ) : (
+                        "I am Title level = 3 (h3)"
+                    )}
+                </Title>
+                <Title level={4}>
+                    {isLoading ? (
+                        <Skeleton variant="text" {...args} />
+                    ) : (
+                        "I am Title level = 4 (h4)"
+                    )}
+                </Title>
+                <Title level={5}>
+                    {isLoading ? (
+                        <Skeleton variant="text" {...args} />
+                    ) : (
+                        "I am Title level = 5 (h5)"
+                    )}
+                </Title>
+                <Text>
+                    {isLoading ? (
+                        <Skeleton variant="text" {...args} />
+                    ) : (
+                        "I am default  Text"
+                    )}
+                </Text>
+            </ThemeProvider>
+        );
+    },
 };
