@@ -39,11 +39,18 @@ export default [
             }),
             resolve(),
             url(),
+            url({
+                include: ["**/*.ttf"],
+                limit: Infinity,
+            }),
             svgr({
                 svgoConfig: SvgoConfig,
             }),
             commonjs(),
-            typescript({ typescript: ttsc, useTsconfigDeclarationDir: true }),
+            typescript({
+                typescript: ttsc,
+                useTsconfigDeclarationDir: true,
+            }),
             copy({
                 targets: [{ src: ["node/assets"], dest: "build" }],
             }),

@@ -8,7 +8,7 @@ export {
 export { Radio, RadioProps } from "@components/radio";
 export { Loader, LoaderProps } from "@components/loader";
 export { Switch, SwitchProps } from "@components/switch";
-export { Link, Text, Title } from "@components/typography";
+export { Link, Text, Title, Code, Footnote } from "@components/typography";
 export { Toast, ToastConfig, GlobalToastConfig } from "@components/toast";
 export { Modal, ModalProps } from "@components/modal";
 export { DatePicker, DatePickerProps } from "@components/datePicker";

@@ -28,7 +28,7 @@ export const colorMappings = {
         borderColor: "borderDanger",
         bgColor: "surfaceDanger",
         iconColor: "iconDanger",
-        textColor: "textCaution",
+        textColor: "textDanger",
     },
 } as const;
 
@@ -76,7 +76,7 @@ export const StyledDescription = styled.div<{
     display: flex;
     flex-direction: column;
     gap: 12px;
-    .enigma-alert-description {
+    .enigma-alert-description.enigma-alert-description {
         color: ${({ type, token }) => {
             const descriptionColor = colorMappings[type!].textColor;
             return token.color.text?.[descriptionColor];
