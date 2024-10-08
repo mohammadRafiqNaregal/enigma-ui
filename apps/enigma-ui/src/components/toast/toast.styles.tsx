@@ -8,7 +8,7 @@ import {
     AlertTriangleOutlined,
     InfoCircleOutlined,
 } from "@phonepe/enigma-ui-icons";
-import { ConsumerTokens, EnigmaTokens } from "@type/tokens";
+import { EnigmaTokens } from "@type/tokens";
 import { fontWeight } from "@css/variables";
 import { ToastType } from "./toast.types";
 
@@ -20,7 +20,7 @@ const ICONS = {
     [ToastType.BRAND]: InfoCircleOutlined,
 };
 
-function getNotificationStyles(token: ConsumerTokens, type: ToastType) {
+function getNotificationStyles(token: EnigmaTokens, type: ToastType) {
     const {
         color: { border, bg, text },
     } = token;

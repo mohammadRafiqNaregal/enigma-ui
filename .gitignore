@@ -24,6 +24,10 @@ storybook-static
 #icons
 /apps/enigma-ui-icons/src/icons
 /apps/enigma-ui-icons/flatIcons
+
+/apps/enigma-ui/.storybook/tokens-usage.json
+
+
 pnpm-debug.log*
 pnpm-debug.log*
 pnpm-error.log*

@@ -1,5 +1,5 @@
 import { addons, types } from "@storybook/manager-api";
-import { ThemeSwitcher } from "../src/components/theming/ThemeSwitcher";
+import { ThemeSwitcher } from "../src/components/theming/themeSwitcher";
 
 addons.setConfig({
     sidebar: {

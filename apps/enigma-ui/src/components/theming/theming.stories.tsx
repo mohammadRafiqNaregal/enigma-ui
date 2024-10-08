@@ -1,12 +1,10 @@
-import React, { useContext, useMemo } from "react";
+import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { flatten } from "flat";
 import { ThemeProvider } from "@providers/themeProvider";
-import { EnigmaContext } from "@providers/enigmaContext";
 import { ConsumerTokens } from "@type/tokens";
 import { DeepPartial } from "@type/utils";
-import { ITableColumn, Table } from "@components/table";
 import { Checkbox } from "@components/checkbox";
+import { TokensUsageTable } from "./tokensUsageTable";
 
 const meta: Meta<typeof ThemeProvider> = {
     title: "Theming",
@@ -16,48 +14,6 @@ const meta: Meta<typeof ThemeProvider> = {
 
 export default meta;
 type Story = StoryObj<typeof ThemeProvider>;
-
-interface IToken {
-    token: string;
-    value: string | number;
-    id: number;
-}
-
-const tableColumns: ITableColumn<IToken>[] = [
-    {
-        id: "token",
-        title: "Token",
-        dataKey: "token",
-    },
-    {
-        id: "default-value",
-        title: "Default Value",
-        renderer: ({ value }) => {
-            return (
-                <div
-                    style={{
-                        display: "flex",
-                        gap: "12px",
-                    }}
-                >
-                    <div
-                        style={{
-                            width: "20px",
-                            height: "20px",
-                            backgroundColor: CSS.supports(
-                                "color",
-                                value as string
-                            )
-                                ? (value as string)
-                                : undefined,
-                        }}
-                    ></div>
-                    <span>{value}</span>
-                </div>
-            );
-        },
-    },
-];
 
 const globalTokens: DeepPartial<ConsumerTokens> = {
     color: {
@@ -77,29 +33,9 @@ const componentTokens: DeepPartial<ConsumerTokens> = {
 
 export const ThemeTokens: Story = {
     render: (args) => {
-        const tokens = useContext(EnigmaContext);
-
-        const consumerTokens = useMemo(
-            () =>
-                Object.entries(
-                    flatten<ConsumerTokens, Record<string, string | number>>(
-                        tokens
-                    )
-                ).map(([token, value], index) => ({
-                    token,
-                    value,
-                    id: index,
-                })),
-            [tokens]
-        );
-
         return (
             <ThemeProvider {...args}>
-                <Table<IToken>
-                    data={consumerTokens}
-                    columns={tableColumns}
-                    rowUniqueKey="id"
-                ></Table>
+                <TokensUsageTable />
             </ThemeProvider>
         );
     },
