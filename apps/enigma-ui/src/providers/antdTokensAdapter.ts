@@ -104,13 +104,6 @@ const getDefaultComponentTokens = (
         /**
          * @deprecated
          */
-        Skeleton: {
-            paragraphMarginTop: 16,
-            blockRadius: 4,
-        },
-        /**
-         * @deprecated
-         */
         InputNumber: {
             paddingInline: 12,
             paddingInlineLG: 12,
