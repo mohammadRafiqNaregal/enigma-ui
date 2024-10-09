@@ -6,3 +6,15 @@ import "@testing-library/jest-dom";
 import { configure } from "@testing-library/react";
 
 configure({ asyncUtilTimeout: 5000 });
+
+// Mocking createObjectURL and revokeObjectURL
+const originCreateObjectURL = window.URL.createObjectURL;
+window.URL.createObjectURL = jest.fn(() => "");
+const originRevokeObjectURL = window.URL.revokeObjectURL;
+window.URL.revokeObjectURL = jest.fn(() => "");
+
+// Restore original functions after all tests
+afterAll(() => {
+    window.URL.createObjectURL = originCreateObjectURL;
+    window.URL.revokeObjectURL = originRevokeObjectURL;
+});
