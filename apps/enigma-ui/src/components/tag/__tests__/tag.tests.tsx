@@ -26,9 +26,7 @@ const getTagStyles = ({
 }: Omit<IStyledTagProps, "children">) => {
     const sizeStyles = css`
         height: ${size === "small" ? TagSize.small : TagSize.xs};
-        font-weight: ${size === "small"
-            ? fontWeight.fontBold
-            : fontWeight.fontNormal};
+        font-weight: ${size === "small" ? fontWeight.bold : fontWeight.normal};
     `;
 
     const tokenColors = {

@@ -37,7 +37,7 @@ describe("renders Toast", () => {
 });
 
 describe("Toast placements", () => {
-    const placments = [
+    const placements = [
         {
             placement: "top",
             styles: {
@@ -80,7 +80,7 @@ describe("Toast placements", () => {
         },
     ];
 
-    test.each(placments)(
+    test.each(placements)(
         `Toast at $placement`,
         async ({ placement, styles }) => {
             act(() => {

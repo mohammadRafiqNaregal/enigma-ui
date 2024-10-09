@@ -69,7 +69,7 @@ export const StyledNotificationContent = styled.div<{
         const baseCss = `
             padding-right: ${spacing700};
             margin-top: -${spacing100};
-            font-weight: ${fontWeight.fontMedium};
+            font-weight: ${fontWeight.medium};
             font-size: 16px;
         `;
 

@@ -1,20 +1,62 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { Tabs as AntdTabs } from "antd";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Size } from "@type/sizing";
-import { TabsProps } from "./tabs.types";
-
+import { TabsProps, TabType } from "./tabs.types";
+import { Segmented } from "./segmented";
+import {
+    getTabBarStyle,
+    StyledTabContainer,
+    StyledLeftMarginContainer,
+} from "./segmented.styles";
 const typeMap = {
-    primary: "line",
-    secondary: "card",
-    tertiary: "editable-card",
-};
+    [TabType.primary]: "card",
+    [TabType.underlined]: "line",
+} as const;
+
 export const Tabs = ({
-    type = "primary",
+    type = TabType.primary,
     size = "medium",
+    items = [],
+    defaultActiveKey,
     ...rest
 }: TabsProps) => {
-    return (
-        <AntdTabs type={typeMap[type] || type} size={Size[size]} {...rest} />
+    const token = useEnigmaToken();
+    const modifiedItems = useMemo(
+        () =>
+            items.map((item) => ({
+                ...item,
+                ...(type === TabType.primary && {
+                    children: (
+                        <StyledLeftMarginContainer token={token}>
+                            {item.children}
+                        </StyledLeftMarginContainer>
+                    ),
+                }),
+            })),
+        [items]
+    );
+    const getTabBarStyles =
+        type === TabType.underlined ? getTabBarStyle(token) : {};
+    return type !== TabType.segmented ? (
+        <StyledTabContainer token={token}>
+            <AntdTabs
+                type={typeMap[type]}
+                size={Size[size]}
+                items={modifiedItems}
+                tabPosition="top"
+                defaultActiveKey={defaultActiveKey}
+                tabBarStyle={getTabBarStyles}
+                {...rest}
+            />
+        </StyledTabContainer>
+    ) : (
+        <Segmented
+            size={size}
+            items={modifiedItems}
+            defaultTab={defaultActiveKey}
+            {...rest}
+        />
     );
 };
 

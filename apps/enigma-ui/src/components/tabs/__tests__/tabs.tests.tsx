@@ -1,6 +1,7 @@
 import React from "react";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { Tabs } from "../tabs"; // Import your Tabs component
+import { TabType } from "../tabs.types";
 
 describe("Tabs Component", () => {
     // Define your tab items data for testing
@@ -24,51 +25,51 @@ describe("Tabs Component", () => {
         expect(tabs).toBeInTheDocument();
     });
 
+    it("renders tabs with correct border radius when primary type is used", () => {
+        const { container } = render(
+            <Tabs items={tabItems} type={TabType.primary} />
+        );
+
+        waitFor(() => {
+            const tabElements =
+                container.getElementsByClassName("ant-tabs-tab");
+            Array.from(tabElements).forEach((tab) => {
+                expect(tab).toHaveStyle("border-radius:8px");
+            });
+        });
+    });
+    it("renders tabs with correct border radius when segmented type is used", () => {
+        const { container } = render(
+            <Tabs items={tabItems} type={TabType.segmented} />
+        );
+
+        waitFor(() => {
+            const tabElements =
+                container.getElementsByClassName("ant-segmented");
+            Array.from(tabElements).forEach((tab) => {
+                expect(tab).toHaveStyle("border-radius:8px");
+            });
+        });
+        waitFor(() => {
+            const innerTabContent =
+                container.getElementsByClassName("ant-segmented-item");
+            Array.from(innerTabContent).forEach((tab) => {
+                expect(tab).toHaveStyle("border-radius:4px");
+            });
+        });
+    });
     it("renders tabs with primary type", () => {
-        const { container } = render(<Tabs items={tabItems} type="primary" />);
-        // Check if the tabs are rendered with custom type
-        const tabsClass = container.getElementsByClassName("ant-tabs");
-        expect(tabsClass.length).toBe(1);
-    });
-    it("renders tabs with secondary type", () => {
-        const { container } = render(
-            <Tabs items={tabItems} type="secondary" />
+        const { getByTestId } = render(
+            <Tabs
+                items={tabItems}
+                type={TabType.primary}
+                data-testid="enigma-tabs"
+            />
         );
         // Check if the tabs are rendered with custom type
-        const tabsClass = container.getElementsByClassName("ant-tabs-card");
-        expect(tabsClass.length).toBe(1);
-    });
-    it("renders horizontal tabs", () => {
-        const { container } = render(
-            <Tabs items={tabItems} tabPosition="top" />
-        );
-
-        // Check if horizontal tabs are rendered
-        const tabsClass = container.getElementsByClassName("ant-tabs-top");
-        expect(tabsClass.length).toBe(1);
-
-        // You can also check for the presence of specific tab labels or other elements for horizontal tabs
-        const tab1 = screen.getByText("Tab 1");
-        const tab2 = screen.getByText("Tab 2");
-        expect(tab1).toBeInTheDocument();
-        expect(tab2).toBeInTheDocument();
+        expect(getByTestId("enigma-tabs")).toBeInTheDocument();
     });
 
-    it("renders vertical tabs", () => {
-        const { container } = render(
-            <Tabs items={tabItems} tabPosition="left" />
-        );
-
-        // Check if vertical tabs are rendered
-        const tabsClass = container.getElementsByClassName("ant-tabs-left");
-        expect(tabsClass.length).toBe(1);
-
-        // You can also check for the presence of specific tab labels or other elements for vertical tabs
-        const tab1 = screen.getByText("Tab 1");
-        const tab2 = screen.getByText("Tab 2");
-        expect(tab1).toBeInTheDocument();
-        expect(tab2).toBeInTheDocument();
-    });
     it("switches tabs on click", () => {
         render(<Tabs items={tabItems} />);
         // Get tab elements
