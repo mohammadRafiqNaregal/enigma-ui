@@ -9,7 +9,7 @@ export enum ToastType {
     WARNING = "warning",
     SUCCESS = "success",
     CUSTOM = "custom",
-    BRAND = "brand",
+    PRIMARY = "primary",
 }
 
 export type ToastConfig = {

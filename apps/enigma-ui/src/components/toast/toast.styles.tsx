@@ -17,7 +17,7 @@ const ICONS = {
     [ToastType.ERROR]: AlertCircleOutlined,
     [ToastType.WARNING]: AlertTriangleOutlined,
     [ToastType.INFO]: InfoCircleOutlined,
-    [ToastType.BRAND]: InfoCircleOutlined,
+    [ToastType.PRIMARY]: InfoCircleOutlined,
 };
 
 function getNotificationStyles(token: EnigmaTokens, type: ToastType) {
@@ -43,11 +43,11 @@ function getNotificationStyles(token: EnigmaTokens, type: ToastType) {
                 background: bg.surface.surfaceDanger,
                 text: text.textDanger,
             };
-        case ToastType.BRAND:
+        case ToastType.PRIMARY:
             return {
-                border: border.borderBrand,
-                background: bg.surface.surfaceBrand,
-                text: text.textBrand,
+                border: border.borderPrimary,
+                background: bg.surface.surfacePrimary,
+                text: text.textPrimary,
             };
         case ToastType.INFO:
         default:

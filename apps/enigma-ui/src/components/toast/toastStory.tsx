@@ -20,12 +20,17 @@ const showToast = (
 
 export const ToastStory = ({
     type = "success",
+    placement,
     ...config
 }: ToastStoryProps) => {
     return (
         <ThemeProvider>
-            <Button onClick={() => showToast(type, config)}>
-                Open {type} Toast
+            <Button onClick={() => showToast(type, { ...config, placement })}>
+                {placement ? (
+                    <span>Open {placement} Toast</span>
+                ) : (
+                    <span>Open {type} Toast</span>
+                )}
             </Button>
         </ThemeProvider>
     );
