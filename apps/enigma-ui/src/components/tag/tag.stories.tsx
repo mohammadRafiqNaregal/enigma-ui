@@ -24,9 +24,7 @@ export const PlayGround: Story = {
     },
     render: (args) => (
         <ThemeProvider>
-            <div>
-                <Tag {...args}>{sampleText}</Tag>
-            </div>
+            <Tag {...args}>{sampleText}</Tag>
         </ThemeProvider>
     ),
 };

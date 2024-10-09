@@ -14,6 +14,7 @@ module.exports = {
     setupFilesAfterEnv: ["<rootDir>/src/setupTests.ts"],
     moduleFileExtensions: ["ts", "tsx", "js", "jsx", "json", "node"],
     coverageDirectory: "./coverage/",
+    coveragePathIgnorePatterns: [".stories.tsx", ".mock.ts"],
     testPathIgnorePatterns: ["node_modules", "<rootDir>/build/"],
     moduleNameMapper: {
         "\\.svg": "<rootDir>/src/__mocks__/svg.ts",

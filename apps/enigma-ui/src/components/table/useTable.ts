@@ -15,6 +15,7 @@ import {
     ITableProps,
     SortingState,
     RowSelectionType,
+    IColumnMeta,
 } from "./table.types";
 
 export function useTable<T>({
@@ -66,6 +67,7 @@ export function useTable<T>({
               }, {})
             : {};
     };
+
     const handleRowSelection = (
         table: Table<T>,
         actionRow: RowSelectionState
@@ -77,6 +79,7 @@ export function useTable<T>({
         );
         onSelectionChange?.(selectedRows, [actionRow]);
     };
+
     const toggleAllRowsSelection = (table: Table<T>, selection: boolean) => {
         const selectedRowsRecord = table.getState().rowSelection;
         const selectedRows = Object.keys(selectedRowsRecord).filter(
@@ -129,11 +132,13 @@ export function useTable<T>({
     function handleSort(columnIndex: number) {
         const direction =
             sortingState?.columnIndex === columnIndex &&
-            sortingState?.direction === "asc"
+            sortingState?.direction === Direction.ASC
                 ? Direction.DESC
                 : Direction.ASC;
         setSortingState({ columnIndex: columnIndex, direction: direction });
-        onSort?.(columns[columnIndex], direction);
+        const { id, dataKey } = columnsDefinitions[columnIndex]
+            ?.meta as IColumnMeta<T>;
+        onSort?.(direction, id ?? dataKey, data);
     }
 
     const table = useReactTable<T>({

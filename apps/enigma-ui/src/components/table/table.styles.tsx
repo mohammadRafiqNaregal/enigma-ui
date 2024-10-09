@@ -1,22 +1,21 @@
 import { css } from "@emotion/css";
 import styled from "@emotion/styled";
 import { Typography } from "antd";
-import { EnigmaTokens } from "@type/tokens";
+import { ConsumerTokens, EnigmaTokens } from "@type/tokens";
 import { TextAlign } from "./table.types";
 
 export const StyledTableWrapper = styled.div<{
     isLoading: boolean;
     isScrollable: boolean;
-    token: EnigmaTokens;
+    token: ConsumerTokens;
     height?: number;
 }>(({ isLoading, isScrollable, token, height }) => {
     return `
-    font-family: ${token.fontFamily};
     display: flex;
     flex-direction: column;
     overflow: hidden;
     border-radius: 12px;
-    border: 1px solid ${token?.Table?.borderColor};
+    border: 1px solid ${token.color.border.borderSecondary};
     justify-content: ${isLoading ? "center" : "start"};
     ${
         height
@@ -45,7 +44,7 @@ export const StyledTableWrapper = styled.div<{
             }
         
             &::-webkit-scrollbar-thumb {
-                background-color: ${token?.Table?.stickyScrollBarBg};
+                background-color: ${token.color.border.borderSecondary};
                 outline: none;
                 border-radius: 12px;
                 visibility: hidden;
@@ -100,11 +99,11 @@ export const mainContainer = css`
 `;
 
 export const StyledTableHead = styled.thead<{
-    token: EnigmaTokens;
+    token: ConsumerTokens;
     stickyHeader?: boolean;
 }>(
     ({ token, stickyHeader }) => `
-    background-color: ${token?.Table?.headerBg};
+    background-color: ${token.color.bg.fill.fillSubtler};
     ${
         stickyHeader &&
         ` position:sticky;
@@ -114,21 +113,30 @@ export const StyledTableHead = styled.thead<{
 `
 );
 
-export const StyledHeaderRow = styled.tr<{ token: EnigmaTokens }>(
+export const StyledHeaderRow = styled.tr<{ token: ConsumerTokens }>(
     ({ token }) => `
-        border-bottom: 1px solid ${token?.Table?.borderColor};
+        border-bottom: 1px solid ${token.color.border.borderSecondary};
 `
 );
 
-export const FloatingIcon = css`
+export const getHeaderIconClass = (
+    token: EnigmaTokens,
+    enabled: boolean
+) => css`
     cursor: pointer;
-    margin: 0px 5px;
+    margin: 0 ${token.spacing.spacing50};
+    height: 1.25em;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    visibility: hidden;
+    opacity: ${enabled ? "1" : "0.5"};
+
+    &.active {
+        visibility: visible;
+    }
 `;
 
-export const FixedIcon = css`
-    margin: 0px 5px;
-    cursor: pointer;
-`;
+export const headerIconBaseClass = "header-icon";
 
 export const StyledHeaderCell = styled.th<{
     textAlign: TextAlign;
@@ -136,10 +144,10 @@ export const StyledHeaderCell = styled.th<{
     token: EnigmaTokens;
 }>(
     ({ textAlign, truncate = false, token }) =>
-        `     
-        font-size: ${token?.fontSizeSM}px;
-        color: ${token?.Table?.headerColor};
-        padding: 12px 24px;
+        `
+        font-size: 12px;
+        color: ${token.color.text.textSecondary};
+        padding: ${token.spacing.spacing150} ${token.spacing.spacing300};
         text-align: ${textAlign};
     ${
         truncate &&
@@ -149,17 +157,28 @@ export const StyledHeaderCell = styled.th<{
             white-space: nowrap;
         `
     }
-    :focus .${FloatingIcon} {
+
+    &:focus .${headerIconBaseClass} {
+        visibility: visible;
+    }
+
+    &:hover .${headerIconBaseClass} {
         visibility: visible;
     } 
-   :hover .${FloatingIcon} {
-    visibility: visible;
-   } 
-   .${FloatingIcon} {
-    visibility: hidden;
-   }
 `
 );
+
+export const headerContent = css`
+    display: flex;
+`;
+
+export const headerLabel = css`
+    flex-wrap: wrap;
+`;
+
+export const headerIcon = css`
+    flex-shrink: 0;
+`;
 
 export const selectBox = css`
     width: 32px;
@@ -184,24 +203,24 @@ export const StyledTable = styled.table<{
 export const StyledRow = styled.tr<{
     isPseudoLastRow: boolean;
     isInteractiveRow: boolean;
-    token: EnigmaTokens;
+    token: ConsumerTokens;
     isRowSelected: boolean;
 }>(
     ({ isInteractiveRow, isPseudoLastRow, token, isRowSelected }) => `
 
-    background-color: ${isRowSelected && token.colorPrimaryBg};
+    background-color: ${isRowSelected && token.color.bg.fill.fillPrimarySubtler};
     &:not(:last-child) {
-        border-bottom: 1px solid ${token?.Table?.borderColor};
+        border-bottom: 1px solid ${token.color.border.borderSecondary};
     }
 
     &:hover {
-        background-color: ${isRowSelected ? token.colorPrimaryBg : token?.Table?.headerBg};
+        background-color: ${isRowSelected ? token.color.bg.fill.fillPrimarySubtler : token.color.bg.fill.fillSubtler};
     }
     cursor: ${isInteractiveRow ? "pointer" : "default"};
     ${
         isPseudoLastRow &&
         `
-            border-bottom: 1px solid ${token?.Table?.borderColor};
+            border-bottom: 1px solid ${token.color.border.borderSecondary};
         `
     }
 `
@@ -210,14 +229,13 @@ export const StyledRow = styled.tr<{
 export const StyledCell = styled.div<{
     textAlign: TextAlign;
     truncate?: boolean;
-    token: EnigmaTokens;
     rowHeight?: number;
 }>(
-    ({ textAlign, token, rowHeight }) => `
+    ({ textAlign, rowHeight }) => `
     box-sizing: border-box;
     padding: 0 24px;
     overflow: hidden;
-    font-size: ${token?.Table?.cellFontSize}px;
+    font-size: 14px;
     height: ${rowHeight ? `${rowHeight}px` : "auto"};
     min-height: ${rowHeight ? "auto" : "50px"};
     &:not(th) {
@@ -247,9 +265,9 @@ export const defaultLoader = css`
 `;
 
 export const StyledNoDataLabel = styled(Typography.Text)<{
-    token: EnigmaTokens;
+    token: ConsumerTokens;
 }>(
     ({ token }) => `
-        color: ${token?.colorPrimary}
+        color: ${token.color.core.primary}
 `
 );

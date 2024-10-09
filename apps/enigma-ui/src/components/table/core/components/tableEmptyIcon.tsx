@@ -18,12 +18,12 @@ export const TableEmptyIcon = (props: SVGProps<SVGSVGElement>) => {
                 width="48"
                 height="48"
                 rx="24"
-                fill={token.colorPrimary}
+                fill={token.color.core.primary}
                 opacity={0.2}
             />
             <path
                 d="M37 37L33.5001 33.5M36 27.5C36 32.1944 32.1944 36 27.5 36C22.8056 36 19 32.1944 19 27.5C19 22.8056 22.8056 19 27.5 19C32.1944 19 36 22.8056 36 27.5Z"
-                stroke={token.colorPrimary}
+                stroke={token.color.core.primary}
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
