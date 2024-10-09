@@ -1,7 +1,7 @@
 import React, { forwardRef, useEffect, useMemo, useState } from "react";
-import { Line, Circle } from "rc-progress";
+import { Circle } from "rc-progress";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
-import { StyledProgress } from "./progress.styles";
+import { StyledProgress, StyledProgressLine } from "./progress.styles";
 import { ProgressProps, Status } from "./progress.types";
 import useProgressInfo from "./useProgressInfo";
 
@@ -66,11 +66,12 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
                 infoPosition={infoPosition}
                 size={size}
                 type={type}
+                role="progressbar"
             >
                 {showInfo && infoPosition === "top" && progressInfo}
 
                 {type === "line" && (
-                    <Line
+                    <StyledProgressLine
                         strokeWidth={DEFAULT_STROKE_WIDTH_LINE}
                         trailWidth={DEFAULT_TRAIL_WIDTH_LINE}
                         strokeColor={strokeColor}

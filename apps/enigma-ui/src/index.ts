@@ -62,3 +62,9 @@ export { Alert, AlertProps } from "@components/alert";
 
 // Hooks
 export { useConsumerToken as useToken } from "./hooks/useConsumerToken";
+export {
+    FileUpload,
+    FileUploadProps,
+    LIST_IGNORE,
+    UploadFile,
+} from "@components/fileUpload";
