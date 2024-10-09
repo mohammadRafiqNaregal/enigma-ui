@@ -4,7 +4,8 @@ export const colors = {
 
 //TODO: to be replaced post tokenization
 export const fontWeight = {
-    fontNormal: "400",
-    fontMedium: "500",
-    fontBold: "700",
+    normal: "400",
+    medium: "500",
+    semiBold: "600",
+    bold: "700",
 };

@@ -108,6 +108,14 @@ const getDefaultComponentTokens = (
             paddingInline: 12,
             paddingInlineLG: 12,
         },
+        /**
+         * @deprecated
+         */
+        Segmented: {
+            itemSelectedBg: tokens.color.bg.fill.default,
+            itemSelectedColor: tokens.color.text.default,
+            trackBg: tokens.color.bg.surface.surfaceLayer2,
+        },
     };
 };
 
