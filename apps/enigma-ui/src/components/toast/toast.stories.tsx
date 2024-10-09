@@ -29,7 +29,7 @@ export const ToastTypes: Story = {
                 <ToastStory type="error" />
                 <ToastStory type="info" />
                 <ToastStory type="warning" />
-                <ToastStory type="brand" />
+                <ToastStory type="primary" />
                 <ToastStory type="custom" />
             </Space>
         );

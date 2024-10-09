@@ -34,8 +34,8 @@ export class Toast {
         Toast.open(ToastType.INFO, config);
     }
 
-    static brand(config: ToastConfig) {
-        Toast.open(ToastType.BRAND, config);
+    static primary(config: ToastConfig) {
+        Toast.open(ToastType.PRIMARY, config);
     }
 
     static custom(config: ToastConfig) {
@@ -77,7 +77,12 @@ export class Toast {
                     {content}
                 </StyledNotificationContent>
             ),
-            closeIcon: <StyledCloseButton className={closeButtonClass} />,
+            closeIcon: (
+                <StyledCloseButton
+                    color={token.color.icon.default}
+                    className={closeButtonClass}
+                />
+            ),
             icon: icon ?? getIcon(token, type),
             closable,
             ...rest,

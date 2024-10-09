@@ -8,7 +8,7 @@ Toast.setDefaults({
 });
 
 describe("renders Toast", () => {
-    const toasts = ["success", "warning", "error", "info", "brand"];
+    const toasts = ["success", "warning", "error", "info", "primary"];
 
     test(`Custom Toast`, async () => {
         const toastText = `This is custom toast!`;
