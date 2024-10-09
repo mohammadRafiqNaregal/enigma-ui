@@ -9,7 +9,7 @@ import {
 import { ThemeProvider } from "@providers/themeProvider";
 import { mockBrowserWindow } from "@utils/testUtils";
 import { EMPTY_VIEW } from "../core/components/tableEmptyState";
-import { IDeveloper, useTableMock } from "../mocks/useTableMock";
+import { IDeveloper, useTableMock } from "../mocks/useTableMock.mock";
 import Table from "../table";
 import { RowSelectionType } from "../table.types";
 
@@ -248,9 +248,12 @@ describe("Table Sorting based on column", () => {
                 />
             </ThemeProvider>
         );
-        const sortingIcon = screen.getAllByLabelText("arrow-up")[0];
+        const tableElement = screen.getByTestId(TEST_ID);
+        const sortingIcon = tableElement.querySelector(
+            `[aria-label='sorting-arrow']`
+        );
         if (sortingIcon) fireEvent.click(sortingIcon);
-        expect(onSort).toBeCalled();
+        expect(onSort).toHaveBeenCalled();
     });
 });
 

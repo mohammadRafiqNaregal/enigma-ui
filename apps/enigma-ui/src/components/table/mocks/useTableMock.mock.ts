@@ -30,35 +30,47 @@ function getMockTableData(size: number = 10) {
 
 const TABLE_COLUMNS: ITableColumn<IDeveloper>[] = [
     {
+        id: "id",
+        title: "ID",
+        dataKey: "id",
+        sortable: true,
+    },
+    {
         id: "name",
         title: "Name",
         dataKey: "name",
+        sortable: true,
     },
     {
         id: "status",
         title: "Status",
         renderer: (developer) => (developer.status ? "Active" : "Inactive"),
+        sortable: true,
     },
     {
         id: "age",
         title: "Age",
         dataKey: "age",
         textRenderer: (age) => `${age} years old`,
+        sortable: true,
     },
     {
         id: "address",
         title: "Address",
         dataKey: "address",
+        sortable: true,
     },
     {
         id: "zipcode",
         title: "Zipcode",
         dataKey: "zipCode",
+        sortable: true,
     },
     {
         id: "team",
         title: "Team",
         dataKey: "team",
+        sortable: true,
     },
 ];
 
@@ -105,11 +117,9 @@ export function useTableMock(
             return [..._hiddenColumns];
         });
     };
-    const handleSort = (
-        column: ITableColumn<IDeveloper>,
-        direction: Direction
-    ) => {
+    const handleSort = (direction: Direction, columnId?: string) => {
         if (onSort) {
+            const column = TABLE_COLUMNS.filter((col) => col.id == columnId)[0];
             const sortedData = onSort?.(developers, column, direction);
             setDevelopers(sortedData || developers);
         }

@@ -55,6 +55,10 @@ export interface ITableColumn<T> {
      * column specific className
      */
     cellClassName?: string;
+    /**
+     * enable/disable sorting for a column
+     */
+    sortable?: boolean;
 }
 
 interface INativeTableProps extends TableHTMLAttributes<HTMLTableElement> {
@@ -82,11 +86,11 @@ export interface ITableProps<T> extends INativeTableProps {
     paginationClassName?: string;
     height?: number;
     stickyHeader?: boolean;
-    onSort?: (column: ITableColumn<T>, direction: Direction) => void;
+    onSort?: (direction: Direction, columnId: string, data: T[]) => void;
     selectionMode?: RowSelectionType;
     onSelectionChange?: (
         selectedRows: string[],
-        action?: RowSelectionState[]
+        selectedStates?: RowSelectionState[]
     ) => void;
     getCheckBoxState?: (row: T) => {
         isSelected?: boolean;
@@ -94,11 +98,12 @@ export interface ITableProps<T> extends INativeTableProps {
     };
 }
 
-export interface IColumnMeta {
+export interface IColumnMeta<T> extends ITableColumn<T> {
     align?: TextAlign;
     cellClassName?: string;
     attributes?: ThHTMLAttributes<HTMLTableCellElement>;
     ellipsis?: boolean;
     className?: string;
     isActionColumn?: boolean;
+    sortable?: boolean;
 }
