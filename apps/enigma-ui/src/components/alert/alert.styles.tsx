@@ -2,34 +2,35 @@ import { css } from "@emotion/react";
 import styled from "@emotion/styled";
 import { Alert } from "antd";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
+import { EnigmaTokens } from "@type/tokens";
 import { AlertProps } from "./alert.types";
 
 export const colorMappings = {
     success: {
-        borderColor: "colorSuccessBorder",
-        bgColor: "colorSuccessBg",
-        iconColor: "colorSuccessIcon",
-        textColor: "colorSuccessText",
+        borderColor: "borderSuccess",
+        bgColor: "surfaceSuccess",
+        iconColor: "iconSuccess",
+        textColor: "textSuccess",
     },
     info: {
-        borderColor: "colorInfoBorder",
-        bgColor: "colorInfoBg",
-        iconColor: "colorInfoIcon",
-        textColor: "colorInfoText",
+        borderColor: "borderPrimary",
+        bgColor: "surfacePrimary",
+        iconColor: "iconPrimary",
+        textColor: "textPrimary",
     },
     warning: {
-        borderColor: "colorWarningBorder",
-        bgColor: "colorWarningBg",
-        iconColor: "colorWarningIcon",
-        textColor: "colorWarningText",
+        borderColor: "borderCaution",
+        bgColor: "surfaceCaution",
+        iconColor: "iconCaution",
+        textColor: "textCaution",
     },
     error: {
-        borderColor: "colorErrorBorder",
-        bgColor: "colorErrorBg",
-        iconColor: "colorErrorIcon",
-        textColor: "colorErrorText",
+        borderColor: "borderDanger",
+        bgColor: "surfaceDanger",
+        iconColor: "iconDanger",
+        textColor: "textDanger",
     },
-};
+} as const;
 
 const enum ActionPlacement {
     RIGHT = "right",
@@ -45,13 +46,13 @@ const getActionPlacementCSS = (actionPlacement) => {
     return css``;
 };
 
-const getComponentCss = (type) => {
+const getComponentCss = (type: AlertProps["type"]) => {
+    if (!type) return css``;
     const token = useEnigmaToken();
-    const borderColor = colorMappings[type].borderColor;
-    const bgColor = colorMappings[type].bgColor;
+    const { borderColor, bgColor } = colorMappings[type];
     return css`
-        border-color: ${token.Alert?.[borderColor]};
-        background-color: ${token.Alert?.[bgColor]};
+        border-color: ${token.color.border[borderColor]};
+        background-color: ${token.color.bg?.surface?.[bgColor]};
     `;
 };
 
@@ -68,22 +69,28 @@ export const StyledIcon = styled.div`
     }
 `;
 
-export const StyledDescription = styled.div<{ type; token }>`
+export const StyledDescription = styled.div<{
+    type: AlertProps["type"];
+    token: EnigmaTokens;
+}>`
     display: flex;
     flex-direction: column;
     gap: 12px;
-    .enigma-alert-description {
+    .enigma-alert-description.enigma-alert-description {
         color: ${({ type, token }) => {
-            const descriptionColor = colorMappings[type].textColor;
-            return token.Alert?.[descriptionColor];
+            const descriptionColor = colorMappings[type!].textColor;
+            return token.color.text?.[descriptionColor];
         }};
     }
 `;
 
-export const StyledMessage = styled.div<{ type; token }>`
+export const StyledMessage = styled.div<{
+    type: AlertProps["type"];
+    token: EnigmaTokens;
+}>`
     color: ${({ type, token }) => {
-        const descriptionColor = colorMappings[type].textColor;
-        return token.Alert?.[descriptionColor];
+        const descriptionColor = colorMappings[type!].textColor;
+        return token.color.text?.[descriptionColor];
     }};
     font-weight: 500;
 `;

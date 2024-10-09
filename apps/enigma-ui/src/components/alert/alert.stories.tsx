@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Space } from "antd";
 import { ChevronRightOutlined } from "@phonepe/enigma-ui-icons";
 import styled from "@emotion/styled";
+import { css } from "@emotion/css";
 import { ThemeProvider } from "@providers/themeProvider";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Button } from "@components/button";
@@ -29,22 +30,35 @@ const StyledSpace = styled(Space)`
 
 const DefaultAction = ({ textColor = "#3D3D3D", onClick = () => {} }) => {
     const token = useEnigmaToken();
+    const buttonStyles = css`
+        color: ${token.color.text?.[textColor]} !important;
+        font-weight: 500;
+
+        :hover {
+            text-decoration: underline;
+        }
+    `;
+
     return (
         <StyledSpace>
             <Button
                 size="medium"
-                type="tertiary"
-                style={{ color: token.Alert?.[textColor], fontWeight: "500" }}
+                type="hyperlink"
+                className={buttonStyles}
                 onClick={onClick}
             >
                 Learn More
             </Button>
             <Button
                 size="medium"
-                type="tertiary"
-                icon={<ChevronRightOutlined size="small" />}
+                type="hyperlink"
+                icon={
+                    <div style={{ display: "flex", justifyContent: "center" }}>
+                        <ChevronRightOutlined size="small" />
+                    </div>
+                }
                 iconPosition="end"
-                style={{ color: token.Alert?.[textColor], fontWeight: "500" }}
+                className={buttonStyles}
                 onClick={onClick}
             >
                 View Changes
@@ -143,7 +157,11 @@ const PrimaryAction = () => {
             <Button
                 size="medium"
                 type="secondary"
-                icon={<ChevronRightOutlined size="small" />}
+                icon={
+                    <div style={{ display: "flex", justifyContent: "center" }}>
+                        <ChevronRightOutlined size="small" />
+                    </div>
+                }
                 iconPosition="end"
                 data-testid="primary-button"
             >

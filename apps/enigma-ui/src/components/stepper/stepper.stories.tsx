@@ -40,70 +40,67 @@ const itemsWithCustomIcons: IStepperItemProps[] = [
 
 const defaultItems: IStepperItemProps[] = [
     {
-        label: "Title 1",
-        status: "error",
-        description: "Error State",
-    },
-    {
-        label: "Title 2",
-        status: "pending",
-        description: "Pending State",
-    },
-    {
-        label: "Title 1",
+        label: "Objective",
         status: "complete",
-        description: "Completed State",
+        description: "Involves defining the overall goals and objectives.",
     },
     {
-        label: "Title 1",
-        status: "default",
-        description: "Default State",
+        label: "Campaign Setup",
+        status: "pending",
+        description: "Set up the basic parameters and structure.",
     },
     {
-        label: "Title 1",
+        label: "Targeting",
+        status: "error",
+        description: "Define your target audience and demographics.",
+    },
+    {
+        label: "Build Experience",
         status: "active",
-        description: "Active State",
+        description: "Create the content and design for your campaign.",
+    },
+    {
+        label: "Review & Publish",
+        status: "default",
+        description: "Review and finalize your campaign before publishing it.",
+    },
+];
+
+const defaultItemsWithoutStatus: IStepperItemProps[] = [
+    {
+        label: "Objective",
+        description: "Involves defining the overall goals and objectives.",
+    },
+    {
+        label: "Campaign Setup",
+        description: "Set up the basic parameters and structure.",
+    },
+    {
+        label: "Targeting",
+        description: "Define your target audience and demographics.",
+    },
+    {
+        label: "Build Experience",
+        description: "Create the content and design.",
+    },
+    {
+        label: "Review & Publish",
+        description: "Review and finalize your campaign before publishing it.",
     },
 ];
 export const PlayGround: Story = {
-    parameters: {
-        controls: {
-            include: ["title", "orientation", "className", "style", "items"],
-        },
-    },
-
     argTypes: {
-        title: {
-            description: "Title of the step",
-        },
         items: {
             description:
                 "Individual step in the component containing the following properties:\n\n" +
-                "- `key?`: React.Key\n" +
-                "- `className?`: string\n" +
-                "- `label?`: string\n" +
+                "- `label?`: ReactNode\n" +
                 "- `description?`: ReactNode\n" +
                 "- `icon?`: ReactNode\n" +
+                "- `key?`: React.Key\n" +
                 "- `onClick`:()=>void\n" +
-                "- `style?`: CSSProperties\n" +
-                "- `status?`:active,default,pending,error,completed\n",
-        },
-        orientation: {
-            description: "To specify the direction of the stepper",
-            control: {
-                type: "radio",
-            },
-            options: [
-                StepperOrientation.horizontal,
-                StepperOrientation.vertical,
-            ],
-            defaultValue: { summary: StepperOrientation.horizontal },
-        },
-        className: {
-            description: "Additional class to Steps	",
-        },
-        style: {
-            description: "Additional styles to Steps",
+                "- `status?`:active,default,pending,error,completed\n" +
+                "- `className?`: string\n" +
+                "- `style?`: CSSProperties\n",
         },
     },
     args: {
@@ -128,6 +125,12 @@ export const Custom: Story = {
             <Row>
                 <Divider>Stepper Horizontal Layout with custom icons</Divider>
                 <Stepper {...args} items={itemsWithCustomIcons} />
+                <Divider>Stepper Horizontal Layout with active step</Divider>
+                <Stepper
+                    {...args}
+                    items={defaultItemsWithoutStatus}
+                    current={3}
+                />
             </Row>
         </ThemeProvider>
     ),
@@ -141,7 +144,7 @@ export const Vertical: Story = {
         <ThemeProvider>
             <Row>
                 <Divider>Stepper Vertical Layout</Divider>
-                <Stepper {...args} orientation="vertical" />
+                <Stepper {...args} orientation={StepperOrientation.vertical} />
             </Row>
         </ThemeProvider>
     ),

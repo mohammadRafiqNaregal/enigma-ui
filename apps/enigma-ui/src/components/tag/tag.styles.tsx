@@ -1,107 +1,77 @@
 import { css } from "@emotion/react";
 import styled from "@emotion/styled";
-import { Size } from "@type/sizing";
-import { XCloseIcon } from "@assets/icons";
-import { StyledTagProps, CloseIconProps, DefaultIconProps } from "./tag.types";
+import { fontWeight } from "@css/variables";
+import { IStyledTagProps, TagSize } from "./tag.types";
 
-export const StyledTag = styled.span<StyledTagProps>`
+export const StyledTag = styled.span<IStyledTagProps>`
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    vertical-align: top;
-    ${({ token: { colorBorder, fontFamily }, color }) => css`
-        border-radius: 4px;
-        border: 1px solid ${colorBorder};
-        margin-right: 8px;
-        background-color: ${color};
-        font-family: ${fontFamily};
-
-        & > *:not(:last-child) {
-            margin-right: 4px;
-        }
-    `}
-    ${(props) => getTagStylesBySize(props)}
-    ${({ hasOnClick }) => css`
-        cursor: ${hasOnClick ? "pointer" : ""};
-    `}
+    justify-content: center;
+    border-radius: 4px;
+    padding: 0 8px;
+    font-size: 10px; // This needs to be tokenized
+    ${(props) => getTagStyles(props as Required<IStyledTagProps>)}
 `;
 
-const getTagStylesBySize = ({
-    hasCloseIcon,
-    hasPrefix,
+const getTagStyles = ({
     token,
     size,
-}: StyledTagProps) => {
-    const { fontSizeSM, fontSize, lineHeight } = token;
+    type,
+    variant,
+}: Required<IStyledTagProps>) => {
+    const sizeStyles = css`
+        height: ${size === "small" ? TagSize.small : TagSize.xs};
+        font-weight: ${size === "small" ? fontWeight.bold : fontWeight.normal};
+    `;
 
-    // The padding can change basis on if tag has a prefix or a closeIcon.
-    // We can't keep both the values same as either of the icons(prefix or closeIcon) can be present or absent.
-    const paddingLeft = hasPrefix ? "4px" : "8px";
-    const paddingRight = hasCloseIcon ? "4px" : "8px";
+    const tokenColors = {
+        error: {
+            text: token.color.text.textDanger,
+            border: token.color.border.borderDanger,
+            background: token.color.bg.fill.fillDanger,
+            backgroundSubtler: token.color.bg.fill.fillDangerSubtler,
+        },
+        pending: {
+            text: token.color.text.textCaution,
+            border: token.color.border.borderCaution,
+            background: token.color.bg.fill.fillCaution,
+            backgroundSubtler: token.color.bg.fill.fillCautionSubtler,
+        },
+        success: {
+            text: token.color.text.textSuccess,
+            border: token.color.border.borderSuccess,
+            background: token.color.bg.fill.fillSuccess,
+            backgroundSubtler: token.color.bg.fill.fillSuccessSubtler,
+        },
+        info: {
+            text: token.color.text.textInfo,
+            border: token.color.border.borderInfo,
+            background: token.color.bg.fill.fillInfo,
+            backgroundSubtler: token.color.bg.fill.fillInfoSubtler,
+        },
+    };
 
-    switch (size) {
-        case Size.small:
-            return css`
-                padding: 2px ${paddingRight} 2px ${paddingLeft};
-                font-size: ${fontSizeSM}px;
-            `;
-        case Size.large:
-            return css`
-                padding: 4px ${paddingRight} 4px ${paddingLeft};
-                font-size: ${fontSize}px;
-                line-height: ${lineHeight};
-            `;
-        case "medium":
-        default:
-            return css`
-                padding: 2px ${paddingRight} 2px ${paddingLeft};
-                font-size: ${fontSize}px;
-                line-height: ${lineHeight};
-            `;
-    }
-};
+    const variantStyles = {
+        outlined: css`
+            color: ${tokenColors[type].text};
+            border: 1px solid ${tokenColors[type].border};
+            background-color: ${tokenColors[type].backgroundSubtler};
+        `,
+        solid: css`
+            color: ${token.color.text.textInverse};
+            background-color: ${tokenColors[type].background};
+        `,
+        cornerStuck: css`
+            color: ${token.color.text.textInverse};
+            background-color: ${tokenColors[type].background};
+            padding: 0 12px;
+            border-radius: 8px 0 16px 0;
+        `,
+    };
 
-export const StyledCloseIconContainer = styled.span<CloseIconProps>`
-    display: inline-flex;
-    align-items: center;
-    cursor: pointer;
-
-    ${({ applyDefaultStyles, token }) =>
-        applyDefaultStyles
-            ? css`
-                  & svg {
-                      transition: color 0.2s;
-                      color: ${token.colorBgMask};
-                  }
-
-                  & > svg:hover {
-                      color: ${token.colorBgSpotlight};
-                  }
-              `
-            : ""}
-`;
-
-export const StyledDefaultCloseIcon = styled(XCloseIcon)<DefaultIconProps>`
-    ${(props) => getIconSize(props)}
-`;
-
-const getIconSize = ({ size }: DefaultIconProps) => {
-    switch (size) {
-        case Size.small:
-            return css`
-                width: 12px;
-                height: 12px;
-            `;
-        case Size.large:
-            return css`
-                width: 20px;
-                height: 20px;
-            `;
-        case "medium":
-        default:
-            return css`
-                width: 16px;
-                height: 16px;
-            `;
-    }
+    return css`
+        ${sizeStyles};
+        ${variantStyles[variant]}
+    `;
 };

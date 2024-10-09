@@ -13,7 +13,8 @@ import { DataValue, ITableColumn } from "../../table.types";
 const SELECT_BOX = "select-box";
 
 const formatCellView = (cellView: ReactNode) => {
-    if (cellView === 0) return 0;
+    if (typeof cellView === "number" || typeof cellView === "boolean")
+        return cellView;
 
     if (isEmpty(cellView)) return "-";
 
@@ -74,10 +75,12 @@ export const getColumnsDefinitions = <T,>(
                     <Checkbox
                         {...{
                             checked: table.getIsAllRowsSelected(),
-                            indeterminate: table.getIsSomeRowsSelected(),
+                            indeterminate:
+                                !table.getIsAllRowsSelected() &&
+                                table.getIsSomeRowsSelected(),
                             onChange: (e) => {
-                                toggleAllRowsSelection(table, e.target.checked);
                                 table.getToggleAllRowsSelectedHandler()(e);
+                                toggleAllRowsSelection(table, e.target.checked);
                             },
                         }}
                     />
@@ -88,10 +91,10 @@ export const getColumnsDefinitions = <T,>(
                             checked: row.getIsSelected(),
                             disabled: !row.getCanSelect(),
                             onChange: (e) => {
+                                row.getToggleSelectedHandler()(e);
                                 handleRowSelection(table, {
                                     [row.id]: e.target.checked,
                                 });
-                                row.getToggleSelectedHandler()(e);
                             },
                         }}
                     />
@@ -100,6 +103,7 @@ export const getColumnsDefinitions = <T,>(
                     align: "left",
                     isActionColumn: true,
                     className: selectBox,
+                    sortable: false,
                 },
             }) as ColumnDef<T, ITableColumn<T>>,
             ...renderedColumns,

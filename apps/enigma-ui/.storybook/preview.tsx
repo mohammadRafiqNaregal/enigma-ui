@@ -1,8 +1,9 @@
 import { Preview } from "@storybook/react";
 import { withPerformance } from "storybook-addon-performance";
 import { AppTheme, Theming } from "../src/components/theming";
-import React, { useEffect } from "react";
+import React from "react";
 import { useGlobals } from "@storybook/preview-api";
+import { DocsWrapper } from "./docsWrapper";
 
 const preview: Preview = {
     globalTypes: {
@@ -23,6 +24,7 @@ const preview: Preview = {
             },
         },
         docs: {
+            container: DocsWrapper,
             toc: {
                 headingSelector: "h1, h2, h3, h4",
                 disable: false,

@@ -29,14 +29,19 @@ const getIcon = (type, token) => {
     const iconColor = colorMappings[type].iconColor;
     switch (type) {
         case AlertType.SUCCESS:
-            return <CheckCircleOutlined color={token.Alert[iconColor]} />;
+            return (
+                <CheckCircleOutlined color={token.color.icon?.[iconColor]} />
+            );
         case AlertType.WARNING:
-            return <AlertTriangleOutlined color={token.Alert[iconColor]} />;
+            return (
+                <AlertTriangleOutlined color={token.color.icon?.[iconColor]} />
+            );
         case AlertType.ERROR:
-            return <AlertCircleOutlined color={token.Alert[iconColor]} />;
         case AlertType.INFO:
         default:
-            return <AlertCircleOutlined color={token.Alert[iconColor]} />;
+            return (
+                <AlertCircleOutlined color={token.color.icon?.[iconColor]} />
+            );
     }
 };
 
@@ -55,7 +60,7 @@ export const Alert = forwardRef<HTMLElement, AlertProps>(
         const iconColor = colorMappings[type].iconColor;
         const customCloseIcon = {
             "aria-label": "close",
-            "closeIcon": <XOutlined color={token.Alert?.[iconColor]} />,
+            "closeIcon": <XOutlined color={token.color.icon?.[iconColor]} />,
         };
         return (
             <StyledAlert

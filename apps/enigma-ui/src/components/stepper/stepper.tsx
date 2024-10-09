@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { StyledStepperContainer } from "./stepper.styles";
 import {
@@ -7,14 +7,24 @@ import {
     StepperType,
 } from "./stepper.types";
 import { StepperItem } from "./stepperItem";
-import { getPrevItemStatus } from "./stepperBase.util";
+import { getNextItemStatus, getStatus } from "./stepperBase.util";
 
 export const Stepper = ({
     items = [],
     orientation = StepperOrientation.horizontal,
+    current = 0,
     ...props
 }: IStepperProps) => {
     const token = useEnigmaToken();
+
+    const stepperItems = useMemo(
+        () =>
+            items.map((item, index) => ({
+                ...item,
+                status: item.status ?? getStatus(index, items, current),
+            })),
+        [items, current]
+    );
 
     return (
         <StyledStepperContainer
@@ -23,15 +33,15 @@ export const Stepper = ({
             token={token}
             {...props}
         >
-            {items.map(
+            {stepperItems.map(
                 (
                     {
                         label,
                         description,
                         icon,
                         onClick,
-                        status,
                         key,
+                        status,
                         ...props
                     },
                     index
@@ -44,7 +54,7 @@ export const Stepper = ({
                         onClick={onClick}
                         status={status}
                         orientation={orientation}
-                        prevItemStatus={getPrevItemStatus(index, items)}
+                        nextItemStatus={getNextItemStatus(index, stepperItems)}
                         type={StepperType.stepper}
                         {...props}
                     />

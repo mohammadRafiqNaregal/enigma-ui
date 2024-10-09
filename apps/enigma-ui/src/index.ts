@@ -8,7 +8,7 @@ export {
 export { Radio, RadioProps } from "@components/radio";
 export { Loader, LoaderProps } from "@components/loader";
 export { Switch, SwitchProps } from "@components/switch";
-export { Link, Text, Title } from "@components/typography";
+export { Link, Text, Title, Code, Footnote } from "@components/typography";
 export { Toast, ToastConfig, GlobalToastConfig } from "@components/toast";
 export { Modal, ModalProps } from "@components/modal";
 export { DatePicker, DatePickerProps } from "@components/datePicker";
@@ -37,7 +37,6 @@ export {
 export { ThemeProvider } from "@providers/themeProvider";
 export * from "@components/pagination";
 export * from "@components/table";
-export { Badge, BadgeProps } from "@components/badge";
 export {
     Breadcrumb,
     BreadcrumbItem,
@@ -57,4 +56,15 @@ export {
     Timeline,
     ITimelineProps,
 } from "@components/stepper";
+
+export { RangePicker, RangePickerProps } from "@components/rangePicker";
+export { Alert, AlertProps } from "@components/alert";
+
+// Hooks
 export { useConsumerToken as useToken } from "./hooks/useConsumerToken";
+export {
+    FileUpload,
+    FileUploadProps,
+    LIST_IGNORE,
+    UploadFile,
+} from "@components/fileUpload";

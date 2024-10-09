@@ -25,7 +25,7 @@ export interface IStepperItemBaseProps
      * status of step - default, active, complete, error, pending
      */
     status?: keyof typeof StepperStatus;
-    prevItemStatus?: StatusType;
+    nextItemStatus?: StatusType;
     orientation?: keyof typeof StepperOrientation;
     key?: React.Key;
     type?: keyof typeof StepperType;
@@ -34,7 +34,7 @@ export interface IStepperItemBaseProps
 export interface IStepperItemProps
     extends Omit<
         IStepperItemBaseProps,
-        "type" | "prevItemStatus" | "orientation"
+        "type" | "nextItemStatus" | "orientation"
     > {}
 
 export interface ITimelineItemProps
@@ -51,6 +51,10 @@ export interface IStepperProps extends React.OlHTMLAttributes<HTMLElement> {
      * orientation of the component - horizontal | vertical
      */
     orientation?: keyof typeof StepperOrientation;
+    /**
+     * the current active step
+     */
+    current?: number;
 }
 
 export interface ITimelineProps extends Omit<IStepperProps, "items"> {
@@ -63,18 +67,18 @@ export interface ITimelineProps extends Omit<IStepperProps, "items"> {
 export interface IStyledStepperIconContainerProps
     extends Pick<
         IStyledStepperItemProps,
-        "status" | "orientation" | "prevItemStatus" | "token"
+        "status" | "orientation" | "nextItemStatus" | "token"
     > {}
 
 export interface IStyledStepperIconProps
-    extends Pick<IStyledStepperItemProps, "icon" | "status"> {}
+    extends Pick<IStyledStepperItemProps, "icon" | "status" | "type"> {}
 
 export interface IStyledStepperItemProps extends IStepperItemBaseProps {
     token: EnigmaTokens;
 }
 
 export interface IStyledStepperContentProps
-    extends Pick<IStepperProps, "orientation"> {
+    extends Pick<IStyledStepperItemProps, "orientation" | "type"> {
     token: EnigmaTokens;
 }
 

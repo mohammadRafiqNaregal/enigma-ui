@@ -19,7 +19,8 @@ export const Skeleton: React.FC<SkeletonProps> = ({
                     {...rest}
                     token={token}
                 >
-                    {children}
+                    {/*empty space to allow skeleton to dynamically adjust its height */}
+                    &nbsp; {children}
                 </StyledSkeleton>
             ))}
         </>

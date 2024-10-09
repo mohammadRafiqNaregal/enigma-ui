@@ -4,14 +4,10 @@ import { SizeKeys } from "@type/sizing";
 
 export type DatePickerProps = Omit<AntdDatePickerProps, "picker" | "size"> & {
     // Add any additional props
-    popupClassName?: string;
-    showNow?: boolean;
-    showToday?: boolean;
-    showTime?: boolean;
     picker?: Exclude<AntdDatePickerProps["picker"], "time">;
+    showTime?: boolean;
     label?: string;
     helperText?: string;
-    required?: boolean;
     size?: SizeKeys;
 };
 

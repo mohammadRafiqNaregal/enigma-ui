@@ -1,13 +1,12 @@
 import React from "react";
 import { css } from "@emotion/css";
 import type { Meta, StoryObj } from "@storybook/react";
-import { RowSelectionState } from "@tanstack/react-table";
 import { Col, Row } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Checkbox } from "@components/checkbox";
 import { Toast } from "@components/toast";
 import Typography from "@components/typography/typography";
-import { IDeveloper, useTableMock } from "./mocks/useTableMock";
+import { IDeveloper, useTableMock } from "./mocks/useTableMock.mock";
 import Table from "./table";
 import {
     Direction,
@@ -136,7 +135,7 @@ export const RowClick: Story = {
         <MockStory
             onRowClick={(developer) =>
                 Toast.info({
-                    message: `Row clicked: ${developer.name}`,
+                    content: `Row clicked: ${developer.name}`,
                 })
             }
         />
@@ -180,41 +179,24 @@ export const SortableTable: Story = {
             column: ITableColumn<IDeveloper>,
             direction: Direction
         ) => {
-            const param = column?.dataKey || column.id;
+            const sorter = (a, b) => {
+                if (typeof a[param] === "string")
+                    return a[param].localeCompare(b[param]);
+                return a[param] - b[param];
+            };
+
+            const param = column.dataKey || column.id;
+
             return direction == "asc"
-                ? [...data].sort(function (a, b) {
-                      return a[param]
-                          .toString()
-                          .localeCompare(b[param].toString());
-                  })
-                : [...data].sort(function (a, b) {
-                      return (
-                          a[param]
-                              .toString()
-                              .localeCompare(b[param].toString()) * -1
-                      );
-                  });
+                ? [...data].sort(sorter)
+                : [...data].sort((a, b) => sorter(b, a));
         };
-        return <MockStory scrollable={false} onSort={onSort} />;
+        return <MockStory onSort={onSort} />;
     },
 };
 
 export const RowSelection: Story = {
     render: () => {
-        const onSelectionChange = (
-            data: string[],
-            action?: RowSelectionState[]
-        ) => {
-            let message = `Change in selected rows, selected_rows:[ ${data} ]    `;
-            if (action && action.length == 1) {
-                const [[actionRow, actionValue]] = Object.entries(action[0]);
-                message += `
-                    Action: Row with id ${actionRow} is ${actionValue ? "selected" : "deselcted"}`;
-            }
-            Toast.info({
-                message: message,
-            });
-        };
         const getCheckBoxState = (data: IDeveloper) => {
             if (data?.id % 2 === 0)
                 return {
@@ -226,22 +208,26 @@ export const RowSelection: Story = {
                 isDisabled: true,
             };
         };
+
         return (
             <>
-                <Typography.Text style={{ margin: "2px" }}>
-                    Multi Row Selection
-                </Typography.Text>
-                <MockStory
-                    onSelectionChange={onSelectionChange}
-                    selectionMode={RowSelectionType.MULTI}
-                />
-                <Typography.Text style={{ margin: "2px" }}>
-                    Setting Inital States for checkboxes
-                </Typography.Text>
-                <MockStory
-                    selectionMode={RowSelectionType.MULTI}
-                    getCheckBoxState={getCheckBoxState}
-                />
+                <div>
+                    <Typography.Text style={{ margin: "2px" }}>
+                        Multi Row Selection
+                    </Typography.Text>
+
+                    <MockStory selectionMode={RowSelectionType.MULTI} />
+                </div>
+
+                <div style={{ margin: "2rem 0" }}>
+                    <Typography.Text style={{ margin: "2px" }}>
+                        Setting Inital States for checkboxes
+                    </Typography.Text>
+                    <MockStory
+                        selectionMode={RowSelectionType.MULTI}
+                        getCheckBoxState={getCheckBoxState}
+                    />
+                </div>
             </>
         );
     },

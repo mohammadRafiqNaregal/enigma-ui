@@ -8,7 +8,7 @@ const commonInput = {
         {
             closeBundle() {
                 if (!process.env.ROLLUP_WATCH) {
-                    setTimeout(() => process.exit(0));
+                    setTimeout(() => process.exit(0), 5000);
                 }
             },
             name: "force-close",

@@ -2,7 +2,10 @@ import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { TabsProps } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
+import { Divider } from "@components/divider";
+import { Row } from "@components/row";
 import { Tabs } from "./tabs";
+import { TabType } from "./tabs.types";
 
 const meta: Meta<typeof Tabs> = {
     title: "Tabs",
@@ -68,29 +71,21 @@ const tabItems: TabsProps["items"] = [
 export const PlayGround: Story = {
     render: (args) => (
         <ThemeProvider>
-            <Tabs type="primary" items={tabItems} {...args} />
+            <Tabs type={TabType.primary} items={tabItems} {...args} />
         </ThemeProvider>
     ),
 };
-
-export const Primary: Story = {
+export const Variants: Story = {
     render: () => (
         <ThemeProvider>
-            <Tabs items={tabItems} type="primary" />
-        </ThemeProvider>
-    ),
-};
-export const Secondary: Story = {
-    render: () => (
-        <ThemeProvider>
-            <Tabs items={tabItems} type="secondary" />
-        </ThemeProvider>
-    ),
-};
-export const Vertical: Story = {
-    render: () => (
-        <ThemeProvider>
-            <Tabs type="primary" tabPosition="left" items={tabItems} />
+            <Row>
+                <Divider>Tab with primary variant</Divider>
+                <Tabs type={TabType.primary} items={tabItems} />
+                <Divider>Tab with underlined variant</Divider>
+                <Tabs type={TabType.underlined} items={tabItems} />
+                <Divider>Tab with segmented variant</Divider>
+                <Tabs type={TabType.segmented} items={tabItems} />
+            </Row>
         </ThemeProvider>
     ),
 };

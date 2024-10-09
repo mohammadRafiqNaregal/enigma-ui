@@ -20,6 +20,7 @@
         "jsx": "react-jsx",
         "importHelpers": true,
         "experimentalDecorators": true,
+        "resolveJsonModule": true,
         "paths": {
             "@components/*": ["src/components/*"],
             "@providers/*": ["src/providers/*"],

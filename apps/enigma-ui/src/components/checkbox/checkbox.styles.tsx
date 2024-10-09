@@ -63,9 +63,7 @@ const getCheckboxCSS = (
             background-color: ${!disabled &&
             indeterminate &&
             token.colorPrimary};
-            border-radius: ${size === Size.large
-                ? token.borderRadius
-                : token.borderRadiusSM}px;
+            border-radius: ${token.borderRadiusSM}px;
 
             :hover {
                 background-color: ${!(disabled || checked || indeterminate) &&

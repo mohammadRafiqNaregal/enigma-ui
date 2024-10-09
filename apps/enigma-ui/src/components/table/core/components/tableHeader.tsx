@@ -1,40 +1,16 @@
 import React, { useCallback, useMemo } from "react";
-import { ArrowDownOutlined, ArrowUpOutlined } from "@ant-design/icons";
-import { Header, HeaderGroup, flexRender } from "@tanstack/react-table";
+import { HeaderGroup, flexRender } from "@tanstack/react-table";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import {
+    headerContent,
+    headerIcon,
+    headerLabel,
     StyledHeaderCell,
     StyledHeaderRow,
     StyledTableHead,
-    FixedIcon,
-    FloatingIcon,
 } from "../../table.styles";
-import { IColumnMeta, SortingState } from "../../table.types";
-
-function ArrowIcon<T>({
-    header,
-    sortingState,
-    handleSort,
-    isActionColumn,
-}: {
-    header: Header<T, unknown>;
-    sortingState: SortingState | null;
-    handleSort: () => void;
-    isActionColumn?: boolean;
-}) {
-    const isSortingColumn = sortingState?.columnIndex === header.index;
-    const isAscDirection = isSortingColumn && sortingState.direction === "asc";
-    const Icon = isSortingColumn
-        ? isAscDirection
-            ? ArrowUpOutlined
-            : ArrowDownOutlined
-        : ArrowUpOutlined;
-
-    const iconClassName = isSortingColumn
-        ? FixedIcon
-        : !isActionColumn && FloatingIcon;
-    return <Icon className={iconClassName || ""} onClick={handleSort} />;
-}
+import { Direction, IColumnMeta, SortingState } from "../../table.types";
+import SortIcon from "./sortIcon";
 
 function TableHeader<T>({
     headers,
@@ -53,7 +29,7 @@ function TableHeader<T>({
         return headers.map((header) => {
             return header.headers.filter((columnHead) => {
                 const columnMeta = columnHead.column.columnDef
-                    ?.meta as IColumnMeta;
+                    ?.meta as IColumnMeta<T>;
                 return columnMeta?.isActionColumn;
             });
         });
@@ -65,7 +41,7 @@ function TableHeader<T>({
                 {actionColumns.map((columnHeads) =>
                     columnHeads.map((columnHead) => {
                         const columnMeta = columnHead.column.columnDef
-                            ?.meta as IColumnMeta;
+                            ?.meta as IColumnMeta<T>;
                         return (
                             <col
                                 className={columnMeta?.className || ""}
@@ -95,11 +71,16 @@ function TableHeader<T>({
                                 ellipsis,
                                 align = "left",
                                 className,
-                                isActionColumn = false,
-                            } = columnDef.meta as IColumnMeta;
-                            const handleSortClick = () => {
-                                handleSort(header.index);
-                            };
+                                sortable,
+                            } = columnDef.meta as IColumnMeta<T>;
+
+                            const sortingEnabled =
+                                sortingState?.columnIndex === header.index;
+
+                            const direction = sortingEnabled
+                                ? sortingState.direction
+                                : Direction.ASC;
+
                             return (
                                 <StyledHeaderCell
                                     token={token}
@@ -109,15 +90,25 @@ function TableHeader<T>({
                                     textAlign={align}
                                     truncate={ellipsis}
                                 >
-                                    {flexRender(columnDef.header, getContext())}
-                                    {sortingState && (
-                                        <ArrowIcon
-                                            header={header}
-                                            sortingState={sortingState}
-                                            handleSort={handleSortClick}
-                                            isActionColumn={isActionColumn}
-                                        />
-                                    )}
+                                    <div className={headerContent}>
+                                        <div className={headerLabel}>
+                                            {flexRender(
+                                                columnDef.header,
+                                                getContext()
+                                            )}
+                                        </div>
+
+                                        {sortingState && sortable && (
+                                            <SortIcon
+                                                direction={direction}
+                                                enabled={sortingEnabled}
+                                                handleSort={() => {
+                                                    handleSort(header.index);
+                                                }}
+                                                className={headerIcon}
+                                            />
+                                        )}
+                                    </div>
                                 </StyledHeaderCell>
                             );
                         })}

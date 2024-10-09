@@ -1,52 +1,26 @@
 import React from "react";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
-import {
-    StyledTag,
-    StyledCloseIconContainer,
-    StyledDefaultCloseIcon,
-} from "./tag.styles";
+import { StyledTag } from "./tag.styles";
 import { TagProps } from "./tag.types";
 
 export const Tag: React.FC<TagProps> = ({
-    closeIcon,
-    prefix,
-    onClose,
     children,
-    size = "medium",
-    onClick,
+    type = "info",
+    size = "small",
+    variant = "outlined",
     ...rest
 }) => {
     const token = useEnigmaToken();
-    const showDefaultCloseIcon = typeof closeIcon === "boolean";
 
     return (
         <StyledTag
             token={token}
-            hasPrefix={Boolean(prefix)}
-            hasCloseIcon={Boolean(closeIcon)}
-            hasOnClick={Boolean(onClick)}
+            type={type}
             size={size}
-            onClick={onClick}
+            variant={variant}
             {...rest}
         >
-            {prefix}
-            <span>{children}</span>
-            {closeIcon && (
-                <StyledCloseIconContainer
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        onClose?.(e);
-                    }}
-                    applyDefaultStyles={showDefaultCloseIcon}
-                    token={token}
-                >
-                    {showDefaultCloseIcon ? (
-                        <StyledDefaultCloseIcon size={size} />
-                    ) : (
-                        closeIcon
-                    )}
-                </StyledCloseIconContainer>
-            )}
+            {children}
         </StyledTag>
     );
 };

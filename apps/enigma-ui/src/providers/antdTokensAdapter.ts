@@ -6,12 +6,6 @@ const getAntdCustomTokens = (tokens: ConsumerTokens): ICustomTokens => ({
     Select: {
         colorBgFillSubtle: "#EAECF0",
     },
-    Alert: {
-        colorSuccessIcon: "#039855",
-        colorWarningIcon: "#DC6803",
-        colorErrorIcon: "#D92D20",
-        colorInfoIcon: "#7228C8",
-    },
     Chips: {
         colorBorder: "#D0D5DD",
         colorText: "#3D3D3D",
@@ -44,7 +38,7 @@ const getMapTokens = (consumerTokens: ConsumerTokens): Partial<MapToken> => ({
 const getDefaultComponentTokens = (
     tokens: ConsumerTokens
 ): ThemeConfig["components"] & ICustomTokens => {
-    const { Alert = {}, Chips = {}, Select = {} } = getAntdCustomTokens(tokens);
+    const { Chips = {}, Select = {} } = getAntdCustomTokens(tokens);
 
     return {
         /**
@@ -110,13 +104,6 @@ const getDefaultComponentTokens = (
         /**
          * @deprecated
          */
-        Skeleton: {
-            paragraphMarginTop: 16,
-            blockRadius: 4,
-        },
-        /**
-         * @deprecated
-         */
         InputNumber: {
             paddingInline: 12,
             paddingInlineLG: 12,
@@ -124,20 +111,10 @@ const getDefaultComponentTokens = (
         /**
          * @deprecated
          */
-        Alert: {
-            colorSuccessBorder: "#32D583",
-            colorSuccessText: "#027A48",
-            colorSuccessBg: "#ECFDF3",
-            colorWarningBorder: "#FDB022",
-            colorWarningText: "#B54708",
-            colorWarningBg: "#FFFAEB",
-            colorErrorBorder: "#F97066",
-            colorErrorText: "#B42318",
-            colorErrorBg: "#FEF3F2",
-            colorInfoBorder: "#B888F8",
-            colorInfoText: "#7228C8",
-            colorInfoBg: "#F9F5FF",
-            ...Alert,
+        Segmented: {
+            itemSelectedBg: tokens.color.bg.fill.default,
+            itemSelectedColor: tokens.color.text.default,
+            trackBg: tokens.color.bg.surface.surfaceLayer2,
         },
     };
 };

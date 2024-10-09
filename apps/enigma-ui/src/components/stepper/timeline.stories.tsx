@@ -6,9 +6,9 @@ import { Divider } from "@components/divider";
 import { Row } from "@components/row";
 import { Timeline } from "./timeline";
 import {
-    StepperOrientation,
     StepperStatus,
     ITimelineItemProps,
+    StepperOrientation,
 } from "./stepper.types";
 const meta: Meta<typeof Timeline> = {
     title: "Timeline",
@@ -39,58 +39,63 @@ const itemsWithCustomIcons: ITimelineItemProps[] = [
 
 const defaultItems: ITimelineItemProps[] = [
     {
-        label: "Title 1",
+        label: "Objective",
         status: "complete",
-        description: "Completed State",
+        description: "Involves defining the overall goals and objectives.",
     },
     {
-        label: "Title 2",
+        label: "Campaign Setup",
         status: "active",
-        description: "Active State",
+        description: "Set up the basic parameters and structure.",
+    },
+
+    {
+        label: "Build Experience",
+        status: "active",
+        description: "Create the content and design for your campaign.",
     },
     {
-        label: "Title 1",
+        label: "Review & Publish",
         status: "default",
-        description: "Default State",
+        description: "Review and finalize your campaign before publishing it.",
     },
 ];
-export const PlayGround: Story = {
-    parameters: {
-        controls: {
-            include: ["title", "orientation", "className", "style", "items"],
-        },
+
+const defaultItemsWithoutStatus: ITimelineItemProps[] = [
+    {
+        label: "Objective",
+        description: "Involves defining the overall goals and objectives.",
     },
+    {
+        label: "Campaign Setup",
+        description: "Set up the basic parameters and structure.",
+    },
+    {
+        label: "Targeting",
+        description: "Define your target audience and demographics.",
+    },
+    {
+        label: "Build Experience",
+        description: "Create the content and design.",
+    },
+    {
+        label: "Review & Publish",
+        description: "Review and finalize your campaign before publishing it.",
+    },
+];
+
+export const PlayGround: Story = {
     argTypes: {
-        title: {
-            description: "Title of the step",
-        },
         items: {
             description:
                 "Individual step in the component containing the following properties:\n\n" +
-                "- `key?`: React.Key\n" +
-                "- `className?`: string\n" +
-                "- `label?`: string\n" +
+                "- `label?`: ReactNode\n" +
                 "- `description?`: ReactNode\n" +
                 "- `icon?`: ReactNode\n" +
-                "- `style?`: CSSProperties\n" +
-                "- `status?`:active,default,completed\n",
-        },
-        orientation: {
-            description: "To specify the direction of the timeline",
-            control: {
-                type: "radio",
-            },
-            options: [
-                StepperOrientation.horizontal,
-                StepperOrientation.vertical,
-            ],
-            defaultValue: { summary: "horizontal" },
-        },
-        className: {
-            description: "Additional class to Timeline	",
-        },
-        style: {
-            description: "Additional styles to Timeline",
+                "- `status?`:active,default,completed\n" +
+                "- `key?`: React.Key\n" +
+                "- `className?`: string\n" +
+                "- `style?`: CSSProperties\n",
         },
     },
     args: {
@@ -99,7 +104,7 @@ export const PlayGround: Story = {
     render: (args) => (
         <ThemeProvider>
             <Row>
-                <Divider>Timeline Horizontal Layout</Divider>
+                <Divider>Timeline </Divider>
                 <Timeline {...args} />
             </Row>
         </ThemeProvider>
@@ -114,21 +119,20 @@ export const Custom: Story = {
         <ThemeProvider>
             <Row>
                 <Divider>Timeline Horizontal Layout with custom icons</Divider>
-                <Timeline {...args} items={itemsWithCustomIcons} />
-            </Row>
-        </ThemeProvider>
-    ),
-};
-
-export const Vertical: Story = {
-    args: {
-        items: defaultItems,
-    },
-    render: (args) => (
-        <ThemeProvider>
-            <Row>
+                <Timeline
+                    {...args}
+                    items={itemsWithCustomIcons}
+                    orientation={StepperOrientation.horizontal}
+                />
+                <Divider>Timeline Horizontal Layout with active step</Divider>
+                <Timeline
+                    {...args}
+                    items={defaultItemsWithoutStatus}
+                    current={3}
+                    orientation={StepperOrientation.horizontal}
+                />
                 <Divider>Timeline Vertical Layout</Divider>
-                <Timeline {...args} orientation="vertical" />
+                <Timeline {...args} orientation={StepperOrientation.vertical} />
             </Row>
         </ThemeProvider>
     ),

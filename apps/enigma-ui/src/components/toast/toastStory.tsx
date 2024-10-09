@@ -2,29 +2,35 @@ import React from "react";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Button } from "@components/button";
 import { Toast } from "./toast";
-import { ToastConfig } from "./toast.types";
-
-type ToastTypes = "error" | "info" | "warning" | "custom" | "success";
+import { ToastConfig, ToastType } from "./toast.types";
 
 interface ToastStoryProps extends Partial<ToastConfig> {
-    type: ToastTypes;
+    type: `${ToastType}`;
 }
 
 const showToast = (
-    type: ToastTypes,
-    { placement = "top", message = "" }: Partial<ToastConfig> = {}
+    type: `${ToastType}`,
+    { placement = "top", content = "" }: Partial<ToastConfig> = {}
 ) => {
     Toast[type]({
-        message: message || `This is ${type} toast on ${placement}!`,
+        content: content || `This is ${type} toast on ${placement}!`,
         placement: placement,
     });
 };
 
-export const ToastStory = ({ type = "custom", ...config }: ToastStoryProps) => {
+export const ToastStory = ({
+    type = "success",
+    placement,
+    ...config
+}: ToastStoryProps) => {
     return (
         <ThemeProvider>
-            <Button onClick={() => showToast(type, config)}>
-                Open {type} Toast
+            <Button onClick={() => showToast(type, { ...config, placement })}>
+                {placement ? (
+                    <span>Open {placement} Toast</span>
+                ) : (
+                    <span>Open {type} Toast</span>
+                )}
             </Button>
         </ThemeProvider>
     );

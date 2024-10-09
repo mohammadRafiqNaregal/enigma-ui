@@ -1,4 +1,5 @@
 import styled from "@emotion/styled";
+import { Line } from "rc-progress";
 import { EnigmaTokens } from "@type/tokens";
 import { InfoPosition, ProgressType, Status } from "./progress.types";
 
@@ -19,20 +20,20 @@ export const StyledInfo = styled.div<{
     color: ${({ tokens, status }) => {
         switch (status) {
             case "success":
-                return tokens.color.border.borderSuccess;
+                return tokens.color.bg.fill.fillSuccess;
             case "exception":
-                return tokens.color.border.borderDanger;
+                return tokens.color.bg.fill.fillDanger;
             default:
                 return tokens.color.text.default;
         }
     }};
-    line-height: 1;
+    line-height: 150%;
     word-break: normal;
-    flex: 1 0 10%;
+    width: 50px;
     /* Applied linear regression from the pixel values found in Figma, [[144, 24], [200, 30], [240, 36], [280, 48], [w, f]]
     where [w = width, f = fontSize] and found the closest relation between the two */
     font-size: ${({ type, size }) =>
-        type === "circle" ? `${size * 0.15 + 5}px` : "16px"};
+        type === "circle" ? `${size * 0.15 + 5}px` : "14px"};
 
     position: ${({ type }) => (type === "circle" ? "absolute" : "initial")};
     margin-left: ${({ type, infoPosition }) => {
@@ -56,10 +57,13 @@ export const StyledProgress = styled.div<{
     display: ${({ infoPosition }) =>
         infoPosition === "default" ? "flex" : "block"};
     align-items: center;
-    margin-bottom: 8px;
     width: ${({ size, type }) => (type === "circle" ? `${size}px` : "auto")};
 
     & > svg {
         margin: 8px 0;
     }
+`;
+
+export const StyledProgressLine = styled(Line)`
+    flex: 1;
 `;

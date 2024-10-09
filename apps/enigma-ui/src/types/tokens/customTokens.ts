@@ -8,15 +8,6 @@ export interface ICustomTokens {
     /**
      * @deprecated
      */
-    Alert?: {
-        colorSuccessIcon?: string;
-        colorWarningIcon?: string;
-        colorErrorIcon?: string;
-        colorInfoIcon?: string;
-    };
-    /**
-     * @deprecated
-     */
     Chips?: {
         colorBorder?: string;
         colorText?: string;

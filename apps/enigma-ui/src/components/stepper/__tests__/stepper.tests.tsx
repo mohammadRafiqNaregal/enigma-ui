@@ -90,11 +90,11 @@ describe("Stepper Component", () => {
     });
     it("accepts custom icon and applies grayscale filter for default status", () => {
         const customIcon = <span className="customIcon" />;
-        const customItems = [
+        const customItems: IStepperItemProps[] = [
             {
                 title: "Custom Title",
                 icon: customIcon,
-                currentStatus: "default",
+                status: "default",
             },
         ];
 
@@ -116,10 +116,30 @@ describe("Stepper Component", () => {
         ];
         const { container } = render(<Stepper items={customItems} />);
         const iconElement = container.querySelector(
-            "[data-icon='radio-button-check-filled']"
+            "[aria-label='icon-complete']"
         );
         expect(iconElement?.getAttribute("color")).toBe(
             sampleColors.successColor
         );
+    });
+    it("alters status when active step is given", () => {
+        const customItems: IStepperItemProps[] = [
+            ...items,
+            {
+                title: "Custom Title",
+                status: "default",
+            },
+            {
+                title: "Custom Title",
+                status: "default",
+            },
+        ];
+        const { container } = render(
+            <Stepper items={customItems} current={5} />
+        );
+        const iconElement = container.querySelector(
+            "[aria-label='icon-complete']"
+        );
+        expect(iconElement).toBeInTheDocument();
     });
 });
