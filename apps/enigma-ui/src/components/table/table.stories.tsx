@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { css } from "@emotion/css";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Col, Row } from "antd";
@@ -191,12 +191,14 @@ export const SortableTable: Story = {
                 ? [...data].sort(sorter)
                 : [...data].sort((a, b) => sorter(b, a));
         };
-        return <MockStory onSort={onSort} />;
+        return <MockStory hasPagination onSort={onSort} />;
     },
 };
 
 export const RowSelection: Story = {
     render: () => {
+        const [selected, setSelected] = useState<string[]>([]);
+
         const getCheckBoxState = (data: IDeveloper) => {
             if (data?.id % 2 === 0)
                 return {
@@ -213,10 +215,16 @@ export const RowSelection: Story = {
             <>
                 <div>
                     <Typography.Text style={{ margin: "2px" }}>
-                        Multi Row Selection
+                        Multi Row Selection: {selected.join(", ")}
                     </Typography.Text>
 
-                    <MockStory selectionMode={RowSelectionType.MULTI} />
+                    <MockStory
+                        onSelectionChange={(_selected) => {
+                            setSelected(_selected);
+                        }}
+                        hasPagination
+                        selectionMode={RowSelectionType.MULTI}
+                    />
                 </div>
 
                 <div style={{ margin: "2rem 0" }}>

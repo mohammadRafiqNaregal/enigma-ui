@@ -4,6 +4,14 @@ import { Typography } from "antd";
 import { ConsumerTokens, EnigmaTokens } from "@type/tokens";
 import { TextAlign } from "./table.types";
 
+export const rowSelectionCheckboxClass = css`
+    &&&& {
+        * {
+            transition: visibility 0s;
+        }
+    }
+`;
+
 export const StyledTableWrapper = styled.div<{
     isLoading: boolean;
     isScrollable: boolean;

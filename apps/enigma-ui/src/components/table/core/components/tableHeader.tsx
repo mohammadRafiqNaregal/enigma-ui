@@ -17,11 +17,13 @@ function TableHeader<T>({
     stickyHeader,
     handleSort,
     sortingState,
+    isLoading,
 }: {
     headers: HeaderGroup<T>[];
     stickyHeader?: boolean;
     handleSort: (columnIndex: number) => void;
-    sortingState: SortingState | null;
+    sortingState?: SortingState;
+    isLoading?: boolean;
 }) {
     const token = useEnigmaToken();
 
@@ -98,16 +100,20 @@ function TableHeader<T>({
                                             )}
                                         </div>
 
-                                        {sortingState && sortable && (
-                                            <SortIcon
-                                                direction={direction}
-                                                enabled={sortingEnabled}
-                                                handleSort={() => {
-                                                    handleSort(header.index);
-                                                }}
-                                                className={headerIcon}
-                                            />
-                                        )}
+                                        {!isLoading &&
+                                            sortingState &&
+                                            sortable && (
+                                                <SortIcon
+                                                    direction={direction}
+                                                    enabled={sortingEnabled}
+                                                    handleSort={() => {
+                                                        handleSort(
+                                                            header.index
+                                                        );
+                                                    }}
+                                                    className={headerIcon}
+                                                />
+                                            )}
                                     </div>
                                 </StyledHeaderCell>
                             );
