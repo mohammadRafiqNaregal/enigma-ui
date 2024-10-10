@@ -3,7 +3,7 @@ import {
     useReactTable,
     getCoreRowModel,
     RowSelectionState,
-    Table,
+    Updater,
 } from "@tanstack/react-table";
 import isEmpty from "lodash/isEmpty";
 import {
@@ -16,6 +16,8 @@ import {
     SortingState,
     RowSelectionType,
     IColumnMeta,
+    RowsSelection,
+    RowsState,
 } from "./table.types";
 
 export function useTable<T>({
@@ -43,58 +45,84 @@ export function useTable<T>({
     | "getCheckBoxState"
 >) {
     const [showScrollShadow, setShowScrollShadow] = useState(false);
-    const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
-    const [sortingState, setSortingState] = useState<SortingState | null>(
+    const [rowSelection, setRowSelection] = useState<RowsSelection>({});
+    const [sortingState, setSortingState] = useState<SortingState | undefined>(
         () => {
             if (onSort)
                 return {
                     columnIndex: -1,
                     direction: Direction.DEFAULT,
                 };
-            return null;
+            return undefined;
         }
     );
     const { pageSize = 10, totalRows = -1, pageNumber = 1 } = pagination || {};
     const shouldPaginate = !isEmpty(pagination) && totalRows > pageSize;
     const tableContainer = useRef<HTMLDivElement>(null);
+    const visitedRows = useRef<RowsState>({});
 
-    const updateInitalSelectedRows = () => {
-        return getCheckBoxState
-            ? data.reduce((selectedRows, currentRow) => {
-                  selectedRows[currentRow?.[rowUniqueKey]] =
-                      getCheckBoxState(currentRow).isSelected;
-                  return selectedRows;
-              }, {})
-            : {};
+    const updateInitialSelectedRows = () => {
+        if (!getCheckBoxState) return rowSelection;
+        return data.reduce(
+            (selectedRows: RowsSelection, currentRow) => {
+                const rowId = currentRow[rowUniqueKey];
+
+                // update default state only if it has been not set previously
+                if (!visitedRows[rowId]) {
+                    selectedRows[rowId] =
+                        getCheckBoxState(currentRow).isSelected ??
+                        selectedRows[rowId];
+                }
+
+                visitedRows[rowId] = true;
+                return selectedRows;
+            },
+            { ...rowSelection }
+        );
     };
 
-    const handleRowSelection = (
-        table: Table<T>,
-        actionRow: RowSelectionState
-    ) => {
-        let selectedRowsRecord = table.getState().rowSelection;
-        selectedRowsRecord = { ...selectedRowsRecord, ...actionRow };
-        const selectedRows = Object.keys(selectedRowsRecord).filter(
-            (key) => selectedRowsRecord[key]
-        );
-        onSelectionChange?.(selectedRows, [actionRow]);
-    };
+    const updateSelectedRows = (updater: Updater<RowSelectionState>) => {
+        if (typeof updater === "function") {
+            const updatedRowsSelection = updater(rowSelection);
+            const currentPageRows = table.getPaginationRowModel().rows;
 
-    const toggleAllRowsSelection = (table: Table<T>, selection: boolean) => {
-        const selectedRowsRecord = table.getState().rowSelection;
-        const selectedRows = Object.keys(selectedRowsRecord).filter(
-            (key) => selectedRowsRecord[key]
-        );
-        const action = table.getRowModel().rows.map((row) => {
-            if (selection) selectedRows.push(row.id);
-            return { [row.id]: selection };
-        });
-        onSelectionChange?.(selectedRows, action);
+            // handle disabled rows, i.e retain row selection even on toggle
+            if (getCheckBoxState) {
+                for (const row of currentPageRows) {
+                    const rowState = getCheckBoxState(row.original);
+                    if (rowState?.isDisabled) {
+                        updatedRowsSelection[row.id] = !!rowState.isSelected;
+                    }
+                }
+            }
+
+            // extracts rows that have been changed in the current page
+            const changedSelections = currentPageRows
+                .filter(
+                    (row) =>
+                        !!updatedRowsSelection[row.id] !== row.getIsSelected()
+                )
+                .reduce(
+                    (changedSelections: RowsSelection, row) => ({
+                        ...changedSelections,
+                        [row.id]: !!updatedRowsSelection[row.id],
+                    }),
+                    {}
+                );
+
+            setRowSelection({ ...updatedRowsSelection });
+            onSelectionChange?.(
+                Object.keys(updatedRowsSelection).filter(
+                    (rowId) => !!updatedRowsSelection[rowId]
+                ),
+                changedSelections
+            );
+        }
     };
 
     useEffect(() => {
         setRowSelection((prev) => {
-            return { ...updateInitalSelectedRows(), ...prev };
+            return { ...prev, ...updateInitialSelectedRows() };
         });
     }, [data]);
 
@@ -102,8 +130,6 @@ export function useTable<T>({
         () =>
             getColumnsDefinitions<T>(
                 columns,
-                handleRowSelection,
-                toggleAllRowsSelection,
                 selectionMode === RowSelectionType.MULTI
             ),
         [columns]
@@ -122,11 +148,14 @@ export function useTable<T>({
     }, [hideColumns]);
 
     function handlePageChange(pageNumber: number, pageSize: number) {
-        onPageChange?.({
-            pageNumber,
-            pageSize,
-            offset: (pageNumber - 1) * pageSize,
-        });
+        onPageChange?.(
+            {
+                pageNumber,
+                pageSize,
+                offset: (pageNumber - 1) * pageSize,
+            },
+            sortingState
+        );
     }
 
     function handleSort(columnIndex: number) {
@@ -149,9 +178,10 @@ export function useTable<T>({
             rowSelection,
         },
         enableMultiRowSelection: selectionMode === RowSelectionType.MULTI,
-        enableRowSelection: (row) => !getCheckBoxState?.(row as T).isDisabled,
+        enableRowSelection: (row) =>
+            !getCheckBoxState?.(row.original).isDisabled,
         getCoreRowModel: getCoreRowModel(),
-        onRowSelectionChange: setRowSelection,
+        onRowSelectionChange: updateSelectedRows,
         getRowId: (originalRow) => originalRow?.[rowUniqueKey],
     });
 
