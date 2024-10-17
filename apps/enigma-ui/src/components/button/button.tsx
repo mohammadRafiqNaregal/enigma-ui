@@ -1,5 +1,4 @@
 import React, { forwardRef } from "react";
-import { cx } from "@emotion/css";
 import { Size } from "../../types/sizing";
 import { StyledButton, StyledSpanContainer } from "./button.styles";
 import {
