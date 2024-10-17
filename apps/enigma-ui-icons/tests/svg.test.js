@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import klaw from "klaw";
-import { DOMParser } from "xmldom";
+import { DOMParser } from "@xmldom/xmldom";
 /* eslint-disable */
 const iconsDirectory = "./icons";
 
