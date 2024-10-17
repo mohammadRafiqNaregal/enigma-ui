@@ -138,7 +138,7 @@ const isCustom = (icon) => {
         `;
     }
     return css`
-        .custom-icon {
+        .enigma-button-icon {
             display: flex;
             align-items: center;
             justify-content: center;

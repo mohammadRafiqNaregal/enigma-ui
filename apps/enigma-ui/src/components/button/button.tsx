@@ -1,4 +1,5 @@
 import React, { forwardRef } from "react";
+import { cx } from "@emotion/css";
 import { Size } from "../../types/sizing";
 import { StyledButton, StyledSpanContainer } from "./button.styles";
 import {
@@ -17,7 +18,7 @@ export const Button = forwardRef(
             iconPosition = IconPosition.start,
             loading,
             icon,
-            className = "",
+            className,
             ...rest
         }: ButtonProps,
         ref: ButtonRef
@@ -26,7 +27,7 @@ export const Button = forwardRef(
         if (type == ButtonTypes.tonal) type = ButtonTypes.primary;
         if (icon) {
             icon = React.cloneElement(icon as React.ReactElement, {
-                className: "custom-icon",
+                className: "enigma-button-icon",
             });
         }
         return (
@@ -37,7 +38,7 @@ export const Button = forwardRef(
                 iconPosition={iconPosition}
                 loading={loading}
                 icon={icon}
-                className={`${className} ${ENIGMA_BUTTON_CLASS}`}
+                className={cx(ENIGMA_BUTTON_CLASS, className)}
                 {...rest}
             >
                 {loading && !icon ? (
