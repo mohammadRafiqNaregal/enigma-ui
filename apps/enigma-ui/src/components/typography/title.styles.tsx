@@ -14,8 +14,6 @@ const disabledStyles = css`
 
 const getBasicStyles = ({ token, type, disabled }: StyledTitleProps) => {
     return css`
-        font-family: ${token.fontFamily};
-
         mark {
             background-color: ${token.color.border.borderCaution};
             padding: 0px;

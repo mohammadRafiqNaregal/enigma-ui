@@ -6,7 +6,7 @@ import { AccessTimeFilled } from "@phonepe/enigma-ui-icons";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Col } from "@components/col";
 import { Row } from "@components/row";
-import { Switch } from "@components/switch";
+import { Toggle } from "@components/toggle";
 import { Title, Text } from "@components/typography";
 import { Skeleton } from "./skeleton";
 
@@ -145,7 +145,7 @@ export const TextVariant: Story = {
                     Skeleton with variant=text adjusts its height dynamically
                     when used inside elements like (h1, h2, p, span etc...)
                 </Divider>
-                <Switch onChange={setIsLoading} /> &nbsp; <Text>LOADING</Text>
+                <Toggle onChange={setIsLoading} /> &nbsp; <Text>LOADING</Text>
                 <Title level={1}>
                     {isLoading ? (
                         <Skeleton variant="text" {...args} />

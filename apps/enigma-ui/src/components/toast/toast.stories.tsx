@@ -67,7 +67,7 @@ export const MultipleThemes: Story = {
                                 })
                             }
                         >
-                            Open Toast with theme 1
+                            Open toast with theme 1
                         </Button>
 
                         <Button
@@ -78,7 +78,7 @@ export const MultipleThemes: Story = {
                                 })
                             }
                         >
-                            Open Toast with theme 2
+                            Open toast with theme 2
                         </Button>
                     </Space>
                 </ThemeProvider>
@@ -124,7 +124,7 @@ export const DisableAutoDismiss: Story = {
                         })
                     }
                 >
-                    Open Toast
+                    Open toast
                 </Button>
             </Space>
         );
@@ -146,14 +146,14 @@ export const CloseToastProgrammatically: Story = {
                         });
                     }}
                 >
-                    Open Toast
+                    Open toast
                 </Button>
                 <Button
                     onClick={() => {
                         Toast.destroy(toastId);
                     }}
                 >
-                    Close Toast
+                    Close toast
                 </Button>
             </Space>
         );

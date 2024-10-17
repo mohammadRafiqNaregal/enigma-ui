@@ -280,15 +280,14 @@ describe("Table Row Selection", () => {
             "input[type=checkbox]"
         );
         if (checkBoxes) fireEvent.click(checkBoxes[1]);
-        expect(onSelectionChange).toHaveBeenCalledWith(["1"], [{ "1": true }]);
+        expect(onSelectionChange).toHaveBeenCalledWith(["1"], { "1": true });
         if (checkBoxes) fireEvent.click(checkBoxes[2]);
         expect(onSelectionChange).toHaveBeenCalledWith(
             ["1", "2"],
-            [
-                {
-                    "2": true,
-                },
-            ]
+
+            {
+                "2": true,
+            }
         );
         expect(onSelectionChange).toHaveBeenCalledTimes(2);
     });
