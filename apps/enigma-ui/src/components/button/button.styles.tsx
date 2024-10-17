@@ -138,7 +138,7 @@ const isCustom = (icon) => {
         `;
     }
     return css`
-        span.ant-btn-icon {
+        .custom-icon {
             display: flex;
             align-items: center;
             justify-content: center;
