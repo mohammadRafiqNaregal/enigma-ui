@@ -1,6 +1,6 @@
 {
     "name": "@phonepe/enigma-ui-icons",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "description": "Icons library for Enigma UI",
     "main": "dist/cjs/index.js",
     "module": "dist/esm/index.js",
