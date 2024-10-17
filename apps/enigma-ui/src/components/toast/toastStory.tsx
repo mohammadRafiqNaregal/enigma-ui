@@ -1,4 +1,5 @@
 import React from "react";
+import { lowerCase } from "lodash";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Button } from "@components/button";
 import { Toast } from "./toast";
@@ -27,9 +28,9 @@ export const ToastStory = ({
         <ThemeProvider>
             <Button onClick={() => showToast(type, { ...config, placement })}>
                 {placement ? (
-                    <span>Open {placement} Toast</span>
+                    <span>Open {lowerCase(placement)} toast</span>
                 ) : (
-                    <span>Open {type} Toast</span>
+                    <span>Open {type} toast</span>
                 )}
             </Button>
         </ThemeProvider>

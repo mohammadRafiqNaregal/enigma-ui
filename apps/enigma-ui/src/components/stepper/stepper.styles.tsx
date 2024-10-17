@@ -1,6 +1,7 @@
 import { css } from "@emotion/react";
+import { css as className } from "@emotion/css";
 import styled from "@emotion/styled";
-import { EnigmaTokens } from "@type/tokens";
+import { ConsumerTokens, EnigmaTokens } from "@type/tokens";
 import { fontWeight } from "@css/variables";
 import {
     IStyledStepperContentProps,
@@ -73,7 +74,6 @@ export const StyledStepperContainer = styled.ul<IStyledStepperProps>`
             orientation
         )};
 
-    font-family: ${({ token }) => token?.fontFamily};
     height: fit-content;
     width: 100%;
 
@@ -96,7 +96,6 @@ export const StyledStepperContent = styled.div<IStyledStepperContentProps>`
 export const StyledStepperItemTitle = styled.div<IStyledStepperContentProps>`
     align-self: ${({ orientation }) =>
         getCSSValueByOrientation("center", "flex-start", orientation)};
-    font-family: ${({ token }) => token?.fontFamily};
     font-size: ${({ token }) => token?.fontSizeLG}px;
     font-weight: ${fontWeight.medium};
     margin-bottom: 8px;
@@ -105,7 +104,6 @@ export const StyledStepperItemTitle = styled.div<IStyledStepperContentProps>`
 `;
 export const StyledStepperItemDescription = styled.div<IStyledStepperContentProps>`
     align-self: center;
-    font-family: ${({ token }) => token?.fontFamily};
     font-size: ${({ token }) => token?.fontSize}px;
     font-weight: ${fontWeight.normal};
 `;
@@ -162,4 +160,9 @@ export const StyledStepperItemContainer = styled.li<IStyledStepperItemProps>`
         getCSSValueByOrientation("column", "row", orientation)};
     min-height: ${({ orientation }) =>
         getCSSValueByOrientation("120px", "136px", orientation)};
+`;
+
+export const getStepperActiveIconClass = (token: ConsumerTokens) => className`
+    stroke: ${token.color.border.borderSuccess};
+    stroke-width: 1px;
 `;

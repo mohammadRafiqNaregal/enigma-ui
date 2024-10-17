@@ -6,7 +6,6 @@ import {
     StepBaseDefault,
 } from "@phonepe/enigma-ui-icons";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
-import { StepBaseActive } from "@assets/icons";
 import {
     StyledStepperItemContainer,
     StyledStepperContent,
@@ -21,6 +20,7 @@ import {
     StepperStatus,
     StepperType,
 } from "./stepper.types";
+import { StepperBaseActive } from "./stepperBaseActive";
 
 export const StepperItem = ({
     label = "",
@@ -64,9 +64,8 @@ export const StepperItem = ({
                     />
                 );
             case StepperStatus.active:
-                //TODO: to be replaced with icon from enigma-ui-icon
                 return (
-                    <StepBaseActive
+                    <StepperBaseActive
                         width={32}
                         height={32}
                         aria-label={`icon-${status}`}
