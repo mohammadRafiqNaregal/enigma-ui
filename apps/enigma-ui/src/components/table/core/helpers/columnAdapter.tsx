@@ -1,13 +1,11 @@
 import React, { ReactNode } from "react";
-import {
-    ColumnDef,
-    createColumnHelper,
-    RowSelectionState,
-    Table,
-} from "@tanstack/react-table";
+import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 import isEmpty from "lodash/isEmpty";
 import { Checkbox } from "@components/checkbox";
-import { selectBox } from "@components/table/table.styles";
+import {
+    rowSelectionCheckboxClass,
+    selectBox,
+} from "@components/table/table.styles";
 import { DataValue, ITableColumn } from "../../table.types";
 
 const SELECT_BOX = "select-box";
@@ -47,8 +45,6 @@ const getCellView = <T,>(
 
 export const getColumnsDefinitions = <T,>(
     columns: ITableColumn<T>[],
-    handleRowSelection: (table: Table<T>, actionRow: RowSelectionState) => void,
-    toggleAllRowsSelection: (table: Table<T>, action: boolean) => void,
     enableMultiRowSelection?: boolean
 ): ColumnDef<T, ITableColumn<T>>[] => {
     const columnHelper = createColumnHelper<T>();
@@ -67,35 +63,31 @@ export const getColumnsDefinitions = <T,>(
                 }
             ) as ColumnDef<T, ITableColumn<T>>
     );
+
     if (enableMultiRowSelection) {
         return [
             columnHelper.display({
                 id: SELECT_BOX,
                 header: ({ table }) => (
                     <Checkbox
-                        {...{
-                            checked: table.getIsAllRowsSelected(),
-                            indeterminate:
-                                !table.getIsAllRowsSelected() &&
-                                table.getIsSomeRowsSelected(),
-                            onChange: (e) => {
-                                table.getToggleAllRowsSelectedHandler()(e);
-                                toggleAllRowsSelection(table, e.target.checked);
-                            },
+                        className={rowSelectionCheckboxClass}
+                        checked={table.getIsAllPageRowsSelected()}
+                        indeterminate={
+                            !table.getIsAllPageRowsSelected() &&
+                            table.getIsSomePageRowsSelected()
+                        }
+                        onChange={(e) => {
+                            table.getToggleAllRowsSelectedHandler()(e);
                         }}
                     />
                 ),
-                cell: ({ table, row }) => (
+                cell: ({ row }) => (
                     <Checkbox
-                        {...{
-                            checked: row.getIsSelected(),
-                            disabled: !row.getCanSelect(),
-                            onChange: (e) => {
-                                row.getToggleSelectedHandler()(e);
-                                handleRowSelection(table, {
-                                    [row.id]: e.target.checked,
-                                });
-                            },
+                        className={rowSelectionCheckboxClass}
+                        checked={row.getIsSelected()}
+                        disabled={!row.getCanSelect()}
+                        onChange={(e) => {
+                            row.getToggleSelectedHandler()(e);
                         }}
                     />
                 ),

@@ -26,7 +26,7 @@ function TableCore<T>({
     pageSize: number;
     stickyHeader?: boolean;
     handleSort: (columnIndex: number) => void;
-    sortingState: SortingState | null;
+    sortingState?: SortingState;
 } & Pick<
     ITableProps<T>,
     | "onRowClick"
@@ -50,6 +50,7 @@ function TableCore<T>({
                 stickyHeader={stickyHeader}
                 handleSort={handleSort}
                 sortingState={sortingState}
+                isLoading={isLoading}
             />
             <TableBody<T>
                 onRowClick={onRowClick}

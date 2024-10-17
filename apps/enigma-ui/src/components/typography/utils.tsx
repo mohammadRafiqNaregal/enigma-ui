@@ -13,6 +13,6 @@ export const getTextColorFromToken = (type, token: EnigmaTokens, disabled) => {
         case TypographyTypes.danger:
             return token.color.text.textDanger;
         default:
-            return token.color.text.default;
+            return null;
     }
 };

@@ -1,5 +1,5 @@
 import { ReactNode, TableHTMLAttributes, ThHTMLAttributes } from "react";
-import { RowSelectionState } from "@tanstack/react-table";
+
 export enum Direction {
     ASC = "asc",
     DESC = "desc",
@@ -80,7 +80,7 @@ export interface ITableProps<T> extends INativeTableProps {
     isLoading?: boolean;
     loader?: ReactNode;
     scrollable?: boolean;
-    onPageChange?: (page: IPage) => void;
+    onPageChange?: (page: IPage, sorting?: SortingState) => void;
     onRowClick?: (rowData: T, index: number) => void;
     emptyView?: ReactNode | IEmptyView;
     paginationClassName?: string;
@@ -90,7 +90,7 @@ export interface ITableProps<T> extends INativeTableProps {
     selectionMode?: RowSelectionType;
     onSelectionChange?: (
         selectedRows: string[],
-        selectedStates?: RowSelectionState[]
+        selectedStates?: RowsSelection
     ) => void;
     getCheckBoxState?: (row: T) => {
         isSelected?: boolean;
@@ -107,3 +107,7 @@ export interface IColumnMeta<T> extends ITableColumn<T> {
     isActionColumn?: boolean;
     sortable?: boolean;
 }
+
+export type RowsState = Record<string | number, boolean>;
+
+export type RowsSelection = RowsState;
