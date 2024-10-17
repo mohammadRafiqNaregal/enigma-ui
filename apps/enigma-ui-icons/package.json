@@ -41,6 +41,6 @@
         "rollup-plugin-dts": "6.1.0",
         "ts-jest": "29.1.2",
         "typescript": "5.3.3",
-        "@xmldom/xmldom": "0.7.5"
+        "@xmldom/xmldom": "0.7.7"
     }
 }
