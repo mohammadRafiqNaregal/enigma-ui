@@ -1,5 +1,5 @@
 /** @type {import('jest').Config} */
-const config = {
+module.exports = {
     preset: "ts-jest",
     testEnvironment: "jsdom",
     transform: {
@@ -11,5 +11,3 @@ const config = {
     coverageDirectory: "./coverage/",
     testPathIgnorePatterns: ["node_modules", "<rootDir>/dist/"],
 };
-
-export default config;
