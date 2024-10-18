@@ -50,6 +50,7 @@ export default [
             typescript({
                 typescript: ttsc,
                 useTsconfigDeclarationDir: true,
+                clean: true,
             }),
             copy({
                 targets: [{ src: ["node/assets"], dest: "build" }],
