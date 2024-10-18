@@ -8,13 +8,12 @@
     "files": [
         "dist"
     ],
-    "type": "module",
     "scripts": {
         "format": "prettier . --write",
         "transform": "rimraf flatIcons/* rimraf src/icons && node flattenIcon.cjs && svgr --template ./src/template.cjs flatIcons",
         "build": "rimraf dist && pnpm test:svgs && pnpm transform && rollup -c",
         "prepack": "pnpm build && pnpm test:coverage",
-        "test:svgs": "node tests/svg.test.js",
+        "test:svgs": "node tests/svg.test.mjs",
         "test:coverage": "jest --coverage"
     },
     "keywords": [
