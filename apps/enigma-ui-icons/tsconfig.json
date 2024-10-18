@@ -13,10 +13,17 @@
         "esModuleInterop": true,
         "typeRoots": ["node_modules/@types"],
         "moduleResolution": "node",
+        "declarationDir": "./dist/typings/",
         "baseUrl": "./",
         "paths": {
             "@src/*": ["src/*"]
-        }
+        },
+        "plugins": [
+            {
+                "transform": "typescript-transform-paths",
+                "afterDeclarations": true
+            }
+        ]
     },
     "include": ["src/**/*.ts", "src/**/*.tsx"]
 }

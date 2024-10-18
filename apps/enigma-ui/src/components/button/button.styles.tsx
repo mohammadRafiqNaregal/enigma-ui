@@ -137,7 +137,13 @@ const isCustom = (icon) => {
             }
         `;
     }
-    return css``;
+    return css`
+        .enigma-button-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    `;
 };
 
 export const StyledButton = styled(Button)<ButtonProps>`

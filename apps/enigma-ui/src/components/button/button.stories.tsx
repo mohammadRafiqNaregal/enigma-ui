@@ -1,5 +1,9 @@
 import React, { useState } from "react";
-import { RightOutlined, StarOutlined } from "@ant-design/icons";
+import {
+    AccessTimeFilled,
+    ChevronRightOutlined,
+    StarFilled,
+} from "@phonepe/enigma-ui-icons";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Flex, Space } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
@@ -138,7 +142,7 @@ const ButtonLarge = () => {
                 <Button
                     size={Size.large}
                     type={"primary"}
-                    icon={<StarOutlined size={26} />}
+                    icon={<StarFilled size="medium" />}
                     style={{ marginLeft: "-20px" }}
                 >
                     Text Here
@@ -146,7 +150,7 @@ const ButtonLarge = () => {
                 <Button
                     size={Size.large}
                     type="secondary"
-                    icon={<StarOutlined size={26} />}
+                    icon={<StarFilled size="medium" />}
                     style={{ marginLeft: "-40px" }}
                 >
                     Text Here
@@ -154,7 +158,7 @@ const ButtonLarge = () => {
                 <Button
                     size={Size.large}
                     type="tonal"
-                    icon={<StarOutlined size={26} />}
+                    icon={<StarFilled size="medium" />}
                     style={{ marginLeft: "-50px" }}
                 >
                     Text Here
@@ -162,7 +166,7 @@ const ButtonLarge = () => {
                 <Button
                     size={Size.large}
                     type="tertiary"
-                    icon={<StarOutlined size={26} />}
+                    icon={<StarFilled size="medium" />}
                     style={{ marginLeft: "-40px" }}
                 >
                     Text Here
@@ -170,7 +174,7 @@ const ButtonLarge = () => {
                 <Button
                     size={Size.large}
                     type="hyperlink"
-                    icon={<StarOutlined size={26} />}
+                    icon={<StarFilled size="medium" />}
                     style={{ marginLeft: "-55px" }}
                 >
                     Text Here
@@ -189,7 +193,7 @@ const ButtonLarge = () => {
                 <Button
                     size={Size.large}
                     type={"primary"}
-                    icon={<RightOutlined size={26} />}
+                    icon={<ChevronRightOutlined size="medium" />}
                     iconPosition="end"
                     style={{ marginLeft: "-20px" }}
                 >
@@ -198,7 +202,7 @@ const ButtonLarge = () => {
                 <Button
                     size={Size.large}
                     type="secondary"
-                    icon={<RightOutlined size={26} />}
+                    icon={<ChevronRightOutlined size="medium" />}
                     iconPosition="end"
                     style={{ marginLeft: "-40px" }}
                 >
@@ -207,7 +211,7 @@ const ButtonLarge = () => {
                 <Button
                     size={Size.large}
                     type="tonal"
-                    icon={<RightOutlined size={26} />}
+                    icon={<ChevronRightOutlined size="medium" />}
                     iconPosition="end"
                     style={{ marginLeft: "-50px" }}
                 >
@@ -216,7 +220,7 @@ const ButtonLarge = () => {
                 <Button
                     size={Size.large}
                     type="tertiary"
-                    icon={<RightOutlined size={26} />}
+                    icon={<ChevronRightOutlined size="medium" />}
                     iconPosition="end"
                     style={{ marginLeft: "-40px" }}
                 >
@@ -225,7 +229,7 @@ const ButtonLarge = () => {
                 <Button
                     size={Size.large}
                     type="hyperlink"
-                    icon={<RightOutlined size={26} />}
+                    icon={<ChevronRightOutlined size="medium" />}
                     iconPosition="end"
                     style={{ marginLeft: "-50px" }}
                 >
@@ -307,7 +311,7 @@ const ButtonLarge = () => {
                     size={Size.large}
                     onClick={() => showLoading("secondaryDefault")}
                     type={"primary"}
-                    icon={<StarOutlined size={26} />}
+                    icon={<StarFilled size="medium" />}
                     iconPosition="end"
                     loading={loader.secondaryDefault}
                 ></Button>
@@ -316,7 +320,7 @@ const ButtonLarge = () => {
                     style={{ marginLeft: "70px" }}
                     onClick={() => showLoading("secondaryIcon")}
                     type="secondary"
-                    icon={<StarOutlined size={26} />}
+                    icon={<StarFilled size="medium" />}
                     iconPosition="end"
                     loading={loader.secondaryIcon}
                 ></Button>
@@ -325,7 +329,7 @@ const ButtonLarge = () => {
                     style={{ marginLeft: "70px" }}
                     onClick={() => showLoading("tonalIcon")}
                     type="tonal"
-                    icon={<StarOutlined size={26} />}
+                    icon={<StarFilled size="medium" />}
                     iconPosition="end"
                     loading={loader.tonalIcon}
                 ></Button>
@@ -424,7 +428,7 @@ const ButtonMedium = () => {
                 </div>
                 <Button
                     type={"primary"}
-                    icon={<StarOutlined size={26} />}
+                    icon={<AccessTimeFilled size="medium" />}
                     style={{ marginLeft: "10px" }}
                 >
                     Text Here
@@ -432,21 +436,21 @@ const ButtonMedium = () => {
                 <Button
                     type="secondary"
                     style={{ marginLeft: "-5px" }}
-                    icon={<StarOutlined size={26} />}
+                    icon={<StarFilled size="small" />}
                 >
                     Text Here
                 </Button>
                 <Button
                     type="tonal"
                     style={{ marginLeft: "-5px" }}
-                    icon={<StarOutlined size={26} />}
+                    icon={<StarFilled size="small" />}
                 >
                     Text Here
                 </Button>
-                <Button type="tertiary" icon={<StarOutlined size={26} />}>
+                <Button type="tertiary" icon={<StarFilled size="small" />}>
                     Text Here
                 </Button>
-                <Button type="hyperlink" icon={<StarOutlined size={26} />}>
+                <Button type="hyperlink" icon={<StarFilled size="small" />}>
                     Text Here
                 </Button>
             </Flex>
@@ -462,7 +466,7 @@ const ButtonMedium = () => {
                 </div>
                 <Button
                     type={"primary"}
-                    icon={<RightOutlined size={26} />}
+                    icon={<ChevronRightOutlined size="small" />}
                     iconPosition="end"
                     style={{ marginLeft: "10px" }}
                 >
@@ -470,7 +474,7 @@ const ButtonMedium = () => {
                 </Button>
                 <Button
                     type="secondary"
-                    icon={<RightOutlined size={26} />}
+                    icon={<ChevronRightOutlined size="small" />}
                     iconPosition="end"
                     style={{ marginLeft: "-5px" }}
                 >
@@ -478,7 +482,7 @@ const ButtonMedium = () => {
                 </Button>
                 <Button
                     type="tonal"
-                    icon={<RightOutlined size={26} />}
+                    icon={<ChevronRightOutlined size="small" />}
                     iconPosition="end"
                     style={{ marginLeft: "-5px" }}
                 >
@@ -486,14 +490,14 @@ const ButtonMedium = () => {
                 </Button>
                 <Button
                     type="tertiary"
-                    icon={<RightOutlined size={26} />}
+                    icon={<ChevronRightOutlined size="small" />}
                     iconPosition="end"
                 >
                     Text Here
                 </Button>
                 <Button
                     type="hyperlink"
-                    icon={<RightOutlined size={26} />}
+                    icon={<ChevronRightOutlined size="small" />}
                     iconPosition="end"
                 >
                     Text Here
@@ -570,7 +574,7 @@ const ButtonMedium = () => {
                 <Button
                     onClick={() => showLoading("secondaryDefault")}
                     type={"primary"}
-                    icon={<StarOutlined size={26} />}
+                    icon={<StarFilled size="small" />}
                     iconPosition="end"
                     loading={loader.secondaryDefault}
                 ></Button>
@@ -578,7 +582,7 @@ const ButtonMedium = () => {
                     style={{ marginLeft: "70px" }}
                     onClick={() => showLoading("secondaryIcon")}
                     type="secondary"
-                    icon={<StarOutlined size={26} />}
+                    icon={<StarFilled size="small" />}
                     iconPosition="end"
                     loading={loader.secondaryIcon}
                 ></Button>
@@ -586,7 +590,7 @@ const ButtonMedium = () => {
                     style={{ marginLeft: "70px" }}
                     onClick={() => showLoading("tonalIcon")}
                     type="tonal"
-                    icon={<StarOutlined size={26} />}
+                    icon={<StarFilled size="small" />}
                     iconPosition="end"
                     loading={loader.tonalIcon}
                 ></Button>
