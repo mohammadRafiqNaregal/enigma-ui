@@ -1,24 +1,15 @@
-import typescriptPlugin from "@rollup/plugin-typescript";
-import dtsPlugin from "rollup-plugin-dts";
-
-const commonInput = {
-    input: "./src/icons/index.ts",
-    plugins: [
-        typescriptPlugin({ declaration: false }),
-        {
-            closeBundle() {
-                if (!process.env.ROLLUP_WATCH) {
-                    setTimeout(() => process.exit(0), 5000);
-                }
-            },
-            name: "force-close",
-        },
-    ],
-};
+import typescript from "rollup-plugin-typescript2";
+import ttsc from "ttypescript";
 
 const config = [
     {
-        ...commonInput,
+        input: "./src/icons/index.ts",
+        plugins: [
+            typescript({
+                typescript: ttsc,
+                useTsconfigDeclarationDir: true,
+            }),
+        ],
         output: [
             {
                 dir: "dist/esm",
@@ -31,14 +22,6 @@ const config = [
             },
         ],
         external: ["react/jsx-runtime"],
-    },
-    {
-        ...commonInput,
-        plugins: [dtsPlugin()],
-        output: {
-            file: `dist/types.d.ts`,
-            format: "es",
-        },
     },
 ];
 
