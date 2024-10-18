@@ -25,6 +25,11 @@ export const Button = forwardRef(
     ) => {
         const ENIGMA_BUTTON_CLASS = `enigma-${ButtonTypes[type]}-button`;
         if (type == ButtonTypes.tonal) type = ButtonTypes.primary;
+        if (icon) {
+            icon = React.cloneElement(icon as React.ReactElement, {
+                className: "enigma-button-icon",
+            });
+        }
         return (
             <StyledButton
                 ref={ref}
