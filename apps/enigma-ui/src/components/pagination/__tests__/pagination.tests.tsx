@@ -45,15 +45,19 @@ describe("Basic Pagination tests", () => {
 });
 
 describe("Pagination handler", () => {
-    test("Page change handler", () => {
+    test("Page change handler", async () => {
         const onPageChange = jest.fn();
         const pageClass = "test-page-class";
         render(
             <ThemeProvider>
                 <Pagination
-                    itemRender={(page, type, element) => (
-                        <span className={pageClass}>{element}</span>
-                    )}
+                    itemRender={(page, type, element) =>
+                        type === "page" ? (
+                            <span className={pageClass}>{element}</span>
+                        ) : (
+                            element
+                        )
+                    }
                     data-testid={TEST_ID}
                     onChange={onPageChange}
                     total={10}
@@ -64,8 +68,8 @@ describe("Pagination handler", () => {
         const paginationElement = screen.getByTestId(TEST_ID);
         const pages = paginationElement.querySelectorAll(`.${pageClass}`);
         fireEvent.click(pages[1]);
-        waitFor(() => {
-            expect(onPageChange).toBeCalled();
+        await waitFor(() => {
+            expect(onPageChange).toHaveBeenCalled();
         });
     });
 });

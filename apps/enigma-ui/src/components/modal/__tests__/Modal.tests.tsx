@@ -12,14 +12,16 @@ import { ThemeProvider } from "@providers/themeProvider";
 import { Modal } from "../modal";
 
 describe("Default Modal", () => {
+    const onClose = jest.fn();
     beforeEach(() => {
         act(() => {
             render(
                 <ThemeProvider>
-                    <Modal open={true} />
+                    <Modal open={true} onCancel={onClose} />
                 </ThemeProvider>
             );
         });
+        onClose.mockReset();
     });
 
     test("It should render a default Modal", async () => {
@@ -38,11 +40,10 @@ describe("Default Modal", () => {
     });
 
     test("It should close the modal when clicked on any button", async () => {
-        const confirmBtn = screen.queryAllByRole("button");
-        fireEvent.click(confirmBtn[0]);
-        waitFor(() => {
-            const modalElement = screen.getByRole("dialog");
-            expect(modalElement).not.toBeInTheDocument();
+        const confirmBtn = document.querySelector("button");
+        fireEvent.click(confirmBtn!);
+        await waitFor(() => {
+            expect(onClose).toHaveBeenCalled();
         });
     });
 });
