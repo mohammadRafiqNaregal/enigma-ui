@@ -22,7 +22,7 @@ export interface IStepperItemBaseProps
      */
     onClick?: () => void;
     /**
-     * status of step - default, active, complete, error, pending
+     * To specify the status of current step, can be set to one of the following values: default, active, complete, error, pending
      */
     status?: keyof typeof StepperStatus;
     nextItemStatus?: StatusType;
@@ -52,7 +52,7 @@ export interface IStepperProps extends React.OlHTMLAttributes<HTMLElement> {
      */
     orientation?: keyof typeof StepperOrientation;
     /**
-     * the current active step
+     * To set the current step, counting from 0. You can overwrite this `state` by using status of `StepItem`
      */
     current?: number;
 }

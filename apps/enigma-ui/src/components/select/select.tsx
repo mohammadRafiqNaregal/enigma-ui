@@ -7,7 +7,7 @@ import { Size } from "@type/sizing";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
 import { StyledDropdown, StyledSelect } from "./select.styles";
-import { OptionProps, SelectProps } from "./select.types";
+import { OptionProps, SelectProps, SelectType } from "./select.types";
 
 const helperTextMap = {
     "": undefined,
@@ -21,8 +21,7 @@ const Option: React.FC<OptionProps> = ({ children, ...rest }) => {
     return <AntdOption {...rest}>{children}</AntdOption>;
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const Select: any = forwardRef<BaseSelectRef, SelectProps>(
+export const Select = forwardRef<BaseSelectRef, SelectProps>(
     (
         {
             children,
@@ -85,7 +84,7 @@ export const Select: any = forwardRef<BaseSelectRef, SelectProps>(
             </>
         );
     }
-);
+) as SelectType;
 
 Select.displayName = "Select";
 Select.Option = Option;
