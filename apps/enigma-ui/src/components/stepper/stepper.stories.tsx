@@ -1,9 +1,12 @@
-import React from "react";
+import React, { useMemo, useState } from "react";
 import { MailOpenOutlined } from "@phonepe/enigma-ui-icons";
 import type { Meta, StoryObj } from "@storybook/react";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Divider } from "@components/divider";
 import { Row } from "@components/row";
+import { Button } from "@components/button";
+import { Text, Title } from "@components/typography";
+import { Alert } from "@components/alert";
 import { Stepper } from "./stepper";
 import {
     IStepperItemProps,
@@ -148,4 +151,90 @@ export const Vertical: Story = {
             </Row>
         </ThemeProvider>
     ),
+};
+
+export const CustomActiveStep: Story = {
+    args: {
+        items: defaultItems,
+    },
+    render: () => {
+        const [activeStep, setActiveStep] = useState(0);
+
+        const steps: IStepperItemProps[] = useMemo(
+            () =>
+                [1, 2, 3, 4, 5].map((step, index, steps) => {
+                    const stepItem = {
+                        label: `Step item ${step}`,
+                        description: (
+                            <Button
+                                type="tonal"
+                                onClick={() => setActiveStep(index)}
+                            >
+                                Set as active
+                            </Button>
+                        ),
+                    };
+
+                    if (index === Math.floor(steps.length / 2))
+                        return {
+                            ...stepItem,
+                            description: (
+                                <Text type="danger">
+                                    I am not affected by `current` prop
+                                </Text>
+                            ),
+                            status: StepperStatus.error,
+                        };
+
+                    if (index === activeStep)
+                        return {
+                            ...stepItem,
+                            description: (
+                                <Text type="success" level={2}>
+                                    Active step
+                                </Text>
+                            ),
+                        };
+
+                    return stepItem;
+                }),
+            [activeStep]
+        );
+
+        return (
+            <ThemeProvider>
+                <Divider>Stepper custom active step</Divider>
+                <Row
+                    style={{
+                        marginLeft: "5rem",
+                    }}
+                >
+                    <Title level={4}>Current: {activeStep}</Title>
+                </Row>
+                <Row>
+                    <Stepper items={steps} current={activeStep} />
+                </Row>
+                <Row
+                    style={{
+                        marginLeft: "5rem",
+                    }}
+                >
+                    <Alert
+                        closable={false}
+                        type="info"
+                        message="Current prop behavior"
+                        description={[
+                            `All steps before active step will be marked with status "${StepperStatus.complete}".`,
+                            `This behavior can be overridden by the usage of "status" key in "StepperItem".`,
+                            `"current" prop will have no effect on stepper items in which "status" key is defined. For example: Step 3 in above example.`,
+                        ].map((info, index) => (
+                            <div key={index}>
+                                {index + 1}. {info}
+                            </div>
+                        ))}
+                    ></Alert>
+                </Row>
+            </ThemeProvider>
+        );
+    },
 };

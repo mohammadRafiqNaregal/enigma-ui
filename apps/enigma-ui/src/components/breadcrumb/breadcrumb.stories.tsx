@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { Space } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
+import { BaseOptionProps, Select } from "@components/select";
 import { HomeIcon } from "@assets/icons";
 import { colors } from "@css/variables";
 import { Breadcrumb } from "./breadcrumb";
@@ -20,51 +22,54 @@ const items: BreadcrumbItem[] = [
         title: <HomeIcon color={colors.gray500} />,
     },
     {
-        href: "/?path=/story/breadcrumb",
+        href: "/?path=/story/breadcrumb--default",
         title: "Breadcrumb",
     },
     {
-        href: "/?path=/story/breadcrumb--playground",
+        href: "/?path=/story/breadcrumb--play-ground",
         title: "Play Ground",
     },
 ];
 
-const breadcrumbMappings = {
-    Home: items.slice(0, 1),
-    Settings: items.slice(0, 2),
-    Teams: items.slice(0, 3),
-};
+const breadcrumbPathOptions: BaseOptionProps[] = [
+    {
+        label: "Home",
+        value: 1,
+    },
+    {
+        label: "Home -> Breadcrumb",
+        value: 2,
+    },
+    {
+        label: "Home -> Breadcrumb -> Playground",
+        value: 3,
+    },
+];
 
 export const PlayGround: Story = {
-    argTypes: {
-        items: {
-            options: Object.keys(breadcrumbMappings),
-            mapping: breadcrumbMappings,
-            control: {
-                type: "radio",
-            },
-        },
-        highlightLast: {
-            control: {
-                type: "boolean",
-            },
-        },
-        separator: {
-            control: {
-                type: "radio",
-                options: ["slash", "arrow"],
-            },
-        },
-    },
-    args: {
-        items: breadcrumbMappings.Teams,
-        separator: "slash",
-        highlightLast: false,
-    },
     render: (args) => {
+        const [breadcrumbsLength, setBreadcrumbsLength] = useState(3);
         return (
             <ThemeProvider>
-                <Breadcrumb {...args} />
+                <Space size={30} direction="vertical" style={{ width: "100%" }}>
+                    <Select
+                        defaultValue={3}
+                        label="Choose Breadcrumbs length"
+                        onChange={(value) =>
+                            setBreadcrumbsLength(value as number)
+                        }
+                    >
+                        {breadcrumbPathOptions.map(({ label, value }) => (
+                            <Select.Option key={value} value={value}>
+                                {label}
+                            </Select.Option>
+                        ))}
+                    </Select>
+                    <Breadcrumb
+                        {...args}
+                        items={items.slice(0, breadcrumbsLength)}
+                    />
+                </Space>
             </ThemeProvider>
         );
     },
