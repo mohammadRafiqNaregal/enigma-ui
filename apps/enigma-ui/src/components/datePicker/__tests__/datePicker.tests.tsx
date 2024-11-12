@@ -13,10 +13,8 @@ const DATE_PICKER_LABEL = "DATE_PICKER_LABEL";
 const DATE_PICKER_HELPER_TEXT = "DATE_PICKER_HELPER_TEXT";
 
 describe("Simple DatePicker", () => {
-    let page: Element;
-
     beforeEach(() => {
-        const { container } = render(
+        render(
             <ThemeProvider>
                 <DatePicker
                     data-testid={TEST_ID}
@@ -27,7 +25,6 @@ describe("Simple DatePicker", () => {
                 />
             </ThemeProvider>
         );
-        page = container;
     });
 
     test("renders DatePicker", async () => {
@@ -40,10 +37,12 @@ describe("Simple DatePicker", () => {
     test("render DatePicker dropdown", async () => {
         const DatePickerElement = screen.getByTestId(TEST_ID);
         fireEvent.click(DatePickerElement);
-        waitFor(() => {
-            const isPopupVisible =
-                page.getElementsByClassName(POPUP_CLASSNAME).length > 0;
-            expect(isPopupVisible).toBeTruthy();
+        await waitFor(() => {
+            expect(
+                document.getElementsByClassName(POPUP_CLASSNAME)[0]
+            ).not.toHaveStyle({
+                display: "none",
+            });
         });
     });
 

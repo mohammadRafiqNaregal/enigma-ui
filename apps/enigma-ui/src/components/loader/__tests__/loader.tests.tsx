@@ -6,7 +6,7 @@ import { Loader } from "../loader";
 describe("Simple Children Large Loader", () => {
     test("Renders children large Loader", () => {
         const { container } = render(
-            <Loader size="large">
+            <Loader size="large" data-testid="large">
                 <Alert
                     message="Alert message title"
                     data-testid="alert-default"
@@ -15,7 +15,7 @@ describe("Simple Children Large Loader", () => {
                 />
             </Loader>
         );
-        const loader = screen.getByTestId("default");
+        const loader = screen.getAllByTestId("large")[0].querySelector("svg");
         expect(loader).toBeInTheDocument();
         const loaderChildElement = screen.getByTestId("alert-default");
         expect(loaderChildElement).toBeInTheDocument();
@@ -26,17 +26,20 @@ describe("Simple Children Large Loader", () => {
 
 describe("Render Loader", () => {
     type SpinSizes = "small" | "medium" | "large";
-    const loaders = [
-        { size: "medium" as SpinSizes },
-        { size: "small" as SpinSizes },
-        { size: "large" as SpinSizes },
+    const loaders: { size: SpinSizes; fontSize: string }[] = [
+        { size: "medium", fontSize: "48px" },
+        { size: "small", fontSize: "32px" },
+        { size: "large", fontSize: "56px" },
     ];
 
-    test.each(loaders)(`$type Loader`, async ({ size }) => {
-        render(<Loader size={size} />);
-        waitFor(() => {
-            const loader = screen.getByTestId(size);
-            expect(loader).toBeInTheDocument();
+    test.each(loaders)(`$size Loader`, async ({ size, fontSize }) => {
+        render(<Loader data-testid={size} size={size} />);
+        const loader = screen.getAllByTestId(size)[0].querySelector("svg");
+
+        await waitFor(() => {
+            expect(loader).toHaveStyle({
+                "font-size": fontSize,
+            });
         });
     });
 });

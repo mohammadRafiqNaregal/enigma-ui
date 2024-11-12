@@ -1,12 +1,14 @@
 import React from "react";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 
-export const DefaultSVG = (props) => {
+export const getLoader = (size: string) => {
     const token = useEnigmaToken();
-    return (
+    const LoadingIcons = (props: React.SVGAttributes<SVGElement>) => (
         <svg
             {...props}
-            data-testid="default"
+            style={{
+                fontSize: size,
+            }}
             viewBox="0 0 32 32"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -27,4 +29,7 @@ export const DefaultSVG = (props) => {
             />
         </svg>
     );
+
+    LoadingIcons.displayName = "LoadingIcons";
+    return LoadingIcons;
 };

@@ -1,12 +1,13 @@
 import React, { useMemo } from "react";
 import { Tabs as AntdTabs } from "antd";
+import { cx } from "@emotion/css";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Size } from "@type/sizing";
 import { TabsProps, TabType } from "./tabs.types";
 import { Segmented } from "./segmented";
 import {
     getTabBarStyle,
-    StyledTabContainer,
+    getTabContainerClass,
     StyledLeftMarginContainer,
 } from "./segmented.styles";
 const typeMap = {
@@ -19,6 +20,7 @@ export const Tabs = ({
     size = "medium",
     items = [],
     defaultActiveKey,
+    className,
     ...rest
 }: TabsProps) => {
     const token = useEnigmaToken();
@@ -39,22 +41,22 @@ export const Tabs = ({
     const getTabBarStyles =
         type === TabType.underlined ? getTabBarStyle(token) : {};
     return type !== TabType.segmented ? (
-        <StyledTabContainer token={token}>
-            <AntdTabs
-                type={typeMap[type]}
-                size={Size[size]}
-                items={modifiedItems}
-                tabPosition="top"
-                defaultActiveKey={defaultActiveKey}
-                tabBarStyle={getTabBarStyles}
-                {...rest}
-            />
-        </StyledTabContainer>
+        <AntdTabs
+            type={typeMap[type]}
+            size={Size[size]}
+            items={modifiedItems}
+            tabPosition="top"
+            defaultActiveKey={defaultActiveKey}
+            tabBarStyle={getTabBarStyles}
+            className={cx(getTabContainerClass(token), className)}
+            {...rest}
+        />
     ) : (
         <Segmented
             size={size}
             items={modifiedItems}
             defaultTab={defaultActiveKey}
+            className={className}
             {...rest}
         />
     );
