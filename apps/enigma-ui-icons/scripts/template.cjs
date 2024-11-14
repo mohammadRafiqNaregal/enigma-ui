@@ -4,7 +4,7 @@ const template = ({ interfaces, componentName, jsx, exports }, { tpl }) => {
 ${interfaces};
 
 import React from 'react';
-import { EnigmaIconProps } from '../icon.types';
+import { EnigmaIconProps } from '@src/icon.types';
 
 const sizeMap = {
     large: 32,

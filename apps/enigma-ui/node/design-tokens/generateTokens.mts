@@ -18,7 +18,7 @@ generateDesignTokensFromJson({
 // pb web tokens
 generateDesignTokensFromJson({
     buildPaths: {
-        tokens: resolve(baseDir, "components", "theming", "pbWebTokens.ts"),
+        tokens: resolve(baseDir, "docs", "Theming", "pbWebTokens.ts"),
     },
     sources: `${__dirname}/pb-web-tokens.json`,
     generateInternalTokens: false,
@@ -27,7 +27,7 @@ generateDesignTokensFromJson({
 // guardian tokens
 generateDesignTokensFromJson({
     buildPaths: {
-        tokens: resolve(baseDir, "components", "theming", "guardianTokens.ts"),
+        tokens: resolve(baseDir, "docs", "Theming", "guardianTokens.ts"),
     },
     sources: `${__dirname}/guardian-tokens.json`,
     generateInternalTokens: false,

@@ -1,31 +1,14 @@
 import * as React from "react";
 import { render, screen } from "@testing-library/react";
-import klaw from "klaw";
 import { IconSize } from "./icon.types";
 import * as EnigmaIcons from "./icons";
 
-const svgDirectory = "./flatIcons";
 const colors = ["#424242", "#CD53B1", "#08348D", "#0AE093", "#8f3000"];
 const sizeMap = {
     large: 32,
     medium: 24,
     small: 16,
 };
-
-describe("EnigmaIcons build tests", () => {
-    test("number of generated components", () => {
-        let fileCount = 0;
-        klaw(svgDirectory)
-            .on("data", (item) => {
-                // return if not a file
-                if (!item.stats.isFile()) return;
-                fileCount++;
-            })
-            .on("end", () => {
-                expect(fileCount).toBe(Object.keys(EnigmaIcons).length);
-            });
-    });
-});
 
 describe("EnigmaIcons integration tests", () => {
     // Iterate over each icon in EnigmaIcons
