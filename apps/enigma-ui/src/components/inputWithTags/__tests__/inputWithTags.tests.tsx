@@ -103,17 +103,15 @@ describe("InputWithTags with values", () => {
                     tags={TAGS}
                 />
             );
-            waitFor(() => {
+            await waitFor(() => {
                 const inputElement = screen.queryByPlaceholderText(INPUT_TEXT);
                 if (inputElement) {
-                    const parentStyle = window.getComputedStyle(
-                        inputElement.closest("div") as Element
-                    );
-                    let radius = "4px";
-                    if (Size[size] === Size.medium) radius = "8px";
-                    if (Size[size] === Size.large) radius = "12px";
+                    let minHeight = "32px";
+                    if (Size[size] === Size.large) minHeight = "40px";
 
-                    expect(parentStyle.borderRadius).toBe(radius);
+                    expect(inputElement.closest("div")).toHaveStyle({
+                        "min-height": minHeight,
+                    });
                 }
             });
         }

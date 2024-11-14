@@ -9,37 +9,37 @@ export interface CustomItemRenderProps {
     uploadSuccessfulMessage?: string | React.ReactNode;
 }
 
-export type FileUploadProps = AntdFileUploadProps &
-    DraggerProps & {
-        /**
-         * Provides additional instructions or information for the user.
-         */
-        helperText?: string;
-        /**
-         * Sets the maximum number of files displayed at once.
-         */
-        maxVisibleFiles?: number;
-        /**
-         * Sets the maximum number of files displayed at once.
-         */
-        emptyUploadErrorMessage?: string | React.ReactNode;
-        /**
-         * Message displayed when no files are uploaded.
-         */
-        title?: string | React.ReactNode;
-        /**
-         * Title for the modal that displays uploaded files.
-         */
-        modalTitle?: React.ReactNode;
-        /**
-         * Text for the button to view all uploaded files.
-         */
-        viewAllUploadsText?: string | React.ReactNode;
-        /**
-         * Message displayed on successful upload.
-         */
-        uploadSuccessfulMessage?: string | React.ReactNode;
-    };
+export type FileUploadProps = {
+    /**
+     * Provides additional instructions or information for the user.
+     */
+    helperText?: string | React.ReactNode;
+    /**
+     * Sets the maximum number of files displayed at once.
+     */
+    maxVisibleFiles?: number;
+    /**
+     * Message displayed when no files are uploaded.
+     */
+    emptyUploadErrorMessage?: string | React.ReactNode;
+    /**
+     * Custom title for file upload
+     */
+    title?: string | React.ReactNode;
+    /**
+     * Title for the modal that displays uploaded files.
+     */
+    modalTitle?: string | React.ReactNode;
+    /**
+     * Text for the button to view all uploaded files.
+     */
+    viewAllUploadsText?: string | React.ReactNode;
+    /**
+     * Message displayed on successful upload.
+     */
+    uploadSuccessfulMessage?: string | React.ReactNode;
+} & DraggerProps &
+    AntdFileUploadProps;
 
 export enum FileStatus {
     uploading = "uploading",

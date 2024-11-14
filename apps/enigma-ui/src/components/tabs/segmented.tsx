@@ -1,17 +1,16 @@
 import React, { useState } from "react";
 import { Segmented as AntdSegmented } from "antd";
+import { cx } from "@emotion/css";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Size } from "@type/sizing";
 import { SegmentedProps } from "./segmented.types";
-import {
-    StyledSegmentOptions,
-    StyledSegmentedContainer,
-} from "./segmented.styles";
+import { StyledSegmentOptions, getSegmentedClass } from "./segmented.styles";
 export const Segmented = ({
     size = "medium",
     items = [],
     defaultTab,
     value,
+    className,
     ...rest
 }: SegmentedProps) => {
     const [activeTab, setActiveTab] = useState(items[0]?.key);
@@ -34,17 +33,16 @@ export const Segmented = ({
     };
     return (
         <>
-            <StyledSegmentedContainer token={token}>
-                <AntdSegmented
-                    options={segmentedOptions}
-                    onChange={setActiveTab}
-                    size={Size[size]}
-                    defaultValue={defaultTab}
-                    block
-                    value={value as string}
-                    {...rest}
-                />
-            </StyledSegmentedContainer>
+            <AntdSegmented
+                options={segmentedOptions}
+                onChange={setActiveTab}
+                size={Size[size]}
+                defaultValue={defaultTab}
+                block
+                value={value as string}
+                className={cx(getSegmentedClass(token), className)}
+                {...rest}
+            />
             {renderTabContent(activeTab)}
         </>
     );

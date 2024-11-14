@@ -4,7 +4,6 @@ import { UserOutlined } from "@phonepe/enigma-ui-icons";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Divider, Space } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
-import { Size } from "@type/sizing";
 import { Avatar } from "@components/avatar";
 import { Text } from "@components/typography";
 import { Select } from "./select";
@@ -119,18 +118,12 @@ export const PlayGround: Story = {
                 type: "boolean",
             },
         },
-        tags: {
-            control: {
-                type: "boolean",
-            },
-        },
     },
     args: {
         options: PlayGroundOptions.handles,
-        size: Size.medium,
+        size: "medium",
         disabled: false,
         showSearch: false,
-        tags: false,
         defaultValue: "@john.wick",
         label: "Select User",
         required: true,

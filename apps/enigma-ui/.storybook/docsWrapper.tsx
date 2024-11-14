@@ -2,7 +2,7 @@ import { DocsContainer } from "@storybook/blocks";
 import componentTokens from "./tokens-usage.json";
 import { ComponentProps, useMemo } from "react";
 import React from "react";
-import { TokensUsageTable } from "../src/components/theming";
+import { TokensUsageTable } from "../src/docs/Theming";
 import { H3 } from "@storybook/components";
 
 export const DocsWrapper = ({

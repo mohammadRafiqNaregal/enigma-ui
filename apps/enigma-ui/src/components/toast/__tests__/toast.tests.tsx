@@ -27,7 +27,7 @@ describe("renders Toast", () => {
                 message: `This is ${type} toast!`,
             });
         });
-        waitFor(() => {
+        await waitFor(() => {
             const ToastElement = document.querySelector(
                 `[aria-label='icon-${type}']`
             );
@@ -110,14 +110,14 @@ describe("Toast lifecycle", () => {
             Toast.success({
                 content: toastText,
                 key: toastId,
+                duration: -1,
             });
+            Toast.destroy(toastId);
         });
 
-        Toast.destroy(toastId);
-
-        waitFor(async () => {
-            const ToastElement = await screen.findByText(toastText);
-            expect(ToastElement).not.toBeInTheDocument();
+        await waitFor(() => {
+            const ToastElement = screen.queryByText(toastText);
+            expect(ToastElement).toBeNull();
         });
     });
 });

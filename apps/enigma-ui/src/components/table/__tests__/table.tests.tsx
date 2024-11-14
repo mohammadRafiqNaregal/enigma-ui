@@ -65,7 +65,7 @@ describe("Hidden columns", () => {
 });
 
 describe("Table states", () => {
-    test("Scrollable Table", () => {
+    test("Scrollable Table", async () => {
         const { result } = renderHook(() => useTableMock());
         render(
             <ThemeProvider>
@@ -79,15 +79,14 @@ describe("Table states", () => {
             </ThemeProvider>
         );
         const tableElement = screen.getByTestId(TEST_ID);
-        const isScrollable =
-            tableElement.parentElement!.scrollWidth >
-            tableElement.parentElement!.clientWidth;
-        waitFor(() => {
-            expect(isScrollable).toBeTruthy();
+        await waitFor(() => {
+            expect(tableElement.parentElement).toHaveStyle({
+                "overflow-x": "auto",
+            });
         });
     });
 
-    test("No data table", () => {
+    test("No data table", async () => {
         const { result } = renderHook(() => useTableMock());
         render(
             <ThemeProvider>
@@ -102,12 +101,12 @@ describe("Table states", () => {
         );
         const emptyTableText = screen.getByText(EMPTY_VIEW.text);
 
-        waitFor(() => {
+        await waitFor(() => {
             expect(emptyTableText).toBeInTheDocument();
         });
     });
 
-    test("loading table", () => {
+    test("loading table", async () => {
         const { result } = renderHook(() => useTableMock());
         const loaderTestId = "test-loader";
         render(
@@ -125,7 +124,7 @@ describe("Table states", () => {
         );
         const loaderElement = screen.getByTestId(loaderTestId);
 
-        waitFor(() => {
+        await waitFor(() => {
             expect(loaderElement).toBeInTheDocument();
         });
     });
@@ -150,7 +149,7 @@ describe("Table states", () => {
         expect(style.height).toBe("400px");
     });
 
-    test("Sticky Header", () => {
+    test("Sticky Header", async () => {
         const { result } = renderHook(() => useTableMock());
         render(
             <ThemeProvider>
@@ -168,14 +167,14 @@ describe("Table states", () => {
         const tableElement = screen.getByTestId(TEST_ID);
         const tHead = tableElement.querySelector("thead");
         const style = window.getComputedStyle(tHead as Element);
-        waitFor(() => {
+        await waitFor(() => {
             expect(style.position).toBe("sticky");
         });
     });
 });
 
 describe("Table handlers", () => {
-    test("Row click", () => {
+    test("Row click", async () => {
         const { result } = renderHook(() => useTableMock());
         const rowClassName = "row-test";
         const handleRowClick = jest.fn();
@@ -195,7 +194,7 @@ describe("Table handlers", () => {
 
         const tableElement = screen.getByTestId(TEST_ID);
 
-        waitFor(() => {
+        await waitFor(() => {
             const dataRowElement = tableElement.querySelector("tbody tr");
             if (dataRowElement) {
                 fireEvent.click(dataRowElement);
@@ -206,7 +205,7 @@ describe("Table handlers", () => {
 });
 
 describe("Table Pagination", () => {
-    test("renders table pages", () => {
+    test("renders table pages", async () => {
         const { result } = renderHook(() => useTableMock());
         const paginationClassName = "table-pagination-test";
         render(
@@ -222,11 +221,10 @@ describe("Table Pagination", () => {
                 />
             </ThemeProvider>
         );
-        const tableElement = screen.getByTestId(TEST_ID);
-        const paginationElement = tableElement.querySelector(
+        const paginationElement = document.querySelector(
             `.${paginationClassName}`
         );
-        waitFor(() => {
+        await waitFor(() => {
             expect(paginationElement).toBeInTheDocument();
         });
     });

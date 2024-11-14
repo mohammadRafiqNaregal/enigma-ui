@@ -7,10 +7,8 @@ const TEST_ID = "time-picker";
 const POPUP_CLASSNAME = "time-picker-popover";
 
 describe("Simple TimePicker", () => {
-    let page: Element;
-
     beforeEach(() => {
-        const { container } = render(
+        render(
             <ThemeProvider>
                 <TimePicker
                     data-testid={TEST_ID}
@@ -18,7 +16,6 @@ describe("Simple TimePicker", () => {
                 />
             </ThemeProvider>
         );
-        page = container;
     });
 
     test("renders TimePicker", async () => {
@@ -29,10 +26,12 @@ describe("Simple TimePicker", () => {
     test("render timepicker dropdown", async () => {
         const TimePickerElement = screen.getByTestId(TEST_ID);
         fireEvent.click(TimePickerElement);
-        waitFor(() => {
-            const isPopupVisible =
-                page.getElementsByClassName(POPUP_CLASSNAME).length > 0;
-            expect(isPopupVisible).toBeTruthy();
+        await waitFor(() => {
+            expect(
+                document.getElementsByClassName(POPUP_CLASSNAME)[0]
+            ).not.toHaveStyle({
+                display: "none",
+            });
         });
     });
 

@@ -29,10 +29,6 @@ import { ActivityHeartOutlined } from "@phonepe/enigma-ui-icons";
 
 Raw SVGs gets transformed into typescript react components and bundled
 
-#### Flattening Icons folder
-
-We're providing custom [flattenIcon.cjs](./flattenIcon.cjs) to flatten the sub folder and main folder icons to single folder (flatIcons at root level which will not be committed to git) for easy level of import access.
-
 ##### Transform
 
 We're using [@svgr/cli](https://www.npmjs.com/package/@svgr/cli) to convert svg files into react-component.

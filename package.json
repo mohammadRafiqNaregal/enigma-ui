@@ -22,6 +22,7 @@
     "devDependencies": {
         "@phonepe/enigma-ui": "workspace:*",
         "@phonepe/enigma-ui-icons": "workspace:*",
+        "fs-extra": "^11.2.0",
         "husky": "9.0.11",
         "lint-staged": "15.2.4",
         "prettier": "3.2.5",

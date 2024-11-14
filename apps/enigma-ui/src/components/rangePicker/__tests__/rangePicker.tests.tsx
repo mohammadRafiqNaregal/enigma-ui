@@ -13,10 +13,8 @@ const RANGE_PICKER_LABEL = "RANGE_PICKER_LABEL";
 const RANGE_PICKER_HELPER_TEXT = "RANGE_PICKER_HELPER_TEXT";
 
 describe("Simple RangePicker", () => {
-    let page: Element;
-
     beforeEach(() => {
-        const { container } = render(
+        render(
             <ThemeProvider>
                 <RangePicker
                     data-testid={TEST_ID}
@@ -27,7 +25,6 @@ describe("Simple RangePicker", () => {
                 />
             </ThemeProvider>
         );
-        page = container;
     });
 
     test("renders RangePicker", async () => {
@@ -42,10 +39,12 @@ describe("Simple RangePicker", () => {
     test("render RangePicker dropdown", async () => {
         const RangePickerElements = screen.queryAllByTestId(TEST_ID);
         fireEvent.click(RangePickerElements[0]);
-        waitFor(() => {
-            const isPopupVisible =
-                page.getElementsByClassName(POPUP_CLASSNAME).length > 0;
-            expect(isPopupVisible).toBeTruthy();
+        await waitFor(() => {
+            expect(
+                document.getElementsByClassName(POPUP_CLASSNAME)[0]
+            ).not.toHaveStyle({
+                display: "none",
+            });
         });
     });
 

@@ -68,3 +68,5 @@ export {
     LIST_IGNORE,
     UploadFile,
 } from "@components/fileUpload";
+
+export { FilterModal, IFilterModalProps } from "@components/filterModal";

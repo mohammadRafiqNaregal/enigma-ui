@@ -1,7 +1,4 @@
-const template = (
-    { imports, interfaces, componentName, props, jsx, exports },
-    { tpl }
-) => {
+const template = ({ interfaces, componentName, jsx, exports }, { tpl }) => {
     return tpl`
 
 ${interfaces};

@@ -52,7 +52,7 @@ describe("Render select", () => {
     it("Render select with Options children", () => {
         render(
             <Select data-testid={TEST_ID}>
-                {options.map((label, value) => (
+                {options.map(({ label, value }) => (
                     <Select.Option key={value} value={value}>
                         {label}
                     </Select.Option>
