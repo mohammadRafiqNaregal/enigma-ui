@@ -1,0 +1,32 @@
+import { Story, Meta, Source } from "@storybook/blocks";
+
+import * as IconsStories from "./icons.stories";
+
+<Meta of={IconsStories} />
+
+# Enigma icons
+
+`@phonepe/enigma-ui-icons` is a comprehensive library of SVG icons tailored specifically for Enigma UI. These icons are designed to be fully compatible with Enigma Components, ensuring seamless integration and consistency in user interface development. Ideal for beautifying Enigma-based applications, this library streamlines UI design with its ready-made icons.
+
+## Installation
+
+<Source code={`pnpm install @phonepe/enigma-ui-icons`} format="dedent" />
+
+## Usage
+
+<Source code={`
+    import { ChevronRightOutlined } from "@phonepe/enigma-ui-icons";
+
+    const App = () => {
+        return <ChevronRightOutlined size='small' color='black' />;
+    }
+
+`} format="dedent" />
+
+## Requesting new icons
+
+To request new icons for the `@phonepe/enigma-ui-icons` library, please reach out to the Enigma design team. Specifically, you can contact Heena Nagpal `(heena.nagpal@phonepe.com)` or Subhankar Das `(subhankar.das2@phonepe.com)` with your icon requirements.
+
+## Icons set
+
+<Story of={IconsStories.PlayGround} />

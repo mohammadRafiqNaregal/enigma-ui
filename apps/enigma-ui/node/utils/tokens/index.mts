@@ -6,8 +6,8 @@ import { flatten } from "flat";
 import fg from "fast-glob";
 import { program } from "commander";
 import { baseTokens } from "../../../src/constants/tokens";
-import { extractTokensPaths } from "./extractTokensPath.mts";
-import { getTokenVariables } from "./extractTokenVariables.mts";
+import { extractTokensPaths } from "./extractTokensPath.mjs";
+import { getTokenVariables } from "./extractTokenVariables.mjs";
 
 program.option("-s, --skip-cache [flag]", "Update tokens usage cache", false);
 

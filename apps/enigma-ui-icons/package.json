@@ -1,16 +1,17 @@
 {
     "name": "@phonepe/enigma-ui-icons",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "description": "Icons library for Enigma UI",
+    "sideEffects": false,
     "main": "dist/cjs/index.js",
     "module": "dist/esm/index.js",
-    "types": "dist/typings/icons/index.d.ts",
+    "types": "dist/typings/index.d.ts",
     "files": [
         "dist"
     ],
     "scripts": {
         "format": "prettier . --write",
-        "transform": "rimraf flatIcons/* rimraf src/icons && node flattenIcon.cjs && svgr --template ./src/template.cjs flatIcons",
+        "transform": "rimraf src/icons && svgr --template ./scripts/template.cjs icons && node ./scripts/generateIndex.cjs && node ./scripts/generateIconsManifest.cjs",
         "build": "rimraf dist && pnpm test:svgs && pnpm transform && rollup -c",
         "prepack": "pnpm build && pnpm test:coverage",
         "test:svgs": "node tests/svg.test.mjs",
@@ -31,12 +32,15 @@
         "@types/klaw": "3.0.6",
         "@types/react": "18.2.57",
         "@xmldom/xmldom": "0.7.7",
+        "fast-glob": "^3.3.2",
         "jest": "29.7.0",
         "jest-environment-jsdom": "29.7.0",
         "klaw": "4.1.0",
         "react": "18.2.0",
         "rimraf": "5.0.5",
         "rollup": "4.22.4",
-        "ts-jest": "29.1.2"
+        "ts-jest": "29.1.2",
+        "lodash": "4.17.21",
+        "@types/lodash": "4.17.10"
     }
 }
