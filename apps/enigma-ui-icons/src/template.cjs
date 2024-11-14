@@ -1,13 +1,10 @@
-const template = (
-    { imports, interfaces, componentName, props, jsx, exports },
-    { tpl }
-) => {
+const template = ({ interfaces, componentName, jsx, exports }, { tpl }) => {
     return tpl`
 
 ${interfaces};
 
 import React from 'react';
-import { EnigmaIconProps } from '@src/icon.types';
+import { EnigmaIconProps } from '../icon.types';
 
 const sizeMap = {
     large: 32,
