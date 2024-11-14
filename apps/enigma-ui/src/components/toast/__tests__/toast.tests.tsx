@@ -110,14 +110,14 @@ describe("Toast lifecycle", () => {
             Toast.success({
                 content: toastText,
                 key: toastId,
+                duration: -1,
             });
+            Toast.destroy(toastId);
         });
 
-        Toast.destroy(toastId);
-
-        await waitFor(async () => {
-            const ToastElement = await screen.findByText(toastText);
-            expect(ToastElement).not.toBeInTheDocument();
+        await waitFor(() => {
+            const ToastElement = screen.queryByText(toastText);
+            expect(ToastElement).toBeNull();
         });
     });
 });
