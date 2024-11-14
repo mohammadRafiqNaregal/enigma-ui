@@ -3,6 +3,7 @@
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
 import "@testing-library/jest-dom";
+import { matchers } from "@emotion/jest";
 import { configure } from "@testing-library/react";
 
 configure({ asyncUtilTimeout: 5000 });
@@ -18,3 +19,5 @@ afterAll(() => {
     window.URL.createObjectURL = originCreateObjectURL;
     window.URL.revokeObjectURL = originRevokeObjectURL;
 });
+
+expect.extend(matchers); // exposes `toHaveStyleRule` for testing emotion applied styles

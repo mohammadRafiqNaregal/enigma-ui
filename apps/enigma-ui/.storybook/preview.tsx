@@ -1,6 +1,6 @@
 import { Preview } from "@storybook/react";
 import { withPerformance } from "storybook-addon-performance";
-import { AppTheme, Theming } from "../src/components/theming";
+import { AppTheme, Theming } from "../src/docs/Theming";
 import React from "react";
 import { useGlobals } from "@storybook/preview-api";
 import { DocsWrapper } from "./docsWrapper";

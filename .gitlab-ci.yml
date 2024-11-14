@@ -41,6 +41,7 @@ eslint:
 sonar-scanner-enigma:
     stage: quality
     <<: *default_tag
+    allow_failure: false
     script:
         - cd apps/enigma-ui
         - pnpm install --frozen-lockfile
@@ -65,6 +66,7 @@ build-storybook:
 sonar-scanner-enigma-icons:
     <<: *default_tag
     stage: quality
+    allow_failure: false
     script:
         - cd apps/enigma-ui-icons
         - pnpm install --frozen-lockfile

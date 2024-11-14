@@ -7,7 +7,7 @@ import { Checkbox } from "@components/checkbox";
 import { TokensUsageTable } from "./tokensUsageTable";
 
 const meta: Meta<typeof ThemeProvider> = {
-    title: "Theming",
+    title: "Docs/Theming",
     component: ThemeProvider,
     tags: ["hidden"],
 };

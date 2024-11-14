@@ -3,7 +3,7 @@ import ttsc from "ttypescript";
 
 const config = [
     {
-        input: "./src/icons/index.ts",
+        input: "./src/index.ts",
         plugins: [
             typescript({
                 typescript: ttsc,

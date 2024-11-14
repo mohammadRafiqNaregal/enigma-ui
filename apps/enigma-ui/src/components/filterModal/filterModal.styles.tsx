@@ -1,0 +1,221 @@
+import styled from "@emotion/styled";
+import { css as className } from "@emotion/css";
+import { css } from "@emotion/react";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
+import { EnigmaTokens } from "@type/tokens";
+import { Modal } from "@components/modal";
+import { internalTokens as staticTokens } from "@constants/tokens";
+
+export const StyledFilterModal = styled(Modal)`
+    width: 800px !important;
+    .enigma-modal-content {
+        padding: 0;
+    }
+`;
+export const StyledFilterMenuWrapper = styled.ul<{ tokens: EnigmaTokens }>`
+    padding: ${staticTokens.spacing.spacing200};
+    border-right: 1px solid ${({ tokens }) => tokens.color.border.default};
+    min-height: 300px;
+    margin: 0;
+`;
+export const StyledCustomFilterRenderer = styled.div`
+    width: 100%;
+`;
+
+interface MenuItem {
+    active?: boolean;
+    disabled?: boolean;
+}
+
+const getConditionalStyles = (active?: boolean, disabled?: boolean) => {
+    const tokens = useEnigmaToken();
+    if (disabled) {
+        return css`
+            background-color: ${tokens.color.bg.surface.surfaceDisabled};
+            color: ${tokens.color.text.textDisabled};
+            cursor: not-allowed;
+            &:hover {
+                background-color: ${tokens.color.bg.surface.surfaceDisabled};
+                color: ${tokens.color.text.textDisabled};
+            }
+        `;
+    }
+    if (active) {
+        return css`
+            background-color: ${tokens.color.bg.fill.fillPrimarySubtle};
+            color: ${tokens.color.text.textPrimary};
+        `;
+    }
+};
+
+export const StyledFilterMenuItem = styled.li<
+    MenuItem & { tokens: EnigmaTokens }
+>`
+    padding: ${`${staticTokens.spacing.spacing100} ${staticTokens.spacing.spacing150}`};
+    gap: ${staticTokens.spacing.spacing100};
+    font-size: 14px;
+    font-weight: 600;
+    min-width: 145px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    border-radius: ${staticTokens.radius.radiusMd};
+    margin-bottom: ${staticTokens.spacing.spacing50};
+    transition: all 0.2s ease;
+    &:last-of-type {
+        margin-bottom: 0;
+    }
+
+    &:hover {
+        background-color: ${({ tokens }) =>
+            tokens.color.bg.fill.fillPrimarySubtle};
+        color: ${({ tokens }) => tokens.color.text.textPrimary};
+    }
+    ${({ disabled, active }) => getConditionalStyles(active, disabled)};
+`;
+
+export const FilterCountPlaceHolder = styled.div`
+    width: 24px;
+`;
+
+export const StyledFilterCount = styled.div<{ tokens: EnigmaTokens }>`
+    padding: ${`${staticTokens.spacing.spacing25} ${staticTokens.spacing.spacing100}`};
+    border-radius: 16px;
+    background-color: ${({ tokens }) => tokens.color.bg.fill.fillPrimarySubtle};
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    min-width: 24px;
+    box-sizing: border-box;
+    text-align: center;
+`;
+
+export const StyledModalFooter = styled.div<{ tokens: EnigmaTokens }>`
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: ${staticTokens.spacing.spacing200};
+    border-top: 1px solid ${({ tokens }) => tokens.color.border.default};
+    gap: ${staticTokens.spacing.spacing150};
+`;
+
+export const StyledModalTitle = styled.div<{ tokens: EnigmaTokens }>`
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: ${staticTokens.spacing.spacing200};
+    border-bottom: 1px solid ${({ tokens }) => tokens.color.border.default};
+    flex: 1;
+    font-weight: 600;
+`;
+
+export const StyledLoaderWrapper = styled.div<{ tokens: EnigmaTokens }>`
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+`;
+
+// classes related to antd
+export const modalCloseButtonClass = className`
+    .ant-btn-icon {
+        display: flex;
+    }
+`;
+export const filterModalBodyClass = className`
+    display: flex;
+`;
+
+export const filterModalFooterClass = className`
+    && {
+        margin-top: 0;
+    }
+`;
+
+// Child elements styles ---------
+export const StyledChipGroup = styled.div`
+    display: grid;
+    gap: ${staticTokens.spacing.spacing200};
+    grid-template-columns: 1fr 1fr;
+`;
+
+export const StyledChipFilterWrapper = styled.div`
+    flex: 1;
+    padding: ${staticTokens.spacing.spacing300};
+`;
+export const StyledListFilterWrapper = styled.div`
+    flex: 1;
+`;
+
+export const chipFilterItemClass = className`
+    && {
+        justify-content: space-between;
+        padding: ${staticTokens.spacing.spacing100};
+        border-radius: ${staticTokens.radius.radiusMd};
+    }
+`;
+
+export const listItemWrapperClass = className`
+    && {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        max-height: 290px;
+        overflow-y: auto;
+    }
+`;
+
+export const listItemCheckboxClass = (tokens: EnigmaTokens) => className`
+    && {
+        display: flex;
+        align-items: center;
+        justify-content: start;
+        padding: ${staticTokens.spacing.spacing150} ${staticTokens.spacing.spacing300};
+        border-bottom: 1px solid ${tokens.color.border.default};
+        .ant-checkbox+span {
+            flex: 1;
+            padding-right: 0;
+        }
+    }
+`;
+export const StyledListItem = styled.li<{
+    active: boolean;
+    disabled: boolean;
+    tokens: EnigmaTokens;
+}>`
+    :hover {
+        background-color: ${({ tokens }) => {
+            return tokens.color.bg.surface.surfacePrimary;
+        }};
+    }
+    ${({ active, disabled, tokens }) => {
+        if (active) {
+            return css`
+                background-color: ${tokens.color.bg.surface.surfacePrimary};
+            `;
+        }
+        if (disabled) {
+            return css`
+                background-color: ${tokens.color.bg.surface.surfaceDisabled};
+                :hover {
+                    background-color: ${tokens.color.bg.surface
+                        .surfaceDisabled};
+                }
+            `;
+        }
+    }};
+`;
+export const StyledNoResultWrapper = styled.div`
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: calc(100% - 72px);
+    text-align: center;
+    padding: ${staticTokens.spacing.spacing200};
+    gap: ${staticTokens.spacing.spacing150};
+`;

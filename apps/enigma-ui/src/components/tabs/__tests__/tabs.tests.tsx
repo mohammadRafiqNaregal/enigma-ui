@@ -1,7 +1,10 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { internalTokens } from "@constants/tokens";
 import { Tabs } from "../tabs"; // Import your Tabs component
 import { TabType } from "../tabs.types";
+
+const TABS_CLASS_NAME = "tab-test-class";
 
 describe("Tabs Component", () => {
     // Define your tab items data for testing
@@ -25,39 +28,39 @@ describe("Tabs Component", () => {
         expect(tabs).toBeInTheDocument();
     });
 
-    it("renders tabs with correct border radius when primary type is used", () => {
+    it("renders tabs with correct border radius when primary type is used", async () => {
         const { container } = render(
-            <Tabs items={tabItems} type={TabType.primary} />
+            <Tabs
+                className={TABS_CLASS_NAME}
+                items={tabItems}
+                type={TabType.primary}
+            />
         );
 
-        waitFor(() => {
-            const tabElements =
-                container.getElementsByClassName("ant-tabs-tab");
-            Array.from(tabElements).forEach((tab) => {
-                expect(tab).toHaveStyle("border-radius:8px");
+        await waitFor(() => {
+            expect(
+                container.getElementsByClassName(TABS_CLASS_NAME)[0]
+            ).toHaveStyleRule("border-radius", internalTokens.radius.radiusSm, {
+                target: ".ant-tabs-tab",
             });
         });
     });
-    it("renders tabs with correct border radius when segmented type is used", () => {
+    it("renders tabs with correct border radius when segmented type is used", async () => {
         const { container } = render(
-            <Tabs items={tabItems} type={TabType.segmented} />
+            <Tabs
+                className={TABS_CLASS_NAME}
+                items={tabItems}
+                type={TabType.segmented}
+            />
         );
 
-        waitFor(() => {
-            const tabElements =
-                container.getElementsByClassName("ant-segmented");
-            Array.from(tabElements).forEach((tab) => {
-                expect(tab).toHaveStyle("border-radius:8px");
-            });
-        });
-        waitFor(() => {
-            const innerTabContent =
-                container.getElementsByClassName("ant-segmented-item");
-            Array.from(innerTabContent).forEach((tab) => {
-                expect(tab).toHaveStyle("border-radius:4px");
-            });
+        await waitFor(() => {
+            expect(
+                container.getElementsByClassName(TABS_CLASS_NAME)[0]
+            ).toHaveStyleRule("border-radius", internalTokens.radius.radiusMd);
         });
     });
+
     it("renders tabs with primary type", () => {
         const { getByTestId } = render(
             <Tabs

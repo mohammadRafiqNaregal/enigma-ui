@@ -22,14 +22,20 @@ const themeMap = {
 };
 
 const constructTooltipTitle = (title, supportText, color, token) => {
+    if (!title) return null;
+
     return (
         <StyledDiv>
             <StyledText color={token[tooltipProps[color]["titleColor"]]} strong>
                 {title}
             </StyledText>
-            <StyledText color={token[tooltipProps[color]["supportTextColor"]]}>
-                {supportText}
-            </StyledText>
+            {supportText ? (
+                <StyledText
+                    color={token[tooltipProps[color]["supportTextColor"]]}
+                >
+                    {supportText}
+                </StyledText>
+            ) : null}
         </StyledDiv>
     );
 };

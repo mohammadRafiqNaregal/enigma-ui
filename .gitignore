@@ -27,6 +27,8 @@ storybook-static
 
 /apps/enigma-ui/.storybook/tokens-usage.json
 
+/apps/enigma-ui-icons/assets/icons-manifest.json
+
 
 pnpm-debug.log*
 pnpm-debug.log*
