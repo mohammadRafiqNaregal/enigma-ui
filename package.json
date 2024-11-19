@@ -10,7 +10,7 @@
         "format": "prettier . --write",
         "storybook": "pnpm enigma-ui storybook",
         "test": "pnpm enigma-ui test && pnpm enigma-icons test:svgs",
-        "postinstall": "pnpm enigma-icons build"
+        "postinstall": "pnpm enigma-icons build && pnpm enigma-ui prepare-storybook-assets"
     },
     "keywords": [],
     "author": "",
@@ -22,6 +22,7 @@
     "devDependencies": {
         "@phonepe/enigma-ui": "workspace:*",
         "@phonepe/enigma-ui-icons": "workspace:*",
+        "@pnpm/find-workspace-dir": "^7.0.2",
         "fs-extra": "^11.2.0",
         "husky": "9.0.11",
         "lint-staged": "15.2.4",

@@ -69,4 +69,7 @@ export {
     UploadFile,
 } from "@components/fileUpload";
 
-export { FilterModal, IFilterModalProps } from "@components/filterModal";
+export {
+    FilterModal,
+    IFilterModalProps as FilterModalProps,
+} from "@components/filterModal";

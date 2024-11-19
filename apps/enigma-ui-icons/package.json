@@ -1,6 +1,6 @@
 {
     "name": "@phonepe/enigma-ui-icons",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "description": "Icons library for Enigma UI",
     "sideEffects": false,
     "main": "dist/cjs/index.js",
@@ -11,7 +11,7 @@
     ],
     "scripts": {
         "format": "prettier . --write",
-        "transform": "rimraf src/icons && svgr --template ./scripts/template.cjs icons && node ./scripts/generateIndex.cjs && node ./scripts/generateIconsManifest.cjs",
+        "transform": "rimraf src/icons && svgr --template ./scripts/template.cjs icons && node ./scripts/generateIndex.cjs",
         "build": "rimraf dist && pnpm test:svgs && pnpm transform && rollup -c",
         "prepack": "pnpm build && pnpm test:coverage",
         "test:svgs": "node tests/svg.test.mjs",
