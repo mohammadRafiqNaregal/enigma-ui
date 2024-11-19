@@ -4,16 +4,10 @@ import fs from "fs-extra";
 import ts from "typescript";
 import { flatten } from "flat";
 import fg from "fast-glob";
-import { program } from "commander";
+import { findWorkspaceDir } from "@pnpm/find-workspace-dir";
 import { baseTokens } from "../../../src/constants/tokens";
 import { extractTokensPaths } from "./extractTokensPath.mjs";
 import { getTokenVariables } from "./extractTokenVariables.mjs";
-
-program.option("-s, --skip-cache [flag]", "Update tokens usage cache", false);
-
-program.parse();
-
-const __dirname = import.meta.dirname;
 
 const baseDesignTokens = flatten<
     typeof baseTokens,
@@ -35,14 +29,7 @@ function createProgramFromTsConfig(tsConfigPath: string): ts.Program {
     );
 }
 
-function extractFileTokens(filePath: string): string[] {
-    const tsConfigPath = path.resolve(
-        __dirname,
-        "..",
-        "..",
-        "..",
-        "tsconfig.json"
-    ); // Adjust this path if your tsconfig.json is located elsewhere
+function extractFileTokens(filePath: string, tsConfigPath: string): string[] {
     const program = createProgramFromTsConfig(tsConfigPath);
     const sourceFile = program.getSourceFile(filePath);
     const checker = program.getTypeChecker();
@@ -73,12 +60,21 @@ function getComponentFiles(componentDirectory: string) {
         );
 }
 
-function getAllComponentsDesignTokens(): Record<string, string[]> {
+async function getAllComponentsDesignTokens(): Promise<
+    Record<string, string[]>
+> {
+    const workspaceRoot = await findWorkspaceDir(process.cwd());
     const componentDirectories = fg.sync(
-        `${__dirname}/../../../src/components/*`,
+        `${workspaceRoot}/apps/enigma-ui/src/components/*`,
         {
             onlyDirectories: true,
         }
+    );
+    const tsConfigPath = path.resolve(
+        workspaceRoot!,
+        "apps",
+        "enigma-ui",
+        "tsconfig.json"
     );
 
     const extractedDesignTokens: Record<string, string[]> = {};
@@ -91,7 +87,10 @@ function getAllComponentsDesignTokens(): Record<string, string[]> {
             console.log("Extracting tokens for component: ", componentName);
             extractedDesignTokens[componentName] = [
                 ...componentFiles.reduce((_componentTokens, filePath) => {
-                    const fileTokens = extractFileTokens(filePath);
+                    const fileTokens = extractFileTokens(
+                        filePath,
+                        tsConfigPath
+                    );
                     return new Set([..._componentTokens, ...fileTokens]);
                 }, new Set<string>()),
             ];
@@ -100,26 +99,10 @@ function getAllComponentsDesignTokens(): Record<string, string[]> {
     return extractedDesignTokens;
 }
 
-function generateComponentsTokensJson() {
-    const tokensJsonPath = path.resolve(
-        __dirname,
-        "..",
-        "..",
-        "..",
-        ".storybook",
-        "tokens-usage.json"
-    );
+async function generateComponentsTokensJson() {
+    const tokensJsonPath = process.argv[2];
 
-    const skipCache = program.opts().skipCache;
-
-    if (fs.existsSync(tokensJsonPath) && !skipCache) {
-        console.log(
-            "Tokens Usage File already exists! Please use '--skip-cache' option"
-        );
-        return;
-    }
-
-    const designTokens = getAllComponentsDesignTokens();
+    const designTokens = await getAllComponentsDesignTokens();
 
     fs.ensureFileSync(tokensJsonPath);
 

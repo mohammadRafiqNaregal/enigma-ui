@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import * as icons from "@phonepe/enigma-ui-icons";
-import IconsManifest from "@phonepe/enigma-ui-icons/assets/icons-manifest.json";
 import startCase from "lodash/startCase";
 import { capitalize } from "lodash";
 import { ColorPicker } from "antd";
@@ -10,6 +9,8 @@ import { Select } from "@components/select";
 import { Title } from "@components/typography";
 import { Tooltip } from "@components/tooltip";
 import { Toast } from "@components/toast";
+// eslint-disable-next-line import/no-unresolved
+import IconsManifest from "@assets/icons-manifest.json";
 import {
     StyledIconPreview,
     StyledIconsActions,

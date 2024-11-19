@@ -18,6 +18,9 @@ importers:
         specifier: workspace:*
         version: link:apps/enigma-ui-icons
     devDependencies:
+      '@pnpm/find-workspace-dir':
+        specifier: ^7.0.2
+        version: 7.0.2
       fs-extra:
         specifier: ^11.2.0
         version: 11.2.0
@@ -3558,6 +3561,26 @@ packages:
       schema-utils: 4.2.0
       source-map: 0.7.4
       webpack: 5.95.0(esbuild@0.20.2)
+    dev: true
+
+  /@pnpm/constants@9.0.0:
+    resolution: {integrity: sha512-cyZ12A7j1BzeQ9nr5HBdlSLxN1VWnCG/1xjdgDUL/WDlgmVa3k6TI2CktTHjR5w/rWbKudpIaMAmJJk9w+cTRQ==, tarball: https://artifactory.phonepe.com/repository/npm-all/@pnpm/constants/-/constants-9.0.0.tgz}
+    engines: {node: '>=18.12'}
+    dev: true
+
+  /@pnpm/error@6.0.2:
+    resolution: {integrity: sha512-3/wWJYjUyO9ToLaZpBASYIBg87C4DBZ8yfzrt0cSCTbRFDBUNdH0dzwfVKEqhR7A9tpRMyeoRIzPUVxWc+U+RQ==, tarball: https://artifactory.phonepe.com/repository/npm-all/@pnpm/error/-/error-6.0.2.tgz}
+    engines: {node: '>=18.12'}
+    dependencies:
+      '@pnpm/constants': 9.0.0
+    dev: true
+
+  /@pnpm/find-workspace-dir@7.0.2:
+    resolution: {integrity: sha512-BAcRbWXNBeA9ur+d/ccO2dvxogHr6+6qtiM1AgXzJ6gSfNqJRb6tzgRDgIJGouve9s2P6Qsqr4TbFOltEKuLJg==, tarball: https://artifactory.phonepe.com/repository/npm-all/@pnpm/find-workspace-dir/-/find-workspace-dir-7.0.2.tgz}
+    engines: {node: '>=18.12'}
+    dependencies:
+      '@pnpm/error': 6.0.2
+      find-up: 5.0.0
     dev: true
 
   /@puppeteer/browsers@2.2.2:
