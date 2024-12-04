@@ -110,11 +110,9 @@ StyleDictionary.registerFormat({
         const tokensContent = `
         ${header}
         
-        export const ${camelCase(file.destination?.replace(".ts", ""))} = ${JSON.stringify(
-            processedTokens,
-            null,
-            4
-        )};`;
+        export const ${camelCase(
+            file.destination?.replace(".ts", "")
+        )} = ${JSON.stringify(processedTokens, null, 4)};`;
 
         return await getFormattedContent(tokensContent, ".ts");
     },

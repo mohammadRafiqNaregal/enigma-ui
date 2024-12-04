@@ -170,7 +170,9 @@ export const Group: Story = {
                 <br />
                 <Typography.Title
                     level={5}
-                >{`Options selected: [ ${smallSelected.join(", ")} ]`}</Typography.Title>
+                >{`Options selected: [ ${smallSelected.join(
+                    ", "
+                )} ]`}</Typography.Title>
                 <Divider />
 
                 <Typography.Title level={3}>size: medium</Typography.Title>
@@ -181,7 +183,9 @@ export const Group: Story = {
                 <br />
                 <Typography.Title
                     level={5}
-                >{`Options selected: [ ${mediumSelected.join(", ")} ]`}</Typography.Title>
+                >{`Options selected: [ ${mediumSelected.join(
+                    ", "
+                )} ]`}</Typography.Title>
                 <Divider />
 
                 <Typography.Title level={3}>size: large</Typography.Title>
@@ -195,7 +199,9 @@ export const Group: Story = {
                 <br />
                 <Typography.Title
                     level={5}
-                >{`Options selected: [ ${largeSelected.join(", ")} ]`}</Typography.Title>
+                >{`Options selected: [ ${largeSelected.join(
+                    ", "
+                )} ]`}</Typography.Title>
 
                 <Divider />
 
@@ -211,7 +217,9 @@ export const Group: Story = {
                 />
                 <Typography.Title
                     level={5}
-                >{`Options selected: [ ${multiple.join(", ")} ]`}</Typography.Title>
+                >{`Options selected: [ ${multiple.join(
+                    ", "
+                )} ]`}</Typography.Title>
 
                 <Divider />
 
@@ -224,7 +232,9 @@ export const Group: Story = {
                 />
                 <Typography.Title
                     level={5}
-                >{`Options selected: [ ${defaultSelected.join(", ")} ]`}</Typography.Title>
+                >{`Options selected: [ ${defaultSelected.join(
+                    ", "
+                )} ]`}</Typography.Title>
             </ThemeProvider>
         );
     },

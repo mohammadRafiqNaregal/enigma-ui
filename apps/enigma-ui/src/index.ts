@@ -5,7 +5,7 @@ export {
     CheckboxProps,
     CheckboxValueType,
 } from "@components/checkbox";
-export { Radio, RadioProps } from "@components/radio";
+export { Radio, RadioProps, RadioChangeEvent } from "@components/radio";
 export { Loader, LoaderProps } from "@components/loader";
 export { Toggle, ToggleProps } from "@components/toggle";
 export { Link, Text, Title, Code, Footnote } from "@components/typography";
@@ -59,9 +59,6 @@ export {
 
 export { RangePicker, RangePickerProps } from "@components/rangePicker";
 export { Alert, AlertProps } from "@components/alert";
-
-// Hooks
-export { useConsumerToken as useToken } from "./hooks/useConsumerToken";
 export {
     FileUpload,
     FileUploadProps,
@@ -73,3 +70,6 @@ export {
     FilterModal,
     IFilterModalProps as FilterModalProps,
 } from "@components/filterModal";
+
+// Hooks
+export { useConsumerToken as useToken } from "./hooks/useConsumerToken";
