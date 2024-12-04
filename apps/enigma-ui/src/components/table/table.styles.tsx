@@ -216,13 +216,19 @@ export const StyledRow = styled.tr<{
 }>(
     ({ isInteractiveRow, isPseudoLastRow, token, isRowSelected }) => `
 
-    background-color: ${isRowSelected && token.color.bg.fill.fillPrimarySubtler};
+    background-color: ${
+        isRowSelected && token.color.bg.fill.fillPrimarySubtler
+    };
     &:not(:last-child) {
         border-bottom: 1px solid ${token.color.border.borderSecondary};
     }
 
     &:hover {
-        background-color: ${isRowSelected ? token.color.bg.fill.fillPrimarySubtler : token.color.bg.fill.fillSubtler};
+        background-color: ${
+            isRowSelected
+                ? token.color.bg.fill.fillPrimarySubtler
+                : token.color.bg.fill.fillSubtler
+        };
     }
     cursor: ${isInteractiveRow ? "pointer" : "default"};
     ${

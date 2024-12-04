@@ -1,6 +1,6 @@
-import { SwitchProps as AntdSwitchProps } from "antd";
+import { SwitchProps } from "antd";
 import { SizeKeys } from "@type/sizing";
 
-export interface ToggleProps extends Omit<AntdSwitchProps, "size"> {
+export interface ToggleProps extends Omit<SwitchProps, "size"> {
     size?: Exclude<SizeKeys, "large">;
 }
