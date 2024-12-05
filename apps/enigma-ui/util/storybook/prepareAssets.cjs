@@ -15,7 +15,7 @@ async function prepareStoryBookAssets() {
 
     const scriptsToRun = [
         {
-            scriptPath: "tokens/index.mts",
+            scriptPath: "tokensUsageExtractor/index.mts",
             message: "Generating tokens usage...",
             assetPath: resolve(
                 workspaceRoot,
