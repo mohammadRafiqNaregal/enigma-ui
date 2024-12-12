@@ -1,9 +1,7 @@
 import { resolve } from "path";
-import { generateDesignTokensFromJson } from "../utils/tokens.mjs";
+import { generateDesignTokensFromJson } from "../utils/tokensGenerator";
 
-const __dirname = import.meta.dirname;
-
-const baseDir = resolve(__dirname, "..", "..", "src");
+const baseDir = resolve(__dirname, "..", "..");
 
 // enigma tokens
 generateDesignTokensFromJson({
@@ -11,7 +9,10 @@ generateDesignTokensFromJson({
         tokensType: resolve(baseDir, "types", "tokens", "baseTokens.ts"),
         tokens: resolve(baseDir, "constants", "tokens", "baseTokens.ts"),
     },
-    sources: `${__dirname}/enigma-tokens.json`,
+    sources: [
+        `${__dirname}/enigma-tokens.json`,
+        `${__dirname}/text-tokens.json`,
+    ],
     generateInternalTokens: true,
 });
 
@@ -20,7 +21,10 @@ generateDesignTokensFromJson({
     buildPaths: {
         tokens: resolve(baseDir, "docs", "Theming", "pbWebTokens.ts"),
     },
-    sources: `${__dirname}/pb-web-tokens.json`,
+    sources: [
+        `${__dirname}/pb-web-tokens.json`,
+        `${__dirname}/text-tokens.json`,
+    ],
     generateInternalTokens: false,
 });
 
@@ -29,6 +33,9 @@ generateDesignTokensFromJson({
     buildPaths: {
         tokens: resolve(baseDir, "docs", "Theming", "guardianTokens.ts"),
     },
-    sources: `${__dirname}/guardian-tokens.json`,
+    sources: [
+        `${__dirname}/guardian-tokens.json`,
+        `${__dirname}/text-tokens.json`,
+    ],
     generateInternalTokens: false,
 });
