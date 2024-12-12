@@ -116,18 +116,16 @@ This approach is acceptable as long as ThemeProvider is at the top level of your
 <Subtitle>index.mjs</Subtitle>
 <Source
     code={`
-        import { generateDesignTokens } from '@phonepe/enigma-ui/utils';
-        import { resolve } from 'path';
+                const { generateDesignTokens } = require('@phonepe/enigma-ui/node');
+                const { resolve } = require('path');
 
-        const __dirname = import.meta.dirname;
-
-        generateDesignTokens({
-            buildPaths: {
-            tokensType: resolve(__dirname, 'types', 'baseTokens.ts'),
-            tokens: resolve(__dirname, 'baseTokens.ts'),
-            },
-            sources: resolve(__dirname, 'tokens.json'),
-        });
+                generateDesignTokens({
+                    buildPaths: {
+                    tokensType: resolve(__dirname, 'baseTokens.d.ts'),
+                    tokens: resolve(__dirname, 'baseTokens.ts'),
+                    },
+                    sources: [resolve(__dirname, 'tokens.json')],
+                });
 
             `}
     format="dedent"

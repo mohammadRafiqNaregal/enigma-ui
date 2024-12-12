@@ -9,13 +9,13 @@
         "removeComments": true,
         "preserveConstEnums": true,
         "baseUrl": "./",
-        "outDir": "./build",
+        "outDir": "./build/ui",
         "typeRoots": ["node_modules/@types"],
         "moduleResolution": "node",
         "esModuleInterop": true,
         "sourceMap": true,
         "declaration": true,
-        "declarationDir": "./build/typings/",
+        "declarationDir": "./build/ui/typings/",
         "noEmitOnError": true,
         "jsx": "react-jsx",
         "importHelpers": true,
@@ -40,5 +40,11 @@
         ]
     },
     "include": ["src/**/*.ts", "src/**/*.tsx"],
-    "exclude": ["node_modules", "dist", "**/*.spec.tsx", "**/*.spec.ts"]
+    "exclude": [
+        "node_modules",
+        "dist",
+        "**/*.spec.tsx",
+        "**/*.spec.ts",
+        "src/node/**"
+    ]
 }

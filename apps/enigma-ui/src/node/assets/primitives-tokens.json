@@ -1063,5 +1063,69 @@
             "$value": "9999px",
             "$description": "For fully rounded sides - capsule and circular shapes."
         }
+    },
+    "Typography": {
+        "font-family": {
+            "Sans": {
+                "$type": "string",
+                "$value": "Inter"
+            },
+            "Mono": {
+                "$type": "string",
+                "$value": "IBM Plex Mono"
+            }
+        },
+        "font-size": {
+            "size-100": {
+                "$type": "dimension",
+                "$value": "10px"
+            },
+            "size-200": {
+                "$type": "dimension",
+                "$value": "12px"
+            },
+            "size-300": {
+                "$type": "dimension",
+                "$value": "14px"
+            },
+            "size-400": {
+                "$type": "dimension",
+                "$value": "16px"
+            },
+            "size-450": {
+                "$type": "dimension",
+                "$value": "18px"
+            },
+            "size-500": {
+                "$type": "dimension",
+                "$value": "20px"
+            },
+            "size-600": {
+                "$type": "dimension",
+                "$value": "24px"
+            },
+            "size-700": {
+                "$type": "dimension",
+                "$value": "32px"
+            }
+        },
+        "font-weight": {
+            "Regular": {
+                "$type": "string",
+                "$value": "400"
+            },
+            "Medium": {
+                "$type": "string",
+                "$value": "500"
+            },
+            "SemiBold": {
+                "$type": "string",
+                "$value": "600"
+            },
+            "Bold": {
+                "$type": "string",
+                "$value": "700"
+            }
+        }
     }
 }

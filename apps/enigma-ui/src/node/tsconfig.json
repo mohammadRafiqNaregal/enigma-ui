@@ -1,0 +1,24 @@
+{
+    "compilerOptions": {
+        "strict": true,
+        "module": "ESNext",
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "target": "es6",
+        "noImplicitAny": true,
+        "moduleResolution": "node",
+        "outDir": "../../build/node",
+        "baseUrl": ".",
+        "allowJs": true,
+        "declaration": true,
+        "declarationDir": "../../build/node/typings/",
+        "types": ["node"],
+        "plugins": [
+            {
+                "transform": "typescript-transform-paths",
+                "afterDeclarations": true
+            }
+        ]
+    },
+    "exclude": ["../../node_modules", "../../build", "**/*.spec.ts"]
+}

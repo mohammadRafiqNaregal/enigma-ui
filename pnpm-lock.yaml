@@ -88,8 +88,8 @@ importers:
         specifier: 14.14.0
         version: 14.14.0(react-dom@18.2.0)(react@18.2.0)
       style-dictionary:
-        specifier: 4.1.0
-        version: 4.1.0
+        specifier: 4.2.0
+        version: 4.2.0(prettier@3.2.5)
     devDependencies:
       '@babel/plugin-proposal-private-property-in-object':
         specifier: 7.21.11
@@ -17574,11 +17574,13 @@ packages:
     engines: {node: '>=8'}
     dev: true
 
-  /style-dictionary@4.1.0:
-    resolution: {integrity: sha512-DfY64t/XsL0bycnabIcIna/H1GyjK4sKLui2t0q6flr2uM+VpRNoSNCPOpi5YSouhKEFjoiC6ediyrMzraTz8A==, tarball: https://artifactory.phonepe.com/repository/npm-all/style-dictionary/-/style-dictionary-4.1.0.tgz}
+  /style-dictionary@4.2.0(prettier@3.2.5):
+    resolution: {integrity: sha512-bjynavc9g80Zl9GpR3cw+ibqtbMbak9YXpuZteTsRTzoacUTjh7GLu1nlT1ukf264Nw5Vhu/ICQpY5xxOquvtA==, tarball: https://artifactory.phonepe.com/repository/npm-all/style-dictionary/-/style-dictionary-4.2.0.tgz}
     engines: {node: '>=18.0.0'}
     hasBin: true
     requiresBuild: true
+    peerDependencies:
+      prettier: 3.x
     dependencies:
       '@bundled-es-modules/deepmerge': 4.3.1
       '@bundled-es-modules/glob': 10.4.2
@@ -17591,6 +17593,7 @@ packages:
       json5: 2.2.3
       patch-package: 8.0.0
       path-unified: 0.1.0
+      prettier: 3.2.5
       tinycolor2: 1.6.0
     dev: false
 

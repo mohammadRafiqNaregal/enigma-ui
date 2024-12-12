@@ -305,4 +305,26 @@ export const internalTokens = {
         radius3Xl: "32px",
         radiusFull: "9999px",
     },
+    typography: {
+        fontFamily: {
+            sans: "Inter",
+            mono: "IBM Plex Mono",
+        },
+        fontSize: {
+            size100: "10px",
+            size200: "12px",
+            size300: "14px",
+            size400: "16px",
+            size450: "18px",
+            size500: "20px",
+            size600: "24px",
+            size700: "32px",
+        },
+        fontWeight: {
+            regular: "400",
+            medium: "500",
+            semiBold: "600",
+            bold: "700",
+        },
+    },
 };
