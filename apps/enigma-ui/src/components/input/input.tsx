@@ -5,13 +5,9 @@ import { TextAreaRef } from "antd/es/input/TextArea";
 import { Size } from "@type/sizing";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
+import { antdStatusMap, helperTextMap } from "@constants/input";
 import { StyledInputContainer } from "./input.styles";
 import { InputProps } from "./input.types";
-
-const helperTextMap = {
-    "": undefined,
-    "error": "danger",
-};
 
 const defaultClassNames = {
     prefix: "enigma-input-prefix",
@@ -38,9 +34,9 @@ const InternalInput = forwardRef<InputRef, InputProps>(
         {
             label,
             helperText,
-            status = "",
+            status = "default",
             required,
-            size = Size.medium,
+            size = "medium",
             suffix,
             prefix,
             disabled,
@@ -73,7 +69,7 @@ const InternalInput = forwardRef<InputRef, InputProps>(
                             ...defaultClassNames,
                         }}
                         ref={inputRef}
-                        status={status}
+                        status={antdStatusMap[status]}
                         size={Size[size]}
                         suffix={suffix}
                         prefix={prefix}

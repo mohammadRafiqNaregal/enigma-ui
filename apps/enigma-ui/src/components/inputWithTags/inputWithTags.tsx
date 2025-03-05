@@ -12,15 +12,12 @@ import { Size } from "@type/sizing";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
 import { Chip } from "@components/chip";
+import { antdStatusMap, helperTextMap } from "@constants/input";
 import {
     StyledInputWithTagsWrapper,
     StyledInput,
 } from "./inputWithTags.styles";
 import { InputWithTagsProps } from "./inputWithTags.types";
-
-const helperTextMap = {
-    error: "danger",
-};
 
 const defaultInputClassNames = {
     suffix: "enigma-input-suffix",
@@ -28,7 +25,7 @@ const defaultInputClassNames = {
 
 export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
     ({ label, helperText, tags, onTagRemove, required, ...rest }, ref) => {
-        const { status = "", size = Size.medium, onChange } = rest;
+        const { status = "default", size = "medium", onChange } = rest;
         const inputRef = useRef<InputRef>({} as InputRef);
         useImperativeHandle(ref, () => inputRef.current);
         const [value, setValue] = useState("");
@@ -123,13 +120,14 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
                         </>
                     }
                     <StyledInput
+                        {...rest}
                         value={value}
                         bordered={false}
                         required={required}
                         ref={inputRef}
                         onKeyDown={onEnter}
                         size={Size[size]}
-                        {...rest}
+                        status={antdStatusMap[status]}
                         onChange={(e) => {
                             setValue(e.target.value);
                         }}
