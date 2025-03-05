@@ -1,12 +1,14 @@
-import { ComponentPropsWithRef } from "react";
+import { ComponentPropsWithRef, ReactNode } from "react";
 import { InputNumberProps as AntdInputNumberProps, InputNumber } from "antd";
 import { SizeKeys } from "@type/sizing";
+import { InputProps } from "@components/input/input.types";
 
-export interface InputNumberProps extends Omit<AntdInputNumberProps, "size"> {
-    // Add any additional props
+export interface InputNumberProps
+    extends Omit<AntdInputNumberProps, "size" | "status"> {
     size?: Exclude<SizeKeys, "small">;
     label?: string;
-    helperText?: string;
+    helperText?: ReactNode;
+    status?: InputProps["status"];
 }
 
 export type InputRef = ComponentPropsWithRef<typeof InputNumber>["ref"];

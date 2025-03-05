@@ -46,6 +46,18 @@ describe("Default InputNumber", () => {
         }
     });
 
+    test("It should not be able to take non numeric input", async () => {
+        const user = userEvent.setup();
+        const handleChange = jest.fn();
+        render(<InputNumber defaultValue={1} onChange={handleChange} />);
+        const inputElement = screen.getByDisplayValue<HTMLInputElement>(1);
+        expect(inputElement).not.toBeNull();
+        if (inputElement) {
+            await user.type(inputElement, "abc");
+            expect(handleChange).not.toHaveBeenCalled();
+        }
+    });
+
     test("Focus should go inside input on clicking label", async () => {
         const user = userEvent.setup();
         const handleChange = jest.fn();

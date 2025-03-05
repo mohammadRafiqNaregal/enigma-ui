@@ -1,5 +1,7 @@
+import { ReactNode } from "react";
 import { InputProps as antdInputProps } from "antd";
 import { Size, SizeKeys } from "@type/sizing";
+import { ComponentStatus } from "@type/status";
 
 export type StyledInputProps = {
     size?: Exclude<Size, Size.small>;
@@ -7,8 +9,9 @@ export type StyledInputProps = {
     hasSuffix?: boolean;
 };
 
-export interface InputProps extends Omit<antdInputProps, "size"> {
+export interface InputProps extends Omit<antdInputProps, "size" | "status"> {
     size?: Exclude<SizeKeys, "small">;
     label?: string;
-    helperText?: string;
+    helperText?: ReactNode;
+    status?: Exclude<`${ComponentStatus}`, "warning">;
 }

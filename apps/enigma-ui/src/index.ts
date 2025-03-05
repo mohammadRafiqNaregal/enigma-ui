@@ -20,7 +20,7 @@ export {
     AvatarGroupProps,
 } from "@components/avatar";
 export { Tabs, TabsProps } from "@components/tabs";
-export { Select } from "@components/select";
+export { Select, SelectProps } from "@components/select";
 export { InputNumber, InputNumberProps } from "@components/inputNumber";
 export { InputWithTags, InputWithTagsProps } from "@components/inputWithTags";
 export { Collapsible, CollapsibleProps } from "@components/collapsible";

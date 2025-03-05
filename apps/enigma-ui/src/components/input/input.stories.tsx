@@ -7,6 +7,7 @@ import {
 import type { Meta, StoryObj } from "@storybook/react";
 import { Image } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
+import { ComponentStatus } from "@type/status";
 import { Select, SelectProps } from "@components/select";
 import { Col } from "@components/col";
 import { Row } from "@components/row";
@@ -97,7 +98,7 @@ export const PlayGround: Story = {
         helperText: "Please provide your full name",
         size: "medium",
         disabled: false,
-        status: "",
+        status: ComponentStatus.DEFAULT,
         placeholder: "Enter details",
         addonBefore: AddonsBefore.none,
         addonAfter: AddonsAfter.none,
