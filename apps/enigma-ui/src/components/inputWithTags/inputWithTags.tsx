@@ -38,13 +38,13 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
             if (e.key === "Enter") {
                 setValue("");
                 setInternalTags((prevValues) => {
-                    let newTags: string[] = [];
-                    if (prevValues.includes(value)) newTags = [...prevValues];
-                    else newTags = [...prevValues, value];
+                    if (!prevValues.includes(value)) {
+                        const updatedTags = [...prevValues, value];
+                        onChange?.(updatedTags, e);
+                        return updatedTags;
+                    }
 
-                    if (onChange) onChange(newTags, e);
-
-                    return newTags;
+                    return prevValues;
                 });
             }
 
