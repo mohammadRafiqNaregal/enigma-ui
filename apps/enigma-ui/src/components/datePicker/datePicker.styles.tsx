@@ -1,7 +1,7 @@
 import styled from "@emotion/styled";
 import { DatePicker } from "antd";
-import { DatePickerProps } from "./datePicker.types";
+import type { Dayjs } from "dayjs";
 
-export const StyledDatePicker = styled(DatePicker)`
+export const StyledDatePicker = styled(DatePicker<Dayjs>)`
     /* Add your custom styles here */
-` as React.FC<DatePickerProps>;
+`;

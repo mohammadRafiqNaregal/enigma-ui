@@ -27,6 +27,12 @@ const getRadioCSS = (size: string, disabled: boolean, checked: boolean) => {
     const token = useEnigmaToken();
     const dimension = token[sizeMap[size].dimension];
     return css`
+        .ant-radio-checked:not(.ant-radio-disabled) {
+            .ant-radio-inner.ant-radio-inner {
+                background-color: ${token.color?.Selection?.selectionBgFill};
+            }
+        }
+
         .ant-radio-input:focus-visible + .ant-radio-inner {
             outline-offset: 0px;
             border-color: ${token.colorPrimary};
@@ -39,14 +45,12 @@ const getRadioCSS = (size: string, disabled: boolean, checked: boolean) => {
             height: ${dimension}px;
             display: block;
             z-index: 1;
-            background-color: ${checked &&
-            !disabled &&
-            token.color?.Selection?.selectionBgFill};
 
             :hover {
                 background-color: ${!(disabled || checked) &&
                 token.color?.Selection?.selectionBgFill};
             }
+
             &::after {
                 transform: scale(0.375) !important;
                 ${getRadioDotCss(size, token.colorPrimary, disabled)}

@@ -60,7 +60,7 @@ describe("Counter Component", () => {
         // Simulate the entering value using input field
         await userEvent.clear(inputField);
         await userEvent.type(inputField, "7");
-        expect(inputField).toHaveValue("7");
+        expect(inputField).toHaveValue(7);
         const counterInputFieldValuePostInputInc =
             screen.getByLabelText("count value 7");
         expect(counterInputFieldValuePostInputInc).toBeInTheDocument();
