@@ -1,5 +1,4 @@
 import React from "react";
-import { QuestionCircleOutlined } from "@ant-design/icons";
 import styled from "@emotion/styled";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Button as AntdButton } from "antd";
@@ -35,7 +34,6 @@ export const PlayGround: Story = {
         <ThemeProvider>
             <div
                 style={{
-                    width: "600px",
                     height: "300px",
                     display: "flex",
                     alignItems: "center",
@@ -43,7 +41,7 @@ export const PlayGround: Story = {
                 }}
             >
                 <Tooltip {...args}>
-                    <QuestionCircleOutlined />
+                    <Button>Hover me!</Button>
                 </Tooltip>
             </div>
         </ThemeProvider>
