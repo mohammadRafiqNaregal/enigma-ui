@@ -123,3 +123,25 @@ describe("Timepicker time formats", () => {
         });
     });
 });
+
+describe("Timepicker label and helper text", () => {
+    test("Label and helper text", async () => {
+        const testLabel = "Test label";
+        const testHelperText = "Test helper text";
+
+        render(
+            <ThemeProvider>
+                <TimePicker
+                    data-testid={TEST_ID}
+                    label={testLabel}
+                    helperText={testHelperText}
+                />
+            </ThemeProvider>
+        );
+
+        await waitFor(() => {
+            expect(screen.findByText(testLabel)).toBeTruthy();
+            expect(screen.findByText(testHelperText)).toBeTruthy();
+        });
+    });
+});

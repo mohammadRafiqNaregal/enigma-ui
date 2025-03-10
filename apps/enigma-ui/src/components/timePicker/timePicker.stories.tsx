@@ -70,8 +70,19 @@ export const Status: Story = {
         <ThemeProvider>
             <Space direction="vertical">
                 <TimePicker status="error" />
-                <TimePicker status="warning" />
+                <TimePicker status="default" />
             </Space>
         </ThemeProvider>
+    ),
+};
+
+export const LabelAndHelperText: Story = {
+    render: () => (
+        <TimePicker
+            required
+            status="error"
+            label="My timepicker"
+            helperText="Please correct the error"
+        />
     ),
 };
