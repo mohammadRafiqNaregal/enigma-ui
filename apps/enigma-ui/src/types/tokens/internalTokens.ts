@@ -311,4 +311,26 @@ export interface IInternalTokens {
          */
         radiusFull: string;
     };
+    typography: {
+        fontFamily: {
+            sans: string;
+            mono: string;
+        };
+        fontSize: {
+            size100: string;
+            size200: string;
+            size300: string;
+            size400: string;
+            size450: string;
+            size500: string;
+            size600: string;
+            size700: string;
+        };
+        fontWeight: {
+            regular: string;
+            medium: string;
+            semiBold: string;
+            bold: string;
+        };
+    };
 }

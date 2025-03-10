@@ -125,6 +125,7 @@ const Table = forwardRef(
                         total={totalRows}
                         pageSize={pageSize}
                         onChange={handlePageChange}
+                        showSizeChanger={false}
                     />
                 ) : null}
             </div>

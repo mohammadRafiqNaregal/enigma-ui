@@ -48,7 +48,7 @@ export const PlayGround: Story = {
         helperText: "Please fill your age",
         size: "medium",
         disabled: false,
-        status: "",
+        status: "default",
         placeholder: "Enter age",
         defaultValue: 100,
     },

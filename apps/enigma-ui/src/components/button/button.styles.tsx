@@ -104,7 +104,6 @@ const customColor = () => {
         &.enigma-tonal-button:disabled,
         &.enigma-default-button:disabled {
             background: ${token?.color?.bg?.fill?.fillDisabled} !important;
-            border: none;
             color: ${token?.color?.text?.textDisabled} !important;
         }
         &.enigma-default-button:hover {

@@ -1,10 +1,44 @@
-import { resolve } from "path";
-import Lodash from "lodash";
+import { join } from "path";
+import { camelCase, setWith, capitalize, upperFirst } from "lodash";
 import { compile, JSONSchema } from "json-schema-to-typescript";
-import StyleDictionary, { TransformedToken } from "style-dictionary";
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-expect-error
+import StyleDictionary from "style-dictionary";
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-expect-error
 import { getTypeScriptType } from "style-dictionary/utils";
+import {
+    TransformedToken,
+    FormatFnArguments,
+    PlatformConfig,
+} from "style-dictionary/types";
 import { getFormattedContent } from "./formatting.js";
-const { camelCase, setWith, capitalize, upperFirst } = Lodash;
+
+interface ITypescriptSchema {
+    title?: string;
+    type: string;
+    properties?: Record<string, Partial<ITypescriptSchema>>;
+    additionalProperties?: boolean;
+}
+
+function getTokenValueType(value: unknown) {
+    if (value instanceof Object) {
+        const objectTsType: ITypescriptSchema = {
+            type: "object",
+            properties: {},
+            additionalProperties: false,
+        };
+
+        for (const [key, val] of Object.entries(value)) {
+            objectTsType.properties![key] = getTokenValueType(val);
+        }
+        return objectTsType;
+    }
+    return {
+        type: getTypeScriptType(value),
+        additionalProperties: false,
+    };
+}
 
 export interface ITokensGeneratorConfig {
     buildPaths: {
@@ -21,11 +55,9 @@ export interface ITokensGeneratorConfig {
      * Path of your tokens json file.
      * Supports wildcard
      */
-    sources: string;
+    sources: string[];
     generateInternalTokens?: boolean;
 }
-
-const __dirname = import.meta.dirname;
 
 const INTERNAL_TOKENS_FILE = "internalTokens.ts";
 
@@ -52,8 +84,8 @@ function getProcessedTokens(
     extractSource = true,
     tokenPathMapper?: (path: string[]) => string,
     tokenValueMapper?: (token: TransformedToken) => {
-        fallbackValue: object;
-        value?: object;
+        fallbackValue: ITypescriptSchema;
+        value?: ITypescriptSchema;
     }
 ) {
     const processedTokens = {};
@@ -97,7 +129,7 @@ function getProcessedTokens(
 
 StyleDictionary.registerFormat({
     name: "typescript/slim-object",
-    format: async function ({ dictionary, file }) {
+    format: async function ({ dictionary, file }: FormatFnArguments) {
         const processedTokens = getProcessedTokens(
             dictionary.allTokens,
             file.destination !== INTERNAL_TOKENS_FILE
@@ -120,14 +152,14 @@ StyleDictionary.registerFormat({
 
 StyleDictionary.registerFormat({
     name: "typescript/slim-object-typings",
-    format: async function ({ dictionary, file }) {
+    format: async function ({ dictionary, file }: FormatFnArguments) {
         const tokensTypeSchema = getProcessedTokens(
             dictionary.allTokens,
             file.destination !== INTERNAL_TOKENS_FILE,
             (path) => path.join(".properties."),
             (token) => ({
                 value: {
-                    type: getTypeScriptType(token.$value),
+                    ...getTokenValueType(token.$value),
                     description: token.$description,
                 },
                 fallbackValue: {
@@ -150,8 +182,12 @@ StyleDictionary.registerFormat({
     },
 });
 
+/**
+ * Added to support 6 character and 8 character hex codes
+ * Style Dictionary only supports only one of them at a time
+ */
 StyleDictionary.registerTransform({
-    name: "color/hex",
+    name: "color/advancedHex",
     type: "value",
     transitive: true,
     filter: (token: TransformedToken) => {
@@ -177,17 +213,17 @@ export async function generateDesignTokensFromJson({
     const { directory: tokensTypeDir, fileName: tokensTypeFileName } =
         getBuildDirectoryAndFileName(tokensType);
 
-    const baseTokens = resolve(
+    const baseTokens = join(
         __dirname,
         "..",
         "assets",
         "primitives-tokens.json"
     );
 
-    const platforms = {
+    const platforms: PlatformConfig = {
         js: {
             transformGroup: "js",
-            transforms: ["color/hex"],
+            transforms: ["color/advancedHex"],
             buildPath: `${tokensDir}/`,
             files: [
                 {
@@ -209,7 +245,7 @@ export async function generateDesignTokensFromJson({
     if (tokensTypeDir && tokensTypeFileName) {
         platforms["ts"] = {
             transformGroup: "js",
-            transforms: ["color/hex"],
+            transforms: ["color/advancedHex"],
             buildPath: `${tokensTypeDir}/`,
             files: [
                 {
@@ -229,7 +265,7 @@ export async function generateDesignTokensFromJson({
     }
 
     const styleDictionary = new StyleDictionary({
-        source: [sources],
+        source: [...sources],
         include: [baseTokens],
         platforms,
     });

@@ -114,8 +114,11 @@ export const StyledTableHead = styled.thead<{
     background-color: ${token.color.bg.fill.fillSubtler};
     ${
         stickyHeader &&
-        ` position:sticky;
-        top:0;`
+        `
+        position:sticky;
+        top:0;
+        z-index: 1;
+        `
     }
    
 `
@@ -190,7 +193,6 @@ export const headerIcon = css`
 
 export const selectBox = css`
     width: 32px;
-    padding: 0px;
 `;
 
 export const StyledTable = styled.table<{

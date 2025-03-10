@@ -26,14 +26,14 @@ export default [
                 interop: "auto",
             },
             {
-                dir: `./${OUTPUT_DIR}/esm`,
+                dir: `./${OUTPUT_DIR}/ui/esm`,
                 format: "esm",
                 sourcemap: true,
                 preserveModules: true,
             },
         ],
         plugins: [
-            del({ targets: `./${OUTPUT_DIR}/*` }),
+            del({ targets: `./${OUTPUT_DIR}/ui/*` }),
             peerDepsExternal({
                 includeDependencies: true,
             }),
@@ -52,10 +52,36 @@ export default [
                 useTsconfigDeclarationDir: true,
                 clean: true,
             }),
-            copy({
-                targets: [{ src: ["node/assets"], dest: "build" }],
-            }),
             analyze && analyzer(),
+        ],
+    },
+    {
+        input: "src/node/index.ts",
+        output: [
+            {
+                dir: `./${OUTPUT_DIR}/node`,
+                format: "cjs",
+                sourcemap: true,
+                preserveModules: true,
+                preserveModulesRoot: "src/node",
+            },
+        ],
+        plugins: [
+            del({ targets: `./${OUTPUT_DIR}/node/*` }),
+            peerDepsExternal({
+                includeDependencies: true,
+            }),
+            resolve({ exportConditions: ["node"] }),
+            commonjs(),
+            typescript({
+                typescript: ttsc,
+                useTsconfigDeclarationDir: true,
+                clean: true,
+                tsconfig: "./src/node/tsconfig.json",
+            }),
+            copy({
+                targets: [{ src: ["src/node/assets"], dest: "build/node" }],
+            }),
         ],
     },
 ];

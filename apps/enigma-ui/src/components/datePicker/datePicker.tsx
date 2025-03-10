@@ -1,22 +1,21 @@
 import React, { forwardRef } from "react";
+import { Size } from "@type/sizing";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
 import { CalenderIcon } from "@assets/icons";
+import { antdStatusMap, helperTextMap } from "@constants/input";
 import { StyledDatePicker } from "./datePicker.styles";
 import { DatePickerProps, DatePickerRef } from "./datePicker.types";
-
-const helperTextMap = {
-    error: "danger",
-};
 
 export const DatePicker = forwardRef(
     (
         {
             label,
             required,
-            status = "",
+            status = "default",
             helperText,
             disabled,
+            size = "medium",
             ...rest
         }: DatePickerProps,
         ref: DatePickerRef
@@ -27,8 +26,9 @@ export const DatePicker = forwardRef(
                 <StyledDatePicker
                     ref={ref}
                     suffixIcon={<CalenderIcon width={16} height={16} />}
-                    status={status}
+                    status={antdStatusMap[status]}
                     disabled={disabled}
+                    size={Size[size]}
                     {...rest}
                 ></StyledDatePicker>
                 {helperText && (

@@ -1,28 +1,32 @@
 {
     "name": "@phonepe/enigma-ui",
-    "version": "4.2.2",
+    "version": "5.0.0",
     "private": false,
     "sideEffects": false,
-    "main": "build/cjs/index.js",
-    "module": "build/esm/index.js",
-    "types": "build/typings/index.d.ts",
+    "main": "build/ui/cjs/index.js",
+    "module": "build/ui/esm/index.js",
+    "types": "build/ui/typings/index.d.ts",
     "exports": {
         ".": {
-            "require": "./build/cjs/index.js",
-            "import": "./build/esm/index.js",
-            "types": "./build/typings/index.d.ts"
+            "require": "./build/ui/cjs/index.js",
+            "import": "./build/ui/esm/index.js",
+            "types": "./build/ui/typings/index.d.ts"
         },
-        "./utils": "./build/utils/index.mjs"
+        "./node": {
+            "require": "./build/node/index.js",
+            "import": "./build/node/index.js",
+            "types": "./build/node/typings/index.d.ts"
+        }
     },
     "files": [
         "build"
     ],
     "scripts": {
-        "build": "rollup -c && tsc -p node/tsconfig.json",
-        "test": "jest --coverage",
+        "build": "rollup -c",
+        "test": "jest --coverage --maxWorkers=50%",
         "analyze": "ANALYZE=true pnpm build",
         "generate": "node ./util/createComponent",
-        "update-tokens": "tsx ./node/design-tokens/generateTokens.mts",
+        "update-tokens": "tsx ./src/node/design-tokens/generateEnigmaTokens.ts",
         "prepare-storybook-assets": "node ./util/storybook/prepareAssets.cjs",
         "storybook": "pnpm prepare-storybook-assets && storybook dev -p 6006",
         "build-storybook": "pnpm prepare-storybook-assets && storybook build",
@@ -46,7 +50,7 @@
         "rc-picker": "4.5.0",
         "rc-progress": "4.0.0",
         "rc-select": "14.14.0",
-        "style-dictionary": "4.1.0"
+        "style-dictionary": "4.2.0"
     },
     "peerDependencies": {
         "react": "^18.2.0",

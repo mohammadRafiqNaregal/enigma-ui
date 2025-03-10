@@ -29,8 +29,7 @@ function createProgramFromTsConfig(tsConfigPath: string): ts.Program {
     );
 }
 
-function extractFileTokens(filePath: string, tsConfigPath: string): string[] {
-    const program = createProgramFromTsConfig(tsConfigPath);
+function extractFileTokens(filePath: string, program: ts.Program): string[] {
     const sourceFile = program.getSourceFile(filePath);
     const checker = program.getTypeChecker();
     if (!sourceFile) {
@@ -56,7 +55,15 @@ function getComponentFiles(componentDirectory: string) {
         })
         .filter(
             (file) =>
-                !file.endsWith(".stories.tsx") && !file.endsWith(".tests.tsx")
+                ![
+                    ".stories.tsx",
+                    ".tests.tsx",
+                    ".types.ts",
+                    ".mock.ts",
+                    "index.ts",
+                ].some((excludedFilePattern) =>
+                    file.endsWith(excludedFilePattern)
+                )
         );
 }
 
@@ -77,6 +84,8 @@ async function getAllComponentsDesignTokens(): Promise<
         "tsconfig.json"
     );
 
+    const program = createProgramFromTsConfig(tsConfigPath);
+
     const extractedDesignTokens: Record<string, string[]> = {};
 
     for (const componentDir of componentDirectories) {
@@ -87,10 +96,7 @@ async function getAllComponentsDesignTokens(): Promise<
             console.log("Extracting tokens for component: ", componentName);
             extractedDesignTokens[componentName] = [
                 ...componentFiles.reduce((_componentTokens, filePath) => {
-                    const fileTokens = extractFileTokens(
-                        filePath,
-                        tsConfigPath
-                    );
+                    const fileTokens = extractFileTokens(filePath, program);
                     return new Set([..._componentTokens, ...fileTokens]);
                 }, new Set<string>()),
             ];

@@ -420,4 +420,370 @@ export interface IBaseTokens {
             code5: string;
         };
     };
+    h1: {
+        regular: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+        medium: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+        semiBold: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+        bold: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+    };
+    h2: {
+        regular24: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+        medium24: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+        semiBold24: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+        bold24: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+    };
+    h3: {
+        regular20: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+        medium20: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+        semiBold20: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+        bold20: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+    };
+    h4: {
+        regular18: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+        medium18: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+        semiBold18: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+        bold18: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+    };
+    body: {
+        lg: {
+            regular: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: string;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+            medium: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: string;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+            semiBold16: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: string;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+            bold: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: string;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+        };
+        md: {
+            regular: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: string;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+            medium: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: string;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+            semiBold: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: string;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+            bold: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: string;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+        };
+        sm: {
+            regular: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: string;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+            medium: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: string;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+        };
+    };
+    footnote: {
+        regular12: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+        medium: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+        semiBold12: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+        bold: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+    };
+    code: {
+        md: {
+            regular: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: string;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+            medium: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: string;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+            semiBold: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: string;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+            bold14: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: string;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+        };
+        sm: {
+            regular: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: number;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+            medium: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: number;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+            semiBold: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: number;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+            bold14: {
+                fontFamily: string;
+                fontSize: string;
+                fontWeight: number;
+                letterSpacing: string;
+                lineHeight: string;
+                textTransform: string;
+                textDecoration: string;
+            };
+        };
+    };
 }

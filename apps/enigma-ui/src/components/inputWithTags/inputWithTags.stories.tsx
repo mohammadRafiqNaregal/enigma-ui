@@ -20,7 +20,7 @@ export const PlayGround: Story = {
         helperText: "Please provide your full name",
         size: "medium",
         disabled: false,
-        status: "",
+        status: "default",
         placeholder: "Add users",
         tags: ["John", "Smith"],
     },
@@ -105,7 +105,7 @@ export const Variants: Story = {
                     tags={["John", "Smith"]}
                     label="With warning"
                     placeholder="Add users"
-                    status="warning"
+                    status="success"
                 />
             </Col>
         </ThemeProvider>

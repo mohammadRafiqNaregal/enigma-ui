@@ -1,9 +1,9 @@
 import styled from "@emotion/styled";
 import { Input } from "antd";
-import { InputStatus } from "antd/es/_util/statusUtils";
 import { SizeType } from "antd/es/config-provider/SizeContext";
 import { Size, SizeHeightMappings } from "@type/sizing";
 import { EnigmaTokens } from "@type/tokens";
+import { InputProps } from "@components/input/input.types";
 const getRowGap = ({
     size = Size.medium,
     token,
@@ -39,16 +39,10 @@ const getBorderColor = ({
     status,
 }: {
     token: EnigmaTokens;
-    status: InputStatus;
+    status: InputProps["status"];
 }) => {
-    switch (status) {
-        case "error":
-            return token.colorError;
-        case "warning":
-            return token.colorWarning;
-        default:
-            return token.colorBorder;
-    }
+    if (status === "error") return token.colorError;
+    return token.colorBorder;
 };
 
 const getHoveredBorderColor = ({
@@ -56,22 +50,16 @@ const getHoveredBorderColor = ({
     status,
 }: {
     token: EnigmaTokens;
-    status: InputStatus;
+    status: InputProps["status"];
 }) => {
-    switch (status) {
-        case "error":
-            return token.colorErrorBorderHover;
-        case "warning":
-            return token.colorWarningBorderHover;
-        default:
-            return token.colorPrimaryHover;
-    }
+    if (status === "error") return token.colorErrorBorderHover;
+    return token.colorPrimaryHover;
 };
 
 export const StyledInputWithTagsWrapper = styled.div<{
     token: EnigmaTokens;
     size: SizeType;
-    status: InputStatus;
+    status: InputProps["status"];
 }>`
     display: flex;
     flex-wrap: wrap;
