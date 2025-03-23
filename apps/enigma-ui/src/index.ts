@@ -71,5 +71,12 @@ export {
     IFilterModalProps as FilterModalProps,
 } from "@components/filterModal";
 
+export {
+    Popover,
+    IPopoverProps as PopoverProps,
+    PopoverPlacement,
+    TriggerAction as PopoverTriggerAction,
+} from "@components/popover";
+
 // Hooks
 export { useConsumerToken as useToken } from "./hooks/useConsumerToken";

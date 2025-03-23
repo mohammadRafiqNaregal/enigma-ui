@@ -42,6 +42,8 @@
         "@emotion/react": "11.11.4",
         "@emotion/styled": "11.11.5",
         "@phonepe/enigma-ui-icons": "workspace:^",
+        "@react-aria/overlays": "3.25.0",
+        "@react-stately/overlays": "3.6.13",
         "@tanstack/react-table": "8.17.3",
         "antd": "5.18.3",
         "json-schema-to-typescript": "15.0.1",
