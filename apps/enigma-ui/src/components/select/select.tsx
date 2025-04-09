@@ -6,13 +6,13 @@ import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Size } from "@type/sizing";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
-import { StyledDropdown, StyledSelect } from "./select.styles";
+import { antdStatusMap, helperTextMap } from "@constants/input";
+import {
+    StyledDropdown,
+    StyledSelect,
+    StyledSelectWrapper,
+} from "./select.styles";
 import { OptionProps, SelectProps, SelectType } from "./select.types";
-
-const helperTextMap = {
-    "": undefined,
-    "error": "danger",
-};
 
 const DEFAULT_SELECT_CLASSNAME = "enigma-select-default";
 
@@ -27,7 +27,7 @@ export const Select = forwardRef<BaseSelectRef, SelectProps>(
             children,
             label,
             required,
-            status = "",
+            status = "default",
             className = "",
             helperText,
             size = Size.medium,
@@ -35,6 +35,8 @@ export const Select = forwardRef<BaseSelectRef, SelectProps>(
             listHeight = 320,
             dropdownStyle = { padding: "4px 0" },
             disabled,
+            wrapperClassName = "",
+            loading = false,
             // Adding the above style inside select class does not reflect in the actual dropdown due to the dropdown being in the different scope.
             ...rest
         },
@@ -42,7 +44,7 @@ export const Select = forwardRef<BaseSelectRef, SelectProps>(
     ) => {
         const token = useEnigmaToken();
         return (
-            <>
+            <StyledSelectWrapper className={wrapperClassName}>
                 {label && (
                     <InputLabel required={required} disabled={disabled}>
                         {label}
@@ -50,25 +52,29 @@ export const Select = forwardRef<BaseSelectRef, SelectProps>(
                 )}
                 <StyledSelect
                     ref={ref}
-                    size={Size[size] || size}
+                    size={Size[size]}
                     className={`${className} ${DEFAULT_SELECT_CLASSNAME}`}
                     menuItemSelectedIcon={menuItemSelectedIcon}
                     dropdownStyle={dropdownStyle}
                     listHeight={listHeight}
                     suffixIcon={
-                        <ChevronDownOutlined
-                            size="small"
-                            color={
-                                !disabled
-                                    ? token.color?.icon?.default
-                                    : token.color?.icon?.iconDisabled
-                            }
-                        />
+                        !loading ? (
+                            <ChevronDownOutlined
+                                size="small"
+                                color={
+                                    !disabled
+                                        ? token.color?.icon?.default
+                                        : token.color?.icon?.iconDisabled
+                                }
+                            />
+                        ) : undefined
                     }
                     disabled={disabled}
                     dropdownRender={(children) => (
                         <StyledDropdown>{children}</StyledDropdown>
                     )}
+                    status={antdStatusMap[status]}
+                    loading={loading}
                     {...rest}
                 >
                     {children}
@@ -81,7 +87,7 @@ export const Select = forwardRef<BaseSelectRef, SelectProps>(
                         {helperText}
                     </InputHelper>
                 )}
-            </>
+            </StyledSelectWrapper>
         );
     }
 ) as SelectType;

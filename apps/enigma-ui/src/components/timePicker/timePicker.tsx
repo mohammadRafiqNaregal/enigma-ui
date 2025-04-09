@@ -16,12 +16,13 @@ export const TimePicker = forwardRef(
             helperText,
             status = "default",
             disabled = false,
+            wrapperClassName,
             ...rest
         }: TimePickerProps,
         ref
     ) => {
         return (
-            <div>
+            <div className={wrapperClassName}>
                 {label && <InputLabel required={required}>{label}</InputLabel>}
                 <AntdTimepicker
                     ref={ref}

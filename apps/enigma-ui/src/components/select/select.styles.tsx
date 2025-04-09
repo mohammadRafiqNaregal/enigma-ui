@@ -1,9 +1,13 @@
 import { css } from "@emotion/react";
 import styled from "@emotion/styled";
-import { Select } from "antd";
+import { Select, SelectProps as AntdSelectProps } from "antd";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { SizeHeightMappings } from "@type/sizing";
-import { SelectProps } from "./select.types";
+
+export const StyledSelectWrapper = styled.div`
+    display: flex;
+    flex-direction: column;
+`;
 
 const getDefaultClassCss = (size, mode) => {
     const token = useEnigmaToken();
@@ -15,7 +19,7 @@ const getDefaultClassCss = (size, mode) => {
     `;
 };
 
-export const StyledSelect = styled(Select)<SelectProps>`
+export const StyledSelect = styled(Select)<AntdSelectProps>`
     width: 100%;
 
     &&.enigma-select-default > div {

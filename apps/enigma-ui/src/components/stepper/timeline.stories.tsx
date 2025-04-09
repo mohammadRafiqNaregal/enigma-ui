@@ -117,7 +117,7 @@ export const Custom: Story = {
     },
     render: (args) => (
         <ThemeProvider>
-            <Row>
+            <Row justify={"center"}>
                 <Divider>Timeline Horizontal Layout with custom icons</Divider>
                 <Timeline
                     {...args}

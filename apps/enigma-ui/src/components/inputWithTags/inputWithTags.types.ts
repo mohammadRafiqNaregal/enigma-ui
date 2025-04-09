@@ -12,4 +12,5 @@ export interface InputWithTagsProps
     tags?: Array<string>;
     onChange?: (value: Array<string>, event: TagEvent) => void;
     onTagRemove?: (value: string, event: TagEvent) => void;
+    wrapperClassName?: string;
 }

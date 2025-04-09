@@ -84,7 +84,7 @@ export interface ITableProps<T> extends INativeTableProps {
     onRowClick?: (rowData: T, index: number) => void;
     emptyView?: ReactNode | IEmptyView;
     paginationClassName?: string;
-    height?: number;
+    height?: number | "auto";
     stickyHeader?: boolean;
     onSort?: (direction: Direction, columnId: string, data: T[]) => void;
     selectionMode?: RowSelectionType;

@@ -1,5 +1,6 @@
 import React, { forwardRef } from "react";
 import { cx } from "@emotion/css";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Size } from "../../types/sizing";
 import { StyledButton, StyledSpanContainer } from "./button.styles";
 import {
@@ -30,8 +31,12 @@ export const Button = forwardRef(
                 className: "enigma-button-icon",
             });
         }
+
+        const token = useEnigmaToken();
+
         return (
             <StyledButton
+                token={token}
                 ref={ref}
                 type={ButtonTypes[type]}
                 size={Size[size]}

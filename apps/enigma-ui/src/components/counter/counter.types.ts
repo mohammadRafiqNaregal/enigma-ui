@@ -62,6 +62,7 @@ export interface CounterProps {
      * @property {level} fontsize - the font size of the status helperText
      */
     TextStatus?: ITextStatus;
+    className?: string;
 }
 
 export interface ITextStatus {
