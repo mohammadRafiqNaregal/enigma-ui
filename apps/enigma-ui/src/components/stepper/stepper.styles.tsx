@@ -46,6 +46,7 @@ const getCSSValueByOrientation = (
     orientation === StepperOrientation.horizontal
         ? horizontalLayoutValue
         : verticalLayoutValue;
+
 const getLayoutForHorizontalStepper = (
     orientation: keyof typeof StepperOrientation,
     status: StatusType,
@@ -67,6 +68,8 @@ export const StyledStepperContainer = styled.ul<IStyledStepperProps>`
     align-items: baseline;
     justify-content: center;
     list-style: none;
+    padding: 0;
+    margin: 0;
     max-width: ${({ items, orientation }) =>
         getCSSValueByOrientation(
             `calc(8 * 10 * 2 * ${items?.length}px)`,
@@ -86,7 +89,8 @@ export const StyledStepperContainer = styled.ul<IStyledStepperProps>`
 export const StyledStepperContent = styled.div<IStyledStepperContentProps>`
     display: flex;
     flex-direction: column;
-    text-align: center;
+    text-align: ${({ orientation }) =>
+        orientation === "horizontal" ? "center" : "left"};
     justify-content: ${({ orientation }) =>
         getCSSValueByOrientation("center", "flex-start", orientation)};
     width: 90%;
@@ -103,7 +107,8 @@ export const StyledStepperItemTitle = styled.div<IStyledStepperContentProps>`
         type === StepperType.stepper ? "pointer" : "auto"};
 `;
 export const StyledStepperItemDescription = styled.div<IStyledStepperContentProps>`
-    align-self: center;
+    align-self: ${({ orientation }) =>
+        getCSSValueByOrientation("center", "flex-start", orientation)};
     font-size: ${({ token }) => token?.fontSize}px;
     font-weight: ${fontWeight.normal};
 `;
@@ -158,8 +163,10 @@ export const StyledStepperItemContainer = styled.li<IStyledStepperItemProps>`
         getCSSValueByOrientation("50px", "none", orientation)};
     flex-direction: ${({ orientation }) =>
         getCSSValueByOrientation("column", "row", orientation)};
-    min-height: ${({ orientation }) =>
-        getCSSValueByOrientation("120px", "136px", orientation)};
+    &:not(:last-child) {
+        min-height: ${({ orientation }) =>
+            getCSSValueByOrientation("120px", "136px", orientation)};
+    }
 `;
 
 export const getStepperActiveIconClass = (token: ConsumerTokens) => className`

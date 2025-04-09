@@ -14,4 +14,5 @@ export interface InputProps extends Omit<antdInputProps, "size" | "status"> {
     label?: string;
     helperText?: ReactNode;
     status?: Exclude<`${ComponentStatus}`, "warning">;
+    wrapperClassName?: string;
 }

@@ -1,1 +1,1 @@
-export { Menu } from "antd";
+export { StyledMenu as Menu } from "./menu.styles";

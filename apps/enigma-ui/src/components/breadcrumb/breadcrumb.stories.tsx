@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Space } from "antd";
+import { HomeOutlined } from "@phonepe/enigma-ui-icons";
 import { ThemeProvider } from "@providers/themeProvider";
 import { BaseOptionProps, Select } from "@components/select";
-import { HomeIcon } from "@assets/icons";
 import { colors } from "@css/variables";
 import { Breadcrumb } from "./breadcrumb";
 import { BreadcrumbItem } from "./breadcrumb.types";
@@ -19,7 +19,7 @@ type Story = StoryObj<typeof Breadcrumb>;
 const items: BreadcrumbItem[] = [
     {
         href: "/",
-        title: <HomeIcon color={colors.gray500} />,
+        title: <HomeOutlined color={colors.gray500} />,
     },
     {
         href: "/?path=/story/breadcrumb--default",
@@ -115,7 +115,7 @@ export const handleClickEvent: Story = {
         const items: BreadcrumbItem[] = [
             {
                 href: "/",
-                title: <HomeIcon color={colors.gray500} />,
+                title: <HomeOutlined color={colors.gray500} />,
             },
 
             {

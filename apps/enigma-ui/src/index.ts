@@ -69,7 +69,13 @@ export {
 export {
     FilterModal,
     IFilterModalProps as FilterModalProps,
+    IFilterOption,
+    FilterModes,
+    FilterTypes,
+    TFilterTypeConfig,
+    TIsFilterTypeDisabled,
 } from "@components/filterModal";
 
+export { SideDrawer, SideDrawerProps } from "@components/sideDrawer";
 // Hooks
 export { useConsumerToken as useToken } from "./hooks/useConsumerToken";

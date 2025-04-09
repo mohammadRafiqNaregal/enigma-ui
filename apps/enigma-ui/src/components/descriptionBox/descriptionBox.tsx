@@ -4,26 +4,31 @@ import { Size } from "@type/sizing";
 import { Input } from "@components/input";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
+import { antdStatusMap, helperTextMap } from "@constants/input";
 import { DescriptionBoxProps } from "./descriptionBox.types";
-
-const helperTextMap = {
-    "": undefined,
-    "error": "danger",
-};
+import { StyledDescriptionBoxWrapper } from "./descriptionBox.styles";
 
 const { TextArea } = Input;
 export const DescriptionBox = forwardRef<TextAreaRef, DescriptionBoxProps>(
     (
-        { label, required, status = "", size = "medium", helperText, ...rest },
+        {
+            label,
+            required,
+            status = "",
+            size = "medium",
+            helperText,
+            wrapperClassName,
+            ...rest
+        },
         ref
     ) => {
         return (
-            <>
+            <StyledDescriptionBoxWrapper className={wrapperClassName}>
                 {label && <InputLabel required={required}>{label}</InputLabel>}
                 <TextArea
                     ref={ref}
                     size={Size[size]}
-                    status={status}
+                    status={antdStatusMap[status]}
                     {...rest}
                 />
                 {helperText && (
@@ -31,7 +36,7 @@ export const DescriptionBox = forwardRef<TextAreaRef, DescriptionBoxProps>(
                         {helperText}
                     </InputHelper>
                 )}
-            </>
+            </StyledDescriptionBoxWrapper>
         );
     }
 );

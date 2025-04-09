@@ -16,12 +16,13 @@ export const DatePicker = forwardRef(
             helperText,
             disabled,
             size = "medium",
+            wrapperClassName,
             ...rest
         }: DatePickerProps,
         ref: DatePickerRef
     ) => {
         return (
-            <>
+            <div className={wrapperClassName}>
                 {label && <InputLabel required={required}>{label}</InputLabel>}
                 <StyledDatePicker
                     ref={ref}
@@ -39,7 +40,7 @@ export const DatePicker = forwardRef(
                         {helperText}
                     </InputHelper>
                 )}
-            </>
+            </div>
         );
     }
 );

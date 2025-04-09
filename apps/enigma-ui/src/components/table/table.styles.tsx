@@ -16,8 +16,10 @@ export const StyledTableWrapper = styled.div<{
     isLoading: boolean;
     isScrollable: boolean;
     token: ConsumerTokens;
-    height?: number;
+    height?: number | "auto";
 }>(({ isLoading, isScrollable, token, height }) => {
+    const tableHeight = typeof height === "number" ? `${height}px` : height;
+
     return `
     display: flex;
     flex-direction: column;
@@ -26,10 +28,10 @@ export const StyledTableWrapper = styled.div<{
     border: 1px solid ${token.color.border.borderSecondary};
     justify-content: ${isLoading ? "center" : "start"};
     ${
-        height
+        tableHeight
             ? `
-            height:${height}px;
-            overflow-y:auto;
+            height: ${tableHeight};
+            overflow-y: auto;
         `
             : `min-height:35rem;`
     }

@@ -2,16 +2,19 @@ import { SelectProps as AntdSelectProps } from "antd";
 import { BaseSelectRef } from "rc-select";
 import { BaseOptionType, DefaultOptionType } from "rc-select/lib/Select";
 import { SizeKeys } from "@type/sizing";
+import { ComponentStatus } from "@type/status";
 
 export interface SelectProps
     extends Omit<
         AntdSelectProps<unknown, BaseOptionType | DefaultOptionType>,
-        "suffixIcon" | "size"
+        "suffixIcon" | "size" | "status"
     > {
     size?: Exclude<SizeKeys, "small">;
     label?: string;
     helperText?: string;
     required?: boolean;
+    wrapperClassName?: string;
+    status?: Exclude<`${ComponentStatus}`, "warning">;
 }
 
 export type SelectType = React.ForwardRefExoticComponent<
