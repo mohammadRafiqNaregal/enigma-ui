@@ -16,6 +16,7 @@ import { antdStatusMap, helperTextMap } from "@constants/input";
 import {
     StyledInputWithTagsWrapper,
     StyledInput,
+    StyledInputWithTagsRootWrapper,
 } from "./inputWithTags.styles";
 import { InputWithTagsProps } from "./inputWithTags.types";
 
@@ -24,7 +25,18 @@ const defaultInputClassNames = {
 };
 
 export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
-    ({ label, helperText, tags, onTagRemove, required, ...rest }, ref) => {
+    (
+        {
+            label,
+            helperText,
+            tags,
+            onTagRemove,
+            required,
+            wrapperClassName,
+            ...rest
+        },
+        ref
+    ) => {
         const { status = "default", size = "medium", onChange } = rest;
         const inputRef = useRef<InputRef>({} as InputRef);
         useImperativeHandle(ref, () => inputRef.current);
@@ -83,7 +95,7 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
         }, [tags, setInternalTags]);
 
         return (
-            <>
+            <StyledInputWithTagsRootWrapper className={wrapperClassName}>
                 {label && (
                     <InputLabel
                         required={required}
@@ -142,7 +154,7 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
                         {helperText}
                     </InputHelper>
                 )}
-            </>
+            </StyledInputWithTagsRootWrapper>
         );
     }
 );

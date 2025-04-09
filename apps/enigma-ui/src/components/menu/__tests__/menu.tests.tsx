@@ -203,3 +203,28 @@ describe("Simple Menu", () => {
         expect(clickHandler).toBeCalledTimes(2);
     });
 });
+
+describe("Menu with icon", () => {
+    test("Custom icon classnames existence", () => {
+        render(
+            <Menu
+                data-testid={TEST_ID}
+                style={{ width: 256 }}
+                items={items}
+                mode="vertical"
+            />
+        );
+
+        expect(
+            screen.getByTestId(TEST_ID).querySelector(".ant-menu-item")
+        ).toBeInTheDocument();
+
+        expect(
+            screen.getByTestId(TEST_ID).querySelector(".ant-menu-submenu-title")
+        ).toBeInTheDocument();
+
+        expect(
+            screen.getByTestId(TEST_ID).querySelector(".ant-menu-title-content")
+        ).toBeInTheDocument();
+    });
+});

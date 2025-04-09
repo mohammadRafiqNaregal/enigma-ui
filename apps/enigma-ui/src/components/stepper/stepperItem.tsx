@@ -119,7 +119,10 @@ export const StepperItem = ({
                     >
                         {label}
                     </StyledStepperItemTitle>
-                    <StyledStepperItemDescription token={token}>
+                    <StyledStepperItemDescription
+                        token={token}
+                        orientation={orientation}
+                    >
                         {description}
                     </StyledStepperItemDescription>
                 </StyledStepperContent>

@@ -12,8 +12,9 @@ export type DatePickerProps = Omit<
     showTime?: boolean;
     label?: string;
     helperText?: string;
-    size?: SizeKeys;
+    size?: Exclude<SizeKeys, "small">;
     status?: Exclude<`${ComponentStatus}`, "warning">;
+    wrapperClassName?: string;
 };
 
 export type { CellRenderInfo } from "rc-picker/es/interface";

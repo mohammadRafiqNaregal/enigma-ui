@@ -16,6 +16,9 @@ export const StyledFilterMenuWrapper = styled.ul<{ tokens: EnigmaTokens }>`
     padding: ${staticTokens.spacing.spacing200};
     border-right: 1px solid ${({ tokens }) => tokens.color.border.default};
     min-height: 300px;
+    max-height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
     margin: 0;
 `;
 export const StyledCustomFilterRenderer = styled.div`
@@ -126,6 +129,8 @@ export const modalCloseButtonClass = className`
 `;
 export const filterModalBodyClass = className`
     display: flex;
+    overflow: hidden;
+    height: 350px; 
 `;
 
 export const filterModalFooterClass = className`

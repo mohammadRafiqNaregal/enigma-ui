@@ -3,6 +3,7 @@ import styled from "@emotion/styled";
 import { Button, ButtonProps } from "antd";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Size } from "@type/sizing";
+import { EnigmaTokens } from "@type/tokens";
 
 const buttonCSS = (size, icon, iconPosition, children) => {
     if (!children) {
@@ -83,7 +84,7 @@ const customColor = () => {
             color: ${token?.color?.text?.default};
         }
         &.enigma-link-button {
-            color: ${token?.color?.text?.textSecondary};
+            color: ${token?.color?.text?.textPrimary};
         }
         &.enigma-tonal-button {
             background: ${token?.color?.bg?.fill
@@ -119,7 +120,7 @@ const customColor = () => {
         }
         &.enigma-link-button:hover {
             text-decoration: underline;
-            color: ${token?.color?.text?.textSecondary} !important;
+            color: ${token?.color?.text?.textPrimary} !important;
         }
         &.enigma-link-button:disabled {
             color: ${token?.color?.text?.textDisabled} !important;
@@ -145,7 +146,10 @@ const isCustom = (icon) => {
     `;
 };
 
-export const StyledButton = styled(Button)<ButtonProps>`
+export const StyledButton = styled(Button)<
+    ButtonProps & { token: EnigmaTokens }
+>`
+    border-radius: ${({ token }) => token.radius.radiusSm};
     ${({ icon }) => isCustom(icon)}
     ${customColor}
     ${({ size, icon, iconPosition, children }) =>

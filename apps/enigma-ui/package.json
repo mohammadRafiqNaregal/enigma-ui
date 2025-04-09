@@ -1,6 +1,6 @@
 {
     "name": "@phonepe/enigma-ui",
-    "version": "5.0.0",
+    "version": "5.1.0",
     "private": false,
     "sideEffects": false,
     "main": "build/ui/cjs/index.js",
@@ -29,7 +29,7 @@
         "update-tokens": "tsx ./src/node/design-tokens/generateEnigmaTokens.ts",
         "prepare-storybook-assets": "node ./util/storybook/prepareAssets.cjs",
         "storybook": "pnpm prepare-storybook-assets && storybook dev -p 6006",
-        "build-storybook": "pnpm prepare-storybook-assets && storybook build",
+        "build-storybook": "pnpm prepare-storybook-assets --skip-cache && storybook build",
         "format": "prettier . --write",
         "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
         "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx --fix",

@@ -9,13 +9,18 @@ export const getStyledBreadcrumb = (
     display: block;
     margin-top: 6px;
 
-    ol li:last-child:not(:first-of-type) .enigma-breadcrumb-link {
-        color: ${highlightLast ? token.colorLink : token.colorTextDescription};
+    ol {
+        align-items: center;
+        li:last-child:not(:first-of-type) .enigma-breadcrumb-link {
+            color: ${highlightLast
+                ? token.colorLink
+                : token.colorTextDescription};
 
-        :hover {
-            background-color: ${highlightLast
-                ? token.colorPrimaryBgHover
-                : token.colorBgTextHover};
+            :hover {
+                background-color: ${highlightLast
+                    ? token.colorPrimaryBgHover
+                    : token.colorBgTextHover};
+            }
         }
     }
 `;

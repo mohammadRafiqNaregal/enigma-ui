@@ -1,6 +1,7 @@
 import React from "react";
 import { XOutlined } from "@phonepe/enigma-ui-icons";
 import { ButtonProps } from "antd";
+import isNull from "lodash/isNull";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Size } from "@type/sizing";
 import {
@@ -44,12 +45,10 @@ export const Modal: React.FC<ModalProps> = ({
 }) => {
     const okButtonProps = {
         ...DEFAULT_FOOTER_BUTTON_PROPS,
-        ...rest.okButtonProps,
     };
 
     const cancelButtonProps = {
         ...DEFAULT_FOOTER_BUTTON_PROPS,
-        ...rest.cancelButtonProps,
     };
 
     const token = useEnigmaToken();
@@ -79,7 +78,9 @@ export const Modal: React.FC<ModalProps> = ({
             size={size}
         >
             {children}
-            {size === Size.large ? <StyledDivider token={token} /> : null}
+            {size === Size.large && !isNull(footer) ? (
+                <StyledDivider token={token} />
+            ) : null}
         </StyledModal>
     );
 };

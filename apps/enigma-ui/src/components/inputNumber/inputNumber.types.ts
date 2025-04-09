@@ -9,6 +9,7 @@ export interface InputNumberProps
     label?: string;
     helperText?: ReactNode;
     status?: InputProps["status"];
+    wrapperClassName?: string;
 }
 
 export type InputRef = ComponentPropsWithRef<typeof InputNumber>["ref"];

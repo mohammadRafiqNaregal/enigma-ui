@@ -9,7 +9,11 @@ import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Button } from "@components/button";
 import { InputLabel } from "@components/inputLabel";
 import { Text } from "@components/typography/text";
-import { StyledCounter, StyledInputNumber } from "./counter.styles";
+import {
+    StyledCounter,
+    StyledCounterWrapper,
+    StyledInputNumber,
+} from "./counter.styles";
 import { CounterProps, CounterRef } from "./counter.types";
 
 export const Counter = forwardRef<CounterRef, CounterProps>(
@@ -33,6 +37,7 @@ export const Counter = forwardRef<CounterRef, CounterProps>(
                 level: 3,
             },
             inputFieldMaxWidth = "100px",
+            className = "",
         },
         ref
     ) => {
@@ -81,7 +86,7 @@ export const Counter = forwardRef<CounterRef, CounterProps>(
         };
 
         return (
-            <>
+            <StyledCounterWrapper className={className}>
                 {label && <InputLabel>{label}</InputLabel>}
                 <StyledCounter ref={counterWrapperRef} token={token}>
                     <Button
@@ -120,7 +125,7 @@ export const Counter = forwardRef<CounterRef, CounterProps>(
                         {helperText}
                     </Text>
                 )}
-            </>
+            </StyledCounterWrapper>
         );
     }
 );

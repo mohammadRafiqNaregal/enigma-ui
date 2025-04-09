@@ -34,7 +34,6 @@ export const Sizes: Story = {
             <Space wrap>
                 <TimePicker format="h:mm:ss" size="large" />
                 <TimePicker format="h:mm:ss" size="medium" />
-                <TimePicker format="h:mm:ss" size="small" />
             </Space>
         </ThemeProvider>
     ),

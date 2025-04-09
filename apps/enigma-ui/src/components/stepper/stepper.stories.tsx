@@ -111,7 +111,7 @@ export const PlayGround: Story = {
     },
     render: (args) => (
         <ThemeProvider>
-            <Row>
+            <Row justify={"center"}>
                 <Divider>Stepper Horizontal Layout</Divider>
                 <Stepper {...args} />
             </Row>
@@ -125,7 +125,7 @@ export const Custom: Story = {
     },
     render: (args) => (
         <ThemeProvider>
-            <Row>
+            <Row justify={"center"}>
                 <Divider>Stepper Horizontal Layout with custom icons</Divider>
                 <Stepper {...args} items={itemsWithCustomIcons} />
                 <Divider>Stepper Horizontal Layout with active step</Divider>
@@ -204,21 +204,13 @@ export const CustomActiveStep: Story = {
         return (
             <ThemeProvider>
                 <Divider>Stepper custom active step</Divider>
-                <Row
-                    style={{
-                        marginLeft: "5rem",
-                    }}
-                >
+                <Row justify={"center"}>
                     <Title level={4}>Current: {activeStep}</Title>
                 </Row>
-                <Row>
+                <Row justify={"center"}>
                     <Stepper items={steps} current={activeStep} />
                 </Row>
-                <Row
-                    style={{
-                        marginLeft: "5rem",
-                    }}
-                >
+                <Row justify={"center"}>
                     <Alert
                         closable={false}
                         type="info"
