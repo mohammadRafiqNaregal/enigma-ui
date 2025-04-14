@@ -4,10 +4,6 @@ import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Size, SizeHeightMappings } from "@type/sizing";
 import { StyledInputProps } from "./input.types";
 
-export const StyledInputWrapper = styled.div`
-    width: 100%;
-`;
-
 const getSizeBasedStyle = ({
     size = Size.medium,
     hasPrefix,

@@ -16,7 +16,6 @@ import { antdStatusMap, helperTextMap } from "@constants/input";
 import {
     StyledInputWithTagsWrapper,
     StyledInput,
-    StyledInputWithTagsRootWrapper,
 } from "./inputWithTags.styles";
 import { InputWithTagsProps } from "./inputWithTags.types";
 
@@ -95,7 +94,7 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
         }, [tags, setInternalTags]);
 
         return (
-            <StyledInputWithTagsRootWrapper className={wrapperClassName}>
+            <div className={wrapperClassName}>
                 {label && (
                     <InputLabel
                         required={required}
@@ -154,7 +153,7 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
                         {helperText}
                     </InputHelper>
                 )}
-            </StyledInputWithTagsRootWrapper>
+            </div>
         );
     }
 );
