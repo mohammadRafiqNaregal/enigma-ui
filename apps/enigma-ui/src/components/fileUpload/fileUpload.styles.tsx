@@ -50,7 +50,8 @@ export const StyledFileUpload = styled(Dragger)<{
             disabled
                 ? tokens.color.bg.surface.surfaceLayer3
                 : tokens.color.bg.surface.default};
-        margin-bottom: 12px;
+        margin-bottom: ${({ fileList }) =>
+            fileList?.length > 0 ? "12px" : "0px"};
         padding: 7px;
         display: ${({ multiple, fileList }) =>
             multiple === false && fileList?.length === 1 ? "none" : "block"};

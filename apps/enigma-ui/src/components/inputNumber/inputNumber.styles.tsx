@@ -19,10 +19,6 @@ const getAddOnCSS = () => {
     `;
 };
 
-export const StyledInputNumberWrapper = styled.div`
-    width: 100%;
-`;
-
 export const StyledInputNumber: StyledComponent<
     InputNumberProps & React.RefAttributes<HTMLInputElement>
 > = styled(InputNumber)`

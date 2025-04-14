@@ -6,7 +6,6 @@ import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
 import { antdStatusMap, helperTextMap } from "@constants/input";
 import { DescriptionBoxProps } from "./descriptionBox.types";
-import { StyledDescriptionBoxWrapper } from "./descriptionBox.styles";
 
 const { TextArea } = Input;
 export const DescriptionBox = forwardRef<TextAreaRef, DescriptionBoxProps>(
@@ -23,7 +22,7 @@ export const DescriptionBox = forwardRef<TextAreaRef, DescriptionBoxProps>(
         ref
     ) => {
         return (
-            <StyledDescriptionBoxWrapper className={wrapperClassName}>
+            <div className={wrapperClassName}>
                 {label && <InputLabel required={required}>{label}</InputLabel>}
                 <TextArea
                     ref={ref}
@@ -36,7 +35,7 @@ export const DescriptionBox = forwardRef<TextAreaRef, DescriptionBoxProps>(
                         {helperText}
                     </InputHelper>
                 )}
-            </StyledDescriptionBoxWrapper>
+            </div>
         );
     }
 );
