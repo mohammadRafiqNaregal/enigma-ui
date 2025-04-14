@@ -83,10 +83,6 @@ export const StyledInputWithTagsWrapper = styled.div<{
     }
 `;
 
-export const StyledInputWithTagsRootWrapper = styled.div`
-    width: 100%;
-`;
-
 export const StyledInput = styled(Input)`
     padding: 0px;
 

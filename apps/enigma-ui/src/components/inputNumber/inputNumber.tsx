@@ -3,10 +3,7 @@ import { Size } from "@type/sizing";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
 import { antdStatusMap, helperTextMap } from "@constants/input";
-import {
-    StyledInputNumber,
-    StyledInputNumberWrapper,
-} from "./inputNumber.styles";
+import { StyledInputNumber } from "./inputNumber.styles";
 import { InputNumberProps, InputRef } from "./inputNumber.types";
 
 export const InputNumber = forwardRef(
@@ -29,7 +26,7 @@ export const InputNumber = forwardRef(
         useImperativeHandle(ref, () => inputRef.current);
 
         return (
-            <StyledInputNumberWrapper className={wrapperClassName}>
+            <div className={wrapperClassName}>
                 {label && (
                     <InputLabel
                         required={required}
@@ -52,7 +49,7 @@ export const InputNumber = forwardRef(
                         {helperText}
                     </InputHelper>
                 )}
-            </StyledInputNumberWrapper>
+            </div>
         );
     }
 );

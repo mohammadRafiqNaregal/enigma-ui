@@ -6,7 +6,7 @@ import { Size } from "@type/sizing";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
 import { antdStatusMap, helperTextMap } from "@constants/input";
-import { StyledInputContainer, StyledInputWrapper } from "./input.styles";
+import { StyledInputContainer } from "./input.styles";
 import { InputProps } from "./input.types";
 
 const defaultClassNames = {
@@ -49,7 +49,7 @@ const InternalInput = forwardRef<InputRef, InputProps>(
         useImperativeHandle(ref, () => inputRef.current);
 
         return (
-            <StyledInputWrapper className={wrapperClassName}>
+            <div className={wrapperClassName}>
                 {label && (
                     <InputLabel
                         required={required}
@@ -89,7 +89,7 @@ const InternalInput = forwardRef<InputRef, InputProps>(
                         {helperText}
                     </InputHelper>
                 )}
-            </StyledInputWrapper>
+            </div>
         );
     }
 );
