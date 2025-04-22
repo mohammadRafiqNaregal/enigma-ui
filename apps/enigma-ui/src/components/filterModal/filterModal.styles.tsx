@@ -7,13 +7,13 @@ import { Modal } from "@components/modal";
 import { internalTokens as staticTokens } from "@constants/tokens";
 
 export const StyledFilterModal = styled(Modal)`
-    width: 800px !important;
+    width: 810px !important;
     .enigma-modal-content {
         padding: 0;
     }
 `;
 export const StyledFilterMenuWrapper = styled.ul<{ tokens: EnigmaTokens }>`
-    padding: ${staticTokens.spacing.spacing200};
+    padding: ${({ tokens }) => tokens.spacing.spacing200};
     border-right: 1px solid ${({ tokens }) => tokens.color.border.default};
     min-height: 300px;
     max-height: 100%;
@@ -51,6 +51,20 @@ const getConditionalStyles = (active?: boolean, disabled?: boolean) => {
     }
 };
 
+export const countClass = className`
+    transition: opacity 0.2s ease;
+    height: 14px;
+    width: 14px;
+`;
+
+export const removeClass = className`
+    transition: opacity 0.2s ease;
+    height: 14px;
+    width: 14px;
+        display: none;
+
+`;
+
 export const StyledFilterMenuItem = styled.li<
     MenuItem & { tokens: EnigmaTokens }
 >`
@@ -74,6 +88,13 @@ export const StyledFilterMenuItem = styled.li<
         background-color: ${({ tokens }) =>
             tokens.color.bg.fill.fillPrimarySubtle};
         color: ${({ tokens }) => tokens.color.text.textPrimary};
+        .${countClass} {
+            display: none;
+        }
+        .${removeClass} {
+            display: block;
+            color: ${({ tokens }) => tokens.color.purple.purple700};
+        }
     }
     ${({ disabled, active }) => getConditionalStyles(active, disabled)};
 `;
@@ -92,6 +113,7 @@ export const StyledFilterCount = styled.div<{ tokens: EnigmaTokens }>`
     min-width: 24px;
     box-sizing: border-box;
     text-align: center;
+    cursor: pointer;
 `;
 
 export const StyledModalFooter = styled.div<{ tokens: EnigmaTokens }>`
@@ -139,6 +161,79 @@ export const filterModalFooterClass = className`
     }
 `;
 
+export const rangePickerDropdown = (tokens: EnigmaTokens) => className`
+    padding: ${tokens.spacing.spacingNone};
+    border: ${tokens.spacing.spacingNone};
+    border-radius: ${tokens.spacing.spacingNone};
+    box-shadow: none !important;
+    width: 100%;
+    margin-top: ${tokens.spacing.spacing50};
+    .ant-picker-input {
+        border: 1px solid ${tokens.colorBorder};
+		border-radius: ${tokens.spacing.spacing50};
+		padding: ${tokens.spacing.spacing50} ${tokens.spacing.spacing100};
+    }
+    .ant-picker-active-bar {
+    	margin-left:  ${tokens.spacing.spacingNone};
+		opacity: 1;
+    }
+`;
+
+export const rangePickerPopupContainer = (
+    disabled: boolean,
+    tokens: EnigmaTokens
+) => className`
+    left: 0 !important;
+	top: 40px !important;
+	padding:  ${tokens.spacing.spacing50}  ${tokens.spacing.spacingNone};
+	z-index: 1000 !important;
+    .ant-picker-panel-container {
+        box-shadow: none;
+    }
+    .ant-picker-panel {
+        border-bottom-width:  ${tokens.spacing.spacingNone} !important;
+    }
+    .ant-picker-cell-range-hover-start::after{
+        left: 0 !important;
+    }
+    .ant-picker-cell-in-range {
+        pointer-events: ${disabled ? "none" : ""};
+    }
+`;
+
+export const datePickerRow = (tokens: EnigmaTokens) => className`
+	display: block;
+	overflow: auto;
+	min-height: 400px;
+    margin-top: ${tokens.spacing.spacing150}
+}`;
+
+export const desktopPickerMainContainer = className`
+	display: block;
+	height: 340px;
+	position: relative;
+}`;
+
+export const timePickerPopup = className`
+    z-index: 9999; 
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.3);
+`;
+export const desktopTimePickerContainer = className`
+    width: 90%;
+	position: absolute;
+	bottom: 90px;
+	display: flex;   
+    align-items: center; 
+    gap: 100px
+}`;
+
+export const timePicker = (tokens: EnigmaTokens) => className`
+  display:flex;
+  align-items: center;
+  gap: ${tokens.spacing.spacing100}
+  
+`;
+
 // Child elements styles ---------
 export const StyledChipGroup = styled.div`
     display: grid;
@@ -146,19 +241,36 @@ export const StyledChipGroup = styled.div`
     grid-template-columns: 1fr 1fr;
 `;
 
-export const StyledChipFilterWrapper = styled.div`
+export const StyledDateRangeChipGroup = styled.div<{
+    tokens: EnigmaTokens;
+}>`
+    display: flex;
+    gap: ${({ tokens }) => tokens.spacing.spacing100};
+    flex-wrap: wrap;
+`;
+
+export const StyledChipFilterWrapper = styled.div<{
+    tokens: EnigmaTokens;
+}>`
     flex: 1;
-    padding: ${staticTokens.spacing.spacing300};
+    padding: ${({ tokens }) => tokens.spacing.spacing300};
+`;
+
+export const StyledDateRangeChip = styled.div<{
+    tokens: EnigmaTokens;
+}>`
+    flex: 1;
+    padding: ${({ tokens }) => tokens.spacing.spacing300};
 `;
 export const StyledListFilterWrapper = styled.div`
     flex: 1;
 `;
 
-export const chipFilterItemClass = className`
+export const chipFilterItemClass = (tokens: EnigmaTokens) => className`
     && {
         justify-content: space-between;
-        padding: ${staticTokens.spacing.spacing100};
-        border-radius: ${staticTokens.radius.radiusMd};
+        padding: ${tokens.spacing.spacing100};
+        border-radius: ${tokens.radius.radiusMd};
     }
 `;
 
@@ -212,7 +324,10 @@ export const StyledListItem = styled.li<{
         }
     }};
 `;
-export const StyledNoResultWrapper = styled.div`
+
+export const StyledNoResultWrapper = styled.div<{
+    tokens: EnigmaTokens;
+}>`
     width: 100%;
     height: auto;
     display: flex;
@@ -221,6 +336,6 @@ export const StyledNoResultWrapper = styled.div`
     justify-content: center;
     height: calc(100% - 72px);
     text-align: center;
-    padding: ${staticTokens.spacing.spacing200};
-    gap: ${staticTokens.spacing.spacing150};
+    padding: ${({ tokens }) => tokens.spacing.spacing200};
+    gap: ${({ tokens }) => tokens.spacing.spacing150};
 `;

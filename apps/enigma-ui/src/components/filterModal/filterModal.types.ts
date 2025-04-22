@@ -1,5 +1,7 @@
 import { ReactNode } from "react";
+import { Dayjs as IDayJs } from "dayjs";
 import { ModalProps } from "@components/modal";
+import { FILTER_OPTIONS } from "./filterModal.constants";
 
 export const FilterModes = {
     single: "single",
@@ -10,6 +12,7 @@ export const FilterTypes = {
     checkbox: "checkbox",
     radio: "radio",
     list: "list",
+    dateRange: "dateRange",
     custom: "custom",
 } as const;
 
@@ -21,6 +24,9 @@ export interface IFilterOption<TValue = string> {
     prefix?: ReactNode;
     isDisabled?: boolean | (<T>(filters: Partial<T>) => boolean);
     options?: IFilterOption<TValue>[] | Map<string, IFilterOption<TValue>>;
+    from?: IDayJs;
+    to?: IDayJs;
+    rangeType?: keyof typeof FILTER_OPTIONS;
 }
 
 export type TIsFilterTypeDisabled = <T>(filters: Partial<T>) => {
@@ -35,6 +41,7 @@ interface ICustomFiltersProps<T extends Record<keyof T, IFilterOption[]>> {
     selectedFilters: Partial<T>;
     setSelectedFilters: (selectedFilters: Partial<T>) => void;
 }
+export type IDisableQuickFilter = keyof typeof FILTER_OPTIONS;
 
 export type TFilterTypeConfig<
     TFilters extends Record<keyof TFilters, IFilterOption[]>,
@@ -47,6 +54,10 @@ export type TFilterTypeConfig<
     childFilters?: (keyof TFilters)[];
     isDisabled?: TIsFilterTypeDisabled;
     filterOptions?: IFilterOption[];
+    minDate?: IDayJs;
+    maxDate?: IDayJs;
+    showTimePicker?: boolean;
+    disabledQuickFilters?: Array<IDisableQuickFilter>;
     customFilterRenderer?: (
         props: ICustomFiltersProps<TFilters>
     ) => JSX.Element;
@@ -60,6 +71,8 @@ export interface IFilterModalProps<T extends Record<keyof T, IFilterOption[]>>
     selectedFilters: Partial<T>;
     defaultFilterType?: keyof T;
     filterTypeConfig: Record<keyof T, TFilterTypeConfig<T>>;
+    primaryCtaText?: string;
+    secondaryCtaText?: string;
     onApply: (selectedFilters: Partial<T>) => void;
     onClose: () => void;
     onClearAll?: () => void;
