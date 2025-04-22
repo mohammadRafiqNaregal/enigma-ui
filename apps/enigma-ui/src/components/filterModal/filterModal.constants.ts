@@ -2,6 +2,7 @@ export const FILTER_TYPES = {
     checkbox: "checkbox",
     radio: "radio",
     list: "list",
+    dateRange: "dateRange",
     custom: "custom",
 } as const;
 
@@ -32,4 +33,29 @@ export const FILTER_MODAL_DATA_IDS = {
     AUTOCOMPLETE_INPUT: "filter-modal-autocomplete-input",
     AUTOCOMPLETE_NOT_FOUND_WRAPPER:
         "filter-modal-autocomplete-not-found-wrapper",
+    DATE_PICKER_START_TIME: "date-picker-start-time",
+    DATE_PICKER_END_TIME: "date-picker-end-time",
 };
+
+export const FILTERS_DISPLAY_DATE_FORMAT = "DD MMM YYYY";
+export const FILTERS_TIME_FORMAT = "HH:mm";
+export const FILTERS_TIME_FORMAT_TWELVE_HOUR = "h:mm A";
+export const FILTERS_FUNCTIONAL_DATE_FORMAT = "YYYY-MM-DD";
+
+export const FILTER_OPTIONS = {
+    past6months: {
+        value: "past6months",
+        key: "past6months",
+        title: "Past 6 Months",
+    },
+    past3months: {
+        value: "past3months",
+        key: "past3months",
+        title: "Past 3 Months",
+    },
+    month: { value: "month", key: "month", title: "This Month" },
+    week: { value: "week", key: "week", title: "This Week" },
+    today: { value: "today", key: "today", title: "Today" },
+    tomorrow: { value: "tomorrow", key: "tomorrow", title: "Tomorrow" },
+    custom: { value: "custom", key: "custom", title: "Custom" },
+} as const;

@@ -171,6 +171,18 @@ export const listFilterConfigMocks: Record<
     },
 };
 
+export const dateRangeFilterConfigMock: Record<
+    "dateRange",
+    TFilterTypeConfig<{ dateRange: IFilterOption[] }>
+> = {
+    dateRange: {
+        key: "dateRange",
+        title: "Duration",
+        type: "dateRange",
+        showTimePicker: true,
+        disabledQuickFilters: ["tomorrow"],
+    },
+};
 export interface IAllFilters {
     status: IFilterOption[];
     instrument: IFilterOption[];
@@ -251,6 +263,7 @@ export const allFilterConfigMocks: Record<
         type: "list",
         filterOptions: [],
     },
+    ...dateRangeFilterConfigMock,
 };
 
 export const customFilterConfigMocks: Record<

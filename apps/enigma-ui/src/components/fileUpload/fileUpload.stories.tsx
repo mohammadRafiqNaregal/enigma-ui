@@ -148,9 +148,7 @@ export const Playground: Story = {
         beforeUpload: () => {
             return false;
         },
-        onChange: (info) => {
-            console.log(info);
-        },
+        onChange: () => {},
         defaultFileList: [],
     },
     render: (args) => (

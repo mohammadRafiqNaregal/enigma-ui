@@ -141,6 +141,7 @@ const ListFilters = <T extends Record<keyof T, IFilterOption[]>>(
                     data-testid={
                         FILTER_MODAL_DATA_IDS.AUTOCOMPLETE_NOT_FOUND_WRAPPER
                     }
+                    tokens={tokens}
                 >
                     <SearchOutlined width={30} height={30} />
                     {searchInput ? (

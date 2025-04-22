@@ -10,6 +10,7 @@ import {
     allFilterConfigMocks,
     checkboxFilterConfigMocks,
     customFilterConfigMocks,
+    dateRangeFilterConfigMock,
     listFilterConfigMocks,
     listFilterOptionsMocks,
     radioFilterConfigMocks,
@@ -32,7 +33,9 @@ interface IRadioFilters {
 interface IListFilters {
     stores: IFilterOption[];
 }
-
+interface IDateRangeFilter {
+    dateRange: IFilterOption[];
+}
 interface IAllFilters {
     status: IFilterOption[];
     instrument: IFilterOption[];
@@ -73,6 +76,7 @@ export const CheckboxFilter: Story<ICheckboxFilters> = {
         );
     },
 };
+
 export const RadioFilter: Story<IRadioFilters> = {
     args: {
         filterTypeConfig: radioFilterConfigMocks,
@@ -201,6 +205,24 @@ export const AllFilter: Story<IAllFilters> = {
                     onClose={onclose}
                     onFilterTypeChange={onFilterTypeChange}
                 ></FilterModal>
+            </>
+        );
+    },
+};
+
+export const DateRangeFilter: Story<IDateRangeFilter> = {
+    args: {
+        filterTypeConfig: dateRangeFilterConfigMock,
+        selectedFilters: {},
+    },
+    render: (args) => {
+        return (
+            <>
+                <Typography.Text>
+                    Please change the value of isOpen to true from the
+                    playground
+                </Typography.Text>
+                <FilterModal<IDateRangeFilter> {...args}></FilterModal>
             </>
         );
     },

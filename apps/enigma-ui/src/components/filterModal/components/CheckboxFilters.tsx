@@ -1,6 +1,7 @@
 import React from "react";
 import { CheckboxChangeEvent as ICheckboxChangeEvent } from "antd/es/checkbox";
 import isEmpty from "lodash/isEmpty";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Chip } from "@components/chip";
 import { internalTokens as staticTokens } from "@constants/tokens";
 import { IFilterOption } from "../filterModal.types";
@@ -36,7 +37,7 @@ const CheckboxFilters = <T extends Record<keyof T, IFilterOption[]>>(
         setSelectedFilters,
         selectedFilterType,
     } = props;
-
+    const tokens = useEnigmaToken();
     const isMultiSelectEnabled = mode === "multiple";
 
     const updateFilterState = (updatedFilterOptions: IFilterOption[]) => {
@@ -92,7 +93,7 @@ const CheckboxFilters = <T extends Record<keyof T, IFilterOption[]>>(
         filterOptions.filter((fil) => !fil.isDisabled)?.length;
 
     return (
-        <StyledChipFilterWrapper>
+        <StyledChipFilterWrapper tokens={tokens}>
             {showSelectAll && isMultiSelectEnabled && (
                 <Checkbox
                     value="all"
@@ -115,7 +116,7 @@ const CheckboxFilters = <T extends Record<keyof T, IFilterOption[]>>(
                             key={filterItem.key}
                             selected={_isSelected}
                             size="large"
-                            className={chipFilterItemClass}
+                            className={chipFilterItemClass(tokens)}
                             selectableWhenSuffix
                             suffix={
                                 <Checkbox

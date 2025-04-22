@@ -1,4 +1,5 @@
 import React from "react";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Chip } from "@components/chip";
 import { IFilterOption } from "../filterModal.types";
 import { Radio } from "../../radio";
@@ -29,6 +30,7 @@ const RadioFilters = <T extends Record<keyof T, IFilterOption[]>>(
         setSelectedFilters,
         selectedFilterType,
     } = props;
+    const tokens = useEnigmaToken();
 
     const onChipChange = (filterItem: IFilterOption) => {
         const updatedFilters = { ...selectedFilters };
@@ -48,7 +50,7 @@ const RadioFilters = <T extends Record<keyof T, IFilterOption[]>>(
     };
 
     return (
-        <StyledChipFilterWrapper>
+        <StyledChipFilterWrapper tokens={tokens}>
             <StyledChipGroup data-testid={FILTER_MODAL_DATA_IDS.RADIO_GROUP}>
                 {filterOptions.map((filterItem) => {
                     const _isSelected = selectedFilters[selectedFilterType]
@@ -61,7 +63,7 @@ const RadioFilters = <T extends Record<keyof T, IFilterOption[]>>(
                             key={filterItem.key}
                             selected={_isSelected}
                             size="large"
-                            className={chipFilterItemClass}
+                            className={chipFilterItemClass(tokens)}
                             suffix={
                                 <Radio
                                     data-testid={
