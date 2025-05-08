@@ -15,6 +15,7 @@ import {
     listFilterOptionsMocks,
     radioFilterConfigMocks,
 } from "./__mocks__/filterModal.mock";
+import { FILTER_OPTIONS } from "./filterModal.constants";
 
 const meta: Meta<typeof FilterModal> = {
     title: "FilterModal",
@@ -167,6 +168,7 @@ export const AllFilter: Story<IAllFilters> = {
                 const updatedFilterConfig = {
                     stores: {
                         key: "stores",
+                        isRequired: true,
                         title: listFilterConfigMocks.stores.title,
                         type: listFilterConfigMocks.stores.type,
                         filterOptions: listFilterOptionsMocks(tokens),
@@ -213,7 +215,11 @@ export const AllFilter: Story<IAllFilters> = {
 export const DateRangeFilter: Story<IDateRangeFilter> = {
     args: {
         filterTypeConfig: dateRangeFilterConfigMock,
-        selectedFilters: {},
+        selectedFilters: {
+            dateRange: [
+                { ...FILTER_OPTIONS.yesterday, rangeType: "yesterday" },
+            ],
+        },
     },
     render: (args) => {
         return (

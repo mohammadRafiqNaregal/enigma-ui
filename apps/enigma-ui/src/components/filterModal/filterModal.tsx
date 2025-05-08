@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import isEmpty from "lodash/isEmpty";
 import {
     CloseOutlined,
@@ -26,10 +26,15 @@ import {
     StyledLoaderWrapper,
     countClass,
     removeClass,
+    getErrorClassName,
+    FilterRendererWrapper,
+    errorIcon,
 } from "./filterModal.styles";
 import {
     IFilterModalProps,
     IFilterOption,
+    TErrorData,
+    TErrorMessages,
     TFilterTypeConfig,
 } from "./filterModal.types";
 import { FILTER_MODAL_DATA_IDS, FILTER_TYPES } from "./filterModal.constants";
@@ -58,21 +63,61 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
     } = props;
     const tokens = useEnigmaToken();
 
-    const filterItemsArr = Object.values(filterTypeConfig) as Array<
-        TFilterTypeConfig<T>
-    >;
+    const filterItemsArr = useMemo(
+        () => Object.values(filterTypeConfig) as Array<TFilterTypeConfig<T>>,
+        [filterTypeConfig]
+    );
+
+    const [errorMessage, setErrorMessage] = useState<
+        Partial<TErrorMessages<T>>
+    >({});
     const [localSelectedFilters, setLocalSelectedFilters] =
         useState<Partial<T>>(selectedFilters);
     const [selectedFilterType, setSelectedFilterType] = useState<keyof T>(
         filterItemsArr[0]?.key
     );
 
+    const generateErrorMessages = () => {
+        const errors = filterItemsArr.reduce(
+            (acc, item) => {
+                if (
+                    item?.isRequired &&
+                    isEmpty(localSelectedFilters[item.key])
+                ) {
+                    acc[item.key] = `${item.title} is Required *`;
+                } else if (item.key === "dateRange") {
+                    acc[item.key] = errorMessage[item.key];
+                } else {
+                    acc[item.key] = "";
+                }
+                return acc;
+            },
+            { ...errorMessage }
+        );
+        setErrorMessage(errors);
+    };
+    useEffect(() => {
+        generateErrorMessages();
+    }, [filterItemsArr, localSelectedFilters]);
+
     // private functions start -----
     const _handleClearAllClick = () => {
         onClearAll?.();
         setLocalSelectedFilters({});
+        setSelectedFilterType(filterItemsArr[0]?.key);
     };
 
+    const handleError = (errorData: TErrorData<T>) => {
+        const { iserror, key, err } = errorData;
+        setErrorMessage((prev) => ({
+            ...prev,
+            [key]: iserror ? err : undefined,
+        }));
+        const selectedFilterConfig = filterTypeConfig[selectedFilterType];
+        if (selectedFilterConfig?.onError && err) {
+            selectedFilterConfig.onError(err);
+        }
+    };
     const _handleApplyClick = () => {
         onApply(localSelectedFilters);
     };
@@ -81,6 +126,7 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
         setLocalSelectedFilters(selectedFilters);
         onClose();
     };
+
     const _handleFilterTypeClick = (filterType: keyof T) => {
         const isFilterTypeDisabled =
             filterTypeConfig[filterType]?.isDisabled?.(
@@ -97,6 +143,7 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
             JSON.stringify(localSelectedFilters)
         );
         delete localSelectedFilterCopy[filterType];
+
         setLocalSelectedFilters(localSelectedFilterCopy);
     };
 
@@ -126,6 +173,10 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
     // hooks end -----
 
     // child components start -----
+    const isDisabled = useMemo(
+        () => Object.values(errorMessage).some((error) => !!error),
+        [errorMessage]
+    );
     const modalFooter = (
         <StyledModalFooter tokens={tokens}>
             <Button
@@ -138,6 +189,7 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
             <Button
                 data-testid={FILTER_MODAL_DATA_IDS.APPLY_BUTTON}
                 type="primary"
+                disabled={isDisabled}
                 onClick={_handleApplyClick}
             >
                 {primaryCtaText}
@@ -161,7 +213,6 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
             />
         </StyledModalTitle>
     );
-
     const _renderFilterRHS = () => {
         const selectedFilterConfig = filterTypeConfig[selectedFilterType];
 
@@ -203,15 +254,21 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
             selectedFilters: localSelectedFilters,
             setSelectedFilters: setLocalSelectedFilters,
             mode: selectedFilterConfig.mode,
-            filterOptions: selectedFilterConfig.filterOptions!,
+            errorMessage: errorMessage,
+            filterOptions: selectedFilterConfig.filterOptions ?? [],
             showSelectAll: selectedFilterConfig.showSelectAll,
             showTimePicker: selectedFilterConfig.showTimePicker,
             disabledQuickFilters:
                 selectedFilterConfig?.disabledQuickFilters || [],
             minDate:
                 selectedFilterConfig?.minDate ??
-                dayjs().subtract(24, "month").startOf("day"),
-            maxDate: selectedFilterConfig?.maxDate ?? dayjs().endOf("day"),
+                dayjs().subtract(24, "month").startOf("day").valueOf(),
+            maxDate:
+                selectedFilterConfig?.maxDate ?? dayjs().endOf("day").valueOf(),
+            handleError: handleError,
+            isRequired: selectedFilterConfig?.isRequired ?? false,
+            maxAllowedRange: selectedFilterConfig?.maxAllowedRange ?? 396,
+            placeholder: `Search by ${String(selectedFilterConfig?.key)}`,
         };
 
         switch (selectedFilterConfig.type) {
@@ -240,6 +297,43 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
         }
     };
     // child components end -----
+
+    const renderMenuItemStatus = (
+        isError: boolean,
+        menuItem: TFilterTypeConfig<T>
+    ) => {
+        const renderErrorStatus = (
+            <AlertCircleOutlined
+                size="small"
+                color="red"
+                height={14}
+                width={14}
+            />
+        );
+
+        if (isError) {
+            return renderErrorStatus;
+        }
+        const renderFilterCount = (
+            <StyledFilterCount
+                tokens={tokens}
+                onClick={(event) => {
+                    event.stopPropagation();
+                    _handleClearFilter(menuItem.key);
+                }}
+            >
+                <span className={countClass}>{_getSize(menuItem)}</span>
+                <span className={removeClass}>
+                    <XOutlined size="small" />
+                </span>
+            </StyledFilterCount>
+        );
+        if (_getSize(menuItem)) {
+            return renderFilterCount;
+        }
+
+        return <FilterCountPlaceHolder />;
+    };
     return (
         <StyledFilterModal
             data-testid={FILTER_MODAL_DATA_IDS.MODAL}
@@ -264,6 +358,8 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
                         filterTypeConfig[menuItem.key]?.isDisabled?.(
                             localSelectedFilters
                         );
+
+                    const hidden = filterTypeConfig[menuItem.key]?.hidden;
                     const activeItemDataId =
                         menuItem.key === selectedFilterType
                             ? {
@@ -271,7 +367,9 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
                                       FILTER_MODAL_DATA_IDS.ACTIVE_FILTER_TYPE,
                               }
                             : {};
-                    return (
+                    const isError =
+                        (errorMessage?.[menuItem.key]?.length ?? 0) > 0;
+                    return hidden ? null : (
                         <Tooltip
                             autoAdjustOverflow={false}
                             placement="right"
@@ -288,36 +386,27 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
                                 }
                             >
                                 <span
+                                    className={isError ? errorIcon(tokens) : ""}
                                     data-testid={
                                         FILTER_MODAL_DATA_IDS.FILTER_TYPE_TITLE
                                     }
                                 >
                                     {menuItem.title}
                                 </span>
-                                {_getSize(menuItem) ? (
-                                    <StyledFilterCount
-                                        tokens={tokens}
-                                        onClick={(event) => {
-                                            event.stopPropagation();
-                                            _handleClearFilter(menuItem.key);
-                                        }}
-                                    >
-                                        <span className={countClass}>
-                                            {_getSize(menuItem)}
-                                        </span>
-                                        <span className={removeClass}>
-                                            <XOutlined size="small" />
-                                        </span>
-                                    </StyledFilterCount>
-                                ) : (
-                                    <FilterCountPlaceHolder />
-                                )}
+                                {renderMenuItemStatus(isError, menuItem)}
                             </StyledFilterMenuItem>
                         </Tooltip>
                     );
                 })}
             </StyledFilterMenuWrapper>
-            {_renderFilterRHS()}
+            <FilterRendererWrapper>
+                {_renderFilterRHS()}
+                {errorMessage[selectedFilterType] && !isLoading ? (
+                    <div className={getErrorClassName(tokens)}>
+                        {errorMessage[selectedFilterType]}
+                    </div>
+                ) : null}
+            </FilterRendererWrapper>
         </StyledFilterModal>
     );
 };

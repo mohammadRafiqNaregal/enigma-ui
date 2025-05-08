@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import { Dayjs as IDayJs } from "dayjs";
 import { ModalProps } from "@components/modal";
 import { FILTER_OPTIONS } from "./filterModal.constants";
 
@@ -24,8 +23,8 @@ export interface IFilterOption<TValue = string> {
     prefix?: ReactNode;
     isDisabled?: boolean | (<T>(filters: Partial<T>) => boolean);
     options?: IFilterOption<TValue>[] | Map<string, IFilterOption<TValue>>;
-    from?: IDayJs;
-    to?: IDayJs;
+    from?: number;
+    to?: number;
     rangeType?: keyof typeof FILTER_OPTIONS;
 }
 
@@ -34,6 +33,7 @@ export type TIsFilterTypeDisabled = <T>(filters: Partial<T>) => {
     reason: string;
 };
 
+export type TErrorMessages<T> = Record<keyof T, string>;
 interface ICustomFiltersProps<T extends Record<keyof T, IFilterOption[]>> {
     isSingleFilterMode: boolean;
     mode?: "single" | "multiple";
@@ -43,6 +43,25 @@ interface ICustomFiltersProps<T extends Record<keyof T, IFilterOption[]>> {
 }
 export type IDisableQuickFilter = keyof typeof FILTER_OPTIONS;
 
+export type TErrorData<T> = {
+    iserror: boolean;
+    key: keyof T;
+    err?: string;
+};
+export interface IDateRangeFilter<T extends Record<keyof T, IFilterOption[]>> {
+    isSingleFilterMode: boolean;
+    selectedFilters: Partial<T>;
+    mode?: "single" | "multiple";
+    selectedFilterType: keyof T;
+    setSelectedFilters: (selectedFilters: Partial<T>) => void;
+    handleError: (errorData: TErrorData<T>) => void;
+    showTimePicker?: boolean;
+    minDate?: number;
+    maxDate?: number;
+    maxAllowedRange?: number;
+    disabledQuickFilters: Array<IDisableQuickFilter>;
+    errorMessage?: Partial<TErrorMessages<T>>;
+}
 export type TFilterTypeConfig<
     TFilters extends Record<keyof TFilters, IFilterOption[]>,
 > = {
@@ -53,9 +72,13 @@ export type TFilterTypeConfig<
     showSelectAll?: boolean;
     childFilters?: (keyof TFilters)[];
     isDisabled?: TIsFilterTypeDisabled;
+    onError?: (error: string) => void;
     filterOptions?: IFilterOption[];
-    minDate?: IDayJs;
-    maxDate?: IDayJs;
+    minDate?: number;
+    maxDate?: number;
+    maxAllowedRange?: number;
+    hidden?: boolean;
+    isRequired?: boolean;
     showTimePicker?: boolean;
     disabledQuickFilters?: Array<IDisableQuickFilter>;
     customFilterRenderer?: (

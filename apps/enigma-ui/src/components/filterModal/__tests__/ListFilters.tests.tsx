@@ -33,6 +33,7 @@ const mockProps: IListFiltersProps<IMockFilters> = {
             isDisabled: () => true,
         },
     ],
+
     selectedFilterType: "mock1",
     selectedFilters: {},
     setSelectedFilters: jest.fn(),
@@ -48,9 +49,7 @@ describe("Filter Modal: ListFilters", () => {
     test("renders the component with default props", () => {
         const { getByTestId, getByPlaceholderText } = renderComponent();
 
-        expect(
-            getByPlaceholderText("Search by Name or ID")
-        ).toBeInTheDocument();
+        expect(getByPlaceholderText("Search...")).toBeInTheDocument();
         expect(
             getByTestId(FILTER_MODAL_DATA_IDS.AUTOCOMPLETE_WRAPPER)
         ).toBeInTheDocument();
@@ -58,7 +57,7 @@ describe("Filter Modal: ListFilters", () => {
 
     test("filters options based on search input", () => {
         const { getByPlaceholderText, getAllByTestId } = renderComponent();
-        const searchInput = getByPlaceholderText("Search by Name or ID");
+        const searchInput = getByPlaceholderText("Search...");
         fireEvent.change(searchInput, { target: { value: "Option 1" } });
         const options = getAllByTestId(
             FILTER_MODAL_DATA_IDS.AUTOCOMPLETE_OPTION
@@ -194,7 +193,7 @@ describe("Filter Modal: ListFilters", () => {
 
     test("renders 'NOT FOUND' based on search input", () => {
         const { getByPlaceholderText, getByTestId } = renderComponent();
-        const searchInput = getByPlaceholderText("Search by Name or ID");
+        const searchInput = getByPlaceholderText("Search...");
         fireEvent.change(searchInput, { target: { value: "abc" } });
         expect(
             getByTestId(FILTER_MODAL_DATA_IDS.AUTOCOMPLETE_NOT_FOUND_WRAPPER)

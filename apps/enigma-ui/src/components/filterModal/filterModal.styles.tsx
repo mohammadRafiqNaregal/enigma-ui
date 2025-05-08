@@ -7,7 +7,7 @@ import { Modal } from "@components/modal";
 import { internalTokens as staticTokens } from "@constants/tokens";
 
 export const StyledFilterModal = styled(Modal)`
-    width: 810px !important;
+    width: 800px !important;
     .enigma-modal-content {
         padding: 0;
     }
@@ -57,12 +57,26 @@ export const countClass = className`
     width: 14px;
 `;
 
+export const FilterRendererWrapper = styled.div`
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+`;
+
 export const removeClass = className`
     transition: opacity 0.2s ease;
+    padding-left: 2px;
     height: 14px;
     width: 14px;
-        display: none;
-
+    display: none;
+`;
+export const getErrorClassName = (tokens: EnigmaTokens) => className`
+   color: ${tokens.color.text.textDanger};
+   padding: ${tokens.spacing.spacing100} ${tokens.spacing.spacing200};
+`;
+export const errorIcon = (tokens: EnigmaTokens) => className`
+    color:${tokens.color.icon.iconDanger};
 `;
 
 export const StyledFilterMenuItem = styled.li<
@@ -72,7 +86,7 @@ export const StyledFilterMenuItem = styled.li<
     gap: ${staticTokens.spacing.spacing100};
     font-size: 14px;
     font-weight: 600;
-    min-width: 145px;
+    min-width: 150px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -103,17 +117,19 @@ export const FilterCountPlaceHolder = styled.div`
     width: 24px;
 `;
 
-export const StyledFilterCount = styled.div<{ tokens: EnigmaTokens }>`
-    padding: ${`${staticTokens.spacing.spacing25} ${staticTokens.spacing.spacing100}`};
-    border-radius: 16px;
+export const StyledFilterCount = styled.button<{ tokens: EnigmaTokens }>`
+    padding: ${`${staticTokens.spacing.spacing25} ${staticTokens.spacing.spacing50}`};
+    border-radius: ${staticTokens.radius.radiusXl};
     background-color: ${({ tokens }) => tokens.color.bg.fill.fillPrimarySubtle};
-    font-size: 12px;
-    font-weight: 500;
+    font-size: ${staticTokens.typography.fontSize.size200};
+    font-weight: ${staticTokens.typography.fontWeight.medium};
     line-height: 16px;
     min-width: 24px;
+    width: 24px;
     box-sizing: border-box;
     text-align: center;
     cursor: pointer;
+    border: none;
 `;
 
 export const StyledModalFooter = styled.div<{ tokens: EnigmaTokens }>`
@@ -151,8 +167,8 @@ export const modalCloseButtonClass = className`
 `;
 export const filterModalBodyClass = className`
     display: flex;
-    overflow: hidden;
-    height: 350px; 
+    overflow: auto;
+    height: 520px; 
 `;
 
 export const filterModalFooterClass = className`
@@ -167,7 +183,6 @@ export const rangePickerDropdown = (tokens: EnigmaTokens) => className`
     border-radius: ${tokens.spacing.spacingNone};
     box-shadow: none !important;
     width: 100%;
-    margin-top: ${tokens.spacing.spacing50};
     .ant-picker-input {
         border: 1px solid ${tokens.colorBorder};
 		border-radius: ${tokens.spacing.spacing50};
@@ -189,6 +204,10 @@ export const rangePickerPopupContainer = (
 	z-index: 1000 !important;
     .ant-picker-panel-container {
         box-shadow: none;
+        display:flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
     }
     .ant-picker-panel {
         border-bottom-width:  ${tokens.spacing.spacingNone} !important;
@@ -203,9 +222,10 @@ export const rangePickerPopupContainer = (
 
 export const datePickerRow = (tokens: EnigmaTokens) => className`
 	display: block;
-	overflow: auto;
+	overflow-x: hidden;
+    overflow-y: auto;
 	min-height: 400px;
-    margin-top: ${tokens.spacing.spacing150}
+    margin-top: ${tokens.spacing.spacing100}
 }`;
 
 export const desktopPickerMainContainer = className`
@@ -219,19 +239,18 @@ export const timePickerPopup = className`
     box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.3);
 `;
 export const desktopTimePickerContainer = className`
-    width: 90%;
-	position: absolute;
-	bottom: 90px;
+    width: 100%;
+	margin-top: 20px;
 	display: flex;   
     align-items: center; 
-    gap: 100px
 }`;
 
 export const timePicker = (tokens: EnigmaTokens) => className`
   display:flex;
   align-items: center;
-  gap: ${tokens.spacing.spacing100}
-  
+  gap: ${tokens.spacing.spacing100};
+  width: 50%;
+  justify-content: center;
 `;
 
 // Child elements styles ---------
@@ -251,16 +270,19 @@ export const StyledDateRangeChipGroup = styled.div<{
 
 export const StyledChipFilterWrapper = styled.div<{
     tokens: EnigmaTokens;
+    hasError: boolean;
 }>`
     flex: 1;
-    padding: ${({ tokens }) => tokens.spacing.spacing300};
+    padding: ${({ tokens }) => tokens.spacing.spacing150};
+    max-height: ${({ hasError }) => (hasError ? "450px" : "auto")};
+    overflow-y: auto;
 `;
 
 export const StyledDateRangeChip = styled.div<{
     tokens: EnigmaTokens;
 }>`
     flex: 1;
-    padding: ${({ tokens }) => tokens.spacing.spacing300};
+    padding: ${({ tokens }) => tokens.spacing.spacing150};
 `;
 export const StyledListFilterWrapper = styled.div`
     flex: 1;
@@ -274,12 +296,19 @@ export const chipFilterItemClass = (tokens: EnigmaTokens) => className`
     }
 `;
 
+export const StyledList = styled.ul<{ hasError: boolean }>`
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: ${({ hasError }) => (hasError ? "383px" : "420px")};
+    overflow-y: auto;
+`;
 export const listItemWrapperClass = className`
     && {
         list-style: none;
         margin: 0;
         padding: 0;
-        max-height: 290px;
+        max-height: 420px;
         overflow-y: auto;
     }
 `;
@@ -328,7 +357,7 @@ export const StyledListItem = styled.li<{
 export const StyledNoResultWrapper = styled.div<{
     tokens: EnigmaTokens;
 }>`
-    width: 100%;
+    flex: 1;
     height: auto;
     display: flex;
     flex-direction: column;

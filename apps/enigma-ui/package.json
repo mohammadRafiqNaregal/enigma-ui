@@ -1,6 +1,6 @@
 {
     "name": "@phonepe/enigma-ui",
-    "version": "5.1.1",
+    "version": "5.1.2",
     "private": false,
     "sideEffects": false,
     "main": "build/ui/cjs/index.js",
@@ -44,6 +44,7 @@
         "@phonepe/enigma-ui-icons": "workspace:^",
         "@tanstack/react-table": "8.17.3",
         "antd": "5.18.3",
+        "dayjs": "1.11.11",
         "json-schema-to-typescript": "15.0.1",
         "lodash": "4.17.21",
         "prettier": "3.2.5",
@@ -93,7 +94,6 @@
         "@typescript-eslint/eslint-plugin": "7.5.0",
         "@typescript-eslint/parser": "7.5.0",
         "commander": "^12.1.0",
-        "dayjs": "1.11.11",
         "eslint": "8.57.0",
         "eslint-config-prettier": "9.1.0",
         "eslint-config-react-app": "7.0.1",

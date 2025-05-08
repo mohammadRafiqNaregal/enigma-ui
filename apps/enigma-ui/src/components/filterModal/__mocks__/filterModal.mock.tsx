@@ -101,62 +101,14 @@ export const listFilterOptionsMocks: (
         value: "store1",
         isDisabled: () => false,
     },
-    {
-        key: "store2",
-        title: "Store 2",
-        searchText: "store 2",
-        value: "store2",
-        isDisabled: () => true,
-    },
-    {
-        key: "store3",
-        title: "Store 3",
-        searchText: "store 3",
-        value: "store3",
-        isDisabled: () => false,
-    },
-    {
-        key: "store4",
-        title: "Store 4",
-        searchText: "store 4",
-        value: "store4",
-        isDisabled: () => false,
-    },
-    {
-        key: "store5",
-        title: "Store 5",
-        searchText: "store 5",
-        value: "store5",
-        isDisabled: () => false,
-    },
-    {
-        key: "store6",
-        title: "Store 6",
-        searchText: "store 6",
-        value: "store6",
-        isDisabled: () => false,
-    },
-    {
-        key: "store7",
-        title: "Store 7",
-        searchText: "store 7",
-        value: "store7",
-        isDisabled: () => false,
-    },
-    {
-        key: "store8",
-        title: "Store 8",
-        searchText: "store 8",
-        value: "store8",
-        isDisabled: () => false,
-    },
-    {
-        key: "store9",
-        title: "Store 9",
-        searchText: "store 9",
-        value: "store9",
-        isDisabled: () => false,
-    },
+
+    ...Array.from({ length: 14 }, (_, i) => ({
+        key: `store${i + 2}`,
+        title: `Store ${i + 2}`,
+        searchText: `store ${i + 2}`,
+        value: `store${i + 2}`,
+        isDisabled: () => i === 0,
+    })),
 ];
 
 export const listFilterConfigMocks: Record<
@@ -180,7 +132,8 @@ export const dateRangeFilterConfigMock: Record<
         title: "Duration",
         type: "dateRange",
         showTimePicker: true,
-        disabledQuickFilters: ["tomorrow"],
+        isRequired: true,
+        disabledQuickFilters: ["tomorrow", "yesterday", "past6months"],
     },
 };
 export interface IAllFilters {
@@ -197,6 +150,7 @@ export const allFilterConfigMocks: Record<
         // isDisabled: () => ({ value: true, reason: "test" }),
         key: "instrument",
         title: "Payment Mode",
+        isRequired: true,
         type: "radio",
         filterOptions: [
             {
@@ -229,6 +183,7 @@ export const allFilterConfigMocks: Record<
         key: "status",
         title: "Status",
         mode: "single",
+        isRequired: true,
         type: "checkbox",
         filterOptions: [
             {
@@ -258,6 +213,7 @@ export const allFilterConfigMocks: Record<
         ],
     },
     stores: {
+        isRequired: true,
         key: "stores",
         title: "Stores",
         type: "list",
