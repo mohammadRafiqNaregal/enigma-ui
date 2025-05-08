@@ -41,6 +41,8 @@ export const FILTERS_DISPLAY_DATE_FORMAT = "DD MMM YYYY";
 export const FILTERS_TIME_FORMAT = "HH:mm";
 export const FILTERS_TIME_FORMAT_TWELVE_HOUR = "h:mm A";
 export const FILTERS_FUNCTIONAL_DATE_FORMAT = "YYYY-MM-DD";
+export const START_INPUT = "startInput";
+export const END_INPUT = "endInput";
 
 export const FILTER_OPTIONS = {
     past6months: {
@@ -55,6 +57,7 @@ export const FILTER_OPTIONS = {
     },
     month: { value: "month", key: "month", title: "This Month" },
     week: { value: "week", key: "week", title: "This Week" },
+    yesterday: { value: "yesterday", key: "yesterday", title: "Yesterday" },
     today: { value: "today", key: "today", title: "Today" },
     tomorrow: { value: "tomorrow", key: "tomorrow", title: "Tomorrow" },
     custom: { value: "custom", key: "custom", title: "Custom" },

@@ -1,12 +1,11 @@
 import React, { useRef } from "react";
-import dayjs, { Dayjs as IDayJs } from "dayjs";
+import dayjs from "dayjs";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
-import { Chip } from "@components/chip";
+import { Button } from "@components/button";
 import { TimePicker } from "@components/timePicker";
 import { RangePicker } from "@components/rangePicker";
-import { IDisableQuickFilter, IFilterOption } from "../filterModal.types";
+import { IDateRangeFilter, IFilterOption } from "../filterModal.types";
 import {
-    chipFilterItemClass,
     datePickerRow,
     desktopPickerMainContainer,
     desktopTimePickerContainer,
@@ -18,36 +17,20 @@ import {
     timePickerPopup,
 } from "../filterModal.styles";
 import {
+    END_INPUT,
     FILTER_MODAL_DATA_IDS,
     FILTERS_DISPLAY_DATE_FORMAT,
     FILTERS_TIME_FORMAT,
     FILTERS_TIME_FORMAT_TWELVE_HOUR,
+    START_INPUT,
 } from "../filterModal.constants";
 import useDateRangeFilter from "./useDateRangeFilter";
 
-export interface IDateRangeFilter<T extends Record<keyof T, IFilterOption[]>> {
-    isSingleFilterMode: boolean;
-    selectedFilters: Partial<T>;
-    mode?: "single" | "multiple";
-    selectedFilterType: keyof T;
-    setSelectedFilters: (selectedFilters: Partial<T>) => void;
-    showTimePicker?: boolean;
-    minDate?: IDayJs;
-    maxDate?: IDayJs;
-    disabledQuickFilters: Array<IDisableQuickFilter>;
-}
-
 export interface IDateFilter {
-    from: IDayJs;
-    to: IDayJs;
+    from: number;
+    to: number;
     rangeType: string;
 }
-
-export const DEFAULT_FILTER = {
-    from: dayjs(),
-    to: dayjs(),
-    rangeType: "custom",
-};
 
 const DateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
     props: IDateRangeFilter<T>
@@ -61,8 +44,9 @@ const DateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
         localSelectedFilter,
         showTimePicker,
         isCustomDisabled,
+        minDate,
+        maxDate,
         handleChipClick,
-        disabledDate,
         handleStartTimeChange,
         handleEndTimeChange,
         handleCalendarChange,
@@ -112,7 +96,6 @@ const DateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
             </div>
         </>
     );
-    console.log("DateRangeFilter", tokens);
 
     return (
         <StyledDateRangeChip tokens={tokens}>
@@ -127,20 +110,16 @@ const DateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
                     filterOptions.map((filterItem) => {
                         const _isSelected =
                             localSelectedFilter.rangeType === filterItem.value;
+
                         return (
-                            <Chip
-                                data-testid={
-                                    FILTER_MODAL_DATA_IDS.CHECKBOX_OPTION
-                                }
+                            <Button
                                 key={filterItem.key}
-                                selected={_isSelected}
                                 size="medium"
-                                className={chipFilterItemClass(tokens)}
+                                type={_isSelected ? "tonal" : "secondary"}
                                 onClick={() => handleChipClick(filterItem)}
-                                disabled={Boolean(filterItem.isDisabled)}
                             >
                                 {filterItem.title}
-                            </Chip>
+                            </Button>
                         );
                     })}
             </StyledDateRangeChipGroup>
@@ -148,15 +127,21 @@ const DateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
                 <div ref={calendarRef} className={desktopPickerMainContainer}>
                     <RangePicker
                         inputReadOnly
-                        readOnly={true}
+                        readOnly={isCustomDisabled}
+                        disabledDate={() => isCustomDisabled}
                         open
                         allowClear={false}
                         format={[
                             FILTERS_DISPLAY_DATE_FORMAT,
                             FILTERS_DISPLAY_DATE_FORMAT,
                         ]}
-                        disabledDate={disabledDate}
+                        id={{
+                            start: START_INPUT,
+                            end: END_INPUT,
+                        }}
                         placeholder={["From", "To"]}
+                        minDate={dayjs(minDate)}
+                        maxDate={dayjs(maxDate)}
                         value={[
                             dayjs(localSelectedFilter.from),
                             dayjs(localSelectedFilter.to),
@@ -172,7 +157,6 @@ const DateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
                             tokens
                         )}
                         onCalendarChange={handleCalendarChange}
-                        style={{ cursor: "not-allowed", pointerEvents: "none" }}
                     />
                 </div>
 

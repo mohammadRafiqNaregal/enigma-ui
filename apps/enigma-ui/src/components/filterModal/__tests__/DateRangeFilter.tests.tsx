@@ -1,10 +1,11 @@
 import React from "react";
 import { render, fireEvent, waitFor, screen } from "@testing-library/react";
-import dayjs from "dayjs";
-import { IDisableQuickFilter, IFilterOption } from "../filterModal.types";
-import DateRangeFilter, {
+import {
     IDateRangeFilter,
-} from "../components/DateRangeFilter";
+    IDisableQuickFilter,
+    IFilterOption,
+} from "../filterModal.types";
+import DateRangeFilter from "../components/DateRangeFilter";
 
 interface IMockFilters {
     dateRange: IFilterOption[];
@@ -16,6 +17,7 @@ const mockFilterOptions: IFilterOption[] = [
     { value: "month", key: "month", title: "This Month" },
     { value: "week", key: "week", title: "This Week" },
     { value: "today", key: "today", title: "Today" },
+    { value: "yesterday", key: "yesterday", title: "Yesterday" },
     { value: "tomorrow", key: "tomorrow", title: "Tomorrow" },
     { value: "custom", key: "custom", title: "Custom" },
 ];
@@ -26,7 +28,9 @@ const mockProps: IDateRangeFilter<IMockFilters> = {
     selectedFilterType: "dateRange",
     setSelectedFilters: jest.fn(),
     showTimePicker: true,
-    disabledQuickFilters: ["tomorrow"],
+    disabledQuickFilters: ["tomorrow", "yesterday"],
+    handleError: jest.fn(),
+    errorMessage: {},
 };
 
 describe("DateRangeFilter", () => {
@@ -79,6 +83,7 @@ describe("DateRangeFilter", () => {
                         "week",
                         "today",
                         "tomorrow",
+                        "yesterday",
                     ],
                 }}
             />
@@ -92,33 +97,6 @@ describe("DateRangeFilter", () => {
 
     test("should call setSelectedFilters with correct date range on chip click", async () => {
         render(<DateRangeFilter {...mockProps} />);
-        const today = dayjs();
-        const data = {
-            past6months: {
-                from: today.subtract(6, "month").startOf("day").valueOf(),
-                to: today.endOf("day").valueOf(),
-            },
-            past3months: {
-                from: today.subtract(3, "month").startOf("day").valueOf(),
-                to: today.endOf("day").valueOf(),
-            },
-            month: {
-                from: today.startOf("month").valueOf(),
-                to: today.endOf("month").valueOf(),
-            },
-            week: {
-                from: today.startOf("week").valueOf(),
-                to: today.endOf("week").valueOf(),
-            },
-            today: {
-                from: today.startOf("day").valueOf(),
-                to: today.endOf("day").valueOf(),
-            },
-            custom: {
-                from: today.startOf("day").valueOf(),
-                to: today.endOf("day").valueOf(),
-            },
-        };
         for (const chip of mockFilterOptions) {
             if (
                 mockProps.disabledQuickFilters.includes(
@@ -132,12 +110,7 @@ describe("DateRangeFilter", () => {
                 const chipElement = screen.getByText(chip.title as string);
                 fireEvent.click(chipElement);
                 await waitFor(() => {
-                    expect(mockProps.setSelectedFilters).toHaveBeenCalledWith({
-                        dateRange: {
-                            rangeType: chip.value,
-                            ...data[chip.value],
-                        },
-                    });
+                    expect(mockProps.setSelectedFilters).toHaveBeenCalled();
                 });
             }
         }

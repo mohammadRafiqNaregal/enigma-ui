@@ -81,6 +81,7 @@ const mockProps: IFilterModalProps<IMockFilters> = {
                 },
                 { value: "month", key: "month", title: "This Month" },
                 { value: "week", key: "week", title: "This Week" },
+                { value: "yesterday", key: "yesterday", title: "Yesterday" },
                 { value: "today", key: "today", title: "Today" },
                 { value: "tomorrow", key: "tomorrow", title: "Tomorrow" },
                 { value: "custom", key: "custom", title: "Custom" },

@@ -4,7 +4,7 @@ import isEmpty from "lodash/isEmpty";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Chip } from "@components/chip";
 import { internalTokens as staticTokens } from "@constants/tokens";
-import { IFilterOption } from "../filterModal.types";
+import { IFilterOption, TErrorMessages } from "../filterModal.types";
 import { Checkbox } from "../../checkbox";
 import {
     chipFilterItemClass,
@@ -19,6 +19,7 @@ export interface ICheckboxFiltersProps<
     isSingleFilterMode: boolean;
     mode?: "single" | "multiple";
     showSelectAll?: boolean;
+    errorMessage?: Partial<TErrorMessages<T>>;
     filterOptions: IFilterOption[];
     selectedFilterType: keyof T;
     selectedFilters: Partial<T>;
@@ -33,6 +34,7 @@ const CheckboxFilters = <T extends Record<keyof T, IFilterOption[]>>(
         mode = "multiple",
         showSelectAll = true,
         filterOptions,
+        errorMessage,
         selectedFilters,
         setSelectedFilters,
         selectedFilterType,
@@ -93,49 +95,62 @@ const CheckboxFilters = <T extends Record<keyof T, IFilterOption[]>>(
         filterOptions.filter((fil) => !fil.isDisabled)?.length;
 
     return (
-        <StyledChipFilterWrapper tokens={tokens}>
-            {showSelectAll && isMultiSelectEnabled && (
-                <Checkbox
-                    value="all"
-                    data-testid={FILTER_MODAL_DATA_IDS.CHECKBOX_SELECT_ALL}
-                    onChange={onSelectAllChange}
-                    checked={allOptionsSelected}
-                    style={{ marginBottom: staticTokens.spacing.spacing200 }}
+        <StyledChipFilterWrapper
+            tokens={tokens}
+            hasError={Boolean(errorMessage?.[selectedFilterType])}
+        >
+            <div>
+                {showSelectAll && isMultiSelectEnabled && (
+                    <Checkbox
+                        value="all"
+                        data-testid={FILTER_MODAL_DATA_IDS.CHECKBOX_SELECT_ALL}
+                        onChange={onSelectAllChange}
+                        checked={allOptionsSelected}
+                        style={{
+                            marginBottom: staticTokens.spacing.spacing200,
+                        }}
+                    >
+                        Select All
+                    </Checkbox>
+                )}
+                <StyledChipGroup
+                    data-testid={FILTER_MODAL_DATA_IDS.CHECKBOX_GROUP}
                 >
-                    Select All
-                </Checkbox>
-            )}
-            <StyledChipGroup data-testid={FILTER_MODAL_DATA_IDS.CHECKBOX_GROUP}>
-                {filterOptions.map((filterItem) => {
-                    const _isSelected = selectedFilters[selectedFilterType]
-                        ?.map((opt) => opt.value)
-                        ?.includes(filterItem.value);
-                    return (
-                        <Chip
-                            data-testid={FILTER_MODAL_DATA_IDS.CHECKBOX_OPTION}
-                            key={filterItem.key}
-                            selected={_isSelected}
-                            size="large"
-                            className={chipFilterItemClass(tokens)}
-                            selectableWhenSuffix
-                            suffix={
-                                <Checkbox
-                                    data-testid={
-                                        FILTER_MODAL_DATA_IDS.CHECKBOX_INPUT
-                                    }
-                                    disabled={Boolean(filterItem.isDisabled)}
-                                    onClick={() => onChipChange(filterItem)}
-                                    checked={_isSelected}
-                                />
-                            }
-                            onClick={() => onChipChange(filterItem)}
-                            disabled={Boolean(filterItem.isDisabled)}
-                        >
-                            {filterItem.title}
-                        </Chip>
-                    );
-                })}
-            </StyledChipGroup>
+                    {filterOptions.map((filterItem) => {
+                        const _isSelected = selectedFilters[selectedFilterType]
+                            ?.map((opt) => opt.value)
+                            ?.includes(filterItem.value);
+                        return (
+                            <Chip
+                                data-testid={
+                                    FILTER_MODAL_DATA_IDS.CHECKBOX_OPTION
+                                }
+                                key={filterItem.key}
+                                selected={_isSelected}
+                                size="large"
+                                className={chipFilterItemClass(tokens)}
+                                selectableWhenSuffix
+                                suffix={
+                                    <Checkbox
+                                        data-testid={
+                                            FILTER_MODAL_DATA_IDS.CHECKBOX_INPUT
+                                        }
+                                        disabled={Boolean(
+                                            filterItem.isDisabled
+                                        )}
+                                        onClick={() => onChipChange(filterItem)}
+                                        checked={_isSelected}
+                                    />
+                                }
+                                onClick={() => onChipChange(filterItem)}
+                                disabled={Boolean(filterItem.isDisabled)}
+                            >
+                                {filterItem.title}
+                            </Chip>
+                        );
+                    })}
+                </StyledChipGroup>
+            </div>
         </StyledChipFilterWrapper>
     );
 };

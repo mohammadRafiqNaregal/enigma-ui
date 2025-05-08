@@ -68,6 +68,9 @@ importers:
             antd:
                 specifier: 5.18.3
                 version: 5.18.3(react-dom@18.2.0)(react@18.2.0)
+            dayjs:
+                specifier: 1.11.11
+                version: 1.11.11
             json-schema-to-typescript:
                 specifier: 15.0.1
                 version: 15.0.1
@@ -198,9 +201,6 @@ importers:
             commander:
                 specifier: ^12.1.0
                 version: 12.1.0
-            dayjs:
-                specifier: 1.11.11
-                version: 1.11.11
             eslint:
                 specifier: 8.57.0
                 version: 8.57.0
@@ -11873,6 +11873,7 @@ packages:
                 integrity: sha512-okzr3f11N6WuqYtZSvm+F776mB41wRZMhKP+hc34YdW+KmtYYK9iqvHSwo2k9FEH3fhGXvOPV6yz2IcSrfRUDg==,
                 tarball: https://artifactory.phonepe.com/repository/npm-all/dayjs/-/dayjs-1.11.11.tgz,
             }
+        dev: false
 
     /de-indent@1.0.2:
         resolution:
