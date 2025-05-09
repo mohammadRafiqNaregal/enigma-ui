@@ -21,8 +21,8 @@ import {
     FILTER_MODAL_DATA_IDS,
     FILTERS_DISPLAY_DATE_FORMAT,
     FILTERS_TIME_FORMAT,
-    FILTERS_TIME_FORMAT_TWELVE_HOUR,
     START_INPUT,
+    TIMEPICKER_COMMON_PROPS,
 } from "../filterModal.constants";
 import useDateRangeFilter from "./useDateRangeFilter";
 
@@ -57,20 +57,16 @@ const DateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
             <div className={timePicker(tokens)} ref={startTimeRef}>
                 <div>Start Time: </div>
                 <TimePicker
+                    {...TIMEPICKER_COMMON_PROPS}
                     getPopupContainer={() =>
                         startTimeRef.current as HTMLElement
                     }
-                    inputReadOnly
                     onChange={handleStartTimeChange}
                     value={dayjs(
                         dayjs(localSelectedFilter.from),
                         FILTERS_TIME_FORMAT
                     )}
-                    showNow={false}
-                    format={FILTERS_TIME_FORMAT_TWELVE_HOUR}
-                    allowClear={false}
                     popupClassName={timePickerPopup}
-                    use12Hours={true}
                     disabled={isCustomDisabled}
                     data-testid={FILTER_MODAL_DATA_IDS.DATE_PICKER_START_TIME}
                 />
@@ -78,18 +74,14 @@ const DateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
             <div className={timePicker(tokens)} ref={endTimeRef}>
                 <div>End Time: </div>
                 <TimePicker
-                    inputReadOnly
+                    {...TIMEPICKER_COMMON_PROPS}
                     getPopupContainer={() => endTimeRef.current as HTMLElement}
                     onChange={handleEndTimeChange}
                     value={dayjs(
                         dayjs(localSelectedFilter.to),
                         FILTERS_TIME_FORMAT
                     )}
-                    showNow={false}
-                    format={FILTERS_TIME_FORMAT_TWELVE_HOUR}
-                    allowClear={false}
                     popupClassName={timePickerPopup}
-                    use12Hours={true}
                     disabled={isCustomDisabled}
                     data-testid={FILTER_MODAL_DATA_IDS.DATE_PICKER_END_TIME}
                 />
@@ -114,7 +106,6 @@ const DateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
                         return (
                             <Button
                                 key={filterItem.key}
-                                size="medium"
                                 type={_isSelected ? "tonal" : "secondary"}
                                 onClick={() => handleChipClick(filterItem)}
                             >

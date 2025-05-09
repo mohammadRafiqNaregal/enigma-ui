@@ -29,8 +29,9 @@ const useDateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
         selectedFilters,
         selectedFilterType,
         showTimePicker,
-        minDate = dayjs().subtract(24, "month").startOf("day").valueOf(),
-        maxDate = dayjs().endOf("day").valueOf(),
+        isSingleFilterMode,
+        minDate,
+        maxDate,
         handleError,
         maxAllowedRange = 396,
         disabledQuickFilters = [],
@@ -139,7 +140,7 @@ const useDateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
 
             if (!isEqual(initFilter, _currentFilter)) {
                 setSelectedFilters({
-                    ...selectedFilters,
+                    ...(isSingleFilterMode ? {} : selectedFilters),
                     [selectedFilterType]: [
                         merge(initFilter, {
                             ...initFilter,
@@ -198,7 +199,7 @@ const useDateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
             handleError({ iserror: false, key: selectedFilterType, err: "" });
         }
         const newSelectedFilter: Partial<T> = {
-            ...selectedFilters,
+            ...(isSingleFilterMode ? {} : selectedFilters),
             [selectedFilterType]: [
                 {
                     ...updatedFilter,
@@ -298,7 +299,6 @@ const useDateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
         maxAllowedRange,
         minDate,
         maxDate,
-
         handleChipClick,
         handleStartTimeChange,
         handleEndTimeChange,

@@ -16,6 +16,8 @@ describe("useDateRangeFilter", () => {
             disabledQuickFilters: [],
             handleError: jest.fn(),
             isError: false,
+            minDate: dayjs().subtract(2, "year").valueOf(),
+            maxDate: dayjs().endOf("day").valueOf(),
             ...overrideProps,
         };
 

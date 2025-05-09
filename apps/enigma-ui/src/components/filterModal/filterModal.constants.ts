@@ -43,6 +43,15 @@ export const FILTERS_TIME_FORMAT_TWELVE_HOUR = "h:mm A";
 export const FILTERS_FUNCTIONAL_DATE_FORMAT = "YYYY-MM-DD";
 export const START_INPUT = "startInput";
 export const END_INPUT = "endInput";
+export const MAX_ALLOWED_DATE_RANGE = 396;
+
+export const TIMEPICKER_COMMON_PROPS = {
+    inputReadOnly: true,
+    showNow: false,
+    format: FILTERS_TIME_FORMAT_TWELVE_HOUR,
+    allowClear: false,
+    use12Hours: true,
+};
 
 export const FILTER_OPTIONS = {
     past6months: {
