@@ -51,13 +51,12 @@ export type TErrorData<T> = {
 export interface IDateRangeFilter<T extends Record<keyof T, IFilterOption[]>> {
     isSingleFilterMode: boolean;
     selectedFilters: Partial<T>;
-    mode?: "single" | "multiple";
     selectedFilterType: keyof T;
     setSelectedFilters: (selectedFilters: Partial<T>) => void;
     handleError: (errorData: TErrorData<T>) => void;
     showTimePicker?: boolean;
-    minDate?: number;
-    maxDate?: number;
+    minDate: number;
+    maxDate: number;
     maxAllowedRange?: number;
     disabledQuickFilters: Array<IDisableQuickFilter>;
     errorMessage?: Partial<TErrorMessages<T>>;
@@ -77,7 +76,6 @@ export type TFilterTypeConfig<
     minDate?: number;
     maxDate?: number;
     maxAllowedRange?: number;
-    hidden?: boolean;
     isRequired?: boolean;
     showTimePicker?: boolean;
     disabledQuickFilters?: Array<IDisableQuickFilter>;

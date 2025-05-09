@@ -1,5 +1,6 @@
 import React from "react";
 import { render, fireEvent, waitFor, screen } from "@testing-library/react";
+import dayjs from "dayjs";
 import {
     IDateRangeFilter,
     IDisableQuickFilter,
@@ -31,6 +32,8 @@ const mockProps: IDateRangeFilter<IMockFilters> = {
     disabledQuickFilters: ["tomorrow", "yesterday"],
     handleError: jest.fn(),
     errorMessage: {},
+    minDate: dayjs().subtract(2, "year").valueOf(),
+    maxDate: dayjs().endOf("day").valueOf(),
 };
 
 describe("DateRangeFilter", () => {

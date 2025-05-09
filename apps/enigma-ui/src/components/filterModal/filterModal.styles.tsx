@@ -52,7 +52,6 @@ const getConditionalStyles = (active?: boolean, disabled?: boolean) => {
 };
 
 export const countClass = className`
-    transition: opacity 0.2s ease;
     height: 14px;
     width: 14px;
 `;
@@ -65,7 +64,6 @@ export const FilterRendererWrapper = styled.div`
 `;
 
 export const removeClass = className`
-    transition: opacity 0.2s ease;
     padding-left: 2px;
     height: 14px;
     width: 14px;
@@ -235,7 +233,7 @@ export const desktopPickerMainContainer = className`
 }`;
 
 export const timePickerPopup = className`
-    z-index: 9999; 
+    z-index: 1200; 
     box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.3);
 `;
 export const desktopTimePickerContainer = className`

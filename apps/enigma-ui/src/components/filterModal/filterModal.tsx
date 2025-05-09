@@ -7,6 +7,7 @@ import {
 } from "@phonepe/enigma-ui-icons";
 import dayjs from "dayjs";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
+import { EnigmaTokens } from "@type/tokens";
 import { Button } from "@components/button";
 import { Tooltip } from "@components/tooltip";
 import { Loader } from "@components/loader";
@@ -37,7 +38,11 @@ import {
     TErrorMessages,
     TFilterTypeConfig,
 } from "./filterModal.types";
-import { FILTER_MODAL_DATA_IDS, FILTER_TYPES } from "./filterModal.constants";
+import {
+    FILTER_MODAL_DATA_IDS,
+    FILTER_TYPES,
+    MAX_ALLOWED_DATE_RANGE,
+} from "./filterModal.constants";
 import CheckboxFilters from "./components/CheckboxFilters";
 import RadioFilters from "./components/RadioFilters";
 import ListFilters from "./components/ListFilters";
@@ -61,7 +66,7 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
         primaryCtaText = "Apply",
         secondaryCtaText = "Clear All Filters",
     } = props;
-    const tokens = useEnigmaToken();
+    const tokens: EnigmaTokens = useEnigmaToken();
 
     const filterItemsArr = useMemo(
         () => Object.values(filterTypeConfig) as Array<TFilterTypeConfig<T>>,
@@ -267,7 +272,8 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
                 selectedFilterConfig?.maxDate ?? dayjs().endOf("day").valueOf(),
             handleError: handleError,
             isRequired: selectedFilterConfig?.isRequired ?? false,
-            maxAllowedRange: selectedFilterConfig?.maxAllowedRange ?? 396,
+            maxAllowedRange:
+                selectedFilterConfig?.maxAllowedRange ?? MAX_ALLOWED_DATE_RANGE,
             placeholder: `Search by ${String(selectedFilterConfig?.key)}`,
         };
 
@@ -305,7 +311,7 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
         const renderErrorStatus = (
             <AlertCircleOutlined
                 size="small"
-                color="red"
+                color={tokens.color.icon.iconDanger}
                 height={14}
                 width={14}
             />
@@ -359,7 +365,6 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
                             localSelectedFilters
                         );
 
-                    const hidden = filterTypeConfig[menuItem.key]?.hidden;
                     const activeItemDataId =
                         menuItem.key === selectedFilterType
                             ? {
@@ -369,7 +374,7 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
                             : {};
                     const isError =
                         (errorMessage?.[menuItem.key]?.length ?? 0) > 0;
-                    return hidden ? null : (
+                    return (
                         <Tooltip
                             autoAdjustOverflow={false}
                             placement="right"
@@ -401,7 +406,7 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
             </StyledFilterMenuWrapper>
             <FilterRendererWrapper>
                 {_renderFilterRHS()}
-                {errorMessage[selectedFilterType] && !isLoading ? (
+                {!isLoading && errorMessage[selectedFilterType] ? (
                     <div className={getErrorClassName(tokens)}>
                         {errorMessage[selectedFilterType]}
                     </div>

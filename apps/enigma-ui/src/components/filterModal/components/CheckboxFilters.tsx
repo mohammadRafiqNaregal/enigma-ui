@@ -99,58 +99,50 @@ const CheckboxFilters = <T extends Record<keyof T, IFilterOption[]>>(
             tokens={tokens}
             hasError={Boolean(errorMessage?.[selectedFilterType])}
         >
-            <div>
-                {showSelectAll && isMultiSelectEnabled && (
-                    <Checkbox
-                        value="all"
-                        data-testid={FILTER_MODAL_DATA_IDS.CHECKBOX_SELECT_ALL}
-                        onChange={onSelectAllChange}
-                        checked={allOptionsSelected}
-                        style={{
-                            marginBottom: staticTokens.spacing.spacing200,
-                        }}
-                    >
-                        Select All
-                    </Checkbox>
-                )}
-                <StyledChipGroup
-                    data-testid={FILTER_MODAL_DATA_IDS.CHECKBOX_GROUP}
+            {showSelectAll && isMultiSelectEnabled && (
+                <Checkbox
+                    value="all"
+                    data-testid={FILTER_MODAL_DATA_IDS.CHECKBOX_SELECT_ALL}
+                    onChange={onSelectAllChange}
+                    checked={allOptionsSelected}
+                    style={{
+                        marginBottom: staticTokens.spacing.spacing200,
+                    }}
                 >
-                    {filterOptions.map((filterItem) => {
-                        const _isSelected = selectedFilters[selectedFilterType]
-                            ?.map((opt) => opt.value)
-                            ?.includes(filterItem.value);
-                        return (
-                            <Chip
-                                data-testid={
-                                    FILTER_MODAL_DATA_IDS.CHECKBOX_OPTION
-                                }
-                                key={filterItem.key}
-                                selected={_isSelected}
-                                size="large"
-                                className={chipFilterItemClass(tokens)}
-                                selectableWhenSuffix
-                                suffix={
-                                    <Checkbox
-                                        data-testid={
-                                            FILTER_MODAL_DATA_IDS.CHECKBOX_INPUT
-                                        }
-                                        disabled={Boolean(
-                                            filterItem.isDisabled
-                                        )}
-                                        onClick={() => onChipChange(filterItem)}
-                                        checked={_isSelected}
-                                    />
-                                }
-                                onClick={() => onChipChange(filterItem)}
-                                disabled={Boolean(filterItem.isDisabled)}
-                            >
-                                {filterItem.title}
-                            </Chip>
-                        );
-                    })}
-                </StyledChipGroup>
-            </div>
+                    Select All
+                </Checkbox>
+            )}
+            <StyledChipGroup data-testid={FILTER_MODAL_DATA_IDS.CHECKBOX_GROUP}>
+                {filterOptions.map((filterItem) => {
+                    const _isSelected = selectedFilters[selectedFilterType]
+                        ?.map((opt) => opt.value)
+                        ?.includes(filterItem.value);
+                    return (
+                        <Chip
+                            data-testid={FILTER_MODAL_DATA_IDS.CHECKBOX_OPTION}
+                            key={filterItem.key}
+                            selected={_isSelected}
+                            size="large"
+                            className={chipFilterItemClass(tokens)}
+                            selectableWhenSuffix
+                            suffix={
+                                <Checkbox
+                                    data-testid={
+                                        FILTER_MODAL_DATA_IDS.CHECKBOX_INPUT
+                                    }
+                                    disabled={Boolean(filterItem.isDisabled)}
+                                    onClick={() => onChipChange(filterItem)}
+                                    checked={_isSelected}
+                                />
+                            }
+                            onClick={() => onChipChange(filterItem)}
+                            disabled={Boolean(filterItem.isDisabled)}
+                        >
+                            {filterItem.title}
+                        </Chip>
+                    );
+                })}
+            </StyledChipGroup>
         </StyledChipFilterWrapper>
     );
 };
