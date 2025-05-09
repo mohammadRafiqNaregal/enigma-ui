@@ -1,6 +1,7 @@
 import React from "react";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Chip } from "@components/chip";
-import { IFilterOption } from "../filterModal.types";
+import { IFilterOption, TErrorMessages } from "../filterModal.types";
 import { Radio } from "../../radio";
 import {
     chipFilterItemClass,
@@ -16,6 +17,7 @@ export interface IRadioFiltersProps<
     filterOptions: IFilterOption[];
     selectedFilterType: keyof T;
     selectedFilters: Partial<T>;
+    errorMessage?: Partial<TErrorMessages<T>>;
     setSelectedFilters: (selectedFilters: Partial<T>) => void;
 }
 
@@ -26,10 +28,11 @@ const RadioFilters = <T extends Record<keyof T, IFilterOption[]>>(
         isSingleFilterMode,
         filterOptions,
         selectedFilters,
+        errorMessage,
         setSelectedFilters,
         selectedFilterType,
     } = props;
-
+    const tokens = useEnigmaToken();
     const onChipChange = (filterItem: IFilterOption) => {
         const updatedFilters = { ...selectedFilters };
         let updatedFilterOptions: IFilterOption[] = [];
@@ -48,7 +51,10 @@ const RadioFilters = <T extends Record<keyof T, IFilterOption[]>>(
     };
 
     return (
-        <StyledChipFilterWrapper>
+        <StyledChipFilterWrapper
+            tokens={tokens}
+            hasError={Boolean(errorMessage?.[selectedFilterType])}
+        >
             <StyledChipGroup data-testid={FILTER_MODAL_DATA_IDS.RADIO_GROUP}>
                 {filterOptions.map((filterItem) => {
                     const _isSelected = selectedFilters[selectedFilterType]
@@ -61,7 +67,7 @@ const RadioFilters = <T extends Record<keyof T, IFilterOption[]>>(
                             key={filterItem.key}
                             selected={_isSelected}
                             size="large"
-                            className={chipFilterItemClass}
+                            className={chipFilterItemClass(tokens)}
                             suffix={
                                 <Radio
                                     data-testid={

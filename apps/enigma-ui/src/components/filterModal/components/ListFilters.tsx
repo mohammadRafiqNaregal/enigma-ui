@@ -1,13 +1,14 @@
 import React, { useState } from "react";
-import isEmpty from "lodash/isEmpty";
+import { isEmpty } from "lodash";
+import { CheckboxChangeEvent as ICheckboxChangeEvent } from "antd/es/checkbox";
 import { SearchOutlined } from "@phonepe/enigma-ui-icons";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { InputProps as IInputProps, Input } from "@components/input";
-import { IFilterOption } from "../filterModal.types";
+import { IFilterOption, TErrorMessages } from "../filterModal.types";
 import { Checkbox } from "../../checkbox";
 import {
     listItemCheckboxClass,
-    listItemWrapperClass,
+    StyledList,
     StyledListFilterWrapper,
     StyledListItem,
     StyledNoResultWrapper,
@@ -17,12 +18,15 @@ import { FILTER_MODAL_DATA_IDS } from "../filterModal.constants";
 export interface IListFiltersProps<T extends Record<keyof T, IFilterOption[]>> {
     isSingleFilterMode: boolean;
     mode?: "single" | "multiple";
+    showSelectAll?: boolean;
     filterOptions: IFilterOption[];
     childFilters?: (keyof T)[];
     selectedFilterType: keyof T;
     selectedFilters: Partial<T>;
     setSelectedFilters: (selectedFilters: Partial<T>) => void;
     inputProps?: IInputProps;
+    placeholder?: string;
+    errorMessage?: Partial<TErrorMessages<T>>;
 }
 
 const ListFilters = <T extends Record<keyof T, IFilterOption[]>>(
@@ -35,8 +39,11 @@ const ListFilters = <T extends Record<keyof T, IFilterOption[]>>(
         childFilters = [],
         selectedFilterType,
         selectedFilters,
+        showSelectAll = true,
         setSelectedFilters,
         inputProps: parentInputProps = {},
+        placeholder,
+        errorMessage,
     } = props;
     const tokens = useEnigmaToken();
 
@@ -81,6 +88,30 @@ const ListFilters = <T extends Record<keyof T, IFilterOption[]>>(
             _updatedFilters = {
                 [selectedFilterType]: _updatedFilters[selectedFilterType],
             } as Partial<T>;
+        }
+        setSelectedFilters(_updatedFilters);
+    };
+
+    const allOptionsSelected =
+        selectedFilters[selectedFilterType]?.length ===
+        filterOptions.filter(
+            (filter) =>
+                !(filter.isDisabled as (filters: Partial<T>) => boolean)?.(
+                    selectedFilters
+                )
+        )?.length;
+
+    const onSelectAllChange = (ev: ICheckboxChangeEvent) => {
+        const _updatedFilters = { ...selectedFilters };
+        if (ev.target.checked) {
+            _updatedFilters[selectedFilterType] = filterOptions.filter(
+                (fil) =>
+                    !(fil.isDisabled as (filters: Partial<T>) => boolean)?.(
+                        selectedFilters
+                    )
+            ) as T[keyof T];
+        } else {
+            _updatedFilters[selectedFilterType] = [] as unknown as T[keyof T];
         }
         setSelectedFilters(_updatedFilters);
     };
@@ -141,6 +172,7 @@ const ListFilters = <T extends Record<keyof T, IFilterOption[]>>(
                     data-testid={
                         FILTER_MODAL_DATA_IDS.AUTOCOMPLETE_NOT_FOUND_WRAPPER
                     }
+                    tokens={tokens}
                 >
                     <SearchOutlined width={30} height={30} />
                     {searchInput ? (
@@ -160,13 +192,17 @@ const ListFilters = <T extends Record<keyof T, IFilterOption[]>>(
             );
         }
 
-        return <ul className={listItemWrapperClass}>{optionsRenderer}</ul>;
+        return (
+            <StyledList hasError={Boolean(errorMessage?.[selectedFilterType])}>
+                {optionsRenderer}
+            </StyledList>
+        );
     };
 
     const inputProps: IInputProps = {
         id: "inlineSearch",
         size: "large",
-        placeholder: "Search by Name or ID",
+        placeholder: placeholder || "Search...",
         allowClear: true,
         disabled: isEmpty(filterOptions),
         style: { borderRadius: 0, borderTop: 0, borderLeft: 0, borderRight: 0 },
@@ -180,6 +216,17 @@ const ListFilters = <T extends Record<keyof T, IFilterOption[]>>(
             data-testid={FILTER_MODAL_DATA_IDS.AUTOCOMPLETE_WRAPPER}
         >
             <Input {...inputProps} />
+            {showSelectAll && isMultiSelectEnabled && !searchInput && (
+                <Checkbox
+                    value="all"
+                    data-testid={FILTER_MODAL_DATA_IDS.CHECKBOX_SELECT_ALL}
+                    onChange={onSelectAllChange}
+                    className={listItemCheckboxClass(tokens)}
+                    checked={allOptionsSelected}
+                >
+                    Select All
+                </Checkbox>
+            )}
             {renderListWithSearch()}
         </StyledListFilterWrapper>
     );

@@ -1,7 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import isEmpty from "lodash/isEmpty";
-import { CloseOutlined, AlertCircleOutlined } from "@phonepe/enigma-ui-icons";
+import {
+    CloseOutlined,
+    AlertCircleOutlined,
+    XOutlined,
+} from "@phonepe/enigma-ui-icons";
+import dayjs from "dayjs";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
+import { EnigmaTokens } from "@type/tokens";
 import { Button } from "@components/button";
 import { Tooltip } from "@components/tooltip";
 import { Loader } from "@components/loader";
@@ -16,19 +22,31 @@ import {
     StyledFilterMenuItem,
     FilterCountPlaceHolder,
     StyledFilterCount,
-    StyledLoaderWrapper,
     StyledNoResultWrapper,
     StyledCustomFilterRenderer,
+    StyledLoaderWrapper,
+    countClass,
+    removeClass,
+    getErrorClassName,
+    FilterRendererWrapper,
+    errorIcon,
 } from "./filterModal.styles";
 import {
     IFilterModalProps,
     IFilterOption,
+    TErrorData,
+    TErrorMessages,
     TFilterTypeConfig,
 } from "./filterModal.types";
-import { FILTER_MODAL_DATA_IDS, FILTER_TYPES } from "./filterModal.constants";
+import {
+    FILTER_MODAL_DATA_IDS,
+    FILTER_TYPES,
+    MAX_ALLOWED_DATE_RANGE,
+} from "./filterModal.constants";
 import CheckboxFilters from "./components/CheckboxFilters";
 import RadioFilters from "./components/RadioFilters";
 import ListFilters from "./components/ListFilters";
+import DateRangeFilter from "./components/DateRangeFilter";
 
 export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
     props: IFilterModalProps<T>
@@ -38,31 +56,73 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
         isLoading,
         title = "Filters",
         mode,
-        selectedFilters,
+        selectedFilters = {},
         defaultFilterType,
         filterTypeConfig,
         onClose,
         onApply,
         onClearAll,
         onFilterTypeChange,
+        primaryCtaText = "Apply",
+        secondaryCtaText = "Clear All Filters",
     } = props;
-    const tokens = useEnigmaToken();
+    const tokens: EnigmaTokens = useEnigmaToken();
 
-    const filterItemsArr = Object.values(filterTypeConfig) as Array<
-        TFilterTypeConfig<T>
-    >;
+    const filterItemsArr = useMemo(
+        () => Object.values(filterTypeConfig) as Array<TFilterTypeConfig<T>>,
+        [filterTypeConfig]
+    );
+
+    const [errorMessage, setErrorMessage] = useState<
+        Partial<TErrorMessages<T>>
+    >({});
     const [localSelectedFilters, setLocalSelectedFilters] =
         useState<Partial<T>>(selectedFilters);
     const [selectedFilterType, setSelectedFilterType] = useState<keyof T>(
         filterItemsArr[0]?.key
     );
 
+    const generateErrorMessages = () => {
+        const errors = filterItemsArr.reduce(
+            (acc, item) => {
+                if (
+                    item?.isRequired &&
+                    isEmpty(localSelectedFilters[item.key])
+                ) {
+                    acc[item.key] = `${item.title} is Required *`;
+                } else if (item.key === "dateRange") {
+                    acc[item.key] = errorMessage[item.key];
+                } else {
+                    acc[item.key] = "";
+                }
+                return acc;
+            },
+            { ...errorMessage }
+        );
+        setErrorMessage(errors);
+    };
+    useEffect(() => {
+        generateErrorMessages();
+    }, [filterItemsArr, localSelectedFilters]);
+
     // private functions start -----
     const _handleClearAllClick = () => {
         onClearAll?.();
         setLocalSelectedFilters({});
+        setSelectedFilterType(filterItemsArr[0]?.key);
     };
 
+    const handleError = (errorData: TErrorData<T>) => {
+        const { iserror, key, err } = errorData;
+        setErrorMessage((prev) => ({
+            ...prev,
+            [key]: iserror ? err : undefined,
+        }));
+        const selectedFilterConfig = filterTypeConfig[selectedFilterType];
+        if (selectedFilterConfig?.onError && err) {
+            selectedFilterConfig.onError(err);
+        }
+    };
     const _handleApplyClick = () => {
         onApply(localSelectedFilters);
     };
@@ -71,6 +131,7 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
         setLocalSelectedFilters(selectedFilters);
         onClose();
     };
+
     const _handleFilterTypeClick = (filterType: keyof T) => {
         const isFilterTypeDisabled =
             filterTypeConfig[filterType]?.isDisabled?.(
@@ -82,6 +143,26 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
         setSelectedFilterType(filterType);
         onFilterTypeChange(filterType, localSelectedFilters);
     };
+    const _handleClearFilter = (filterType: keyof T) => {
+        const localSelectedFilterCopy = JSON.parse(
+            JSON.stringify(localSelectedFilters)
+        );
+        delete localSelectedFilterCopy[filterType];
+
+        setLocalSelectedFilters(localSelectedFilterCopy);
+    };
+
+    const _getSize = (menuItem: TFilterTypeConfig<T>): number => {
+        const item = localSelectedFilters[menuItem.key];
+        if (Array.isArray(item)) {
+            return item.length;
+        }
+        if (item && typeof item === "object") {
+            return 1;
+        }
+        return 0;
+    };
+
     // private functions end -----
 
     // hooks start -----
@@ -97,6 +178,10 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
     // hooks end -----
 
     // child components start -----
+    const isDisabled = useMemo(
+        () => Object.values(errorMessage).some((error) => !!error),
+        [errorMessage]
+    );
     const modalFooter = (
         <StyledModalFooter tokens={tokens}>
             <Button
@@ -104,14 +189,15 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
                 type="secondary"
                 onClick={_handleClearAllClick}
             >
-                Clear All Filters
+                {secondaryCtaText}
             </Button>
             <Button
                 data-testid={FILTER_MODAL_DATA_IDS.APPLY_BUTTON}
                 type="primary"
+                disabled={isDisabled}
                 onClick={_handleApplyClick}
             >
-                Apply
+                {primaryCtaText}
             </Button>
         </StyledModalFooter>
     );
@@ -132,27 +218,9 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
             />
         </StyledModalTitle>
     );
-
     const _renderFilterRHS = () => {
         const selectedFilterConfig = filterTypeConfig[selectedFilterType];
-        if (
-            selectedFilterConfig?.type !== "custom" &&
-            isEmpty(selectedFilterConfig?.filterOptions) &&
-            !isLoading
-        ) {
-            return (
-                <StyledNoResultWrapper
-                    data-testid={FILTER_MODAL_DATA_IDS.NO_RESULT_WRAPPER}
-                >
-                    <AlertCircleOutlined width={30} height={30} />
-                    <div>Unable to load filters</div>
-                    <div>
-                        We are unable load filters at this moment. <br /> Please
-                        try again later.
-                    </div>
-                </StyledNoResultWrapper>
-            );
-        }
+
         if (isLoading) {
             return (
                 <StyledLoaderWrapper
@@ -165,14 +233,48 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
             );
         }
 
+        if (
+            !["custom", "dateRange"].includes(selectedFilterConfig?.type) &&
+            isEmpty(selectedFilterConfig?.filterOptions) &&
+            !isLoading
+        ) {
+            return (
+                <StyledNoResultWrapper
+                    data-testid={FILTER_MODAL_DATA_IDS.NO_RESULT_WRAPPER}
+                    tokens={tokens}
+                >
+                    <AlertCircleOutlined width={30} height={30} />
+                    <div>Unable to load filters</div>
+                    <div>
+                        We are unable load filters at this moment. <br /> Please
+                        try again later.
+                    </div>
+                </StyledNoResultWrapper>
+            );
+        }
+
         const childProps = {
             isSingleFilterMode: mode === "single",
             selectedFilterType: selectedFilterType,
             selectedFilters: localSelectedFilters,
             setSelectedFilters: setLocalSelectedFilters,
             mode: selectedFilterConfig.mode,
-            filterOptions: selectedFilterConfig.filterOptions!,
+            errorMessage: errorMessage,
+            filterOptions: selectedFilterConfig.filterOptions ?? [],
             showSelectAll: selectedFilterConfig.showSelectAll,
+            showTimePicker: selectedFilterConfig.showTimePicker,
+            disabledQuickFilters:
+                selectedFilterConfig?.disabledQuickFilters || [],
+            minDate:
+                selectedFilterConfig?.minDate ??
+                dayjs().subtract(24, "month").startOf("day").valueOf(),
+            maxDate:
+                selectedFilterConfig?.maxDate ?? dayjs().endOf("day").valueOf(),
+            handleError: handleError,
+            isRequired: selectedFilterConfig?.isRequired ?? false,
+            maxAllowedRange:
+                selectedFilterConfig?.maxAllowedRange ?? MAX_ALLOWED_DATE_RANGE,
+            placeholder: `Search by ${String(selectedFilterConfig?.key)}`,
         };
 
         switch (selectedFilterConfig.type) {
@@ -182,6 +284,8 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
                 return <RadioFilters<T> {...childProps} />;
             case FILTER_TYPES.list:
                 return <ListFilters<T> {...childProps} />;
+            case FILTER_TYPES.dateRange:
+                return <DateRangeFilter<T> {...childProps} />;
             case FILTER_TYPES.custom:
                 return (
                     <StyledCustomFilterRenderer
@@ -200,6 +304,42 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
     };
     // child components end -----
 
+    const renderMenuItemStatus = (
+        isError: boolean,
+        menuItem: TFilterTypeConfig<T>
+    ) => {
+        const renderErrorStatus = (
+            <AlertCircleOutlined
+                size="small"
+                color={tokens.color.icon.iconDanger}
+                height={14}
+                width={14}
+            />
+        );
+
+        if (isError) {
+            return renderErrorStatus;
+        }
+        const renderFilterCount = (
+            <StyledFilterCount
+                tokens={tokens}
+                onClick={(event) => {
+                    event.stopPropagation();
+                    _handleClearFilter(menuItem.key);
+                }}
+            >
+                <span className={countClass}>{_getSize(menuItem)}</span>
+                <span className={removeClass}>
+                    <XOutlined size="small" />
+                </span>
+            </StyledFilterCount>
+        );
+        if (_getSize(menuItem)) {
+            return renderFilterCount;
+        }
+
+        return <FilterCountPlaceHolder />;
+    };
     return (
         <StyledFilterModal
             data-testid={FILTER_MODAL_DATA_IDS.MODAL}
@@ -224,6 +364,7 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
                         filterTypeConfig[menuItem.key]?.isDisabled?.(
                             localSelectedFilters
                         );
+
                     const activeItemDataId =
                         menuItem.key === selectedFilterType
                             ? {
@@ -231,6 +372,8 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
                                       FILTER_MODAL_DATA_IDS.ACTIVE_FILTER_TYPE,
                               }
                             : {};
+                    const isError =
+                        (errorMessage?.[menuItem.key]?.length ?? 0) > 0;
                     return (
                         <Tooltip
                             autoAdjustOverflow={false}
@@ -248,30 +391,27 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
                                 }
                             >
                                 <span
+                                    className={isError ? errorIcon(tokens) : ""}
                                     data-testid={
                                         FILTER_MODAL_DATA_IDS.FILTER_TYPE_TITLE
                                     }
                                 >
                                     {menuItem.title}
                                 </span>
-                                {Number(
-                                    localSelectedFilters[menuItem.key]?.length
-                                ) > 0 ? (
-                                    <StyledFilterCount tokens={tokens}>
-                                        {
-                                            localSelectedFilters[menuItem.key]
-                                                ?.length
-                                        }
-                                    </StyledFilterCount>
-                                ) : (
-                                    <FilterCountPlaceHolder />
-                                )}
+                                {renderMenuItemStatus(isError, menuItem)}
                             </StyledFilterMenuItem>
                         </Tooltip>
                     );
                 })}
             </StyledFilterMenuWrapper>
-            {_renderFilterRHS()}
+            <FilterRendererWrapper>
+                {_renderFilterRHS()}
+                {!isLoading && errorMessage[selectedFilterType] ? (
+                    <div className={getErrorClassName(tokens)}>
+                        {errorMessage[selectedFilterType]}
+                    </div>
+                ) : null}
+            </FilterRendererWrapper>
         </StyledFilterModal>
     );
 };

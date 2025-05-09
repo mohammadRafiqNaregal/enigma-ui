@@ -74,6 +74,7 @@ export {
     FilterTypes,
     TFilterTypeConfig,
     TIsFilterTypeDisabled,
+    FILTER_OPTIONS,
 } from "@components/filterModal";
 
 export { SideDrawer, SideDrawerProps } from "@components/sideDrawer";

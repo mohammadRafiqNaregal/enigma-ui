@@ -1,9 +1,10 @@
 import React from "react";
 import { CheckboxChangeEvent as ICheckboxChangeEvent } from "antd/es/checkbox";
 import isEmpty from "lodash/isEmpty";
+import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Chip } from "@components/chip";
 import { internalTokens as staticTokens } from "@constants/tokens";
-import { IFilterOption } from "../filterModal.types";
+import { IFilterOption, TErrorMessages } from "../filterModal.types";
 import { Checkbox } from "../../checkbox";
 import {
     chipFilterItemClass,
@@ -18,6 +19,7 @@ export interface ICheckboxFiltersProps<
     isSingleFilterMode: boolean;
     mode?: "single" | "multiple";
     showSelectAll?: boolean;
+    errorMessage?: Partial<TErrorMessages<T>>;
     filterOptions: IFilterOption[];
     selectedFilterType: keyof T;
     selectedFilters: Partial<T>;
@@ -32,11 +34,12 @@ const CheckboxFilters = <T extends Record<keyof T, IFilterOption[]>>(
         mode = "multiple",
         showSelectAll = true,
         filterOptions,
+        errorMessage,
         selectedFilters,
         setSelectedFilters,
         selectedFilterType,
     } = props;
-
+    const tokens = useEnigmaToken();
     const isMultiSelectEnabled = mode === "multiple";
 
     const updateFilterState = (updatedFilterOptions: IFilterOption[]) => {
@@ -92,14 +95,19 @@ const CheckboxFilters = <T extends Record<keyof T, IFilterOption[]>>(
         filterOptions.filter((fil) => !fil.isDisabled)?.length;
 
     return (
-        <StyledChipFilterWrapper>
+        <StyledChipFilterWrapper
+            tokens={tokens}
+            hasError={Boolean(errorMessage?.[selectedFilterType])}
+        >
             {showSelectAll && isMultiSelectEnabled && (
                 <Checkbox
                     value="all"
                     data-testid={FILTER_MODAL_DATA_IDS.CHECKBOX_SELECT_ALL}
                     onChange={onSelectAllChange}
                     checked={allOptionsSelected}
-                    style={{ marginBottom: staticTokens.spacing.spacing200 }}
+                    style={{
+                        marginBottom: staticTokens.spacing.spacing200,
+                    }}
                 >
                     Select All
                 </Checkbox>
@@ -115,7 +123,7 @@ const CheckboxFilters = <T extends Record<keyof T, IFilterOption[]>>(
                             key={filterItem.key}
                             selected={_isSelected}
                             size="large"
-                            className={chipFilterItemClass}
+                            className={chipFilterItemClass(tokens)}
                             selectableWhenSuffix
                             suffix={
                                 <Checkbox

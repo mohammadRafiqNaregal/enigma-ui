@@ -22,6 +22,7 @@ interface IMockFilters extends IAllFilters {
     menuDisabled: IFilterOption[];
     customRendererWithElem: IFilterOption[];
     customRendererWithoutElem: IFilterOption[];
+    dateRange: IFilterOption[];
 }
 
 const mockProps: IFilterModalProps<IMockFilters> = {
@@ -60,6 +61,30 @@ const mockProps: IFilterModalProps<IMockFilters> = {
                     value: "netBanking",
                     isDisabled: false,
                 },
+            ],
+        },
+        dateRange: {
+            key: "dateRange",
+            title: "Duration",
+            type: "dateRange",
+            showTimePicker: true,
+            filterOptions: [
+                {
+                    value: "past6months",
+                    key: "past6months",
+                    title: "Past 6 Months",
+                },
+                {
+                    value: "past3months",
+                    key: "past3months",
+                    title: "Past 3 Months",
+                },
+                { value: "month", key: "month", title: "This Month" },
+                { value: "week", key: "week", title: "This Week" },
+                { value: "yesterday", key: "yesterday", title: "Yesterday" },
+                { value: "today", key: "today", title: "Today" },
+                { value: "tomorrow", key: "tomorrow", title: "Tomorrow" },
+                { value: "custom", key: "custom", title: "Custom" },
             ],
         },
         status: {

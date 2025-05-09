@@ -10,10 +10,12 @@ import {
     allFilterConfigMocks,
     checkboxFilterConfigMocks,
     customFilterConfigMocks,
+    dateRangeFilterConfigMock,
     listFilterConfigMocks,
     listFilterOptionsMocks,
     radioFilterConfigMocks,
 } from "./__mocks__/filterModal.mock";
+import { FILTER_OPTIONS } from "./filterModal.constants";
 
 const meta: Meta<typeof FilterModal> = {
     title: "FilterModal",
@@ -32,7 +34,9 @@ interface IRadioFilters {
 interface IListFilters {
     stores: IFilterOption[];
 }
-
+interface IDateRangeFilter {
+    dateRange: IFilterOption[];
+}
 interface IAllFilters {
     status: IFilterOption[];
     instrument: IFilterOption[];
@@ -73,6 +77,7 @@ export const CheckboxFilter: Story<ICheckboxFilters> = {
         );
     },
 };
+
 export const RadioFilter: Story<IRadioFilters> = {
     args: {
         filterTypeConfig: radioFilterConfigMocks,
@@ -163,6 +168,7 @@ export const AllFilter: Story<IAllFilters> = {
                 const updatedFilterConfig = {
                     stores: {
                         key: "stores",
+                        isRequired: true,
                         title: listFilterConfigMocks.stores.title,
                         type: listFilterConfigMocks.stores.type,
                         filterOptions: listFilterOptionsMocks(tokens),
@@ -201,6 +207,28 @@ export const AllFilter: Story<IAllFilters> = {
                     onClose={onclose}
                     onFilterTypeChange={onFilterTypeChange}
                 ></FilterModal>
+            </>
+        );
+    },
+};
+
+export const DateRangeFilter: Story<IDateRangeFilter> = {
+    args: {
+        filterTypeConfig: dateRangeFilterConfigMock,
+        selectedFilters: {
+            dateRange: [
+                { ...FILTER_OPTIONS.yesterday, rangeType: "yesterday" },
+            ],
+        },
+    },
+    render: (args) => {
+        return (
+            <>
+                <Typography.Text>
+                    Please change the value of isOpen to true from the
+                    playground
+                </Typography.Text>
+                <FilterModal<IDateRangeFilter> {...args}></FilterModal>
             </>
         );
     },
