@@ -18,12 +18,6 @@ dayjs.extend(isoWeek);
 const useDateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
     props: IDateRangeFilter<T>
 ) => {
-    const today = dayjs();
-    const DEFAULT_FILTER = {
-        from: today.valueOf(),
-        to: today.valueOf(),
-        rangeType: "custom",
-    };
     const {
         setSelectedFilters,
         selectedFilters,
@@ -37,6 +31,12 @@ const useDateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
         disabledQuickFilters = [],
     } = props;
 
+    const endDate = dayjs().isAfter(dayjs(maxDate)) ? dayjs(maxDate) : dayjs();
+    const DEFAULT_FILTER = {
+        from: endDate.valueOf(),
+        to: endDate.valueOf(),
+        rangeType: "custom",
+    };
     const focusedRef = useRef("to");
     const filterOptions = Object.values(FILTER_OPTIONS).filter(
         (el: IFilterOption) =>
@@ -55,59 +55,60 @@ const useDateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
     const _getDateRange = (filterItem: Partial<IFilterOption>): IDateFilter => {
         let data: IDateFilter = {
             rangeType: filterItem.value ?? "custom",
-            from: today.valueOf(),
-            to: today.valueOf(),
+            from: endDate.valueOf(),
+            to: endDate.valueOf(),
         };
         switch (filterItem.value) {
             // use enum variables
             case FILTER_OPTIONS.past6months.value:
                 data = {
                     ...data,
-                    from: today.subtract(6, "month").startOf("day").valueOf(),
-                    to: today.endOf("day").valueOf(),
+                    from: endDate.subtract(6, "month").startOf("day").valueOf(),
+                    to: endDate.endOf("day").valueOf(),
                 };
                 break;
             case FILTER_OPTIONS.past3months.value:
                 data = {
                     ...data,
-                    from: today.subtract(3, "month").startOf("day").valueOf(),
-                    to: today.endOf("day").valueOf(),
+                    from: endDate.subtract(3, "month").startOf("day").valueOf(),
+                    to: endDate.endOf("day").valueOf(),
                 };
                 break;
             case FILTER_OPTIONS.month.value:
                 data = {
                     ...data,
-                    from: today.startOf("month").valueOf(),
-                    to: today.endOf("month").valueOf(),
+                    from: endDate.startOf("month").valueOf(),
+                    to: endDate.endOf("month").valueOf(),
                 };
                 break;
             case FILTER_OPTIONS.week.value:
                 data = {
                     ...data,
-                    from: today.startOf("isoWeek").valueOf(),
-                    to: today.endOf("isoWeek").valueOf(),
+                    from: endDate.startOf("isoWeek").valueOf(),
+                    to: endDate.endOf("isoWeek").valueOf(),
                 };
                 break;
             case FILTER_OPTIONS.yesterday.value:
                 data = {
                     ...data,
-                    from: today.subtract(1, "day").startOf("day").valueOf(),
-                    to: today.subtract(1, "day").endOf("day").valueOf(),
+                    from: endDate.subtract(1, "day").startOf("day").valueOf(),
+                    to: endDate.subtract(1, "day").endOf("day").valueOf(),
                 };
                 break;
             case FILTER_OPTIONS.tomorrow.value:
                 data = {
                     ...data,
-                    from: today.add(1, "day").startOf("day").valueOf(),
-                    to: today.add(1, "day").endOf("day").valueOf(),
+                    from: endDate.add(1, "day").startOf("day").valueOf(),
+                    to: endDate.add(1, "day").endOf("day").valueOf(),
                 };
                 break;
+            case FILTER_OPTIONS.custom.value:
             case FILTER_OPTIONS.today.value:
             default:
                 data = {
                     ...data,
-                    from: today.startOf("day").valueOf(),
-                    to: today.endOf("day").valueOf(),
+                    from: endDate.startOf("day").valueOf(),
+                    to: endDate.endOf("day").valueOf(),
                 };
                 break;
         }
