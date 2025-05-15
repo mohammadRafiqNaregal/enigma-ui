@@ -7,6 +7,8 @@ import { RangePicker } from "@components/rangePicker";
 import { IDateRangeFilter, IFilterOption } from "../filterModal.types";
 import {
     datePickerRow,
+    datePickerTitle,
+    datePickerTitleWrapper,
     desktopPickerMainContainer,
     desktopTimePickerContainer,
     rangePickerDropdown,
@@ -115,6 +117,10 @@ const DateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
                     })}
             </StyledDateRangeChipGroup>
             <div className={datePickerRow(tokens)}>
+                <div className={datePickerTitleWrapper(tokens)}>
+                    <div className={datePickerTitle(tokens)}>From</div>
+                    <div className={datePickerTitle(tokens)}>To</div>
+                </div>
                 <div ref={calendarRef} className={desktopPickerMainContainer}>
                     <RangePicker
                         inputReadOnly
