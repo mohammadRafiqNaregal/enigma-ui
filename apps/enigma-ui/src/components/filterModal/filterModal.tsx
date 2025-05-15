@@ -30,6 +30,7 @@ import {
     getErrorClassName,
     FilterRendererWrapper,
     errorIcon,
+    errorTitle,
 } from "./filterModal.styles";
 import {
     IFilterModalProps,
@@ -310,7 +311,7 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
     ) => {
         const renderErrorStatus = (
             <AlertCircleOutlined
-                size="small"
+                className={errorIcon}
                 color={tokens.color.icon.iconDanger}
                 height={14}
                 width={14}
@@ -391,7 +392,9 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
                                 }
                             >
                                 <span
-                                    className={isError ? errorIcon(tokens) : ""}
+                                    className={
+                                        isError ? errorTitle(tokens) : ""
+                                    }
                                     data-testid={
                                         FILTER_MODAL_DATA_IDS.FILTER_TYPE_TITLE
                                     }

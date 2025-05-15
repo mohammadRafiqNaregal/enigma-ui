@@ -64,17 +64,26 @@ export const FilterRendererWrapper = styled.div`
 `;
 
 export const removeClass = className`
-    padding-left: 2px;
-    height: 14px;
-    width: 14px;
-    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
 `;
 export const getErrorClassName = (tokens: EnigmaTokens) => className`
    color: ${tokens.color.text.textDanger};
    padding: ${tokens.spacing.spacing100} ${tokens.spacing.spacing200};
 `;
-export const errorIcon = (tokens: EnigmaTokens) => className`
+export const errorTitle = (tokens: EnigmaTokens) => className`
     color:${tokens.color.icon.iconDanger};
+`;
+
+export const errorIcon = className`
+    padding: 2px 4px;
 `;
 
 export const StyledFilterMenuItem = styled.li<
@@ -100,12 +109,11 @@ export const StyledFilterMenuItem = styled.li<
         background-color: ${({ tokens }) =>
             tokens.color.bg.fill.fillPrimarySubtle};
         color: ${({ tokens }) => tokens.color.text.textPrimary};
-        .${countClass} {
-            display: none;
-        }
         .${removeClass} {
-            display: block;
-            color: ${({ tokens }) => tokens.color.purple.purple700};
+            opacity: 1;
+            background-color: ${({ tokens }) =>
+                tokens.color.bg.fill.fillPrimarySubtle};
+            color: ${({ tokens }) => tokens.color.text.textPrimary};
         }
     }
     ${({ disabled, active }) => getConditionalStyles(active, disabled)};
@@ -128,6 +136,7 @@ export const StyledFilterCount = styled.button<{ tokens: EnigmaTokens }>`
     text-align: center;
     cursor: pointer;
     border: none;
+    position: relative;
 `;
 
 export const StyledModalFooter = styled.div<{ tokens: EnigmaTokens }>`
