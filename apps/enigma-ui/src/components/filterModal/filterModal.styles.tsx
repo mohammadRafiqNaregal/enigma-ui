@@ -166,7 +166,7 @@ export const modalCloseButtonClass = className`
 export const filterModalBodyClass = className`
     display: flex;
     overflow: auto;
-    height: 520px; 
+    height: 525px;
 `;
 
 export const filterModalFooterClass = className`
@@ -223,7 +223,7 @@ export const datePickerRow = (tokens: EnigmaTokens) => className`
 	overflow-x: hidden;
     overflow-y: auto;
 	min-height: 400px;
-    margin-top: ${tokens.spacing.spacing100}
+    margin-top: ${tokens.spacing.spacing150}
 }`;
 
 export const desktopPickerMainContainer = className`
@@ -231,24 +231,35 @@ export const desktopPickerMainContainer = className`
 	height: 340px;
 	position: relative;
 }`;
+export const datePickerTitleWrapper = (tokens: EnigmaTokens) => className`
+	display: flex;
+    margin-bottom: ${tokens.spacing.spacing100};
+    gap: ${tokens.spacing.spacing200};
+}`;
+export const datePickerTitle = (tokens: EnigmaTokens) => className`
+	flex: 1;
+	color: ${tokens.color.text.textPrimary};
+}`;
 
 export const timePickerPopup = className`
-    z-index: 1200; 
+    z-index: 1200;
     box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.3);
 `;
+
 export const desktopTimePickerContainer = className`
     width: 100%;
 	margin-top: 20px;
-	display: flex;   
-    align-items: center; 
+	display: flex;
+    align-items: center;
+    gap: 16px;
 }`;
 
 export const timePicker = (tokens: EnigmaTokens) => className`
-  display:flex;
+  display: flex;
   align-items: center;
   gap: ${tokens.spacing.spacing100};
-  width: 50%;
-  justify-content: center;
+  flex: 1;
+  justify-content: flex-start;
 `;
 
 // Child elements styles ---------
