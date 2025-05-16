@@ -51,11 +51,6 @@ const getConditionalStyles = (active?: boolean, disabled?: boolean) => {
     }
 };
 
-export const countClass = className`
-    height: 14px;
-    width: 14px;
-`;
-
 export const FilterRendererWrapper = styled.div`
     flex: 1;
     display: flex;
@@ -83,7 +78,9 @@ export const errorTitle = (tokens: EnigmaTokens) => className`
 `;
 
 export const errorIcon = className`
-    padding: 2px 4px;
+    padding: ${`${staticTokens.spacing.spacing25} ${staticTokens.spacing.spacing50}`};
+    width: 24px;
+    height: 20px;
 `;
 
 export const StyledFilterMenuItem = styled.li<
@@ -129,6 +126,7 @@ export const StyledFilterCount = styled.button<{ tokens: EnigmaTokens }>`
     background-color: ${({ tokens }) => tokens.color.bg.fill.fillPrimarySubtle};
     font-size: ${staticTokens.typography.fontSize.size200};
     font-weight: ${staticTokens.typography.fontWeight.medium};
+    color: inherit;
     line-height: 16px;
     min-width: 24px;
     width: 24px;
@@ -176,6 +174,10 @@ export const filterModalBodyClass = className`
     display: flex;
     overflow: auto;
     height: 525px;
+    box-sizing: border-box;
+    * {
+        box-sizing: border-box;
+    }
 `;
 
 export const filterModalFooterClass = className`

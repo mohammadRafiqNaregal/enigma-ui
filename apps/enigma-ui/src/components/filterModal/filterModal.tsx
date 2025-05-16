@@ -25,7 +25,6 @@ import {
     StyledNoResultWrapper,
     StyledCustomFilterRenderer,
     StyledLoaderWrapper,
-    countClass,
     removeClass,
     getErrorClassName,
     FilterRendererWrapper,
@@ -313,8 +312,6 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
             <AlertCircleOutlined
                 className={errorIcon}
                 color={tokens.color.icon.iconDanger}
-                height={14}
-                width={14}
             />
         );
 
@@ -329,7 +326,7 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
                     _handleClearFilter(menuItem.key);
                 }}
             >
-                <span className={countClass}>{_getSize(menuItem)}</span>
+                {_getSize(menuItem)}
                 <span className={removeClass}>
                     <XOutlined size="small" />
                 </span>
