@@ -70,9 +70,9 @@ export const StyledStepperContainer = styled.ul<IStyledStepperProps>`
     list-style: none;
     padding: 0;
     margin: 0;
-    max-width: ${({ items, orientation }) =>
+    max-width: ${({ items, orientation, fullWidth = false }) =>
         getCSSValueByOrientation(
-            `calc(8 * 10 * 2 * ${items?.length}px)`,
+            fullWidth ? "100%" : `calc(8 * 10 * 2 * ${items?.length}px)`,
             "none",
             orientation
         )};
@@ -93,7 +93,6 @@ export const StyledStepperContent = styled.div<IStyledStepperContentProps>`
         orientation === "horizontal" ? "center" : "left"};
     justify-content: ${({ orientation }) =>
         getCSSValueByOrientation("center", "flex-start", orientation)};
-    width: 90%;
     overflow-wrap: break-word;
     padding: 4px 10px;
 `;

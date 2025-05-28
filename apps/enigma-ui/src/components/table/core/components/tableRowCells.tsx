@@ -13,8 +13,11 @@ function TableRowCells<T>({
             {row
                 .getVisibleCells()
                 .map(({ id, column: { columnDef }, getContext }) => {
-                    const { align = "left", cellClassName } =
-                        columnDef.meta as IColumnMeta<T>;
+                    const {
+                        align = "left",
+                        cellClassName,
+                        isActionColumn = false,
+                    } = columnDef.meta as IColumnMeta<T>;
                     return (
                         <td key={id}>
                             <StyledCell
@@ -22,7 +25,12 @@ function TableRowCells<T>({
                                 rowHeight={rowHeight}
                                 className={columnClassName}
                             >
-                                <div className={cellClassName}>
+                                <div
+                                    onClick={(e) => {
+                                        if (isActionColumn) e.stopPropagation();
+                                    }}
+                                    className={cellClassName}
+                                >
                                     {flexRender(columnDef.cell, getContext())}
                                 </div>
                             </StyledCell>

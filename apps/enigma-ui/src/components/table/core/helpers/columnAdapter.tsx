@@ -11,9 +11,8 @@ import { DataValue, ITableColumn } from "../../table.types";
 const SELECT_BOX = "select-box";
 
 const formatCellView = (cellView: ReactNode) => {
-    if (typeof cellView === "number" || typeof cellView === "boolean")
-        return cellView;
-
+    if (typeof cellView === "number") return cellView;
+    if (typeof cellView === "boolean") return String(cellView);
     if (isEmpty(cellView)) return "-";
 
     return cellView;

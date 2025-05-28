@@ -87,7 +87,7 @@ export interface ITableProps<T> extends INativeTableProps {
     height?: number | "auto";
     stickyHeader?: boolean;
     onSort?: (direction: Direction, columnId: string, data: T[]) => void;
-    selectionMode?: RowSelectionType;
+    selectionMode?: `${RowSelectionType}`;
     onSelectionChange?: (
         selectedRows: string[],
         selectedStates?: RowsSelection
