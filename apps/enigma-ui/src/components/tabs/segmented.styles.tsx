@@ -8,16 +8,25 @@ export const StyledSegmentOptions = styled.div<IStyledTabContainer>`
     width: 100%;
 `;
 
-export const getSegmentedClass = (token: EnigmaTokens) => css`
-    margin-bottom: ${token.spacing.spacing200};
+export const getSegmentedClass = (
+    token: EnigmaTokens,
+    hasContent: boolean
+) => css`
+    margin-bottom: ${hasContent ? token.spacing.spacing200 : 0};
     border-radius: ${token.radius.radiusMd};
     border: 1px solid ${token.color.border.borderSecondary};
     background-color: ${token.color.bg.surface.surfaceLayer2};
     font-weight: ${fontWeight.semiBold};
 `;
 
-export const getTabContainerClass = (token: EnigmaTokens) => css`
+export const getTabContainerClass = (
+    token: EnigmaTokens,
+    hasContent: boolean
+) => css`
     &&&& {
+        .ant-tabs-nav {
+            margin-bottom: ${hasContent ? token.spacing.spacing200 : 0};
+        }
         .ant-tabs-tab {
             border-radius: ${token.radius.radiusSm};
         }

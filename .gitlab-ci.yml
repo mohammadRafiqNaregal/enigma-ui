@@ -9,9 +9,7 @@ stages:
 
 .default_rules: &default_rules
     rules:
-        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" && $CI_PIPELINE_SOURCE == "merge_request_event"
-        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME =~ /^release\// && $CI_PIPELINE_SOURCE == "merge_request_event"
-        - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "merge_request_event"
+        - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
 .publish_rules: &publish_rules
     rules:
@@ -19,7 +17,7 @@ stages:
           when: manual
           variables:
               REGISTRY_URL: "https://artifactory.phonepe.com/repository/npm-releases"
-        - if: $CI_COMMIT_BRANCH == "develop"
+        - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
           when: manual
           variables:
               REGISTRY_URL: "https://artifactory.phonepe.com/repository/npm-snapshots"

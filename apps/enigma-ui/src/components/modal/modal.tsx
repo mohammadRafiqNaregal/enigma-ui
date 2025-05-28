@@ -56,6 +56,7 @@ export const Modal: React.FC<ModalProps> = ({
     return (
         <StyledModal
             {...rest}
+            token={token}
             okText={okText}
             cancelText={cancelText}
             okButtonProps={okButtonProps}
@@ -65,13 +66,13 @@ export const Modal: React.FC<ModalProps> = ({
             onCancel={onCancel}
             width={width ?? ModalWidthMappings[size]}
             title={
-                <StyledHeader token={token}>
+                <StyledHeader closable={!!closable} token={token}>
                     {closable && (
                         <StyledCancelButton onClick={onCancel}>
                             {closeIcon}
                         </StyledCancelButton>
                     )}
-                    {title}
+                    <span>{title}</span>
                 </StyledHeader>
             }
             footer={footer}

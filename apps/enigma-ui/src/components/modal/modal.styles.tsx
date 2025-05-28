@@ -26,7 +26,9 @@ const getContentpadding = (size) => {
     `;
 };
 
-export const StyledModal = styled(AntdModal)<ModalProps>`
+export const StyledModal = styled(AntdModal)<
+    ModalProps & { token: EnigmaTokens }
+>`
     .enigma-modal-button {
         ${({ size }) => getButtonCss(size)}
         margin-inline-start: 0 !important;
@@ -39,17 +41,20 @@ export const StyledModal = styled(AntdModal)<ModalProps>`
         padding-top: ${({ size }) => (size === Size.large ? "16px" : "24px")};
     }
     .enigma-modal-header {
-        margin-bottom: 0;
+        margin-bottom: ${({ token }) => token.spacing.spacing50};
     }
     .enigma-modal-content {
         ${({ size }) => getContentpadding(size)}
     }
 `;
 
-export const StyledHeader = styled.div<{ token: EnigmaTokens }>`
+export const StyledHeader = styled.div<{
+    token: EnigmaTokens;
+    closable: boolean;
+}>`
     display: flex;
     justify-content: space-between;
-    flex-direction: row-reverse;
+    flex-direction: ${({ closable }) => (closable ? "row-reverse" : "row")};
     font-size: ${({ token }) => token.fontSizeLG}px;
 `;
 
@@ -60,4 +65,6 @@ export const StyledDivider = styled(Divider)<{ token: EnigmaTokens }>`
 
 export const StyledCancelButton = styled.span`
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
 `;
