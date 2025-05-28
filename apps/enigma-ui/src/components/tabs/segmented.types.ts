@@ -10,6 +10,7 @@ export type SegmentedProps = Omit<
     size?: Exclude<SizeKeys, "small">;
     items?: TabsProps["items"];
     defaultTab?: string;
+    hasContent: boolean;
 };
 
 export interface IStyledTabContainer {

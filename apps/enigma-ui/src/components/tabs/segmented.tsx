@@ -11,6 +11,7 @@ export const Segmented = ({
     defaultTab,
     value,
     className,
+    hasContent,
     ...rest
 }: SegmentedProps) => {
     const [activeTab, setActiveTab] = useState(items[0]?.key);
@@ -25,6 +26,7 @@ export const Segmented = ({
 
     const renderTabContent = (tab: string) => {
         const currentPage = items.find((item) => item.key === tab);
+        if (!currentPage?.children) return null;
         return (
             <StyledSegmentOptions token={token}>
                 {currentPage?.children}
@@ -40,7 +42,7 @@ export const Segmented = ({
                 defaultValue={defaultTab}
                 block
                 value={value as string}
-                className={cx(getSegmentedClass(token), className)}
+                className={cx(getSegmentedClass(token, hasContent), className)}
                 {...rest}
             />
             {renderTabContent(activeTab)}

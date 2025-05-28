@@ -38,6 +38,9 @@ export const Tabs = ({
             })),
         [items]
     );
+
+    const hasContent = items.some((item) => item.children);
+
     const getTabBarStyles =
         type === TabType.underlined ? getTabBarStyle(token) : {};
     return type !== TabType.segmented ? (
@@ -48,7 +51,7 @@ export const Tabs = ({
             tabPosition="top"
             defaultActiveKey={defaultActiveKey}
             tabBarStyle={getTabBarStyles}
-            className={cx(getTabContainerClass(token), className)}
+            className={cx(getTabContainerClass(token, hasContent), className)}
             {...rest}
         />
     ) : (
@@ -57,6 +60,7 @@ export const Tabs = ({
             items={modifiedItems}
             defaultTab={defaultActiveKey}
             className={className}
+            hasContent={hasContent}
             {...rest}
         />
     );

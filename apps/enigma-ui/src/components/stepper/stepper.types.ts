@@ -55,6 +55,7 @@ export interface IStepperProps extends React.OlHTMLAttributes<HTMLElement> {
      * To set the current step, counting from 0. You can overwrite this `state` by using status of `StepItem`
      */
     current?: number;
+    fullWidth?: boolean;
 }
 
 export interface ITimelineProps extends Omit<IStepperProps, "items"> {
