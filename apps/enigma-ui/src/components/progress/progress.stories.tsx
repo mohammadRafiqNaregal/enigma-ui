@@ -7,7 +7,7 @@ import { Title } from "@components/typography";
 import { Progress } from "./progress";
 
 const meta: Meta<typeof Progress> = {
-    title: "Progress",
+    title: "Components/Progress",
     component: Progress,
 };
 

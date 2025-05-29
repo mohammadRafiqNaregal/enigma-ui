@@ -9,7 +9,7 @@ import { Breadcrumb } from "./breadcrumb";
 import { BreadcrumbItem } from "./breadcrumb.types";
 
 const meta: Meta<typeof Breadcrumb> = {
-    title: "Breadcrumb",
+    title: "Components/Breadcrumb",
     component: Breadcrumb,
 };
 

@@ -5,7 +5,7 @@ import { ThemeProvider } from "@providers/themeProvider";
 import { AvatarGroup } from "./avatar.group";
 
 const meta: Meta<typeof AvatarGroup> = {
-    title: "Avatar/Groups",
+    title: "Components/Avatar/Groups",
     component: AvatarGroup,
 };
 

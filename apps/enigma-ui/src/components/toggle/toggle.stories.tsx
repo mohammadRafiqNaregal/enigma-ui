@@ -7,7 +7,7 @@ import { Text } from "@components/typography";
 import { Toggle } from "./toggle";
 
 const meta: Meta<typeof Toggle> = {
-    title: "Toggle",
+    title: "Components/Toggle",
     component: Toggle,
 };
 

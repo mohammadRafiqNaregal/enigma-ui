@@ -8,7 +8,7 @@ import { Text } from "@components/typography";
 import { Avatar } from "./avatar";
 
 const meta: Meta<typeof Avatar> = {
-    title: "Avatar",
+    title: "Components/Avatar",
     component: Avatar,
 };
 

@@ -16,7 +16,7 @@ const RightAlignedContainer = styled.div`
 `;
 
 const meta: Meta<typeof Skeleton> = {
-    title: "Skeleton",
+    title: "Components/Skeleton",
     component: Skeleton,
 };
 

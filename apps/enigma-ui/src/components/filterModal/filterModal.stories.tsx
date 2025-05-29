@@ -18,7 +18,7 @@ import {
 import { FILTER_OPTIONS } from "./filterModal.constants";
 
 const meta: Meta<typeof FilterModal> = {
-    title: "FilterModal",
+    title: "Components/FilterModal",
     component: FilterModal,
 };
 

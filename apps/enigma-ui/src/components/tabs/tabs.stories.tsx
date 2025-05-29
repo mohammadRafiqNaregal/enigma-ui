@@ -8,7 +8,7 @@ import { Tabs } from "./tabs";
 import { TabType } from "./tabs.types";
 
 const meta: Meta<typeof Tabs> = {
-    title: "Tabs",
+    title: "Components/Tabs",
     component: Tabs,
 };
 

@@ -4,7 +4,7 @@ import { ThemeProvider } from "@providers/themeProvider";
 import { DescriptionBox } from "./descriptionBox";
 
 const meta: Meta<typeof DescriptionBox> = {
-    title: "DescriptionBox",
+    title: "Components/DescriptionBox",
     component: DescriptionBox,
 };
 

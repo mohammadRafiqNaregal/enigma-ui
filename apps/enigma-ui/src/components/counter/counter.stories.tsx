@@ -6,7 +6,7 @@ import { Counter } from "./counter";
 import { CounterRef } from "./counter.types";
 
 const meta: Meta<typeof Counter> = {
-    title: "Counter",
+    title: "Components/Counter",
     component: Counter,
 };
 

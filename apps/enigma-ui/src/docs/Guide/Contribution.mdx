@@ -1,0 +1,88 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Guide/Contribution" />
+
+# Contribution Guidelines
+
+Welcome to the Enigma UI contribution guide! We appreciate your interest in contributing to our project. Follow these steps and guidelines for contribution or developing a new component in Enigma UI.
+
+## Reach Out for Confirmation:
+
+Before you start working on a new component or making significant changes, please reach out to the maintainers for confirmation. This helps us avoid duplicate efforts and ensures that your contributions align with the project's goals.
+
+-   If you find that a specific component is missing in the Enigma UI and you require it for your project, your first step is to post the requirement in [Enigma Support Channel](https://phonepetalk.slack.com/archives/C06M6U1PK98).
+-   Open a ticket on the [EDS Jira Board](https://jira.phonepe.com/secure/RapidBoard.jspa?rapidView=1014&projectKey=EDS) or [Enigma Support Channel](https://jira.phonepe.com/secure/RapidBoard.jspa?rapidView=1014&projectKey=EDS) for any requests with all possible details, and the requests will undergo various stages of design and code reviews.
+-   The purpose of this is to avoid duplication of effort and ensure that the component is not already in the team's development roadmap.
+
+## Reach Out for Confirmation:
+
+-   If the component is not part of the team's roadmap, you can proceed with its development.
+
+## Should we use antd:
+
+-   We are building new components from scratch, plan is to remove antd from existing components as well.
+-   Do reach out to us if there is any doubt about how to approach.
+
+## Clarify Designs:
+
+-   Tag <a href="mailto:heena.nagpal@phonepe.com">heena.nagpal@phonepe.com</a>, <a href="mailto:subhankar.das2@phonepe.com">subhankar.das2@phonepe.com</a> & [@Malkeet Singh](https://confluence.phonepe.com/confluence/display/~malkeet.singh) if the designs are missing or have some doubts in the design.
+-   Set up a call if needed
+-   Make sure designs are tokenised once you receive from design team.
+
+## Start Development:
+
+-   Once the designs are clarified, create a new branch from the master branch and initiate the development process.
+-   Use the following command to generate the necessary files and folders for the new component:and for same reason Do Not Use Hooks After Return.
+    `yarn run generate NewComponent`
+-   #### Coding Practices:
+    -   Follow established coding practices within the project.
+    -   Refer to existing components as examples to understand the implementation style.
+    -   Maintain consistency in coding patterns and structures.
+    -   You can go through [Clean Code Web](https://confluence.phonepe.com/confluence/display/WP/Clean+Code+Web) for general best practices.
+-   We highly recommend using **styled-components** for styling React components in our project. This approach offers a streamlined and effective method for managing styles within the component's scope. It's noteworthy that we have exclusively utilized styled-components throughout the project, and if you encounter any scenarios where using styled components seems challenging, please don't hesitate to seek assistance.
+-   #### Design Tokens:
+        -   Use design tokens (colors, spacing, typography) instead of hardcoding values wherever applicable.
+        -   Refer to the existing component in the Enigma GitHub repository to understand how to consume tokens.
+        -   Refer the figma to identify the appropriate tokens for styling.
+        -   Example:
+            ```
+            const token = useEnigmaToken();
+            ...
+            ...
+            &.enigma-text-button:hover {
+                background: ${token.color.bg.fill.fillSubtler};
+            }
+            &.enigma-text-button:disabled {
+                color: ${token.color.text.textDisabled};
+            }
+            &.enigma-link-button:hover {
+                text-decoration: underline;
+                color: ${token.color.text.textSecondary};
+            }
+            &.enigma-link-button:disabled {
+                color: ${token.color.text.textDisabled};
+            }
+            ```
+-   As you develop the component, ensure that your test coverage is 100%.
+-   Thorough testing is crucial to validate the functionality and reliability of the new component.
+
+## Raise Merge Request (MR):
+
+-   After completing development and ensuring comprehensive testing, create a merge request (MR).
+-   Tag [@Rohit Singh](https://confluence.phonepe.com/confluence/display/~rohit.singh3) and [@Malkeet Singh](https://confluence.phonepe.com/confluence/display/~malkeet.singh) for review.
+
+## Raise Merge Request (MR):
+
+-   As part of the MR, make sure to bump the version of Enigma UI.
+-   Once the MR is reviewed, it will be merged into the codebase.
+
+## CICD Deployment:
+
+-   Continuous Integration/Continuous Deployment (CICD) pipeline will automatically publish the new version to the PhonePe Artifactory.
+-   This makes the component accessible for all team members in their projects.
+
+## Design QC:
+
+-   Tag Design team in [Enigma Support Channel](https://phonepetalk.slack.com/archives/C06M6U1PK98) for QC.
+
+This comprehensive workflow ensures that the development of new components for the Enigma UI is systematic, well-documented, and thoroughly reviewed before integration into the UI library. It also allows for efficient communication and collaboration among team members throughout the process.

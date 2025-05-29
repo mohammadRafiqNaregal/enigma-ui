@@ -6,7 +6,7 @@ import { ThemeProvider } from "@providers/themeProvider";
 import { Loader } from "../loader";
 
 const meta: Meta<typeof Loader> = {
-    title: "Loader",
+    title: "Components/Loader",
     component: Loader,
 };
 

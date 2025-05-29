@@ -8,7 +8,7 @@ import { Text } from "@components/typography";
 import { Radio } from "./radio";
 
 const meta: Meta<typeof Radio> = {
-    title: "Radio",
+    title: "Components/Radio",
     component: Radio,
 };
 

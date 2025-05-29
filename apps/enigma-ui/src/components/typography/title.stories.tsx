@@ -4,7 +4,7 @@ import { ThemeProvider } from "@providers/themeProvider";
 import { Title } from "./typography";
 
 const meta: Meta<typeof Title> = {
-    title: "Typography/Title",
+    title: "Components/Typography/Title",
     component: Title,
 };
 

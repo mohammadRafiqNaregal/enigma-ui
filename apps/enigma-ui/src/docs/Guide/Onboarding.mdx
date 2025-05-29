@@ -1,0 +1,66 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Guide/Onboarding" />
+
+## Installation
+
+To get started with Enigma UI, you can install the package via pnpm:
+
+`pnpm add @phonepe/enigma-ui`
+
+## Usage
+
+Enigma UI components are straightforward to integrate into your React applications.
+Here’s a simple example that demonstrates how to use the Button component from the library.
+
+```
+import * as React from 'react';
+import { Button } from '@phonepe/enigma-ui';
+
+export default function MyApp() {
+  return (
+    <div>
+      <Button>Hello World</Button>
+    </div>
+  );
+}
+```
+
+## Design Tokens
+
+Design tokens are essential for customizing the look and feel of the components. They control aspects such as colors, typography, spacing, and other design properties.
+**How to Use Design Tokens:**
+
+1.  **Request Tokens from the Design Team:** Reach out to your design team for the specific Enigma tokens JSON files tailored for your project.
+2.  Sample files for tokens json:
+    -   [enigma-tokens.json](https://confluence.phonepe.com/confluence/download/attachments/147264526/enigma-tokens.json?version=1&modificationDate=1727207841000&api=v2)
+    -   [primitive-tokens.json](https://confluence.phonepe.com/confluence/download/attachments/147264526/primitives-tokens.json?version=1&modificationDate=1727207869000&api=v2)
+3.  **Generating Tokens:** Once you have the tokens JSON files, pass them to the **generateDesignTokens** utility provided by Enigma UI. This utility will automatically generate the required design tokens, which can then be used in your application.
+
+Example of generating tokens:
+
+```
+// index.mjs
+import { generateDesignTokens } from '@phonepe/enigma-ui/utils';
+import { resolve } from 'path';
+
+const __dirname = import.meta.dirname;
+
+generateDesignTokens({
+    buildPaths: {
+        tokensType: resolve(__dirname, 'types', 'baseTokens.ts'), // Optional. File path where tokens typings will be generated
+        tokens: resolve(__dirname, 'baseTokens.ts'), // file path where tokens object will be generated
+    },
+    sources: resolve(__dirname, 'tokens.json'), // path of your tokens json file
+});
+```
+
+## Theming
+
+Theming is crucial for customizing your application's look and feel. Enigma offers powerful theming, enabling global and component-specific customizations through predefined tokens.
+For more details, refer to the Storybook theming [documentation](https://enigma-ui-stage.phonepe.com/?path=/docs/docs-theming--theming).
+
+## Support
+
+-   For any issues or inquiries, please reach out via the #enigma-support slack channel.
+-   We host a weekly call every Friday to discuss new requirements and address any issues related to Enigma. Developers are encouraged to join for in-depth discussions.

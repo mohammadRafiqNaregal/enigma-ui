@@ -14,7 +14,7 @@ const { Option } = Select;
 type Story = StoryObj<typeof Select>;
 
 const meta: Meta<typeof Select> = {
-    title: "Select",
+    title: "Components/Select",
     component: Select,
 };
 

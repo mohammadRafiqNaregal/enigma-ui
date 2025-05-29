@@ -8,7 +8,7 @@ import { Toast } from "./toast";
 
 const meta: Meta<typeof ToastStory> = {
     component: ToastStory,
-    title: "Toast",
+    title: "Components/Toast",
 };
 
 export default meta;

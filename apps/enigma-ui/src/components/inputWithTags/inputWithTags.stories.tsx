@@ -7,7 +7,7 @@ import { Row } from "@components/row";
 import { InputWithTags } from "./inputWithTags";
 
 const meta: Meta<typeof InputWithTags> = {
-    title: "InputWithTags",
+    title: "Components/InputWithTags",
     component: InputWithTags,
 };
 

@@ -11,7 +11,7 @@ const customSupportText =
 const customTitle = "This is a tooltip";
 
 const meta: Meta<typeof Tooltip> = {
-    title: "Tooltip",
+    title: "Components/Tooltip",
     component: Tooltip,
 };
 

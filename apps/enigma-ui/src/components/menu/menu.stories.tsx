@@ -21,7 +21,7 @@ const MenuWithBackground = styled(Menu)`
 `;
 
 const meta: Meta<typeof Menu> = {
-    title: "Menu",
+    title: "Components/Menu",
     component: Menu,
 };
 

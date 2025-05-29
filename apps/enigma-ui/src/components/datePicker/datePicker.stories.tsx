@@ -13,7 +13,7 @@ const weekFormat = "MM/DD";
 const monthFormat = "YYYY/MM";
 
 const meta: Meta<typeof DatePicker> = {
-    title: "DatePicker",
+    title: "Components/DatePicker",
     component: DatePicker,
 };
 
