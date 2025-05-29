@@ -21,7 +21,7 @@ const SelectAfter = (
 );
 
 const meta: Meta<typeof InputNumber> = {
-    title: "InputNumber",
+    title: "Components/InputNumber",
     component: InputNumber,
 };
 

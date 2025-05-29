@@ -15,7 +15,7 @@ import {
 } from "./stepper.types";
 
 const meta: Meta<typeof Stepper> = {
-    title: "Stepper",
+    title: "Components/Stepper",
     component: Stepper,
 };
 

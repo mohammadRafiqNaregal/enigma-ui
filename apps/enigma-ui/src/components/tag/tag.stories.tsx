@@ -8,7 +8,7 @@ import { Title } from "@components/typography";
 import { Tag } from "./tag";
 
 const meta: Meta<typeof Tag> = {
-    title: "Tag",
+    title: "Components/Tag",
     component: Tag,
 };
 

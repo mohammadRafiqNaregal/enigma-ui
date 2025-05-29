@@ -4,7 +4,7 @@ import { ThemeProvider } from "@providers/themeProvider";
 import { Pagination } from "./pagination";
 
 const meta: Meta<typeof Pagination> = {
-    title: "Pagination",
+    title: "Components/Pagination",
     component: Pagination,
 };
 

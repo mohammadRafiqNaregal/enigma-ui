@@ -5,7 +5,7 @@ import { Button } from "antd";
 import { SideDrawer } from "./sideDrawer";
 
 const meta: Meta<typeof SideDrawer> = {
-    title: "SideDrawer",
+    title: "Components/SideDrawer",
     component: SideDrawer,
 };
 

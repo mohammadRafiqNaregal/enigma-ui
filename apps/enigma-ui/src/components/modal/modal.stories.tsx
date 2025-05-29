@@ -10,7 +10,7 @@ import { Modal } from "./modal";
 type Story = StoryObj<typeof Modal>;
 
 const meta: Meta<typeof Modal> = {
-    title: "Modal",
+    title: "Components/Modal",
     component: Modal,
 };
 

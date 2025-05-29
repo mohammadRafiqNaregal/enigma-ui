@@ -11,7 +11,7 @@ import { Alert } from "./alert";
 import { colorMappings } from "./alert.styles";
 
 const meta: Meta<typeof Alert> = {
-    title: "Alert",
+    title: "Components/Alert",
     component: Alert,
 };
 

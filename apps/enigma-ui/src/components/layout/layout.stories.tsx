@@ -19,7 +19,7 @@ import { getMenuItem } from "@components/menu/utils";
 import { Layout } from ".";
 
 const meta: Meta<typeof Layout> = {
-    title: "Layout",
+    title: "Components/Layout",
     component: Layout,
 };
 

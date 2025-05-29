@@ -7,7 +7,7 @@ import { Link } from "@components/typography";
 import { TimePicker } from "./timePicker";
 
 const meta: Meta<typeof TimePicker> = {
-    title: "TimePicker",
+    title: "Components/TimePicker",
     component: TimePicker,
 };
 

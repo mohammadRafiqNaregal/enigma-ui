@@ -9,7 +9,7 @@ import { Checkbox } from "./checkbox";
 import { CheckboxValueType } from "./checkbox.types";
 
 const meta: Meta<typeof Checkbox> = {
-    title: "Checkbox",
+    title: "Components/Checkbox",
     component: Checkbox,
 };
 

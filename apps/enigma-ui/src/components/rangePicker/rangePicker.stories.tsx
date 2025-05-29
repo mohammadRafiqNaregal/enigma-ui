@@ -9,7 +9,7 @@ const disabledDate = (current: Dayjs) => {
 };
 
 const meta: Meta<typeof RangePicker> = {
-    title: "RangePicker",
+    title: "Components/RangePicker",
     component: RangePicker,
 };
 

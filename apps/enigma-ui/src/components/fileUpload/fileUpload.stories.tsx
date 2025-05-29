@@ -13,7 +13,7 @@ import { FileUpload, LIST_IGNORE, UploadFile, FileUploadProps } from "./index";
 type FileType = Parameters<GetProp<FileUploadProps, "beforeUpload">>[0];
 
 const meta: Meta<typeof FileUpload> = {
-    title: "FileUpload",
+    title: "Components/FileUpload",
     component: FileUpload,
 };
 

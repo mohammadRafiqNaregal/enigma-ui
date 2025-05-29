@@ -65,7 +65,7 @@ const AddonsAfter = {
 };
 
 const meta: Meta<typeof Input> = {
-    title: "Input",
+    title: "Components/Input",
     component: Input,
 };
 

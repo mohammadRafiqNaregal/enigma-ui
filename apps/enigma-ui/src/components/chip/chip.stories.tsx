@@ -11,7 +11,7 @@ import { Chip } from "./index";
 const ChipGroup = Chip.Group;
 
 const meta: Meta<typeof Chip> = {
-    title: "Chip",
+    title: "Components/Chip",
     component: Chip,
 };
 

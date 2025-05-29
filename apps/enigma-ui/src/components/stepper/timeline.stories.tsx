@@ -11,7 +11,7 @@ import {
     StepperOrientation,
 } from "./stepper.types";
 const meta: Meta<typeof Timeline> = {
-    title: "Timeline",
+    title: "Components/Timeline",
     component: Timeline,
 };
 

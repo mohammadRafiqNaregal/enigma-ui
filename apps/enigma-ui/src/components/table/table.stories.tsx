@@ -16,7 +16,7 @@ import {
 } from "./table.types";
 
 const meta: Meta<typeof Table> = {
-    title: "Table",
+    title: "Components/Table",
     component: Table,
 };
 

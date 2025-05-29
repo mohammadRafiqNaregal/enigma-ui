@@ -5,7 +5,7 @@ import { Collapsible } from "./collapsible";
 import { CollapsibleProps } from "./collapsible.types";
 
 const meta: Meta<typeof Collapsible> = {
-    title: "Collapsible",
+    title: "Components/Collapsible",
     component: Collapsible,
 };
 
