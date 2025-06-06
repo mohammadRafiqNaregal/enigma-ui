@@ -133,7 +133,7 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
                     <StyledInput
                         {...rest}
                         value={value}
-                        bordered={false}
+                        variant="borderless"
                         required={required}
                         ref={inputRef}
                         onKeyDown={onEnter}

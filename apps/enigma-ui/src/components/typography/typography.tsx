@@ -19,7 +19,7 @@ const Link = forwardRef<HTMLElement, LinkProps>(
         if (caption)
             return (
                 <AntDLink
-                    type={type || "secondary"}
+                    type={type ?? "secondary"}
                     style={{ ...style, fontSize: `${token.fontSizeSM}px` }}
                     ref={ref}
                     {...rest}

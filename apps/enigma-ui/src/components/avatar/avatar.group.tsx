@@ -15,7 +15,7 @@ export const AvatarGroup: React.FC<AvatarGroupProps> = ({
     ...rest
 }) => {
     return (
-        <AntdAvatar.Group maxCount={10} {...rest}>
+        <AntdAvatar.Group max={{ count: 10 }} {...rest}>
             {returnDisplayAvatars(profilePictures, size)}
             <Avatar placeholder="+5" size={size}></Avatar>
         </AntdAvatar.Group>

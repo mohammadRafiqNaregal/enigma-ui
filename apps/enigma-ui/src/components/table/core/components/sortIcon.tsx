@@ -20,7 +20,7 @@ export default function SortIcon({
     direction,
     handleSort,
     className,
-}: ISortIconProps) {
+}: Readonly<ISortIconProps>) {
     const isDescDirection = direction === Direction.DESC;
     const Icon = isDescDirection ? ArrowDownOutlined : ArrowUpOutlined;
     const token = useEnigmaToken();

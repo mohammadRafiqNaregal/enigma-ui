@@ -80,12 +80,10 @@ const CheckboxFilters = <T extends Record<keyof T, IFilterOption[]>>(
         if (!isMultiSelectEnabled) {
             updatedFilterOptions =
                 _currentFilterIndex === -1 ? [filterItem] : [];
-        } else {
-            if (_currentFilterIndex > -1) {
-                updatedFilterOptions.splice(_currentFilterIndex, 1);
-            } else {
-                updatedFilterOptions.push(filterItem);
-            }
+        } else if (isMultiSelectEnabled && _currentFilterIndex > -1) {
+            updatedFilterOptions.splice(_currentFilterIndex, 1);
+        } else if (isMultiSelectEnabled) {
+            updatedFilterOptions.push(filterItem);
         }
         updateFilterState(updatedFilterOptions);
     };

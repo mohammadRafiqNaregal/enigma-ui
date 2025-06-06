@@ -50,7 +50,7 @@ export const getColumnsDefinitions = <T,>(
     const renderedColumns = columns.map(
         (column) =>
             columnHelper.accessor(
-                (rowData, index) => getCellView(column, rowData as T, index),
+                (rowData, index) => getCellView(column, rowData, index),
                 {
                     id: column.id,
                     cell: (info) => info.getValue(),

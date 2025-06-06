@@ -11,9 +11,18 @@ export const StyledChip = styled.button<StyledChipProps>`
     border-radius: 4px;
     height: ${({ size }) =>
         SizeHeightMappings[size ? Size[size] : Size.medium]};
-    padding-inline: ${({ hasPrefix, hasSuffix }) => {
-        const paddingLeft = hasPrefix || hasSuffix ? "8px" : "16px";
-        const paddingRight = hasSuffix ? "4px" : hasPrefix ? "8px" : "16px";
+    padding-inline: ${({ hasPrefix, hasSuffix, token }) => {
+        const paddingLeft =
+            hasPrefix || hasSuffix
+                ? token.spacing.spacing100
+                : token.spacing.spacing200;
+
+        let paddingRight = token.spacing.spacing200;
+        if (hasSuffix) {
+            paddingRight = token.spacing.spacing50;
+        } else if (hasPrefix) {
+            paddingRight = token.spacing.spacing100;
+        }
         return `${paddingLeft} ${paddingRight}`;
     }};
     min-width: max-content;
@@ -21,8 +30,8 @@ export const StyledChip = styled.button<StyledChipProps>`
     ${({ token }) => {
         return css`
             background: ${token.colorWhite};
-            color: ${token.Chips?.colorText};
-            border: 1px solid ${token.Chips?.colorBorder};
+            color: ${token.color.text.default};
+            border: 1px solid ${token.color.border.default};
             font-family: ${token.fontFamily};
             font-size: ${token.fontSize}px;
             line-height: ${token.lineHeightLG};
@@ -31,17 +40,17 @@ export const StyledChip = styled.button<StyledChipProps>`
     ${({ hasSuffix, hasOnClick, disabled, selected, token }) => {
         if (disabled) {
             return css`
-                color: ${token.Chips?.colorTextFgDisabled};
-                border-color: ${token.Chips?.colorBorderDisabled};
-                background: ${token.Chips?.colorBgFillDisabled};
+                color: ${token.color.text.textDisabled};
+                border-color: ${token.color.border.borderDisabled};
+                background: ${token.color.bg.fill.fillDisabled};
                 cursor: not-allowed;
             `;
         }
 
         if (selected) {
             return css`
-                border-color: ${token.Chips?.colorBorderPrimaryBold};
-                background: ${token.Chips?.colorBgFillPrimarySubtler};
+                border-color: ${token.color.border.borderPrimaryBold};
+                background: ${token.color.bg.fill.fillPrimarySubtler};
             `;
         }
 
@@ -53,7 +62,7 @@ export const StyledChip = styled.button<StyledChipProps>`
 
         return css`
             :hover {
-                border-color: ${token.Chips?.colorBorderPrimaryBold};
+                border-color: ${token.color.border.borderPrimaryBold};
             }
         `;
     }};

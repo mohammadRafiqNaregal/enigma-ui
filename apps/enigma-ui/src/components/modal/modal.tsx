@@ -9,6 +9,7 @@ import {
     StyledDivider,
     StyledHeader,
     StyledCancelButton,
+    StyledTitle,
 } from "./modal.styles";
 import { ModalProps } from "./modal.types";
 
@@ -72,7 +73,7 @@ export const Modal: React.FC<ModalProps> = ({
                             {closeIcon}
                         </StyledCancelButton>
                     )}
-                    <span>{title}</span>
+                    <StyledTitle>{title}</StyledTitle>
                 </StyledHeader>
             }
             footer={footer}

@@ -11,7 +11,7 @@ export const EMPTY_VIEW = {
 
 function TableEmptyState<T>({
     emptyView = {},
-}: Pick<ITableProps<T>, "emptyView">) {
+}: Readonly<Pick<ITableProps<T>, "emptyView">>) {
     const token = useEnigmaToken();
     const isNode = isValidElement(emptyView);
 
