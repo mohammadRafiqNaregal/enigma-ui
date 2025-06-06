@@ -39,6 +39,7 @@ import {
     TFilterTypeConfig,
 } from "./filterModal.types";
 import {
+    FILTER_MESSAGES,
     FILTER_MODAL_DATA_IDS,
     FILTER_TYPES,
     MAX_ALLOWED_DATE_RANGE,
@@ -218,6 +219,13 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
             />
         </StyledModalTitle>
     );
+
+    const _getErrorMessage = (selectedFilterConfig) => {
+        const isEmptyFilter = Array.isArray(
+            selectedFilterConfig?.filterOptions
+        );
+        return isEmptyFilter ? FILTER_MESSAGES.EMPTY : FILTER_MESSAGES.INVALID;
+    };
     const _renderFilterRHS = () => {
         const selectedFilterConfig = filterTypeConfig[selectedFilterType];
 
@@ -238,17 +246,19 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
             isEmpty(selectedFilterConfig?.filterOptions) &&
             !isLoading
         ) {
+            const { title, description, icon, showRefreshText } =
+                _getErrorMessage(selectedFilterConfig);
             return (
                 <StyledNoResultWrapper
                     data-testid={FILTER_MODAL_DATA_IDS.NO_RESULT_WRAPPER}
                     tokens={tokens}
                 >
-                    <AlertCircleOutlined width={30} height={30} />
-                    <div>Unable to load filters</div>
-                    <div>
-                        We are unable load filters at this moment. <br /> Please
-                        try again later.
-                    </div>
+                    {icon}
+                    <div>{title}</div>
+                    <div>{description}</div>
+                    {showRefreshText ? (
+                        <div>Please try again later.</div>
+                    ) : null}
                 </StyledNoResultWrapper>
             );
         }

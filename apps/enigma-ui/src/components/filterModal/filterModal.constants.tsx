@@ -1,3 +1,5 @@
+import React from "react";
+import { AlertCircleOutlined } from "@phonepe/enigma-ui-icons";
 export const FILTER_TYPES = {
     checkbox: "checkbox",
     radio: "radio",
@@ -71,3 +73,19 @@ export const FILTER_OPTIONS = {
     tomorrow: { value: "tomorrow", key: "tomorrow", title: "Tomorrow" },
     custom: { value: "custom", key: "custom", title: "Custom" },
 } as const;
+
+export const FILTER_MESSAGES = {
+    INVALID: {
+        title: "Unable to load filters",
+        description: "We are unable load filters at this moment",
+        icon: <AlertCircleOutlined width={30} height={30} />,
+        showRefreshText: true,
+    },
+    EMPTY: {
+        title: "No filter available",
+        description:
+            "There are no filter available for the selected filter type.",
+        showRefreshText: false,
+        icon: null,
+    },
+};
