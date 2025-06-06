@@ -38,7 +38,7 @@ eslint:
 
 sonar-scanner-enigma:
     stage: quality
-    <<: *default_tag
+    <<: [*default_tag, *default_rules]
     allow_failure: false
     script:
         - cd apps/enigma-ui
@@ -58,11 +58,10 @@ build-storybook:
         - DOCKER_TAG="${APP_VERSION}_${CI_PIPELINE_IID}"
         - IMAGE_TAG=${DOCKER_TAG} ci-docker
         - echo $DOCKER_TAG
-    needs: ["sonar-scanner-enigma"]
 
 # For Enigma UI Icons
 sonar-scanner-enigma-icons:
-    <<: *default_tag
+    <<: [*default_tag, *default_rules]
     stage: quality
     allow_failure: false
     script:
