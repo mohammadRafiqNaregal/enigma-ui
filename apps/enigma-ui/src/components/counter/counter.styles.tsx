@@ -25,6 +25,6 @@ export const StyledCounter = styled.div<{
 export const StyledInputNumber = styled(InputNumber)<IStyledInputNumber>(
     ({ maxWidth }) => `
     text-align-last: center;
-    max-width: ${maxWidth || "100px"};
+    max-width: ${maxWidth ?? "100px"};
 `
 );

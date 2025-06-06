@@ -11,20 +11,20 @@ import {
 } from "../../table.styles";
 import { Direction, IColumnMeta, SortingState } from "../../table.types";
 import SortIcon from "./sortIcon";
-
+interface ITableHeaderProps<T> {
+    headers: HeaderGroup<T>[];
+    stickyHeader?: boolean;
+    handleSort: (columnIndex: number) => void;
+    sortingState?: SortingState;
+    isLoading?: boolean;
+}
 function TableHeader<T>({
     headers,
     stickyHeader,
     handleSort,
     sortingState,
     isLoading,
-}: {
-    headers: HeaderGroup<T>[];
-    stickyHeader?: boolean;
-    handleSort: (columnIndex: number) => void;
-    sortingState?: SortingState;
-    isLoading?: boolean;
-}) {
+}: Readonly<ITableHeaderProps<T>>) {
     const token = useEnigmaToken();
 
     const actionColumns = useMemo(() => {
@@ -46,7 +46,7 @@ function TableHeader<T>({
                             ?.meta as IColumnMeta<T>;
                         return (
                             <col
-                                className={columnMeta?.className || ""}
+                                className={columnMeta?.className ?? ""}
                                 key={columnHead.id}
                             />
                         );

@@ -66,7 +66,7 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
                 infoPosition={infoPosition}
                 size={size}
                 type={type}
-                role="progressbar"
+                role="progress"
             >
                 {showInfo && infoPosition === "top" && progressInfo}
 

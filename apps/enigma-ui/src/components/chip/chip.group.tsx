@@ -32,7 +32,7 @@ export const Group = forwardRef<HTMLDivElement, ChipGroupProps>(
         return (
             <StyledChipGroup ref={ref} {...rest}>
                 {options.map(({ value, label, ...rest }) => (
-                    //todo: optimize rerendering of sibling chips
+                    //Note: optimize rerendering of sibling chips
                     <Chip
                         key={value}
                         onClick={(e, selected) =>

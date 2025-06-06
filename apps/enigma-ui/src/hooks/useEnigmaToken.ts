@@ -34,8 +34,8 @@ useEnigmaToken.getDesignToken = (providerId = "default"): EnigmaTokens =>
     );
 
 useEnigmaToken.setDesignToken = (
-    providerId = "default",
-    tokens: ConsumerTokens
+    tokens: ConsumerTokens,
+    providerId = "default"
 ) => {
     TOKENS.set(providerId, tokens);
 };

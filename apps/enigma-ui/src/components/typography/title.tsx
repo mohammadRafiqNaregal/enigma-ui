@@ -75,7 +75,7 @@ const TitleWrapper = <C extends TagMappingsValues = "strong">({
     children,
     ...props
 }: TitleWrapperProps<C>) => {
-    const Component = (as || TagMappings.STRONG) as React.ElementType;
+    const Component = (as ?? TagMappings.STRONG) as React.ElementType;
     return <Component {...props}>{children}</Component>;
 };
 
@@ -104,7 +104,7 @@ export function Title({
     italic,
     strikethrough,
     ...restProps
-}: TitleProps) {
+}: Readonly<TitleProps>) {
     const tagList: Array<TagMappingsValues> = generateTagList({
         mark,
         underline,

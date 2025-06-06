@@ -28,7 +28,7 @@ export const formatFileSize = (bytes: number, decimalPoint = 2): string => {
 
 export const downloadFile = (fileName: string, dataUrl: string): void => {
     const a = document.createElement("a");
-    a.href = dataUrl as string;
+    a.href = dataUrl;
     a.download = fileName;
     document.body.appendChild(a);
     a.click();
@@ -43,7 +43,7 @@ export const onPreview = async (file: UploadFile): Promise<void> => {
 
     const fileType = getFileType(file.name);
     const src =
-        file.url ||
+        file.url ??
         (file.originFileObj instanceof Blob
             ? URL.createObjectURL(file.originFileObj)
             : undefined);

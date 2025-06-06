@@ -62,9 +62,10 @@ const ListFilters = <T extends Record<keyof T, IFilterOption[]>>(
             _updatedFilters[selectedFilterType] =
                 [] as IFilterOption[] as T[keyof T];
         }
-        const currentOptionIndex = _updatedFilters[selectedFilterType]
-            ?.map((opt) => opt.value)
-            ?.indexOf(selectedOption.value) as number;
+        const currentOptionIndex =
+            _updatedFilters[selectedFilterType]
+                ?.map((opt) => opt.value)
+                ?.indexOf(selectedOption.value) ?? -1;
 
         if (!isMultiSelectEnabled) {
             _updatedFilters[selectedFilterType] =
@@ -116,6 +117,8 @@ const ListFilters = <T extends Record<keyof T, IFilterOption[]>>(
         setSelectedFilters(_updatedFilters);
     };
 
+    const _getSearchValue = (value: string) => `Your search "${value}" did
+                                not match any result. Please try again.`;
     const renderListWithSearch = () => {
         const _searchInput = searchInput?.toLowerCase();
         const optionsRenderer = filterOptions
@@ -180,10 +183,7 @@ const ListFilters = <T extends Record<keyof T, IFilterOption[]>>(
                             <div>
                                 <strong>{searchInput}</strong> not found.
                             </div>
-                            <div>
-                                Your search “{searchInput}” did not match any
-                                result. Please try again.
-                            </div>
+                            <div>{_getSearchValue(searchInput)}</div>
                         </>
                     ) : (
                         "No result found."
@@ -202,7 +202,7 @@ const ListFilters = <T extends Record<keyof T, IFilterOption[]>>(
     const inputProps: IInputProps = {
         id: "inlineSearch",
         size: "large",
-        placeholder: placeholder || "Search...",
+        placeholder: placeholder ?? "Search...",
         allowClear: true,
         disabled: isEmpty(filterOptions),
         style: { borderRadius: 0, borderTop: 0, borderLeft: 0, borderRight: 0 },

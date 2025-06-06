@@ -84,49 +84,47 @@ export const StepperItem = ({
         }
     };
     return (
-        <>
-            <StyledStepperItemContainer
-                label={label}
-                description={description}
-                icon={icon}
-                onClick={onClick}
-                status={status}
-                token={token}
-                className={className}
-                style={style}
+        <StyledStepperItemContainer
+            label={label}
+            description={description}
+            icon={icon}
+            onClick={onClick}
+            status={status}
+            token={token}
+            className={className}
+            style={style}
+            orientation={orientation}
+            type={type}
+            nextItemStatus={nextItemStatus}
+            {...props}
+        >
+            <StyledStepperIconContainer
                 orientation={orientation}
-                type={type}
+                status={status}
                 nextItemStatus={nextItemStatus}
-                {...props}
+                token={token}
+                className="enigma-stepper-icon-container"
             >
-                <StyledStepperIconContainer
-                    orientation={orientation}
-                    status={status}
-                    nextItemStatus={nextItemStatus}
-                    token={token}
-                    className="enigma-stepper-icon-container"
-                >
-                    <StyledStepperIcon icon={icon} status={status} type={type}>
-                        {!icon ? getStatusWiseIcon(status) : <>{icon}</>}
-                    </StyledStepperIcon>
-                </StyledStepperIconContainer>
+                <StyledStepperIcon icon={icon} status={status} type={type}>
+                    {!icon ? getStatusWiseIcon(status) : <>{icon}</>}
+                </StyledStepperIcon>
+            </StyledStepperIconContainer>
 
-                <StyledStepperContent orientation={orientation} token={token}>
-                    <StyledStepperItemTitle
-                        token={token}
-                        orientation={orientation}
-                        type={type}
-                    >
-                        {label}
-                    </StyledStepperItemTitle>
-                    <StyledStepperItemDescription
-                        token={token}
-                        orientation={orientation}
-                    >
-                        {description}
-                    </StyledStepperItemDescription>
-                </StyledStepperContent>
-            </StyledStepperItemContainer>
-        </>
+            <StyledStepperContent orientation={orientation} token={token}>
+                <StyledStepperItemTitle
+                    token={token}
+                    orientation={orientation}
+                    type={type}
+                >
+                    {label}
+                </StyledStepperItemTitle>
+                <StyledStepperItemDescription
+                    token={token}
+                    orientation={orientation}
+                >
+                    {description}
+                </StyledStepperItemDescription>
+            </StyledStepperContent>
+        </StyledStepperItemContainer>
     );
 };

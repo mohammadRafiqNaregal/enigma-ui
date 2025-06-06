@@ -31,7 +31,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
     );
 
     useEffect(() => {
-        useEnigmaToken.setDesignToken(providerId, newConsumerTokens);
+        useEnigmaToken.setDesignToken(newConsumerTokens, providerId);
     }, [newConsumerTokens]);
 
     return (

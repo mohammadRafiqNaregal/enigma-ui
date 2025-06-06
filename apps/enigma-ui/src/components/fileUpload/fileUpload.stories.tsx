@@ -142,7 +142,7 @@ export const Playground: Story = {
         uploadSuccessfulMessage: "File uploaded successfully",
         maxVisibleFiles: 3,
         emptyUploadErrorMessage: "No files uploaded!",
-        children: <div>Hello World</div>,
+        children: <div>Click to upload</div>,
         modalTitle: `Uploaded files`,
         viewAllUploadsText: "View all coupons",
         beforeUpload: () => {

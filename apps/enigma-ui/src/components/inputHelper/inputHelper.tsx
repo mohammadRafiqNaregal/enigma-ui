@@ -6,7 +6,7 @@ import { InputHelperProps } from "./inputHelper.types";
 export const InputHelper = ({ children, type, ...rest }: InputHelperProps) => {
     return (
         <StyledCaption
-            type={type || TypographyTypes.secondary}
+            type={type ?? TypographyTypes.secondary}
             level={3}
             {...rest}
         >

@@ -207,7 +207,7 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
             data-testid={FILTER_MODAL_DATA_IDS.TITLE}
             tokens={tokens}
         >
-            {title}
+            <span>{title}</span>
             <Button
                 style={{ width: "24px", height: "24px" }}
                 className={modalCloseButtonClass}

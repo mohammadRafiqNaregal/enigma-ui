@@ -70,7 +70,7 @@ export const StyledInputWithTagsWrapper = styled.div<{
     border-color: ${getBorderColor};
     border-radius: ${getBorderRadius}px;
     padding: ${getPadding};
-    min-height: ${({ size }) => SizeHeightMappings[size || Size.medium]};
+    min-height: ${({ size }) => SizeHeightMappings[size ?? Size.medium]};
     box-sizing: border-box;
     column-gap: 8px;
 

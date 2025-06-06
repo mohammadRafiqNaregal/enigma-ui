@@ -14,7 +14,6 @@ import {
     StatusType,
     StepperType,
 } from "./stepper.types";
-import { spacing } from "./stepperVariables";
 
 const getLineColor = (status: StatusType, token: EnigmaTokens) => {
     switch (status) {
@@ -128,16 +127,16 @@ export const StyledStepperIconContainer = styled.div<IStyledStepperIconContainer
             getCSSValueByOrientation("2px", "100%", orientation)};
         ${({ nextItemStatus = StepperStatus.default, token }) =>
             getLineColor(nextItemStatus, token)};
-        left: ${({ orientation }) =>
+        left: ${({ orientation, token }) =>
             getCSSValueByOrientation(
-                `calc(50% + ${spacing.spacingNormal}px)`,
+                `calc(50% + ${token.spacing.spacing200})`,
                 "50%",
                 orientation
             )};
-        top: ${({ orientation }) =>
+        top: ${({ orientation, token }) =>
             getCSSValueByOrientation(
                 "50%",
-                `calc(2 * ${spacing.spacingNormal}px)`,
+                `calc(2 * ${token.spacing.spacing200}}px)`,
                 orientation
             )};
         z-index: 1;

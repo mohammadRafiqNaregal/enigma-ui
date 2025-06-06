@@ -217,13 +217,14 @@ export const FileUpload = forwardRef<UploadRef, FileUploadProps>(
         const tokens = useEnigmaToken();
 
         const [isModalOpen, setIsModalOpen] = useState(false);
-        const [uploadedFileList, setFileList] = useState(defaultFileList);
+        const [uploadedFileList, setUploadedFileList] =
+            useState(defaultFileList);
 
         useEffect(() => {
             if (!defaultFileList.length) {
                 return;
             }
-            setFileList(defaultFileList);
+            setUploadedFileList(defaultFileList);
         }, [defaultFileList]);
 
         const removeFile = useCallback(
@@ -231,13 +232,13 @@ export const FileUpload = forwardRef<UploadRef, FileUploadProps>(
                 const index = uploadedFileList.indexOf(file);
                 const newFileList = uploadedFileList.slice();
                 newFileList.splice(index, 1);
-                setFileList(newFileList);
+                setUploadedFileList(newFileList);
             },
             [uploadedFileList]
         );
 
         const handleChange: FileUploadProps["onChange"] = (info) => {
-            setFileList(info.fileList);
+            setUploadedFileList(info.fileList);
             onChange?.(info);
         };
 

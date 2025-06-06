@@ -66,5 +66,10 @@ export const StyledDivider = styled(Divider)<{ token: EnigmaTokens }>`
 export const StyledCancelButton = styled.span`
     cursor: pointer;
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
+    flex-shrink: 0;
+`;
+
+export const StyledTitle = styled.span`
+    flex-grow: 1;
 `;

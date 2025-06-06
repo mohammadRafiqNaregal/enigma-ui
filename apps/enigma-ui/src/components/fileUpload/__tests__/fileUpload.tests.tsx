@@ -67,7 +67,7 @@ describe("FileUpload", () => {
 
         await waitFor(() =>
             expect(
-                wrapper.querySelector('[role="progressbar"]')
+                wrapper.querySelector('[role="progress"]')
             ).toBeInTheDocument()
         );
     });
