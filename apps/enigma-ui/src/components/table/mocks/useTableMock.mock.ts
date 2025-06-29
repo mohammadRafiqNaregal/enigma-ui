@@ -78,6 +78,7 @@ const DEFAULT_PAGINATION_STATE = {
     totalRows: 40,
     pageSize: 10,
     pageNumber: 1,
+    showSizeChanger: false,
 };
 
 export function useTableMock(
@@ -120,7 +121,7 @@ export function useTableMock(
         { pageNumber, pageSize }: IPage,
         sortingState?: SortingState
     ) => {
-        setPagination((page) => ({ ...page, pageNumber }));
+        setPagination((page) => ({ ...page, pageNumber, pageSize }));
         fetchDevelopers(pageNumber, pageSize, sortingState);
     };
 

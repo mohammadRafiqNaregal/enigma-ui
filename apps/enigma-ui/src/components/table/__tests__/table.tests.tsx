@@ -14,6 +14,7 @@ import Table from "../table";
 import { RowSelectionType } from "../table.types";
 
 const TEST_ID = "table";
+const SIZE_CHANGER_SELECTOR = ".ant-pagination-options-size-changer";
 
 mockBrowserWindow();
 
@@ -228,6 +229,67 @@ describe("Table Pagination", () => {
             expect(paginationElement).toBeInTheDocument();
         });
     });
+
+    test.each([
+        {
+            testName:
+                "showSizeChanger not passed (default behavior - should be false)",
+            showSizeChanger: undefined,
+            paginationClassName: "table-pagination-size-changer-default",
+            shouldShow: false,
+        },
+        {
+            testName: "showSizeChanger={true} - size changer should be visible",
+            showSizeChanger: true,
+            paginationClassName: "table-pagination-size-changer-true",
+            shouldShow: true,
+        },
+        {
+            testName:
+                "showSizeChanger={false} - size changer should not be visible",
+            showSizeChanger: false,
+            paginationClassName: "table-pagination-size-changer-false",
+            shouldShow: false,
+        },
+    ])(
+        "$testName",
+        async ({ showSizeChanger, paginationClassName, shouldShow }) => {
+            const { result } = renderHook(() => useTableMock());
+            const paginationWithSizeChanger = result.current.pagination
+                ? {
+                      ...result.current.pagination,
+                      showSizeChanger: showSizeChanger,
+                  }
+                : undefined;
+            render(
+                <ThemeProvider>
+                    <Table<IDeveloper>
+                        scrollable={false}
+                        columns={result.current.columns}
+                        data={result.current.developers}
+                        pagination={paginationWithSizeChanger}
+                        rowUniqueKey="id"
+                        data-testid={TEST_ID}
+                        paginationClassName={paginationClassName}
+                    />
+                </ThemeProvider>
+            );
+            const paginationElement = document.querySelector(
+                `.${paginationClassName}`
+            );
+            await waitFor(() => {
+                expect(paginationElement).toBeInTheDocument();
+                const sizeChangerElement = paginationElement?.querySelector(
+                    SIZE_CHANGER_SELECTOR
+                );
+                if (shouldShow) {
+                    expect(sizeChangerElement).toBeInTheDocument();
+                } else {
+                    expect(sizeChangerElement).not.toBeInTheDocument();
+                }
+            });
+        }
+    );
 });
 
 describe("Table Sorting based on column", () => {
