@@ -20,6 +20,7 @@ export interface IPagination {
     pageNumber: number;
     totalRows: number;
     pageSize: number;
+    showSizeChanger?: boolean;
 }
 
 export interface IEmptyView {

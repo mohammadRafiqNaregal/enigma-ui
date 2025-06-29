@@ -36,6 +36,7 @@ function MockStory({
     selectionMode,
     onSelectionChange,
     getCheckBoxState,
+    showPageSizeChanger = false,
 }: {
     hasHiddenColumns?: boolean;
     hasPagination?: boolean;
@@ -47,6 +48,7 @@ function MockStory({
         direction: Direction
     ) => IDeveloper[];
     enableMultiRowSelection?: boolean;
+    showPageSizeChanger?: boolean;
 } & Pick<
     ITableProps<IDeveloper>,
     | "scrollable"
@@ -67,6 +69,11 @@ function MockStory({
         onPageChange,
         handleSort,
     } = useTableMock(10, onSort);
+
+    const paginationWithSizeChanger = pagination
+        ? { ...pagination, showSizeChanger: showPageSizeChanger }
+        : undefined;
+
     return (
         <ThemeProvider>
             {hasHiddenColumns && (
@@ -99,7 +106,10 @@ function MockStory({
                 rowHeight={rowHeight}
                 onRowClick={onRowClick}
                 emptyView={emptyView}
-                {...(hasPagination && { pagination, onPageChange })}
+                {...(hasPagination && {
+                    pagination: paginationWithSizeChanger,
+                    onPageChange,
+                })}
                 height={height}
                 stickyHeader={stickyHeader}
                 onSort={handleSort}
@@ -144,6 +154,10 @@ export const RowClick: Story = {
 
 export const Pagination: Story = {
     render: () => <MockStory hasPagination />,
+};
+
+export const PaginationWithPageSizeChanger: Story = {
+    render: () => <MockStory hasPagination showPageSizeChanger />,
 };
 
 export const NoData: Story = {

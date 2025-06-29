@@ -118,16 +118,17 @@ const Table = forwardRef(
                         ) : null}
                     </StyledTableWrapper>
                 </StyledTableShadowContainer>
-                {shouldPaginate ? (
+                {shouldPaginate && (
                     <Pagination
                         className={cx(paginator, paginationClassName)}
                         current={pageNumber}
                         total={totalRows}
                         pageSize={pageSize}
                         onChange={handlePageChange}
-                        showSizeChanger={false}
+                        onShowSizeChange={handlePageChange}
+                        showSizeChanger={Boolean(pagination?.showSizeChanger)}
                     />
-                ) : null}
+                )}
             </div>
         );
     }
