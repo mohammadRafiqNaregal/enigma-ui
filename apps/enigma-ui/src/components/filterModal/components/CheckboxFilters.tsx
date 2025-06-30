@@ -23,6 +23,7 @@ export interface ICheckboxFiltersProps<
     filterOptions: IFilterOption[];
     selectedFilterType: keyof T;
     selectedFilters: Partial<T>;
+    childFilters: (keyof T)[];
     setSelectedFilters: (selectedFilters: Partial<T>) => void;
 }
 
@@ -36,6 +37,7 @@ const CheckboxFilters = <T extends Record<keyof T, IFilterOption[]>>(
         filterOptions,
         errorMessage,
         selectedFilters,
+        childFilters = [],
         setSelectedFilters,
         selectedFilterType,
     } = props;
@@ -52,6 +54,9 @@ const CheckboxFilters = <T extends Record<keyof T, IFilterOption[]>>(
         } else {
             if (isEmpty(updatedFilterOptions)) {
                 delete updatedFilters[selectedFilterType];
+                childFilters.forEach(
+                    (filterKey) => delete updatedFilters[filterKey]
+                );
             } else {
                 updatedFilters[selectedFilterType] =
                     updatedFilterOptions as T[keyof T];

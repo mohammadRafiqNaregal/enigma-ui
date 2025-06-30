@@ -18,6 +18,7 @@ const mockProps: ICheckboxFiltersProps<IMockFilters> = {
         { key: "2", value: "option2", title: "Option 2" },
         { key: "3", value: "option3", title: "Option 3", isDisabled: true },
     ],
+    childFilters: [],
     selectedFilterType: "mock1",
     selectedFilters: {},
     setSelectedFilters: jest.fn(),

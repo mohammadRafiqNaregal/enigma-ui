@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { isEmpty } from "lodash";
+import { cloneDeep, isEmpty } from "lodash";
 import { CheckboxChangeEvent as ICheckboxChangeEvent } from "antd/es/checkbox";
 import { SearchOutlined } from "@phonepe/enigma-ui-icons";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
@@ -57,39 +57,40 @@ const ListFilters = <T extends Record<keyof T, IFilterOption[]>>(
     };
 
     const handleOptionClick = (selectedOption: IFilterOption) => {
-        let _updatedFilters = { ...selectedFilters };
-        if (!_updatedFilters[selectedFilterType]) {
-            _updatedFilters[selectedFilterType] =
-                [] as IFilterOption[] as T[keyof T];
-        }
-        const currentOptionIndex =
-            _updatedFilters[selectedFilterType]
-                ?.map((opt) => opt.value)
-                ?.indexOf(selectedOption.value) ?? -1;
-
+        let _updatedFilters = cloneDeep(selectedFilters);
+        let _currentAppliedFilters: IFilterOption[] = (_updatedFilters[
+            selectedFilterType
+        ] ?? []) as IFilterOption[];
+        const currentOptionIndex = _currentAppliedFilters.findIndex(
+            (ele) => ele.value === selectedOption.value
+        );
         if (!isMultiSelectEnabled) {
-            _updatedFilters[selectedFilterType] =
+            _currentAppliedFilters =
                 currentOptionIndex === -1
                     ? ([selectedOption] as T[keyof T])
                     : ([] as IFilterOption[] as T[keyof T]);
+        } else if (currentOptionIndex > -1) {
+            _currentAppliedFilters?.splice(currentOptionIndex, 1);
+
+            childFilters?.forEach((filter) => delete _updatedFilters[filter]);
         } else {
-            if (currentOptionIndex > -1) {
-                _updatedFilters[selectedFilterType]?.splice(
-                    currentOptionIndex,
-                    1
-                );
-                childFilters?.forEach(
-                    (filter) => delete _updatedFilters[filter]
-                );
-            } else {
-                _updatedFilters[selectedFilterType]?.push(selectedOption);
-            }
+            _currentAppliedFilters?.push(selectedOption);
         }
-        if (isSingleFilterMode) {
+
+        if (!isSingleFilterMode) {
+            _updatedFilters[selectedFilterType] =
+                _currentAppliedFilters as T[keyof T];
+        } else {
             _updatedFilters = {
-                [selectedFilterType]: _updatedFilters[selectedFilterType],
+                [selectedFilterType]: _currentAppliedFilters,
             } as Partial<T>;
         }
+
+        if (isEmpty(_currentAppliedFilters)) {
+            delete _updatedFilters[selectedFilterType];
+            childFilters?.forEach((filter) => delete _updatedFilters[filter]);
+        }
+
         setSelectedFilters(_updatedFilters);
     };
 
@@ -112,7 +113,7 @@ const ListFilters = <T extends Record<keyof T, IFilterOption[]>>(
                     )
             ) as T[keyof T];
         } else {
-            _updatedFilters[selectedFilterType] = [] as unknown as T[keyof T];
+            delete _updatedFilters[selectedFilterType];
         }
         setSelectedFilters(_updatedFilters);
     };

@@ -70,6 +70,7 @@ export type TFilterTypeConfig<
     mode?: (typeof FilterModes)[keyof typeof FilterModes];
     showSelectAll?: boolean;
     childFilters?: (keyof TFilters)[];
+    placeholder?: string;
     isDisabled?: TIsFilterTypeDisabled;
     onError?: (error: string) => void;
     filterOptions?: IFilterOption[];

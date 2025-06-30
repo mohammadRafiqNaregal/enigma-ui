@@ -155,9 +155,7 @@ describe("Filter Modal: ListFilters", () => {
             FILTER_MODAL_DATA_IDS.AUTOCOMPLETE_INPUT
         )[0];
         fireEvent.click(option);
-        expect(mockProps.setSelectedFilters).toHaveBeenCalledWith({
-            mock1: [],
-        });
+        expect(mockProps.setSelectedFilters).toHaveBeenCalledWith({});
     });
     test("removes selected option if clicked again, in single mode", () => {
         const { getAllByTestId } = renderComponent({
@@ -176,9 +174,7 @@ describe("Filter Modal: ListFilters", () => {
             FILTER_MODAL_DATA_IDS.AUTOCOMPLETE_INPUT
         )[0];
         fireEvent.click(option);
-        expect(mockProps.setSelectedFilters).toHaveBeenCalledWith({
-            mock1: [],
-        });
+        expect(mockProps.setSelectedFilters).toHaveBeenCalledWith({});
     });
 
     test("renders 'NOT FOUND' if no filter options are present", () => {
