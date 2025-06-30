@@ -150,6 +150,12 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
         );
         delete localSelectedFilterCopy[filterType];
 
+        const selectedFilterConfig = filterTypeConfig[filterType];
+        const childFilters = selectedFilterConfig?.childFilters ?? [];
+        childFilters.forEach((filter) => {
+            delete localSelectedFilterCopy[filter];
+        });
+
         setLocalSelectedFilters(localSelectedFilterCopy);
     };
 
@@ -226,6 +232,38 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
         );
         return isEmptyFilter ? FILTER_MESSAGES.EMPTY : FILTER_MESSAGES.INVALID;
     };
+
+    const _getFilterTypeProps = (
+        selectedFilterConfig,
+        localSelectedFilters
+    ) => {
+        return {
+            isSingleFilterMode: mode === "single",
+            selectedFilterType: selectedFilterType,
+            selectedFilters: localSelectedFilters,
+            setSelectedFilters: setLocalSelectedFilters,
+            mode: selectedFilterConfig.mode,
+            errorMessage: errorMessage,
+            filterOptions: selectedFilterConfig.filterOptions ?? [],
+            showSelectAll: selectedFilterConfig.showSelectAll,
+            showTimePicker: selectedFilterConfig.showTimePicker,
+            disabledQuickFilters:
+                selectedFilterConfig?.disabledQuickFilters || [],
+            minDate:
+                selectedFilterConfig?.minDate ??
+                dayjs().subtract(24, "month").startOf("day").valueOf(),
+            childFilters: selectedFilterConfig?.childFilters ?? [],
+            maxDate:
+                selectedFilterConfig?.maxDate ?? dayjs().endOf("day").valueOf(),
+            handleError: handleError,
+            isRequired: selectedFilterConfig?.isRequired ?? false,
+            maxAllowedRange:
+                selectedFilterConfig?.maxAllowedRange ?? MAX_ALLOWED_DATE_RANGE,
+            placeholder:
+                selectedFilterConfig?.placeholder ??
+                `Search By ${String(selectedFilterConfig?.title)}`,
+        };
+    };
     const _renderFilterRHS = () => {
         const selectedFilterConfig = filterTypeConfig[selectedFilterType];
 
@@ -263,30 +301,10 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
             );
         }
 
-        const childProps = {
-            isSingleFilterMode: mode === "single",
-            selectedFilterType: selectedFilterType,
-            selectedFilters: localSelectedFilters,
-            setSelectedFilters: setLocalSelectedFilters,
-            mode: selectedFilterConfig.mode,
-            errorMessage: errorMessage,
-            filterOptions: selectedFilterConfig.filterOptions ?? [],
-            showSelectAll: selectedFilterConfig.showSelectAll,
-            showTimePicker: selectedFilterConfig.showTimePicker,
-            disabledQuickFilters:
-                selectedFilterConfig?.disabledQuickFilters || [],
-            minDate:
-                selectedFilterConfig?.minDate ??
-                dayjs().subtract(24, "month").startOf("day").valueOf(),
-            maxDate:
-                selectedFilterConfig?.maxDate ?? dayjs().endOf("day").valueOf(),
-            handleError: handleError,
-            isRequired: selectedFilterConfig?.isRequired ?? false,
-            maxAllowedRange:
-                selectedFilterConfig?.maxAllowedRange ?? MAX_ALLOWED_DATE_RANGE,
-            placeholder: `Search by ${String(selectedFilterConfig?.key)}`,
-        };
-
+        const childProps = _getFilterTypeProps(
+            selectedFilterConfig,
+            localSelectedFilters
+        );
         switch (selectedFilterConfig.type) {
             case FILTER_TYPES.checkbox:
                 return <CheckboxFilters<T> {...childProps} />;
