@@ -1,13 +1,8 @@
 export interface ICustomTokens {
-    /**
-     * @deprecated
-     */
     Select?: {
         colorBgFillSubtle?: string;
     };
-    /**
-     * @deprecated
-     */
+
     Chips?: {
         colorBorder?: string;
         colorText?: string;

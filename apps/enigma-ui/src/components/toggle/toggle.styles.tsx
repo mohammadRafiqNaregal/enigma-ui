@@ -1,6 +1,5 @@
 import styled from "@emotion/styled";
 import { Switch } from "antd";
-import { addStyles } from "@utils/themeUtils";
 import { ConsumerTokens } from "@type/tokens";
 
 export const StyledToggle = styled(Switch)<{ tokens: ConsumerTokens }>`
@@ -13,27 +12,30 @@ export const StyledToggle = styled(Switch)<{ tokens: ConsumerTokens }>`
 
     background-color: ${Toggle.toggleTrackBg};
     
-    ${addStyles(
-        `
+     ${
+         disabled
+             ? `
             background-color: ${Toggle.toggleTrackBgDisabled};
 
             .ant-switch-handle::before {
-               background-color: ${Toggle.toggleKnobSurfaceDisabled};
+                background-color: ${Toggle.toggleKnobSurfaceDisabled};
             }
-        `,
-        disabled ?? false
-    )}
-
-    ${addStyles(
         `
+             : ""
+     }
+      ${
+          !disabled
+              ? `
             && {
                 &:hover {
                     background-color: ${Toggle.toggleTrackBgHover};
                 }
             }
-    `,
-        !disabled
-    )}
+        `
+              : ""
+      }
+        
+  
 
     
      

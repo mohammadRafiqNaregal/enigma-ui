@@ -49,14 +49,16 @@ export const ThemeSwitcher = ({ active }: Partial<IAddonRenderProps>) => {
         },
     ];
 
+    const getTooltip = ({ onHide }) => {
+        return <TooltipLinkList links={getItems(onHide)} />;
+    };
+
     return (
         <WithTooltip
             placement="bottom"
             trigger="click"
             closeOnOutsideClick
-            tooltip={({ onHide }) => (
-                <TooltipLinkList links={getItems(onHide)} />
-            )}
+            tooltip={getTooltip}
             closeOnTriggerHidden
         >
             <IconButton

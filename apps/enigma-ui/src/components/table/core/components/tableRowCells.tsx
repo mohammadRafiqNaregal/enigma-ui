@@ -1,4 +1,4 @@
-import React from "react";
+import React, { MouseEvent } from "react";
 import { flexRender, Row } from "@tanstack/react-table";
 import { StyledCell } from "../../table.styles";
 import { IColumnMeta, ITableProps } from "../../table.types";
@@ -8,6 +8,14 @@ function TableRowCells<T>({
     rowHeight,
     columnClassName = "",
 }: Pick<ITableProps<T>, "rowHeight" | "columnClassName"> & { row: Row<T> }) {
+    const getCellProps = (isActionColumn: boolean, cellClassName?: string) => {
+        return {
+            onClick: (e: MouseEvent<HTMLDivElement>) => {
+                if (isActionColumn) e.stopPropagation();
+            },
+            className: cellClassName,
+        };
+    };
     return (
         <>
             {row
@@ -26,10 +34,10 @@ function TableRowCells<T>({
                                 className={columnClassName}
                             >
                                 <div
-                                    onClick={(e) => {
-                                        if (isActionColumn) e.stopPropagation();
-                                    }}
-                                    className={cellClassName}
+                                    {...getCellProps(
+                                        isActionColumn,
+                                        cellClassName
+                                    )}
                                 >
                                     {flexRender(columnDef.cell, getContext())}
                                 </div>

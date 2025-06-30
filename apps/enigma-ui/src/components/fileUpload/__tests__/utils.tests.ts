@@ -50,7 +50,7 @@ describe("downloadFile function", () => {
         const fileName = "test.txt";
         const dataUrl = "data:text/plain;base64,SGVsbG8sIFdvcmxkIQ==";
         const createElementSpy = jest.spyOn(document, "createElement");
-        const anchorElement = document.createElement("a") as HTMLAnchorElement;
+        const anchorElement = document.createElement("a");
 
         createElementSpy.mockReturnValue(anchorElement);
 

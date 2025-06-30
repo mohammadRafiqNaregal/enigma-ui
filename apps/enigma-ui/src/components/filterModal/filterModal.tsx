@@ -69,8 +69,8 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
     } = props;
     const tokens: EnigmaTokens = useEnigmaToken();
 
-    const filterItemsArr = useMemo(
-        () => Object.values(filterTypeConfig) as Array<TFilterTypeConfig<T>>,
+    const filterItemsArr: Array<TFilterTypeConfig<T>> = useMemo(
+        () => Object.values(filterTypeConfig),
         [filterTypeConfig]
     );
 

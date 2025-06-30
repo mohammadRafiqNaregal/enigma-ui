@@ -7,12 +7,9 @@ import { Size } from "@type/sizing";
 import { InputHelper } from "@components/inputHelper";
 import { InputLabel } from "@components/inputLabel";
 import { antdStatusMap, helperTextMap } from "@constants/input";
-import {
-    StyledDropdown,
-    StyledSelect,
-    StyledSelectWrapper,
-} from "./select.styles";
+import { StyledSelect, StyledSelectWrapper } from "./select.styles";
 import { OptionProps, SelectProps, SelectType } from "./select.types";
+import getDropdownList from "./dropdownList";
 
 const DEFAULT_SELECT_CLASSNAME = "enigma-select-default";
 
@@ -70,9 +67,7 @@ export const Select = forwardRef<BaseSelectRef, SelectProps>(
                         ) : undefined
                     }
                     disabled={disabled}
-                    dropdownRender={(children) => (
-                        <StyledDropdown>{children}</StyledDropdown>
-                    )}
+                    dropdownRender={getDropdownList}
                     status={antdStatusMap[status]}
                     loading={loading}
                     {...rest}

@@ -27,17 +27,20 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
             setSelected(selectedExternal);
         }, [selectedExternal]);
 
+        const handleChipClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+            const isSelectable = !suffix || selectableWhenSuffix;
+            if (isSelectable) {
+                setSelected(!selected);
+                onClick?.(e, !selected);
+            } else {
+                onClick?.(e);
+            }
+        };
+
         return (
             <StyledChip
                 token={token}
-                onClick={(e) => {
-                    if (!suffix || selectableWhenSuffix) {
-                        setSelected(!selected);
-                        onClick?.(e, !selected);
-                    } else {
-                        onClick?.(e);
-                    }
-                }}
+                onClick={handleChipClick}
                 selected={(!suffix || selectableWhenSuffix) && selected}
                 hasPrefix={Boolean(prefix)}
                 hasSuffix={Boolean(suffix)}

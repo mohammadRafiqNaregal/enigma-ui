@@ -58,9 +58,8 @@ const ListFilters = <T extends Record<keyof T, IFilterOption[]>>(
 
     const handleOptionClick = (selectedOption: IFilterOption) => {
         let _updatedFilters = cloneDeep(selectedFilters);
-        let _currentAppliedFilters: IFilterOption[] = (_updatedFilters[
-            selectedFilterType
-        ] ?? []) as IFilterOption[];
+        let _currentAppliedFilters: IFilterOption[] =
+            _updatedFilters[selectedFilterType] ?? [];
         const currentOptionIndex = _currentAppliedFilters.findIndex(
             (ele) => ele.value === selectedOption.value
         );
