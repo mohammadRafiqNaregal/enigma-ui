@@ -11,22 +11,28 @@ stages:
     rules:
         - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
-.publish_rules: &publish_rules
-    rules:
-        - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-          when: manual
-          variables:
-              REGISTRY_URL: "https://artifactory.phonepe.com/repository/npm-releases"
-        - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
-          when: manual
-          variables:
-              REGISTRY_URL: "https://artifactory.phonepe.com/repository/npm-snapshots"
-        - when: never
-
-image: docker.phonepe.com/web/ci-docker:0724
+image: docker.phonepe.com/pp-runner-web:jammy-node-20
 
 before_script:
     - n 20
+
+.storybook_build_script:
+    script:
+        - export BUILD_EPOCH_MS=$(($(date +%s%N)/1000000))
+        - export DOCKER_HUB_URL="stg-docker.phonepe.com"
+        - export VERSION="1.0.0-${FEATURE_ENV}"
+        - export APP="enigma-ui-storybook"
+        - docker build -f apps/enigma-ui/Dockerfile --build-arg FEATURE_ENV=$FEATURE_ENV --build-arg BUILD_EPOCH_MS=$BUILD_EPOCH_MS --build-arg CI_COMMIT_SHORT_SHA=$CI_COMMIT_SHORT_SHA --build-arg CI_COMMIT_BRANCH=$CI_COMMIT_BRANCH -t $DOCKER_HUB_URL/$APP:$VERSION .
+        - docker push $DOCKER_HUB_URL/$APP:$VERSION
+        - docker image rm $DOCKER_HUB_URL/$APP:$VERSION
+
+.enigma-ui-publish:
+    script:
+        - cd apps/enigma-ui
+        - pnpm install --frozen-lockfile
+        - pnpm build
+        - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
+        - pnpm publish --git-checks=false --publish-branch=$CI_COMMIT_REF_NAME
 
 eslint:
     stage: quality
@@ -46,18 +52,27 @@ sonar-scanner-enigma:
         - pnpm test
         - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
 
-build-storybook:
-    <<: [*default_tag, *publish_rules]
+build-storybook-stage:
+    <<: [*default_tag]
     allow_failure: false
     stage: build
-    script:
-        - cd apps/enigma-ui
-        - pnpm install --frozen-lockfile
-        - pnpm build-storybook
-        - export APP_VERSION=$(node -p "require('./package.json').version")
-        - DOCKER_TAG="${APP_VERSION}_${CI_PIPELINE_IID}"
-        - IMAGE_TAG=${DOCKER_TAG} ci-docker
-        - echo $DOCKER_TAG
+    when: manual
+    extends: .storybook_build_script
+    variables:
+        FEATURE_ENV: "staging"
+
+build-storybook-prod:
+    <<: [*default_tag]
+    allow_failure: false
+    stage: build
+    when: manual
+    extends: .storybook_build_script
+    variables:
+        FEATURE_ENV: "prod"
+    only:
+        refs:
+            - master
+            - develop
 
 # For Enigma UI Icons
 sonar-scanner-enigma-icons:
@@ -72,23 +87,39 @@ sonar-scanner-enigma-icons:
         - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
 
 #Publish Snapshot for icons
-enigma-icons-publish:
-    <<: [*default_tag, *publish_rules]
+enigma-icons-publish-prod:
+    <<: [*default_tag]
     stage: publish
+    when: manual
     script:
         - cd apps/enigma-ui-icons
         - pnpm install --frozen-lockfile
         - pnpm build
         - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
         - pnpm publish --no-git-checks
+    variables:
+        REGISTRY_URL: "https://artifactory.phonepe.com/repository/npm-releases"
+    only:
+        refs:
+            - master
 
-#Publish Snapshot for enigma ui
-enigma-ui-publish:
-    <<: [*default_tag, *publish_rules]
+#Publish prod for enigma ui
+enigma-ui-publish-prod:
+    <<: [*default_tag]
     stage: publish
-    script:
-        - cd apps/enigma-ui
-        - pnpm install --frozen-lockfile
-        - pnpm build
-        - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
-        - pnpm publish --git-checks=false --publish-branch=$CI_COMMIT_REF_NAME
+    when: manual
+    extends: .enigma-ui-publish
+    variables:
+        REGISTRY_URL: "https://artifactory.phonepe.com/repository/npm-releases"
+    only:
+        refs:
+            - master
+
+#Publish stage for enigma ui
+enigma-ui-publish-stage:
+    <<: [*default_tag]
+    stage: publish
+    when: manual
+    extends: .enigma-ui-publish
+    variables:
+        REGISTRY_URL: "https://artifactory.phonepe.com/repository/npm-snapshots"

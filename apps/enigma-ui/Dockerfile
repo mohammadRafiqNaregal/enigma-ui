@@ -1,18 +1,29 @@
-FROM docker.phonepe.com:5000/pp-jammy-nodejs-20
+FROM docker.phonepe.com:5000/pp-jammy-nodejs-20 AS build-deps
 
-COPY --chmod=0755 proxy.conf /etc/apt/apt.conf.d/proxy.conf
-RUN apt-get update && apt-get install build-essential nginx -y
+WORKDIR /enigma-ui-storybook
 
-WORKDIR /enigma-ui
+COPY . ./
 
-# Copy build
-COPY storybook-static/ ./
+RUN pnpm i --frozen-lockfile
 
-RUN chmod -R 0755 ./
+WORKDIR /enigma-ui-storybook/apps/enigma-ui
 
-COPY --chmod=0755 nginx-conf/nginx.conf /etc/nginx/sites-available/phonepe.conf
+ARG FEATURE_ENV
+ARG CI_COMMIT_SHORT_SHA
+ARG CI_COMMIT_BRANCH
+ARG BUILD_EPOCH_MS
 
-RUN rm /etc/nginx/sites-available/default && rm /etc/nginx/sites-enabled/default \
-	&& ln -s /etc/nginx/sites-available/phonepe.conf /etc/nginx/sites-enabled/phonepe.conf
+ENV STORYBOOK_FEATURE_ENV=${FEATURE_ENV}
+ENV STORYBOOK_CI_COMMIT_SHORT_SHA=${CI_COMMIT_SHORT_SHA}
+ENV STORYBOOK_BUILD_EPOCH_MS=${BUILD_EPOCH_MS}
+ENV STORYBOOK_CI_COMMIT_BRANCH=${CI_COMMIT_BRANCH}
 
-CMD nginx -g "daemon off;"
+RUN pnpm build-storybook 
+
+
+FROM docker.phonepe.com/pp-alpine-nginx
+COPY --from=build-deps /enigma-ui-storybook/apps/enigma-ui/storybook-static /usr/share/nginx/html
+COPY --from=build-deps /enigma-ui-storybook/apps/enigma-ui/nginx-conf/nginx.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]

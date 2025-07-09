@@ -1,5 +1,6 @@
 import { addons, types } from "@storybook/manager-api";
 import { ThemeSwitcher } from "../src/docs/Theming/themeSwitcher";
+import StorybookHeader from "./StorybookHeader";
 
 addons.setConfig({
     sidebar: {
@@ -16,5 +17,12 @@ addons.register("theme-switcher", () => {
         type: types.TOOL,
         title: "Theme Switcher",
         render: ThemeSwitcher,
+    });
+});
+
+addons.register("custom-header", () => {
+    addons.add("custom-header/sidebar", {
+        type: types.experimental_SIDEBAR_TOP,
+        render: StorybookHeader,
     });
 });
