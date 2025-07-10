@@ -14,9 +14,9 @@ import {
 import { ModalProps } from "./modal.types";
 
 export const ModalWidthMappings = {
-    small: 416,
-    medium: 572,
-    large: 640,
+    small: 400,
+    medium: 640,
+    large: 960,
 };
 
 const DEFAULT_FOOTER_BUTTON_PROPS: ButtonProps = {

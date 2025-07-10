@@ -78,5 +78,7 @@ export {
 } from "@components/filterModal";
 
 export { SideDrawer, SideDrawerProps } from "@components/sideDrawer";
+export { Counter, CounterProps } from "@components/counter";
+export { ConsumerTokens } from "@type/tokens";
 // Hooks
 export { useConsumerToken as useToken } from "./hooks/useConsumerToken";
