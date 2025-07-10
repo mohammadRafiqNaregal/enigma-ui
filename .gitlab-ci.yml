@@ -54,7 +54,7 @@ sonar-scanner-enigma:
 
 build-storybook-stage:
     <<: [*default_tag]
-    allow_failure: false
+    allow_failure: true
     stage: build
     when: manual
     extends: .storybook_build_script
@@ -63,7 +63,7 @@ build-storybook-stage:
 
 build-storybook-prod:
     <<: [*default_tag]
-    allow_failure: false
+    allow_failure: true
     stage: build
     when: manual
     extends: .storybook_build_script
