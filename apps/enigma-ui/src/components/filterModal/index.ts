@@ -1,3 +1,3 @@
 export * from "./filterModal";
 export * from "./filterModal.types";
-export { FILTER_OPTIONS } from "./filterModal.constants";
+export { DATE_FILTER_OPTIONS } from "./filterModal.constants";

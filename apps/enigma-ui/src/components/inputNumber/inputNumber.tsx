@@ -1,6 +1,6 @@
 import React, { forwardRef, useRef, useImperativeHandle } from "react";
 import { Size } from "@type/sizing";
-import { InputHelper } from "@components/inputHelper";
+import { HelperText } from "@components/helperText";
 import { InputLabel } from "@components/inputLabel";
 import { antdStatusMap, helperTextMap } from "@constants/input";
 import { StyledInputNumber } from "./inputNumber.styles";
@@ -45,9 +45,9 @@ export const InputNumber = forwardRef(
                     {...rest}
                 />
                 {helperText && (
-                    <InputHelper type={helperTextMap[status] || status}>
+                    <HelperText type={helperTextMap[status] || status}>
                         {helperText}
-                    </InputHelper>
+                    </HelperText>
                 )}
             </div>
         );

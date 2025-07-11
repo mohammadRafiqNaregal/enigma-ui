@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import dayjs, { Dayjs as IDayJs } from "dayjs";
-import { isEqual, merge } from "lodash";
+import { isEqual, merge, cloneDeep } from "lodash";
 import isoWeek from "dayjs/plugin/isoWeek";
 import {
     IDateRangeFilter,
@@ -8,7 +8,7 @@ import {
     IFilterOption,
 } from "../filterModal.types";
 import {
-    FILTER_OPTIONS,
+    DATE_FILTER_OPTIONS,
     FILTERS_FUNCTIONAL_DATE_FORMAT,
     FILTERS_TIME_FORMAT,
 } from "../filterModal.constants";
@@ -38,7 +38,7 @@ const useDateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
         rangeType: "custom",
     };
     const focusedRef = useRef("to");
-    const filterOptions = Object.values(FILTER_OPTIONS).filter(
+    const filterOptions = Object.values(DATE_FILTER_OPTIONS).filter(
         (el: IFilterOption) =>
             !disabledQuickFilters.includes(el.key as IDisableQuickFilter)
     ) as Array<IFilterOption>;
@@ -60,50 +60,50 @@ const useDateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
         };
         switch (filterItem.value) {
             // use enum variables
-            case FILTER_OPTIONS.past6months.value:
+            case DATE_FILTER_OPTIONS.past6months.value:
                 data = {
                     ...data,
                     from: endDate.subtract(6, "month").startOf("day").valueOf(),
                     to: endDate.endOf("day").valueOf(),
                 };
                 break;
-            case FILTER_OPTIONS.past3months.value:
+            case DATE_FILTER_OPTIONS.past3months.value:
                 data = {
                     ...data,
                     from: endDate.subtract(3, "month").startOf("day").valueOf(),
                     to: endDate.endOf("day").valueOf(),
                 };
                 break;
-            case FILTER_OPTIONS.month.value:
+            case DATE_FILTER_OPTIONS.month.value:
                 data = {
                     ...data,
                     from: endDate.startOf("month").valueOf(),
                     to: endDate.endOf("month").valueOf(),
                 };
                 break;
-            case FILTER_OPTIONS.week.value:
+            case DATE_FILTER_OPTIONS.week.value:
                 data = {
                     ...data,
                     from: endDate.startOf("isoWeek").valueOf(),
                     to: endDate.endOf("isoWeek").valueOf(),
                 };
                 break;
-            case FILTER_OPTIONS.yesterday.value:
+            case DATE_FILTER_OPTIONS.yesterday.value:
                 data = {
                     ...data,
                     from: endDate.subtract(1, "day").startOf("day").valueOf(),
                     to: endDate.subtract(1, "day").endOf("day").valueOf(),
                 };
                 break;
-            case FILTER_OPTIONS.tomorrow.value:
+            case DATE_FILTER_OPTIONS.tomorrow.value:
                 data = {
                     ...data,
                     from: endDate.add(1, "day").startOf("day").valueOf(),
                     to: endDate.add(1, "day").endOf("day").valueOf(),
                 };
                 break;
-            case FILTER_OPTIONS.custom.value:
-            case FILTER_OPTIONS.today.value:
+            case DATE_FILTER_OPTIONS.custom.value:
+            case DATE_FILTER_OPTIONS.today.value:
             default:
                 data = {
                     ...data,
@@ -123,31 +123,38 @@ const useDateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
 
     useEffect(() => {
         if (!isEqual(localSelectedFilter, _currentFilter)) {
-            let initFilter = merge(localSelectedFilter, _currentFilter);
+            let initFilter = cloneDeep(
+                merge(localSelectedFilter, _currentFilter)
+            );
 
             if (_currentFilter?.rangeType !== "custom") {
-                initFilter = merge(
-                    initFilter,
-                    _getDateRange({ value: _currentFilter?.rangeType })
+                initFilter = cloneDeep(
+                    merge(
+                        initFilter,
+                        _getDateRange({ value: _currentFilter?.rangeType })
+                    )
                 );
             }
 
             setLocalSelectedFilter(
-                merge(initFilter, {
-                    to: initFilter.to,
-                    from: initFilter.from,
-                })
+                cloneDeep(
+                    merge(initFilter, {
+                        to: initFilter.to,
+                        from: initFilter.from,
+                    })
+                )
             );
 
             if (!isEqual(initFilter, _currentFilter)) {
                 setSelectedFilters({
                     ...(isSingleFilterMode ? {} : selectedFilters),
                     [selectedFilterType]: [
-                        merge(initFilter, {
-                            ...initFilter,
-                            from: initFilter.from.valueOf(),
-                            to: initFilter.to.valueOf(),
-                        }),
+                        cloneDeep(
+                            merge(initFilter, {
+                                from: initFilter.from.valueOf(),
+                                to: initFilter.to.valueOf(),
+                            })
+                        ),
                     ],
                 });
             }

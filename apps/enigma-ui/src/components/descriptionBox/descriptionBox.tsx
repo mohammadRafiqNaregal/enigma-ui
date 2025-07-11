@@ -2,7 +2,7 @@ import React, { forwardRef } from "react";
 import { TextAreaRef } from "antd/es/input/TextArea";
 import { Size } from "@type/sizing";
 import { Input } from "@components/input";
-import { InputHelper } from "@components/inputHelper";
+import { HelperText } from "@components/helperText";
 import { InputLabel } from "@components/inputLabel";
 import { antdStatusMap, helperTextMap } from "@constants/input";
 import { DescriptionBoxProps } from "./descriptionBox.types";
@@ -31,9 +31,9 @@ export const DescriptionBox = forwardRef<TextAreaRef, DescriptionBoxProps>(
                     {...rest}
                 />
                 {helperText && (
-                    <InputHelper type={helperTextMap[status] || status}>
+                    <HelperText type={helperTextMap[status] || status}>
                         {helperText}
-                    </InputHelper>
+                    </HelperText>
                 )}
             </div>
         );

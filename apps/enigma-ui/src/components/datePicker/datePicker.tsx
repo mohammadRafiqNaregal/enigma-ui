@@ -1,6 +1,6 @@
 import React, { forwardRef } from "react";
 import { Size } from "@type/sizing";
-import { InputHelper } from "@components/inputHelper";
+import { HelperText } from "@components/helperText";
 import { InputLabel } from "@components/inputLabel";
 import { CalenderIcon } from "@assets/icons";
 import { antdStatusMap, helperTextMap } from "@constants/input";
@@ -33,12 +33,12 @@ export const DatePicker = forwardRef(
                     {...rest}
                 ></StyledDatePicker>
                 {helperText && (
-                    <InputHelper
+                    <HelperText
                         type={helperTextMap[status] || status}
                         disabled={disabled}
                     >
                         {helperText}
-                    </InputHelper>
+                    </HelperText>
                 )}
             </div>
         );

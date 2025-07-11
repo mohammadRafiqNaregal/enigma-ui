@@ -55,7 +55,7 @@ export const TIMEPICKER_COMMON_PROPS = {
     use12Hours: true,
 };
 
-export const FILTER_OPTIONS = {
+export const DATE_FILTER_OPTIONS = {
     past6months: {
         value: "past6months",
         key: "past6months",

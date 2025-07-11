@@ -1,7 +1,7 @@
 import React, { forwardRef } from "react";
 import { TimePicker as AntdTimepicker } from "antd";
 import { Size } from "@type/sizing";
-import { InputHelper } from "@components/inputHelper";
+import { HelperText } from "@components/helperText";
 import { InputLabel } from "@components/inputLabel";
 import { ClockIcon } from "@assets/icons";
 import { antdStatusMap, helperTextMap } from "@constants/input";
@@ -34,12 +34,12 @@ export const TimePicker = forwardRef(
                     suffixIcon={<ClockIcon width={16} height={16} />}
                 />
                 {helperText && (
-                    <InputHelper
+                    <HelperText
                         type={helperTextMap[status] || status}
                         disabled={disabled}
                     >
                         {helperText}
-                    </InputHelper>
+                    </HelperText>
                 )}
             </div>
         );

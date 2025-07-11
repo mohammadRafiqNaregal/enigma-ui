@@ -4,7 +4,7 @@ import { Select as AntdSelect } from "antd";
 import { BaseSelectRef } from "rc-select";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Size } from "@type/sizing";
-import { InputHelper } from "@components/inputHelper";
+import { HelperText } from "@components/helperText";
 import { InputLabel } from "@components/inputLabel";
 import { antdStatusMap, helperTextMap } from "@constants/input";
 import { StyledSelect, StyledSelectWrapper } from "./select.styles";
@@ -75,12 +75,12 @@ export const Select = forwardRef<BaseSelectRef, SelectProps>(
                     {children}
                 </StyledSelect>
                 {helperText && (
-                    <InputHelper
+                    <HelperText
                         type={helperTextMap[status] || status}
                         disabled={disabled}
                     >
                         {helperText}
-                    </InputHelper>
+                    </HelperText>
                 )}
             </StyledSelectWrapper>
         );

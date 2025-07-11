@@ -11,6 +11,8 @@ import { EnigmaTokens } from "@type/tokens";
 import { Button } from "@components/button";
 import { Tooltip } from "@components/tooltip";
 import { Loader } from "@components/loader";
+import { HelperText } from "@components/helperText";
+import { TypographyTypes } from "@components/typography";
 import {
     filterModalFooterClass,
     filterModalBodyClass,
@@ -26,10 +28,10 @@ import {
     StyledCustomFilterRenderer,
     StyledLoaderWrapper,
     removeClass,
-    getErrorClassName,
     FilterRendererWrapper,
     errorIcon,
     errorTitle,
+    getFooterClassName,
 } from "./filterModal.styles";
 import {
     IFilterModalProps,
@@ -262,6 +264,7 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
             placeholder:
                 selectedFilterConfig?.placeholder ??
                 `Search By ${String(selectedFilterConfig?.title)}`,
+            helperText: selectedFilterConfig?.helperText ?? "",
         };
     };
     const _renderFilterRHS = () => {
@@ -366,6 +369,30 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
 
         return <FilterCountPlaceHolder />;
     };
+
+    const _renderFooter = () => {
+        if (isLoading) return null;
+        const { helperText = "" } = filterTypeConfig[selectedFilterType];
+        const errorText = errorMessage[selectedFilterType];
+        if (errorText) {
+            return (
+                <HelperText
+                    className={getFooterClassName(tokens)}
+                    type={TypographyTypes.danger}
+                >
+                    {errorText}
+                </HelperText>
+            );
+        }
+        if (helperText) {
+            return (
+                <HelperText className={getFooterClassName(tokens)}>
+                    Note: {helperText}
+                </HelperText>
+            );
+        }
+        return null;
+    };
     return (
         <StyledFilterModal
             data-testid={FILTER_MODAL_DATA_IDS.MODAL}
@@ -434,11 +461,7 @@ export const FilterModal = <T extends Record<keyof T, IFilterOption[]>>(
             </StyledFilterMenuWrapper>
             <FilterRendererWrapper>
                 {_renderFilterRHS()}
-                {!isLoading && errorMessage[selectedFilterType] ? (
-                    <div className={getErrorClassName(tokens)}>
-                        {errorMessage[selectedFilterType]}
-                    </div>
-                ) : null}
+                {_renderFooter()}
             </FilterRendererWrapper>
         </StyledFilterModal>
     );

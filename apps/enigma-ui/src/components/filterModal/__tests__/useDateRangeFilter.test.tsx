@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import dayjs from "dayjs";
 import useDateRangeFilter from "../components/useDateRangeFilter";
-import { FILTER_OPTIONS } from "../filterModal.constants";
+import { DATE_FILTER_OPTIONS } from "../filterModal.constants";
 
 describe("useDateRangeFilter", () => {
     let setSelectedFiltersMock: jest.Mock;
@@ -43,7 +43,7 @@ describe("useDateRangeFilter", () => {
 
     it("should update filter on chip click (quick filters)", () => {
         const { result } = setup();
-        const filterItem = FILTER_OPTIONS.past3months;
+        const filterItem = DATE_FILTER_OPTIONS.past3months;
 
         act(() => {
             result.current.handleChipClick(filterItem);

@@ -1,6 +1,6 @@
 import React, { forwardRef } from "react";
 import { Size } from "@type/sizing";
-import { InputHelper } from "@components/inputHelper";
+import { HelperText } from "@components/helperText";
 import { InputLabel } from "@components/inputLabel";
 import { CalenderIcon } from "@assets/icons";
 import { antdStatusMap } from "@constants/input";
@@ -40,12 +40,12 @@ export const RangePicker = forwardRef(
                     {...rest}
                 ></StyledRangePicker>
                 {helperText && (
-                    <InputHelper
+                    <HelperText
                         disabled={isAllDisabled}
                         type={helperTextMap[status] || status}
                     >
                         {helperText}
-                    </InputHelper>
+                    </HelperText>
                 )}
             </div>
         );

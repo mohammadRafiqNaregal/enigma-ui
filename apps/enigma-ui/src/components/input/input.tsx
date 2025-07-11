@@ -3,7 +3,7 @@ import { Input as AntdInput, InputRef } from "antd";
 import { TextAreaProps } from "antd/es/input";
 import { TextAreaRef } from "antd/es/input/TextArea";
 import { Size } from "@type/sizing";
-import { InputHelper } from "@components/inputHelper";
+import { HelperText } from "@components/helperText";
 import { InputLabel } from "@components/inputLabel";
 import { antdStatusMap, helperTextMap } from "@constants/input";
 import { StyledInputContainer } from "./input.styles";
@@ -82,12 +82,12 @@ const InternalInput = forwardRef<InputRef, InputProps>(
                 </StyledInputContainer>
 
                 {helperText && (
-                    <InputHelper
+                    <HelperText
                         type={helperTextMap[status] || status}
                         disabled={disabled}
                     >
                         {helperText}
-                    </InputHelper>
+                    </HelperText>
                 )}
             </div>
         );

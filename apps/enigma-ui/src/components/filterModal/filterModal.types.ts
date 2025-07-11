@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { ModalProps } from "@components/modal";
-import { FILTER_OPTIONS } from "./filterModal.constants";
+import { DATE_FILTER_OPTIONS } from "./filterModal.constants";
 
 export const FilterModes = {
     single: "single",
@@ -25,7 +25,7 @@ export interface IFilterOption<TValue = string> {
     options?: IFilterOption<TValue>[] | Map<string, IFilterOption<TValue>>;
     from?: number;
     to?: number;
-    rangeType?: keyof typeof FILTER_OPTIONS;
+    rangeType?: keyof typeof DATE_FILTER_OPTIONS;
 }
 
 export type TIsFilterTypeDisabled = <T>(filters: Partial<T>) => {
@@ -41,7 +41,7 @@ interface ICustomFiltersProps<T extends Record<keyof T, IFilterOption[]>> {
     selectedFilters: Partial<T>;
     setSelectedFilters: (selectedFilters: Partial<T>) => void;
 }
-export type IDisableQuickFilter = keyof typeof FILTER_OPTIONS;
+export type IDisableQuickFilter = keyof typeof DATE_FILTER_OPTIONS;
 
 export type TErrorData<T> = {
     iserror: boolean;
@@ -77,6 +77,7 @@ export type TFilterTypeConfig<
     minDate?: number;
     maxDate?: number;
     maxAllowedRange?: number;
+    helperText?: string;
     isRequired?: boolean;
     showTimePicker?: boolean;
     disabledQuickFilters?: Array<IDisableQuickFilter>;

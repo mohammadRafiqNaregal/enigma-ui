@@ -27,6 +27,7 @@ export interface IListFiltersProps<T extends Record<keyof T, IFilterOption[]>> {
     inputProps?: IInputProps;
     placeholder?: string;
     errorMessage?: Partial<TErrorMessages<T>>;
+    helperText?: string;
 }
 
 const ListFilters = <T extends Record<keyof T, IFilterOption[]>>(
@@ -44,6 +45,7 @@ const ListFilters = <T extends Record<keyof T, IFilterOption[]>>(
         inputProps: parentInputProps = {},
         placeholder,
         errorMessage,
+        helperText,
     } = props;
     const tokens = useEnigmaToken();
 
@@ -193,7 +195,11 @@ const ListFilters = <T extends Record<keyof T, IFilterOption[]>>(
         }
 
         return (
-            <StyledList hasError={Boolean(errorMessage?.[selectedFilterType])}>
+            <StyledList
+                showFooter={Boolean(
+                    errorMessage?.[selectedFilterType] ?? helperText
+                )}
+            >
                 {optionsRenderer}
             </StyledList>
         );

@@ -1,9 +1,9 @@
 import React from "react";
 import { TypographyTypes } from "@components/typography";
-import { StyledCaption } from "./inputHelper.styles";
-import { InputHelperProps } from "./inputHelper.types";
+import { StyledCaption } from "./helperText.styles";
+import { HelperTextProps } from "./helperText.types";
 
-export const InputHelper = ({ children, type, ...rest }: InputHelperProps) => {
+export const HelperText = ({ children, type, ...rest }: HelperTextProps) => {
     return (
         <StyledCaption
             type={type ?? TypographyTypes.secondary}
@@ -15,4 +15,4 @@ export const InputHelper = ({ children, type, ...rest }: InputHelperProps) => {
     );
 };
 
-InputHelper.displayName = "InputHelper";
+HelperText.displayName = "HelperText";

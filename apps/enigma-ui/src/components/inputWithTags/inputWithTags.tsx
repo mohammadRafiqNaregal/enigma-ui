@@ -9,7 +9,7 @@ import { XOutlined } from "@phonepe/enigma-ui-icons";
 import { InputRef } from "antd";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Size } from "@type/sizing";
-import { InputHelper } from "@components/inputHelper";
+import { HelperText } from "@components/helperText";
 import { InputLabel } from "@components/inputLabel";
 import { Chip } from "@components/chip";
 import { antdStatusMap, helperTextMap } from "@constants/input";
@@ -149,9 +149,9 @@ export const InputWithTags = forwardRef<InputRef, InputWithTagsProps>(
                 </StyledInputWithTagsWrapper>
 
                 {helperText && (
-                    <InputHelper type={helperTextMap[status] || status}>
+                    <HelperText type={helperTextMap[status] || status}>
                         {helperText}
-                    </InputHelper>
+                    </HelperText>
                 )}
             </div>
         );

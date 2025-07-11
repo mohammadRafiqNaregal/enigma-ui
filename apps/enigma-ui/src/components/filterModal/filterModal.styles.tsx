@@ -69,12 +69,11 @@ export const removeClass = className`
     justify-content: center;
     opacity: 0;
 `;
-export const getErrorClassName = (tokens: EnigmaTokens) => className`
-   color: ${tokens.color.text.textDanger};
+export const getFooterClassName = (tokens: EnigmaTokens) => className`
    padding: ${tokens.spacing.spacing100} ${tokens.spacing.spacing200};
 `;
 export const errorTitle = (tokens: EnigmaTokens) => className`
-    color:${tokens.color.icon.iconDanger};
+    color:${tokens.color.text.textDanger};
 `;
 
 export const errorIcon = className`
@@ -316,11 +315,11 @@ export const chipFilterItemClass = (tokens: EnigmaTokens) => className`
     }
 `;
 
-export const StyledList = styled.ul<{ hasError: boolean }>`
+export const StyledList = styled.ul<{ showFooter: boolean }>`
     list-style: none;
     margin: 0;
     padding: 0;
-    max-height: ${({ hasError }) => (hasError ? "383px" : "420px")};
+    max-height: ${({ showFooter }) => (showFooter ? "383px" : "420px")};
     overflow-y: auto;
 `;
 export const listItemWrapperClass = className`
