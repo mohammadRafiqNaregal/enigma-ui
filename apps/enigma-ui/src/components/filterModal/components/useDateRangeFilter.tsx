@@ -183,13 +183,23 @@ const useDateRangeFilter = <T extends Record<keyof T, IFilterOption[]>>(
                     : dayjs(localSelectedFilter.to)
             ).format(FILTERS_FUNCTIONAL_DATE_FORMAT);
         }
+
+        const timeObj = dayjs(_time, FILTERS_TIME_FORMAT);
+        let dateTime = dayjs(_date)
+            .hour(timeObj.hour())
+            .minute(timeObj.minute())
+            .second(timeObj.second())
+            .millisecond(0);
+
+        if (
+            type === "to" &&
+            dateTime.hour() === 23 &&
+            dateTime.minute() === 59
+        ) {
+            dateTime = dayjs(dateTime).endOf("day");
+        }
         return {
-            [type]: dayjs(_date)
-                .hour(dayjs(_time, FILTERS_TIME_FORMAT).hour())
-                .minute(dayjs(_time, FILTERS_TIME_FORMAT).minute())
-                .second(dayjs(_time, FILTERS_TIME_FORMAT).second())
-                .millisecond(0)
-                .valueOf(),
+            [type]: dateTime.valueOf(),
         };
     };
 
