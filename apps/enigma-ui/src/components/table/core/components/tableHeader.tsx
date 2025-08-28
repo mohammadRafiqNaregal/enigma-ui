@@ -2,7 +2,7 @@ import React, { useCallback, useMemo } from "react";
 import { HeaderGroup, flexRender } from "@tanstack/react-table";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import {
-    headerContent,
+    getHeaderContentClassName,
     headerIcon,
     headerLabel,
     StyledHeaderCell,
@@ -89,10 +89,13 @@ function TableHeader<T>({
                                     {...(attributes ?? {})}
                                     className={className}
                                     key={id}
-                                    textAlign={align}
                                     truncate={ellipsis}
                                 >
-                                    <div className={headerContent}>
+                                    <div
+                                        className={getHeaderContentClassName({
+                                            textAlign: align,
+                                        })}
+                                    >
                                         <div className={headerLabel}>
                                             {flexRender(
                                                 columnDef.header,

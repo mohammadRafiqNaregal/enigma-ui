@@ -152,16 +152,14 @@ export const getHeaderIconClass = (
 export const headerIconBaseClass = "header-icon";
 
 export const StyledHeaderCell = styled.th<{
-    textAlign: TextAlign;
     truncate?: boolean;
     token: EnigmaTokens;
 }>(
-    ({ textAlign, truncate = false, token }) =>
+    ({ truncate = false, token }) =>
         `
         font-size: 12px;
         color: ${token.color.text.textSecondary};
         padding: ${token.spacing.spacing150} ${token.spacing.spacing300};
-        text-align: ${textAlign};
     ${
         truncate &&
         `
@@ -181,8 +179,13 @@ export const StyledHeaderCell = styled.th<{
 `
 );
 
-export const headerContent = css`
+export const getHeaderContentClassName = ({
+    textAlign,
+}: {
+    textAlign: TextAlign;
+}) => css`
     display: flex;
+    justify-content: ${textAlign};
 `;
 
 export const headerLabel = css`
@@ -203,7 +206,8 @@ export const StyledTable = styled.table<{
 }>(
     ({ isLoading, isScrollable }) => `
     visibility: ${isLoading ? "hidden" : "visible"};
-    width: 100%;
+    width: ${isScrollable ? "max-content" : "100%"};
+    min-width: 100%;
     border-spacing: 0;
     border-collapse: collapse;
 
