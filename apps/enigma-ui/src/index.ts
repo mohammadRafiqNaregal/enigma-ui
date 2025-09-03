@@ -82,3 +82,5 @@ export { Counter, CounterProps } from "@components/counter";
 export { ConsumerTokens } from "@type/tokens";
 // Hooks
 export { useConsumerToken as useToken } from "./hooks/useConsumerToken";
+
+export { Badge, BadgeProps } from "@components/badge";
