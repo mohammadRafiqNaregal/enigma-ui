@@ -69,7 +69,13 @@ const getCommits = (lastTag) => {
 };
 
 // Fetch author of a commit
-const getAuthor = (hash) => runCommand(`git show -s --format='%an' ${hash}`);
+const getAuthor = (hash) => ({
+    name: runCommand(`git show -s --format='%an' ${hash}`),
+    userName: runCommand(`git show -s --format='%ae' ${hash}`).replace(
+        /@.*/,
+        ""
+    ),
+});
 
 // Clean commit message
 const cleanMessage = (message, type) => message.replace(` ${type} |`, "");
@@ -77,7 +83,7 @@ const cleanMessage = (message, type) => message.replace(` ${type} |`, "");
 // Build changelog entry
 const buildEntry = (message, hash, author) => {
     const link = `[${hash}](${REPO_URL}/${hash})`;
-    return `  - **${message} (${link} by ${author})**\n`;
+    return `  - **${message} (${link} by [${author.name}](https://gitlab.phonepe.com/${author.userName}))**\n`;
 };
 
 // Main function to generate changelog
