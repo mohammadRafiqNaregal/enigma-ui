@@ -30,6 +30,11 @@ const preview: Preview = {
                 disable: false,
             },
         },
+        options: {
+            storySort: {
+                order: ["Change Log", "Guide", "Docs", "Components"],
+            },
+        },
     },
     decorators: [
         withPerformance,
