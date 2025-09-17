@@ -420,6 +420,35 @@ export interface IBaseTokens {
             code5: string;
         };
     };
+    display: {
+        sm: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+        md: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+        lg: {
+            fontFamily: string;
+            fontSize: string;
+            fontWeight: string;
+            letterSpacing: string;
+            lineHeight: string;
+            textTransform: string;
+            textDecoration: string;
+        };
+    };
     h1: {
         regular: {
             fontFamily: string;

@@ -883,6 +883,10 @@
             }
         },
         "Black-alpha": {
+            "a00": {
+                "$type": "color",
+                "$value": "#00000000"
+            },
             "a05": {
                 "$type": "color",
                 "$value": "#0000000d"
@@ -925,6 +929,10 @@
             }
         },
         "White-alpha": {
+            "a00": {
+                "$type": "color",
+                "$value": "#ffffff00"
+            },
             "a05": {
                 "$type": "color",
                 "$value": "#ffffff0d"
@@ -1025,6 +1033,40 @@
             "$value": "80px"
         }
     },
+    "Size": {
+        "size-100": {
+            "$type": "dimension",
+            "$value": "20px"
+        },
+        "size-200": {
+            "$type": "dimension",
+            "$value": "24px"
+        },
+        "size-300": {
+            "$type": "dimension",
+            "$value": "28px"
+        },
+        "size-400": {
+            "$type": "dimension",
+            "$value": "32px"
+        },
+        "size-500": {
+            "$type": "dimension",
+            "$value": "36px"
+        },
+        "size-600": {
+            "$type": "dimension",
+            "$value": "40px"
+        },
+        "size-700": {
+            "$type": "dimension",
+            "$value": "48px"
+        },
+        "size-800": {
+            "$type": "dimension",
+            "$value": "56px"
+        }
+    },
     "Radius": {
         "radius-none": {
             "$type": "dimension",
@@ -1104,9 +1146,25 @@
                 "$type": "dimension",
                 "$value": "24px"
             },
+            "size-650": {
+                "$type": "dimension",
+                "$value": "30px"
+            },
             "size-700": {
                 "$type": "dimension",
                 "$value": "32px"
+            },
+            "size-750": {
+                "$type": "dimension",
+                "$value": "36px"
+            },
+            "size-800": {
+                "$type": "dimension",
+                "$value": "40px"
+            },
+            "size-900": {
+                "$type": "dimension",
+                "$value": "48px"
             }
         },
         "font-weight": {
@@ -1126,6 +1184,219 @@
                 "$type": "string",
                 "$value": "700"
             }
+        },
+        "font-lineheight": {
+            "300": {
+                "$type": "dimension",
+                "$value": "16px"
+            },
+            "500": {
+                "$type": "dimension",
+                "$value": "20px"
+            },
+            "600": {
+                "$type": "dimension",
+                "$value": "24px"
+            },
+            "700": {
+                "$type": "dimension",
+                "$value": "28px"
+            },
+            "800": {
+                "$type": "dimension",
+                "$value": "32px"
+            },
+            "900": {
+                "$type": "dimension",
+                "$value": "36px"
+            },
+            "1000": {
+                "$type": "dimension",
+                "$value": "40px"
+            },
+            "1100": {
+                "$type": "dimension",
+                "$value": "44px"
+            },
+            "1200": {
+                "$type": "dimension",
+                "$value": "48px"
+            },
+            "1500": {
+                "$type": "dimension",
+                "$value": "60px"
+            },
+            "1600": {
+                "$type": "dimension",
+                "$value": "64px"
+            }
+        }
+    },
+    "Background blur": {
+        "small": {
+            "$type": "shadow",
+            "$value": [
+                {
+                    "backgroundBlur": true,
+                    "blur": "5px"
+                }
+            ]
+        },
+        "medium": {
+            "$type": "shadow",
+            "$value": [
+                {
+                    "backgroundBlur": true,
+                    "blur": "10px"
+                }
+            ]
+        },
+        "large": {
+            "$type": "shadow",
+            "$value": [
+                {
+                    "backgroundBlur": true,
+                    "blur": "16px"
+                }
+            ]
+        },
+        "xlarge": {
+            "$type": "shadow",
+            "$value": [
+                {
+                    "backgroundBlur": true,
+                    "blur": "24px"
+                }
+            ]
+        }
+    },
+    "shadow": {
+        "xsmall": {
+            "$type": "shadow",
+            "$description": "Tooltips, Chips, Badges, Light Tags",
+            "$value": [
+                {
+                    "offsetX": "0px",
+                    "offsetY": "2px",
+                    "blur": "8px",
+                    "spread": "0px",
+                    "color": "#00000014"
+                },
+                {
+                    "offsetX": "0px",
+                    "offsetY": "0px",
+                    "blur": "6px",
+                    "spread": "0px",
+                    "color": "#00000005"
+                }
+            ]
+        },
+        "small": {
+            "$type": "shadow",
+            "$description": "Inputs, Tags, Default containers",
+            "$value": [
+                {
+                    "offsetX": "0px",
+                    "offsetY": "4px",
+                    "blur": "12px",
+                    "spread": "0px",
+                    "color": "#0000000f"
+                },
+                {
+                    "offsetX": "0px",
+                    "offsetY": "0px",
+                    "blur": "4px",
+                    "spread": "0px",
+                    "color": "#0000000a"
+                }
+            ]
+        },
+        "medium": {
+            "$type": "shadow",
+            "$description": "Selects, Popovers, Calendar dropdowns",
+            "$value": [
+                {
+                    "offsetX": "0px",
+                    "offsetY": "8px",
+                    "blur": "16px",
+                    "spread": "0px",
+                    "color": "#00000014"
+                },
+                {
+                    "offsetX": "0px",
+                    "offsetY": "0px",
+                    "blur": "4px",
+                    "spread": "0px",
+                    "color": "#0000000a"
+                }
+            ]
+        },
+        "large": {
+            "$type": "shadow",
+            "$description": "Cards, Notifications, Quick panels, Tooltip",
+            "$value": [
+                {
+                    "offsetX": "0px",
+                    "offsetY": "12px",
+                    "blur": "32px",
+                    "spread": "-2px",
+                    "color": "#0000001a"
+                },
+                {
+                    "offsetX": "0px",
+                    "offsetY": "0px",
+                    "blur": "4px",
+                    "spread": "-3px",
+                    "color": "#0000000a"
+                }
+            ]
+        },
+        "xlarge": {
+            "$type": "shadow",
+            "$description": "Dialogs, Confirmation modals",
+            "$value": [
+                {
+                    "offsetX": "0px",
+                    "offsetY": "16px",
+                    "blur": "40px",
+                    "spread": "0px",
+                    "color": "#0000001f"
+                },
+                {
+                    "offsetX": "0px",
+                    "offsetY": "0px",
+                    "blur": "4px",
+                    "spread": "0px",
+                    "color": "#0000000a"
+                }
+            ]
+        },
+        "xxlarge": {
+            "$type": "shadow",
+            "$description": "Full-screen overlays, pop-up drawers",
+            "$value": [
+                {
+                    "offsetX": "0px",
+                    "offsetY": "25px",
+                    "blur": "50px",
+                    "spread": "-12px",
+                    "color": "#00000040"
+                }
+            ]
+        },
+        "inner": {
+            "$type": "shadow",
+            "$description": "Input focus ring, Active/inset button states",
+            "$value": [
+                {
+                    "offsetX": "0px",
+                    "offsetY": "2px",
+                    "blur": "4px",
+                    "spread": "0px",
+                    "color": "#0000000f",
+                    "inset": true
+                }
+            ]
         }
     }
 }

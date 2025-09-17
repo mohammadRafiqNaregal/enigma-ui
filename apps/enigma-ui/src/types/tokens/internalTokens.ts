@@ -257,6 +257,7 @@ export interface IInternalTokens {
             orange900: string;
         };
         blackAlpha: {
+            a00: string;
             a05: string;
             a10: string;
             a20: string;
@@ -269,6 +270,7 @@ export interface IInternalTokens {
             a90: string;
         };
         whiteAlpha: {
+            a00: string;
             a05: string;
             a10: string;
             a20: string;
@@ -297,6 +299,16 @@ export interface IInternalTokens {
         spacing900: string;
         spacing1000: string;
     };
+    size: {
+        size100: string;
+        size200: string;
+        size300: string;
+        size400: string;
+        size500: string;
+        size600: string;
+        size700: string;
+        size800: string;
+    };
     radius: {
         radiusNone: string;
         radiusXs: string;
@@ -324,7 +336,11 @@ export interface IInternalTokens {
             size450: string;
             size500: string;
             size600: string;
+            size650: string;
             size700: string;
+            size750: string;
+            size800: string;
+            size900: string;
         };
         fontWeight: {
             regular: string;
@@ -332,5 +348,54 @@ export interface IInternalTokens {
             semiBold: string;
             bold: string;
         };
+        fontLineheight: {
+            fontLineheight300: string;
+            fontLineheight500: string;
+            fontLineheight600: string;
+            fontLineheight700: string;
+            fontLineheight800: string;
+            fontLineheight900: string;
+            fontLineheight1000: string;
+            fontLineheight1100: string;
+            fontLineheight1200: string;
+            fontLineheight1500: string;
+            fontLineheight1600: string;
+        };
+    };
+    backgroundBlur: {
+        small: string;
+        medium: string;
+        large: string;
+        xlarge: string;
+    };
+    shadow: {
+        /**
+         * Tooltips, Chips, Badges, Light Tags
+         */
+        xsmall: string;
+        /**
+         * Inputs, Tags, Default containers
+         */
+        small: string;
+        /**
+         * Selects, Popovers, Calendar dropdowns
+         */
+        medium: string;
+        /**
+         * Cards, Notifications, Quick panels, Tooltip
+         */
+        large: string;
+        /**
+         * Dialogs, Confirmation modals
+         */
+        xlarge: string;
+        /**
+         * Full-screen overlays, pop-up drawers
+         */
+        xxlarge: string;
+        /**
+         * Input focus ring, Active/inset button states
+         */
+        inner: string;
     };
 }

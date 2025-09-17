@@ -223,7 +223,7 @@ export async function generateDesignTokensFromJson({
     const platforms: PlatformConfig = {
         js: {
             transformGroup: "js",
-            transforms: ["color/advancedHex"],
+            transforms: ["color/advancedHex", "shadow/css/shorthand"],
             buildPath: `${tokensDir}/`,
             files: [
                 {
@@ -245,7 +245,7 @@ export async function generateDesignTokensFromJson({
     if (tokensTypeDir && tokensTypeFileName) {
         platforms["ts"] = {
             transformGroup: "js",
-            transforms: ["color/advancedHex"],
+            transforms: ["color/advancedHex", "shadow/css/shorthand"],
             buildPath: `${tokensTypeDir}/`,
             files: [
                 {
@@ -264,11 +264,14 @@ export async function generateDesignTokensFromJson({
         };
     }
 
-    const styleDictionary = new StyleDictionary({
-        source: [...sources],
-        include: [baseTokens],
-        platforms,
-    });
+    const styleDictionary = new StyleDictionary(
+        {
+            source: [...sources],
+            include: [baseTokens],
+            platforms,
+        },
+        { verbosity: "verbose" }
+    );
 
     await styleDictionary.buildAllPlatforms();
 }

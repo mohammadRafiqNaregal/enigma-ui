@@ -1,4 +1,42 @@
 {
+    "Display": {
+        "sm": {
+            "$type": "typography",
+            "$value": {
+                "fontFamily": "{Typography.font-family.Sans}",
+                "fontSize": "{Typography.font-size.size-700}",
+                "fontWeight": "{Typography.font-weight.Regular}",
+                "letterSpacing": "0%",
+                "lineHeight": "{Typography.font-lineheight.1200}",
+                "textTransform": "none",
+                "textDecoration": "none"
+            }
+        },
+        "md": {
+            "$type": "typography",
+            "$value": {
+                "fontFamily": "{Typography.font-family.Sans}",
+                "fontSize": "{Typography.font-size.size-750}",
+                "fontWeight": "{Typography.font-weight.Medium}",
+                "letterSpacing": "-2%",
+                "lineHeight": "{Typography.font-lineheight.1100}",
+                "textTransform": "none",
+                "textDecoration": "none"
+            }
+        },
+        "lg": {
+            "$type": "typography",
+            "$value": {
+                "fontFamily": "{Typography.font-family.Sans}",
+                "fontSize": "{Typography.font-size.size-900}",
+                "fontWeight": "{Typography.font-weight.Medium}",
+                "letterSpacing": "-2%",
+                "lineHeight": "{Typography.font-lineheight.1500}",
+                "textTransform": "none",
+                "textDecoration": "none"
+            }
+        }
+    },
     "H1": {
         "Regular": {
             "$type": "typography",

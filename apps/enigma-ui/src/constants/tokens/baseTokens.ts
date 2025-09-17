@@ -174,6 +174,35 @@ export const baseTokens = {
             code5: "#7228c8",
         },
     },
+    display: {
+        sm: {
+            fontFamily: "Inter",
+            fontSize: "32px",
+            fontWeight: "400",
+            letterSpacing: "0%",
+            lineHeight: "48px",
+            textTransform: "none",
+            textDecoration: "none",
+        },
+        md: {
+            fontFamily: "Inter",
+            fontSize: "36px",
+            fontWeight: "500",
+            letterSpacing: "-2%",
+            lineHeight: "44px",
+            textTransform: "none",
+            textDecoration: "none",
+        },
+        lg: {
+            fontFamily: "Inter",
+            fontSize: "48px",
+            fontWeight: "500",
+            letterSpacing: "-2%",
+            lineHeight: "60px",
+            textTransform: "none",
+            textDecoration: "none",
+        },
+    },
     h1: {
         regular: {
             fontFamily: "Inter",
