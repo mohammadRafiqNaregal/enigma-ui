@@ -2,7 +2,9 @@ import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Button } from "antd";
 // Component
+import { Select } from "@components/select";
 import { SideDrawer } from "./sideDrawer";
+import { SideDrawerSize } from "./sideDrawer.types";
 
 const meta: Meta<typeof SideDrawer> = {
     title: "Components/SideDrawer",
@@ -44,6 +46,7 @@ export const BasicDrawer: Story = {
 export const WithHeadingAndFooterButtons: Story = {
     render: () => {
         const [visible, setVisible] = useState(false);
+        const [size, setSize] = useState<SideDrawerSize>("medium");
 
         const showDrawer = () => {
             setVisible(true);
@@ -55,13 +58,25 @@ export const WithHeadingAndFooterButtons: Story = {
 
         return (
             <>
-                <Button type="primary" onClick={showDrawer}>
-                    Open Side Drawer
-                </Button>
+                <div style={{ display: "flex", gap: 16 }}>
+                    <Button type="primary" onClick={showDrawer}>
+                        Open Side Drawer
+                    </Button>
+                    <Select
+                        defaultValue="medium"
+                        style={{ width: 120 }}
+                        onChange={(size) => setSize(size as SideDrawerSize)}
+                        options={[
+                            { value: "small", label: "small" },
+                            { value: "medium", label: "medium" },
+                            { value: "large", label: "large" },
+                        ]}
+                    />
+                </div>
                 <SideDrawer
                     open={visible}
                     onClose={onClose}
-                    size="large"
+                    size={size}
                     title={
                         <>
                             <h2
