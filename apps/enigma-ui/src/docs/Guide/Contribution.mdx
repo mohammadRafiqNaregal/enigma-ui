@@ -2,6 +2,15 @@ import { Meta } from "@storybook/blocks";
 
 <Meta title="Guide/Contribution" />
 
+# Tech stack
+
+-   [Node 20.19.4](https://nodejs.org/en)
+-   [pnpm 8.15.5](https://pnpm.io/)
+-   [Webpack](https://webpack.js.org/)
+-   [TypeScript](https://www.typescriptlang.org/)
+-   [Emotion](https://emotion.sh/docs/styled)
+-   [Storybook](https://storybook.js.org/)
+
 # Contribution Guidelines
 
 Welcome to the Enigma UI contribution guide! We appreciate your interest in contributing to our project. Follow these steps and guidelines for contribution or developing a new component in Enigma UI.
@@ -21,61 +30,89 @@ Before you start working on a new component or making significant changes, pleas
 
 ## Clarify Designs
 
--   Tag <a href="mailto:saurabh.kumar7@phonepe.com">saurabh.kumar7@phonepe.com</a>, <a href="mailto:subhankar.das2@phonepe.com">subhankar.das2@phonepe.com</a> & [@akshay.jain2](https://confluence.phonepe.com/confluence/display/~akshay.jain2) if the designs are missing or have some doubts in the design.
+-   Tag <a href="mailto:saurabh.kumar7@phonepe.com">saurabh.kumar7@phonepe.com</a>, <a href="mailto:subhankar.das2@phonepe.com">subhankar.das2@phonepe.com</a> if the designs are missing or have some doubts in the design.
 -   Set up a call if needed
 -   Make sure designs are tokenised once you receive from design team.
 
 ## Start Development
 
--   Once the designs are clarified, create a new branch from the master branch and initiate the development process.
--   Use the following command to generate the necessary files and folders for the new component:and for same reason Do Not Use Hooks After Return.
-    `yarn run generate NewComponent`
--   #### Coding Practices:
-    -   Follow established coding practices within the project.
-    -   Refer to existing components as examples to understand the implementation style.
-    -   Maintain consistency in coding patterns and structures.
-    -   You can go through [Clean Code Web](https://confluence.phonepe.com/confluence/display/WP/Clean+Code+Web) for general best practices.
--   We highly recommend using **styled-components** for styling React components in our project. This approach offers a streamlined and effective method for managing styles within the component's scope. It's noteworthy that we have exclusively utilized styled-components throughout the project, and if you encounter any scenarios where using styled components seems challenging, please don't hesitate to seek assistance.
--   #### Design Tokens:
-        -   Use design tokens (colors, spacing, typography) instead of hardcoding values wherever applicable.
-        -   Refer to the existing component in the Enigma GitHub repository to understand how to consume tokens.
-        -   Refer the figma to identify the appropriate tokens for styling.
-        -   Example:
-            ```
-            const token = useEnigmaToken();
-            ...
-            ...
-            &.enigma-text-button:hover {
-                background: ${token.color.bg.fill.fillSubtler};
-            }
-            &.enigma-text-button:disabled {
-                color: ${token.color.text.textDisabled};
-            }
-            &.enigma-link-button:hover {
-                text-decoration: underline;
-                color: ${token.color.text.textSecondary};
-            }
-            &.enigma-link-button:disabled {
-                color: ${token.color.text.textDisabled};
-            }
-            ```
+-   Once the designs are clarified, create a new branch from the `develop` branch and initiate the development process.
 -   As you develop the component, ensure that your test coverage is 100%.
 -   Thorough testing is crucial to validate the functionality and reliability of the new component.
+
+## Coding Guidelines
+
+### General Standards
+
+**Tech Stack**: Use React and Emotion CSS.
+
+**TypeScript**: Use only .ts/.tsx files. Avoid any and ensure all component interfaces/types are exported.
+
+**Code Hygiene**: Write modular, clean code with meaningful names, following single-responsibility design.
+
+### Design & Styling
+
+**Design Tokens**: Always use Enigma design tokens (no hardcoded values for colors, spacing, or typography). Tokens must align with Figma specs.
+
+**Component Sizing**: Use only defined Enigma sizing enums (e.g., xsmall, medium).
+
+**CSS (Emotion)**: Use the css prop or styled APIs. Style exclusively with tokens and theme values. Do not use hardcoded class names or !important.
+
+### Component Usage & Libraries
+
+**Props**: Design props to be scalable, consistent, and backward-compatible.
+
+**Headless Components**: Prefer React Aria hooks for creating new components. Any new headless component requires group review/approval.
+
+**Icons**: Use only @phonepe/enigma-icons.
+
+**External Libraries**: Do not use Ant Design (antd) components or icons.
+
+### Quality & Documentation
+
+**Unit Testing**: Mandatory for all new components/utilities, maintaining ≥90% code coverage.
+
+**SonarQube**: All Sonar checks must pass (no bugs, vulnerabilities, or smells).
+
+**Storybook**: Stories must be design-reviewed. Include full usage guidelines (copy-paste ready snippets), key props, and pass accessibility (a11y) checks.
 
 ## Raise Merge Request (MR)
 
 -   After completing development and ensuring comprehensive testing, create a merge request (MR).
--   Tag [@Rohit Singh](https://confluence.phonepe.com/confluence/display/~rohit.singh3) and [@akshay.jain2](https://confluence.phonepe.com/confluence/display/~akshay.jain2) for review.
+-   Assign atleast 2 reviewers in the MR from the `@enigma-reviewers` group for review and post the MR link on `#eds-dev` channel tagging `@enigma-reviewers`.
 -   As part of the MR, make sure to bump the version of Enigma UI.
--   Once the MR is reviewed, it will be merged into the codebase.
+-   Once the MR is reviewed, it will be merged into the `develop` branch.
 
 ## CICD Deployment
 
--   Continuous Integration/Continuous Deployment (CICD) pipeline will automatically publish the new version to the PhonePe Artifactory.
--   This makes the component accessible for all team members in their projects.
+### Storybook Jobs
+
+-   `build-storybook-prod` (Only available on master branch)
+-   `build-storybook-stage`
+
+### Publish Jobs
+
+-   `enigma-icons-publish-`prod (Only available on master branch)
+-   `enigma-publish-prod` (Only available on master branch)
+-   `enigma-icons-publish-stage`
+
+## Feature Envs
+
+### Stage Env
+
+Changes deployed to the staging environment using `build-storybook-stage` job can be accessed at [https://enigma-ui-stage.phonepe.com](https://enigma-ui-stage.phonepe.com/) by including the `X-REQUEST-ENV: enigma.staging` request header.
+
+### Prod Env
+
+By default if Feature env request header is not passed, it will point to production storybook.
+
+## Rosey
+
+Take access for [Rosey Components](https://stage-rosey-nb6.phonepe.com/components/web-platforms/enigma-ui/stage-drove/21c0e5f5-6082-46d2-b8a5-a971b7ee011e) for restarting the stage and prod deployment post storybook job success.
 
 ## Design QC
 
+-   Once the code review is completed by Enigma reviewers please deploy your changes on stage feature env get it reviewed by Enigma design team.
 -   Tag Design team in [Enigma Support Channel](https://phonepetalk.slack.com/archives/C06M6U1PK98) for QC.
 
 This comprehensive workflow ensures that the development of new components for the Enigma UI is systematic, well-documented, and thoroughly reviewed before integration into the UI library. It also allows for efficient communication and collaboration among team members throughout the process.

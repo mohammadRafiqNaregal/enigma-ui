@@ -1,6 +1,6 @@
 ### Enigma UI Icons
 
-> Icons library for Enigma UI `@phonepe/enigma-ui-icons`
+> Icons library for Enigma UI `@phonepe/enigma-ui-icons` > [Enigma Icons](https://enigma-ui-stage.phonepe.com/?path=/docs/docs-icons--icons)
 
 #### Usage
 
