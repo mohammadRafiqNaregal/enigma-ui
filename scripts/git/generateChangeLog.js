@@ -106,13 +106,6 @@ const generateChangelog = () => {
 
     console.log(`CI_DEFAULT_BRANCH: ${CI_DEFAULT_BRANCH}`);
     console.log(`CI_COMMIT_BRANCH: ${CI_COMMIT_BRANCH}`);
-
-    if (CI_COMMIT_BRANCH !== CI_DEFAULT_BRANCH) {
-        console.log(
-            `Current branch (${CI_COMMIT_BRANCH}) is not the default branch (${CI_DEFAULT_BRANCH})`
-        );
-        return;
-    }
     runCommand("git fetch --tags");
 
     const repoRoot = getRepoRoot();
