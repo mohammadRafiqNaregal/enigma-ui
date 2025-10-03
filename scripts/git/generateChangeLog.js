@@ -31,7 +31,7 @@ const getVersion = (packagePath) => {
 // Check if a tag exists
 const tagExists = (version) => {
     try {
-        runCommand(`git rev-parse ${version}`);
+        runCommand(`git rev-parse ${version} > /dev/null 2>&1`);
         return true;
     } catch {
         return false;
@@ -68,7 +68,7 @@ const getCommits = (lastTag) => {
             const changedFiles = runCommand(
                 `git diff-tree --no-commit-id --name-only -r ${hash}`
             );
-            return !changedFiles
+            return changedFiles
                 .split("\n")
                 .some((file) => file.startsWith(`apps/${PACKAGE_NAME}/`));
         } catch (err) {
@@ -183,12 +183,18 @@ const generateChangelog = () => {
 
     console.log(`Updated changelog at ${changelogPath}`);
 
-    runCommand(`git tag -a "${tagName}" -m "Release version ${tagName}"`);
+    const changeLogStoryUrl = `https://enigma-ui-stage.phonepe.com/?path=/docs/change-log-enigma-ui-icons--documentation`;
+
+    runCommand(
+        `git tag -a "${tagName}" -m "Release version ${tagName}: ${changeLogStoryUrl}"`
+    );
     runCommand(`git push origin tag ${tagName}`);
     console.log(`Tagged and pushed ${tagName}`);
 
-    runCommand(`git add "${changelogPath}"`);
-    runCommand(`git commit -m "Misc: update changelog for version ${tagName}"`);
+    runCommand(`git add "${changelogPath}" "${packagePath}"`);
+    runCommand(
+        `git commit -m "Misc: update changelog for version ${tagName}" -n`
+    );
     runCommand(`git push origin HEAD`);
     console.log("Committed and pushed changelog.");
 };
