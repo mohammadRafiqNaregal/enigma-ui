@@ -18,7 +18,7 @@ ENV STORYBOOK_CI_COMMIT_SHORT_SHA=${CI_COMMIT_SHORT_SHA}
 ENV STORYBOOK_BUILD_EPOCH_MS=${BUILD_EPOCH_MS}
 ENV STORYBOOK_CI_COMMIT_BRANCH=${CI_COMMIT_BRANCH}
 
-RUN pnpm build-storybook 
+RUN pnpm build-storybook
 
 
 FROM docker.phonepe.com/pp-alpine-nginx

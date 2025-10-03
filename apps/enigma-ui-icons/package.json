@@ -13,9 +13,9 @@
         "format": "prettier . --write",
         "transform": "rimraf src/icons && svgr --template ./scripts/template.cjs icons && node ./scripts/generateIndex.cjs",
         "build": "rimraf dist && pnpm test:svgs && pnpm transform && rollup -c",
-        "prepack": "pnpm build && pnpm test:coverage",
+        "prepack": "pnpm build && pnpm test",
         "test:svgs": "node tests/svg.test.mjs",
-        "test:coverage": "jest --coverage"
+        "test": "jest --coverage"
     },
     "keywords": [
         "Enigma",

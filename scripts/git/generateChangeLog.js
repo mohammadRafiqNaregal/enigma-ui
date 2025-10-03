@@ -2,9 +2,19 @@ const { execSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
+const CI_DEFAULT_BRANCH = process.env.CI_DEFAULT_BRANCH;
+const CI_COMMIT_BRANCH = process.env.CI_COMMIT_BRANCH;
+const PACKAGE_NAME = process.env.PACKAGE_NAME;
+
 const REPO_URL = ` "https://gitlab.phonepe.com/${process.env.CI_PROJECT_URL}/-/commit`;
 const allowedTypes = ["Enhancement", "New Feature", "Fix"];
 const typeRegex = /\|\s*(.*?)\s*\|/;
+const releaseBranchPrefix = `release/${PACKAGE_NAME}/`;
+
+const changeLogsFiles = {
+    "enigma-ui": `EnigmaUI.mdx`,
+    "enigma-ui-icons": `EnigmaUIIcons.mdx`,
+};
 
 // Utility function to execute shell commands
 const runCommand = (command) => execSync(command, { encoding: "utf8" }).trim();
@@ -60,7 +70,7 @@ const getCommits = (lastTag) => {
             );
             return !changedFiles
                 .split("\n")
-                .some((file) => file.startsWith("apps/enigma-ui-icons/"));
+                .some((file) => file.startsWith(`apps/${PACKAGE_NAME}/`));
         } catch (err) {
             console.error(`Failed to check files for commit ${hash}`, err);
             return false;
@@ -88,8 +98,11 @@ const buildEntry = (message, hash, author) => {
 
 // Main function to generate changelog
 const generateChangelog = () => {
-    const CI_DEFAULT_BRANCH = process.env.CI_DEFAULT_BRANCH;
-    const CI_COMMIT_BRANCH = process.env.CI_COMMIT_BRANCH;
+    if (!CI_COMMIT_BRANCH.startsWith(releaseBranchPrefix)) {
+        return;
+    }
+
+    console.log("✅ Generating changelog...");
 
     console.log(`CI_DEFAULT_BRANCH: ${CI_DEFAULT_BRANCH}`);
     console.log(`CI_COMMIT_BRANCH: ${CI_COMMIT_BRANCH}`);
@@ -103,14 +116,17 @@ const generateChangelog = () => {
     runCommand("git fetch --tags");
 
     const repoRoot = getRepoRoot();
-    const packagePath = path.join(repoRoot, "apps/enigma-ui/package.json");
+    const packagePath = path.join(
+        repoRoot,
+        `apps/${PACKAGE_NAME}/package.json`
+    );
     const changelogPath = path.join(
         repoRoot,
-        "apps/enigma-ui/src/docs/ChangeLog/EnigmaUI.mdx"
+        `apps/enigma-ui/src/docs/ChangeLog/${changeLogsFiles[PACKAGE_NAME]}`
     );
 
     const version = getVersion(packagePath);
-    const tagName = `v${version}`;
+    const tagName = `${PACKAGE_NAME}/${version}`;
 
     if (tagExists(tagName)) {
         console.log(`Tag ${tagName} already exists. Skipping.`);

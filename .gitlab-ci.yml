@@ -65,33 +65,15 @@ mr-check:
         - node ./scripts/git/validate-MR.js
 
 # For Enigma UI Sonar Scanner
-sonar-scanner-enigma:
+sonar-scanner:
     stage: quality
     <<: [*default_tag, *default_rules]
     allow_failure: false
     rules:
-        - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /enigma-ui/'
+        - if: $CI_PIPELINE_SOURCE == "merge_request_event"
           when: always
     script:
-        - cd apps/enigma-ui
-        - pnpm install --frozen-lockfile
-        - pnpm test
-        - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
-
-# For Enigma UI Icons Sonar Scanner
-sonar-scanner-enigma-icons:
-    <<: [*default_tag, *default_rules]
-    stage: quality
-    allow_failure: false
-    rules:
-        - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /enigma-ui-icons/'
-          when: always
-    script:
-        - cd apps/enigma-ui-icons
-        - pnpm install --frozen-lockfile
-        - pnpm build
-        - pnpm test:coverage
-        - sonar-scanner -Dsonar.branch.name=$CI_COMMIT_REF_NAME
+        - ./scripts/verifyTestAndSonar.sh
 
 # Build Storybook for Enigma UI for stage
 build-storybook-stage:
@@ -118,7 +100,7 @@ build-storybook-prod:
             - develop
 
 # Enigma UI Publish Stage
-enigma-publish-stage:
+enigma-ui-publish-stage:
     <<: [*default_tag]
     stage: publish
     when: manual
@@ -126,8 +108,30 @@ enigma-publish-stage:
     variables:
         REGISTRY_URL: "https://artifactory.phonepe.com/repository/npm-snapshots"
 
+enigma-icons-publish-prod:
+    <<: [*default_tag]
+    stage: publish
+    when: manual
+    script:
+        - git remote set-url origin "git@gitlab.phonepe.com:${CI_PROJECT_PATH}.git"
+        - cd apps/enigma-ui-icons
+        - pnpm install --frozen-lockfile
+        - pnpm build
+        - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
+        - pnpm publish --no-git-checks
+    variables:
+        REGISTRY_URL: "https://artifactory.phonepe.com/repository/npm-releases"
+    only:
+        refs:
+            - /^release\/enigma-ui-icons\//
+    before_script:
+        - n 20
+        - ./scripts/preparePackagePublish.sh
+    after_script:
+        - ./scripts/git/rebaseBranches.sh
+
 #Publish prod for enigma ui
-enigma-publish-prod:
+enigma-ui-publish-prod:
     <<: [*default_tag]
     stage: publish
     when: manual
@@ -136,13 +140,10 @@ enigma-publish-prod:
         REGISTRY_URL: "https://artifactory.phonepe.com/repository/npm-releases"
     only:
         refs:
-            - master
+            - /^release\/enigma-ui\//
+    before_script:
+        - n 20
+        - ./scripts/preparePackagePublish.sh
     after_script:
-        - |
-            echo "Checking if MR has 'enigma-ui' label..."
-            if [[ "$CI_MERGE_REQUEST_LABELS" == *"enigma-ui"* ]]; then
-                echo "✅ Label found, generating changelog..."
-                node ./scripts/git/generate-change-log.js
-            else
-                echo "⚠️ Skipping changelog generation — 'enigma-ui' label not present."
-            fi
+        - node ./scripts/git/generateChangeLog.js
+        - ./scripts/git/rebaseBranches.sh
