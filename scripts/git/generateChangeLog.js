@@ -129,7 +129,7 @@ const generateChangelog = () => {
     const tagName = `${PACKAGE_NAME}/${version}`;
 
     if (tagExists(tagName)) {
-        console.log(`Tag ${tagName} already exists. Skipping.`);
+        console.log(`Tag ${tagName} already exists. Skipping...`);
         return;
     }
 

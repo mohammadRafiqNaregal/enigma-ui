@@ -82,6 +82,12 @@ if (!hasUILabel && !hasIconLabel) {
     );
 }
 
+if (hasUILabel && hasIconLabel) {
+    fail(
+        "MR cannot be labeled with both 'enigma-ui' and 'enigma-ui-icons'. Choose one."
+    );
+}
+
 if (!isDevTested) {
     fail(`Missing "${REQUIRED_DEV_LABEL}" label. Must include 'DevTested'.`);
 }
@@ -96,12 +102,14 @@ const modifiedIconsFiles = changedFiles.some((file) =>
     file.startsWith(`apps/${PACKAGE_LABELS.ICONS}/`)
 );
 
-if (!hasUILabel && modifiedUIFiles) {
-    fail("MR is not labeled 'enigma-ui' but contains changes in 'enigma-ui'.");
-}
-if (!hasIconLabel && modifiedIconsFiles) {
+if (hasIconLabel && modifiedUIFiles) {
     fail(
-        "MR is not labeled 'enigma-ui-icons' but contains changes in 'enigma-ui-icons'."
+        "MR is labeled 'enigma-ui-icons' but contains changes in 'enigma-ui'."
+    );
+}
+if (hasUILabel && modifiedIconsFiles) {
+    fail(
+        "MR is labeled 'enigma-ui' but contains changes in 'enigma-ui-icons'."
     );
 }
 

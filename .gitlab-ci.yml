@@ -67,11 +67,9 @@ mr-check:
 # For Enigma UI Sonar Scanner
 sonar-scanner:
     stage: quality
+    needs: [eslint, mr-check]
     <<: [*default_tag, *default_rules]
     allow_failure: false
-    rules:
-        - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-          when: always
     script:
         - ./scripts/verifyTestAndSonar.sh
 
