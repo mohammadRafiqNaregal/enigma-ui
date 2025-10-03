@@ -95,7 +95,7 @@ build-storybook-prod:
     only:
         refs:
             - master
-            - develop
+            - /^release\//
 
 # Enigma UI Publish Stage
 enigma-ui-publish-stage:

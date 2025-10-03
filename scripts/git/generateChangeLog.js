@@ -183,7 +183,7 @@ const generateChangelog = () => {
 
     console.log(`Updated changelog at ${changelogPath}`);
 
-    const changeLogStoryUrl = `https://enigma-ui-stage.phonepe.com/?path=/docs/change-log-enigma-ui-icons--documentation`;
+    const changeLogStoryUrl = `https://enigma-ui-stage.phonepe.com/?path=/docs/change-log-${PACKAGE_NAME}--documentation`;
 
     runCommand(
         `git tag -a "${tagName}" -m "Release version ${tagName}: ${changeLogStoryUrl}"`
