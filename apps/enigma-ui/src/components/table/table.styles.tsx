@@ -1,8 +1,10 @@
 import { css } from "@emotion/css";
 import styled from "@emotion/styled";
 import { Typography } from "antd";
+import { ColumnPinningPosition } from "@tanstack/react-table";
 import { ConsumerTokens, EnigmaTokens } from "@type/tokens";
-import { TextAlign } from "./table.types";
+import { TABLE_COL_DEFAULT_WIDTH } from "@components/table/core/helpers/constants";
+import { ColumnPinPosition, IColumnPinState, TextAlign } from "./table.types";
 
 export const rowSelectionCheckboxClass = css`
     &&&& {
@@ -43,16 +45,16 @@ export const StyledTableWrapper = styled.div<{
             &:hover::-webkit-scrollbar-thumb {
                 visibility: visible;
             }
-        
+
             &::-webkit-scrollbar {
                 width: 0;
                 height: 8px;
             }
-        
+
             &::-webkit-scrollbar-track {
                 box-shadow: transparent;
             }
-        
+
             &::-webkit-scrollbar-thumb {
                 background-color: ${token.color.border.borderSecondary};
                 outline: none;
@@ -93,8 +95,10 @@ export const StyledTableShadowContainer = styled.div<{ withShadow: boolean }>(
                 width: 50px;
                 transform: translateY(-50%);
                 height: calc(100% - 28px);
+                /* TODO: Discuss with Design team on shadow for this. Below value doesnt exist in current DS */
                 box-shadow: 0px 0 10px rgba(0, 0, 0, 0.2);
                 content: '';
+                z-index: 1;
             }
         `
     }
@@ -112,8 +116,7 @@ export const StyledTableHead = styled.thead<{
     token: ConsumerTokens;
     stickyHeader?: boolean;
 }>(
-    ({ token, stickyHeader }) => `
-    background-color: ${token.color.bg.fill.fillSubtler};
+    ({ stickyHeader }) => `
     ${
         stickyHeader &&
         `
@@ -122,14 +125,13 @@ export const StyledTableHead = styled.thead<{
         z-index: 2;
         `
     }
-   
 `
 );
 
 export const StyledHeaderRow = styled.tr<{ token: ConsumerTokens }>(
     ({ token }) => `
         border-bottom: 1px solid ${token.color.border.borderSecondary};
-`
+    `
 );
 
 export const getHeaderIconClass = (
@@ -151,32 +153,82 @@ export const getHeaderIconClass = (
 
 export const headerIconBaseClass = "header-icon";
 
+const getCommonPinningStyles = (token: EnigmaTokens, pin?: IColumnPinState) => {
+    if (!pin?.pinPosition) return "";
+
+    // Clip all edges except relevant edge so only that edge has shadow
+    const noClipRight =
+        pin.hasShadow && pin.pinPosition === ColumnPinPosition.left
+            ? "-15px"
+            : "0";
+    const noClipLeft =
+        pin.hasShadow && pin.pinPosition === ColumnPinPosition.right
+            ? "-15px"
+            : "0";
+    const clipPath = `inset(0 ${noClipRight} 0 ${noClipLeft})`;
+
+    const left =
+        pin.pinPosition === ColumnPinPosition.left
+            ? `${pin.leftOffset}px;`
+            : "unset";
+    const right =
+        pin.pinPosition === ColumnPinPosition.right
+            ? `${pin.rightOffset}px;`
+            : "unset";
+
+    return `
+        z-index: 1;
+        position: sticky;
+        left: ${left};
+        right: ${right};
+        box-sizing: border-box;
+        ${
+            pin.hasShadow
+                ? `
+                      &::after {
+                          content: "";
+                          position: absolute;
+                          top: 0%;
+                          right: 0%;
+                          width: 100%;
+                          height: calc(100% + 2px); /* extend to overlap with border */
+                          clip-path: ${clipPath};
+                          box-shadow: ${token.shadow.small};
+                      }
+                  `
+                : ""
+        }
+    `;
+};
+
 export const StyledHeaderCell = styled.th<{
     truncate?: boolean;
     token: EnigmaTokens;
+    pin?: IColumnPinState;
 }>(
-    ({ truncate = false, token }) =>
+    ({ truncate = false, token, pin }) =>
         `
         font-size: 12px;
         color: ${token.color.text.textSecondary};
         padding: ${token.spacing.spacing150} ${token.spacing.spacing300};
-    ${
-        truncate &&
-        `
+        background-color: ${token.color.bg.fill.fillSubtler};
+        ${
+            truncate &&
+            `
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
-        `
-    }
+          `
+        }
+        ${getCommonPinningStyles(token, pin)}
+        &:focus .${headerIconBaseClass} {
+            visibility: visible;
+        }
 
-    &:focus .${headerIconBaseClass} {
-        visibility: visible;
-    }
-
-    &:hover .${headerIconBaseClass} {
-        visibility: visible;
-    } 
-`
+        &:hover .${headerIconBaseClass} {
+            visibility: visible;
+        }
+    `
 );
 
 export const getHeaderContentClassName = ({
@@ -197,7 +249,7 @@ export const headerIcon = css`
 `;
 
 export const selectBox = css`
-    width: 32px;
+    width: 64px;
 `;
 
 export const StyledTable = styled.table<{
@@ -212,7 +264,6 @@ export const StyledTable = styled.table<{
     border-collapse: collapse;
 
     ${!isScrollable && `table-layout: fixed;`}
-   
 `
 );
 
@@ -221,53 +272,85 @@ export const StyledRow = styled.tr<{
     isInteractiveRow: boolean;
     token: ConsumerTokens;
     isRowSelected: boolean;
-}>(
-    ({ isInteractiveRow, isPseudoLastRow, token, isRowSelected }) => `
+}>(({ isInteractiveRow, isPseudoLastRow, token, isRowSelected }) => {
+    const bgColor = isRowSelected
+        ? token.color.bg.fill.fillPrimarySubtler
+        : token.color.bg.fill.default;
 
-    background-color: ${
-        isRowSelected && token.color.bg.fill.fillPrimarySubtler
-    };
-    &:not(:last-child) {
-        border-bottom: 1px solid ${token.color.border.borderSecondary};
-    }
+    const hoverBgColor = isRowSelected
+        ? token.color.bg.fill.fillPrimarySubtler
+        : token.color.bg.fill.fillSubtler;
 
-    &:hover {
-        background-color: ${
-            isRowSelected
-                ? token.color.bg.fill.fillPrimarySubtler
-                : token.color.bg.fill.fillSubtler
-        };
-    }
-    cursor: ${isInteractiveRow ? "pointer" : "default"};
-    ${
-        isPseudoLastRow &&
-        `
+    return `
+        background-color: ${bgColor};
+        --row-bg: ${bgColor};
+        &:not(:last-child) {
             border-bottom: 1px solid ${token.color.border.borderSecondary};
-        `
-    }
-`
-);
+        }
+
+        &:hover {
+            background-color: ${hoverBgColor};
+            --row-bg: ${hoverBgColor};
+        }
+        cursor: ${isInteractiveRow ? "pointer" : "auto"};
+        ${
+            isPseudoLastRow &&
+            `
+                border-bottom: 1px solid ${token.color.border.borderSecondary};
+            `
+        }
+    `;
+});
+
+const getCellWidth = (
+    width?: number,
+    pinPosition?: ColumnPinningPosition
+): string => {
+    if (width) return `${width}px`;
+    if (pinPosition) return `${TABLE_COL_DEFAULT_WIDTH}px`;
+    return "auto";
+};
+
+export const StyledCellTd = styled.td<{
+    pin?: IColumnPinState;
+    token: EnigmaTokens;
+    $width?: number;
+}>(({ pin, token, $width }) => {
+    const inferedWidth = getCellWidth($width, pin?.pinPosition);
+    return `
+        width: ${inferedWidth};
+        min-width: ${inferedWidth};
+        padding: 0;
+        ${pin?.pinPosition && `background-color: var(--row-bg, unset);`}
+        ${getCommonPinningStyles(token, pin)}
+    `;
+});
 
 export const StyledCell = styled.div<{
     textAlign: TextAlign;
     truncate?: boolean;
     rowHeight?: number;
-}>(
-    ({ textAlign, rowHeight }) => `
-    box-sizing: border-box;
-    padding: 0 24px;
-    overflow: hidden;
-    font-size: 14px;
-    height: ${rowHeight ? `${rowHeight}px` : "auto"};
-    min-height: ${rowHeight ? "auto" : "50px"};
-    &:not(th) {
-        display: flex;
-        flex-wrap: nowrap;
-        align-items: center;
-    }
-    justify-content: ${textAlign};
-`
-);
+    $width?: number;
+    pin?: IColumnPinState;
+}>(({ textAlign, rowHeight, $width, pin }) => {
+    const inferedWidth = getCellWidth($width, pin?.pinPosition);
+
+    return `
+      box-sizing: border-box;
+      padding: 0 24px;
+      overflow: hidden;
+      font-size: 14px;
+      width: ${inferedWidth};
+      height: ${rowHeight ? `${rowHeight}px` : "auto"};
+      min-height: ${rowHeight ? "auto" : "50px"};
+      &:not(th) {
+          display: flex;
+          flex-wrap: nowrap;
+          align-items: center;
+      }
+      justify-content: ${textAlign};
+  `;
+});
 
 export const loaderWrapper = css`
     position: absolute;

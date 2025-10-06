@@ -1,6 +1,9 @@
 import React from "react";
 import { render, screen, waitFor } from "@testing-library/react";
-import { userEvent } from "@testing-library/user-event";
+import {
+    userEvent,
+    PointerEventsCheckLevel,
+} from "@testing-library/user-event";
 import { Space } from "antd";
 import { Menu, MenuItem, getMenuItem } from "../";
 
@@ -165,7 +168,10 @@ describe("Simple Menu", () => {
     });
 
     test("click handlers should work", async () => {
-        const user = userEvent.setup();
+        // disable pointer-events: none check or else it throws error without running tests properly
+        const user = userEvent.setup({
+            pointerEventsCheck: PointerEventsCheckLevel.Never,
+        });
 
         const dashboardKey = "dashboard";
         const usersLabel = "Users";

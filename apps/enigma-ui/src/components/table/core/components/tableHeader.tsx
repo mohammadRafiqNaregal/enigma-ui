@@ -9,8 +9,10 @@ import {
     StyledHeaderRow,
     StyledTableHead,
 } from "../../table.styles";
+import { getPinState } from "../helpers/columnAdapter";
 import { Direction, IColumnMeta, SortingState } from "../../table.types";
 import SortIcon from "./sortIcon";
+
 interface ITableHeaderProps<T> {
     headers: HeaderGroup<T>[];
     stickyHeader?: boolean;
@@ -18,6 +20,7 @@ interface ITableHeaderProps<T> {
     sortingState?: SortingState;
     isLoading?: boolean;
 }
+
 function TableHeader<T>({
     headers,
     stickyHeader,
@@ -90,6 +93,7 @@ function TableHeader<T>({
                                     className={className}
                                     key={id}
                                     truncate={ellipsis}
+                                    pin={getPinState(header.column)}
                                 >
                                     <div
                                         className={getHeaderContentClassName({

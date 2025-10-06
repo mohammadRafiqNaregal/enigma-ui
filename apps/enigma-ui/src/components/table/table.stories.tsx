@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { css } from "@emotion/css";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Col, Row } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
@@ -34,12 +33,14 @@ function MockStory({
     stickyHeader,
     onSort,
     selectionMode,
+    isPinned,
     onSelectionChange,
     getCheckBoxState,
     showPageSizeChanger = false,
 }: {
     hasHiddenColumns?: boolean;
     hasPagination?: boolean;
+    isPinned?: boolean;
     height?: number;
     stickyHeader?: boolean;
     onSort?: (
@@ -74,6 +75,13 @@ function MockStory({
         ? { ...pagination, showSizeChanger: showPageSizeChanger }
         : undefined;
 
+    if (isPinned || scrollable) {
+        columns[0].width = 60; // Less than min width, coerced to TABLE_COL_MIN_WIDTH
+        columns[2].width = 300;
+        columns[3].width = 300;
+        columns[columns.length - 1].width = 200;
+    }
+
     return (
         <ThemeProvider>
             {hasHiddenColumns && (
@@ -103,6 +111,7 @@ function MockStory({
                 rowUniqueKey="id"
                 scrollable={scrollable}
                 hideColumns={hiddenColumns}
+                pinColumns={isPinned ? { left: 2, right: 2 } : undefined}
                 rowHeight={rowHeight}
                 onRowClick={onRowClick}
                 emptyView={emptyView}
@@ -116,9 +125,6 @@ function MockStory({
                 selectionMode={selectionMode}
                 onSelectionChange={onSelectionChange}
                 getCheckBoxState={getCheckBoxState}
-                columnClassName={css`
-                    ${scrollable ? "min-width:18rem;" : ""}
-                `}
             />
         </ThemeProvider>
     );
@@ -130,6 +136,10 @@ export const Primary: Story = {
 
 export const Scrollable: Story = {
     render: () => <MockStory scrollable />,
+};
+
+export const PinColumns: Story = {
+    render: () => <MockStory selectionMode={RowSelectionType.MULTI} isPinned />,
 };
 
 export const HideColumns: Story = {

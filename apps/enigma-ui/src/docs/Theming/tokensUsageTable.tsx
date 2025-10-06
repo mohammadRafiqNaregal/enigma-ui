@@ -1,6 +1,5 @@
 import React, { useContext, useMemo } from "react";
 import { flatten } from "flat";
-import { css } from "@emotion/css";
 import { EnigmaContext } from "@providers/enigmaContext";
 import { ConsumerTokens } from "@type/tokens";
 import { ITableColumn, Table } from "@components/table";
@@ -69,26 +68,7 @@ export const TokensUsageTable = ({ tokens }: ITokenUsageTableProps) => {
 
     return (
         <Table<IToken>
-            // Required for overriding storybook styles
-            className={css`
-                &&&& {
-                    margin: 0;
-                    th,
-                    tr,
-                    td {
-                        border-left: none;
-                        border-right: none;
-                        border-top: none;
-                    }
-
-                    th {
-                        div {
-                            font-family: Inter, sans-serif;
-                            font-size: 12px;
-                        }
-                    }
-                }
-            `}
+            className="sb-unstyled" // Required for overriding storybook styles
             data={consumerTokens}
             columns={tableColumns}
             rowUniqueKey="id"

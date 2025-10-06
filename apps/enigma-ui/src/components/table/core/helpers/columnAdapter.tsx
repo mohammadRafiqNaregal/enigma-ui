@@ -1,12 +1,18 @@
 import React, { ReactNode } from "react";
-import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
+import { ColumnDef, createColumnHelper, Column } from "@tanstack/react-table";
 import isEmpty from "lodash/isEmpty";
 import { Checkbox } from "@components/checkbox";
 import {
     rowSelectionCheckboxClass,
     selectBox,
 } from "@components/table/table.styles";
-import { DataValue, ITableColumn } from "../../table.types";
+import { TABLE_COL_MIN_WIDTH } from "@components/table/core/helpers/constants";
+import {
+    ColumnPinPosition,
+    DataValue,
+    IColumnPinState,
+    ITableColumn,
+} from "../../table.types";
 
 const SELECT_BOX = "select-box";
 
@@ -47,21 +53,24 @@ export const getColumnsDefinitions = <T,>(
     enableMultiRowSelection?: boolean
 ): ColumnDef<T, ITableColumn<T>>[] => {
     const columnHelper = createColumnHelper<T>();
-    const renderedColumns = columns.map(
-        (column) =>
-            columnHelper.accessor(
-                (rowData, index) => getCellView(column, rowData, index),
-                {
-                    id: column.id,
-                    cell: (info) => info.getValue(),
-                    header: () => column.title,
-                    meta: {
-                        ...column,
-                        ...(!column?.align && { align: "left" }),
-                    },
-                }
-            ) as ColumnDef<T, ITableColumn<T>>
-    );
+    const renderedColumns = columns.map((column) => {
+        if (column.width)
+            column.width = Math.max(column.width, TABLE_COL_MIN_WIDTH);
+
+        return columnHelper.accessor(
+            (rowData, index) => getCellView(column, rowData, index),
+            {
+                id: column.id,
+                cell: (info) => info.getValue(),
+                header: () => column.title,
+                size: column.width,
+                meta: {
+                    ...column,
+                    ...(!column?.align && { align: "left" }),
+                },
+            }
+        ) as ColumnDef<T, ITableColumn<T>>;
+    });
 
     if (enableMultiRowSelection) {
         return [
@@ -90,11 +99,13 @@ export const getColumnsDefinitions = <T,>(
                         }}
                     />
                 ),
+                size: TABLE_COL_MIN_WIDTH,
                 meta: {
                     align: "left",
                     isActionColumn: true,
                     className: selectBox,
                     sortable: false,
+                    width: TABLE_COL_MIN_WIDTH,
                 },
             }) as ColumnDef<T, ITableColumn<T>>,
             ...renderedColumns,
@@ -113,3 +124,19 @@ export const getColumnsVisibility = (
         },
         {} as Record<string, boolean>
     );
+
+export const getPinState = <T,>(column: Column<T>): IColumnPinState => {
+    const pinPosition = column.getIsPinned();
+
+    const hasShadow =
+        column.getIsLastColumn(ColumnPinPosition.left) ||
+        column.getIsFirstColumn(ColumnPinPosition.right);
+
+    return {
+        pinPosition,
+        leftOffset: column.getStart(ColumnPinPosition.left),
+        rightOffset: column.getAfter(ColumnPinPosition.right),
+        hasShadow,
+        width: column.getSize(),
+    };
+};

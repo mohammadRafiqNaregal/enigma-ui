@@ -24,6 +24,7 @@ export function useTable<T>({
     data,
     columns,
     hideColumns = [],
+    pinColumns,
     pagination,
     onPageChange,
     onSort,
@@ -35,6 +36,7 @@ export function useTable<T>({
     ITableProps<T>,
     | "data"
     | "hideColumns"
+    | "pinColumns"
     | "pagination"
     | "onPageChange"
     | "columns"
@@ -60,6 +62,10 @@ export function useTable<T>({
     const shouldPaginate = !isEmpty(pagination) && totalRows > pageSize;
     const tableContainer = useRef<HTMLDivElement>(null);
     const visitedRows = useRef<RowsState>({});
+    const isMultiSelectable = useMemo(
+        () => selectionMode === RowSelectionType.MULTI,
+        [selectionMode]
+    );
 
     const updateInitialSelectedRows = () => {
         if (!getCheckBoxState) return rowSelection;
@@ -127,13 +133,26 @@ export function useTable<T>({
     }, [data]);
 
     const columnsDefinitions = useMemo(
-        () =>
-            getColumnsDefinitions<T>(
-                columns,
-                selectionMode === RowSelectionType.MULTI
-            ),
+        () => getColumnsDefinitions<T>(columns, isMultiSelectable),
         [columns]
     );
+
+    const columnPinning = useMemo(() => {
+        const { left = 0, right = 0 } = pinColumns ?? {};
+        const length = columnsDefinitions.length;
+
+        // Always pin selection column (leftmost column) if multiselectable
+        const leftOffset = isMultiSelectable ? 1 : 0;
+
+        return {
+            left: columnsDefinitions
+                .slice(0, left + leftOffset)
+                .map((col) => col.id ?? ""),
+            right: columnsDefinitions
+                .slice(length - right, length)
+                .map((col) => col.id ?? ""),
+        };
+    }, [pinColumns, columnsDefinitions]);
 
     const columnVisibility = useMemo(
         () => getColumnsVisibility(hideColumns),
@@ -174,10 +193,11 @@ export function useTable<T>({
         data,
         columns: columnsDefinitions,
         state: {
+            columnPinning,
             columnVisibility,
             rowSelection,
         },
-        enableMultiRowSelection: selectionMode === RowSelectionType.MULTI,
+        enableMultiRowSelection: isMultiSelectable,
         enableRowSelection: (row) =>
             !getCheckBoxState?.(row.original).isDisabled,
         getCoreRowModel: getCoreRowModel(),

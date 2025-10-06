@@ -8,6 +8,10 @@ import {
 } from "@testing-library/react";
 import { ThemeProvider } from "@providers/themeProvider";
 import { mockBrowserWindow } from "@utils/testUtils";
+import {
+    TABLE_COL_DEFAULT_WIDTH,
+    TABLE_COL_MIN_WIDTH,
+} from "@components/table/core/helpers/constants";
 import { EMPTY_VIEW } from "../core/components/tableEmptyState";
 import { IDeveloper, useTableMock } from "../mocks/useTableMock.mock";
 import Table from "../table";
@@ -350,5 +354,48 @@ describe("Table Row Selection", () => {
             }
         );
         expect(onSelectionChange).toHaveBeenCalledTimes(2);
+    });
+});
+
+describe("Table Column Pinning", () => {
+    test("columns are pinned on initialization", () => {
+        const { result } = renderHook(() => useTableMock());
+        const testWidth = 200;
+        result.current.columns[0].width = testWidth;
+        result.current.columns[1].width = testWidth;
+
+        render(
+            <ThemeProvider>
+                <Table<IDeveloper>
+                    scrollable={false}
+                    columns={result.current.columns}
+                    data={result.current.developers}
+                    pagination={result.current.pagination}
+                    rowUniqueKey="id"
+                    data-testid={TEST_ID}
+                    selectionMode={RowSelectionType.MULTI} // Test with selection enabled so we can test pinning of checkbox column as well
+                    pinColumns={{ left: 2, right: 2 }}
+                />
+            </ThemeProvider>
+        );
+        const tableElement = screen.getByTestId(TEST_ID);
+        const headers = Array.from(tableElement.querySelectorAll("thead th"));
+        expect(headers[0]).toHaveStyle({ position: "sticky", left: "0px" });
+        expect(headers[1]).toHaveStyle({
+            position: "sticky",
+            left: `${TABLE_COL_MIN_WIDTH}px`,
+        }); // checkbox column uses min width
+        expect(headers[2]).toHaveStyle({
+            position: "sticky",
+            left: `${TABLE_COL_MIN_WIDTH + testWidth}px`,
+        });
+        expect(headers[headers.length - 1]).toHaveStyle({
+            position: "sticky",
+            right: "0px",
+        });
+        expect(headers[headers.length - 2]).toHaveStyle({
+            position: "sticky",
+            right: `${TABLE_COL_DEFAULT_WIDTH}px`, // column without width defaults to width 150px
+        });
     });
 });

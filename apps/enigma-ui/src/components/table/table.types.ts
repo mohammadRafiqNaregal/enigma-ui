@@ -1,4 +1,5 @@
 import { ReactNode, TableHTMLAttributes, ThHTMLAttributes } from "react";
+import { ColumnPinningPosition } from "@tanstack/react-table";
 
 export enum Direction {
     ASC = "asc",
@@ -52,6 +53,7 @@ export interface ITableColumn<T> {
     attributes?: ThHTMLAttributes<HTMLTableCellElement>;
     ellipsis?: boolean;
     align?: TextAlign;
+    width?: number;
     /**
      * column specific className
      */
@@ -78,6 +80,10 @@ export interface ITableProps<T> extends INativeTableProps {
     wrapperClassName?: string;
     pagination?: IPagination;
     hideColumns?: string[];
+    pinColumns?: {
+        left?: number;
+        right?: number;
+    };
     isLoading?: boolean;
     loader?: ReactNode;
     scrollable?: boolean;
@@ -107,6 +113,20 @@ export interface IColumnMeta<T> extends ITableColumn<T> {
     className?: string;
     isActionColumn?: boolean;
     sortable?: boolean;
+    width?: number;
+}
+
+export interface IColumnPinState {
+    pinPosition: ColumnPinningPosition;
+    leftOffset?: number;
+    rightOffset?: number;
+    hasShadow?: boolean;
+    width: number;
+}
+
+export enum ColumnPinPosition {
+    left = "left",
+    right = "right",
 }
 
 export type RowsState = Record<string | number, boolean>;
