@@ -11,6 +11,12 @@ stages:
     rules:
         - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
+.configure_git: &configure_git
+    - git remote set-url origin "git@gitlab.phonepe.com:${CI_PROJECT_PATH}.git"
+    - git fetch --all
+    - git config --global commit.gpgsign false
+    - git config --global tag.gpgsign false
+
 image: docker.phonepe.com/pp-runner-web:jammy-node-20
 
 before_script:
@@ -38,7 +44,7 @@ variables:
 # Enigma UI Publish Base Script
 .enigma-publish-base:
     script:
-        - git remote set-url origin "git@gitlab.phonepe.com:${CI_PROJECT_PATH}.git"
+        - *configure_git
         - echo "Publishing package ${PACKAGE_NAME} with version type ${VERSION_TYPE}"
         - cd apps/${PACKAGE_NAME}
         - pnpm install --frozen-lockfile
@@ -111,7 +117,7 @@ enigma-icons-publish-prod:
     stage: publish
     when: manual
     script:
-        - git remote set-url origin "git@gitlab.phonepe.com:${CI_PROJECT_PATH}.git"
+        - *configure_git
         - cd apps/enigma-ui-icons
         - pnpm install --frozen-lockfile
         - pnpm build
