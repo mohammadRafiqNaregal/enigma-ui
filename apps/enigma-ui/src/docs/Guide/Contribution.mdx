@@ -79,7 +79,10 @@ Before you start working on a new component or making significant changes, pleas
 ## Raise Merge Request (MR)
 
 -   After completing development and ensuring comprehensive testing, create a merge request (MR).
--   Assign atleast 2 reviewers in the MR from the `@enigma-reviewers` group for review and post the MR link on `#eds-dev` channel tagging `@enigma-reviewers`.
+-   Assign at least 2 reviewers in the MR from the `@enigma-reviewers` group for review and post the MR link on `#eds-dev` channel tagging `@enigma-reviewers`.
+-   Build the storybook using `build-storybook-stage` for staging environment.
+-   Attach the build url -> https://enigma-ui-stage.phonepe.com/COMMIT_BRANCH to your MR for design review.
+-   As a part of build process, your COMMIT BRANCH containing `/-` will be replaced with `_` and will be converted to lowercase (ex. Feat/button-new -> feat_button_new) and your storybook will be deployed at `https://enigma-ui-stage.phonepe.com/feat_button_new`.
 -   As part of the MR, make sure to bump the version of Enigma UI.
 -   Once the MR is reviewed, it will be merged into the `develop` branch.
 
@@ -96,19 +99,10 @@ Before you start working on a new component or making significant changes, pleas
 -   `enigma-publish-prod` (Only available on master branch)
 -   `enigma-icons-publish-stage`
 
-## Feature Envs
+### Env
 
-### Stage Env
-
-Changes deployed to the staging environment using `build-storybook-stage` job can be accessed at [https://enigma-ui-stage.phonepe.com](https://enigma-ui-stage.phonepe.com/) by including the `X-REQUEST-ENV: enigma.staging` request header.
-
-### Prod Env
-
-By default if Feature env request header is not passed, it will point to production storybook.
-
-## Rosey
-
-Take access for [Rosey Components](https://stage-rosey-nb6.phonepe.com/components/web-platforms/enigma-ui/stage-drove/21c0e5f5-6082-46d2-b8a5-a971b7ee011e) for restarting the stage and prod deployment post storybook job success.
+Changes deployed to the staging environment using `build-storybook-stage` job can be accessed at `https://enigma-ui-stage.phonepe.com/COMMIT_BRANCH`.
+Changes deployed to the production environment using `build-storybook-prod` job can be accessed at `https://enigma-ui-stage.phonepe.com`.
 
 ## Design QC
 

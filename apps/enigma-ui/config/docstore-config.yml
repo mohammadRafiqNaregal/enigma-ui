@@ -1,0 +1,56 @@
+authService: olympus
+
+storageService: docstore
+
+olympusIMClientConfig:
+    url: https://olympus-im-stage.phonepe.com
+    clientId: ENIGMA_UI_NB6
+    clientKey: ${OLYMPUS_CLIENT_SECRET}
+
+docstoreConfig:
+    url: https://docstore-stg-internal.phonepe.com
+    # docstore namespace to upload assets to
+    namespace: enigma-ui
+    # max number of simultaneous uploads
+    maxConcurrency: 40
+    # seconds after which file expires on CDN and a request is made to origin server
+    cdnCacheTTL:
+        - "^.*$": 60
+    # extensions to include
+    extInclude:
+        - .png
+        - .svg
+        - .jpg
+        - .jpeg
+        - .webp
+        - .json
+        - .gif
+        - .mp4
+        - .js
+        - .css
+        - .woff2
+        - .xml
+        - .txt
+        - .map
+        - .pdf
+        - .webm
+        - .html
+        - .ttf
+    # Headers applied on files, specificity from top to bottom
+    headers:
+        - "^.*$":
+              "Access-Control-Allow-Origin": ${SITE}
+              "Cache-Control": "max-age=60"
+              "X-Content-Type-Options": "nosniff"
+        - "^.*\\.js$":
+              "Content-Type": "application/javascript"
+        - "^.*\\.json$":
+              "Cache-Control": "max-age=300"
+        - "^.*\\.woff2$":
+              "Cache-Control": "max-age=2592000"
+    extRefIDPrefix: ${DOCSTORE_ASSET_PREFIX}
+
+metricsConfig:
+    host: https://metricingestion.nixy.stg-drove.phonepe.nb6
+    path: "/ingestion/v3/telegraf/metrics/bulk"
+uploadDir: "./storybook-static"
