@@ -29,6 +29,7 @@ variables:
     VERSION_TYPE:
         value: patch
         description: "VERSION_TYPE represents deployment version. Supported Values for this variable are: 'patch', 'minor', 'major'."
+    GITLAB_REVIEWER_ACCESS_TOKEN: $GITLAB_REVIEWER_ACCESS_TOKEN
 
 # Docker Build Script
 .docker_build_script:
@@ -79,6 +80,20 @@ sonar-scanner:
     allow_failure: false
     script:
         - ./scripts/verifyTestAndSonar.sh
+
+# --- New Job Definition for Reviewer Assignment ---
+assign_reviewers_job:
+    stage: quality
+    needs: [eslint, mr-check]
+    <<: [*default_tag]
+    script:
+        - echo "Executing reviewer assignment script..."
+        - node ./scripts/git/assignReviewers.js
+    rules:
+        - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_EVENT_TYPE != "close"'
+    # Ensure the job runs only once and can interact with the current MR
+    resource_group: merge_requests/$CI_MERGE_REQUEST_IID
+    allow_failure: false
 
 # Build Storybook for Enigma UI for stage
 build-storybook-stage:
