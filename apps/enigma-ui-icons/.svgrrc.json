@@ -6,7 +6,7 @@
         "#424242": "{props.color || 'currentColor'}"
     },
     "svgProps": {
-        "width": "{sizeMap[props.size || 'medium']}",
-        "height": "{sizeMap[props.size || 'medium']}"
+        "width": "{iconSize}",
+        "height": "{iconSize}"
     }
 }

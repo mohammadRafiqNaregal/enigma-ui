@@ -21,7 +21,7 @@ const config = [
                 format: "cjs",
             },
         ],
-        external: ["react/jsx-runtime"],
+        external: ["react/jsx-runtime", "react"],
     },
 ];
 
