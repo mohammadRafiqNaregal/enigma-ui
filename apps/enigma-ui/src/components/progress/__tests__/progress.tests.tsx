@@ -44,24 +44,4 @@ describe("Default Progress", () => {
         );
         expect(screen.queryByText("Active Users 42%")).toBeInTheDocument();
     });
-
-    test("should render success if percent is 100", () => {
-        render(
-            <ThemeProvider>
-                <Progress percent={100} />
-            </ThemeProvider>
-        );
-        expect(screen.queryByRole("img")).toBeInTheDocument();
-        expect(screen.getByTestId("success-icon")).toBeInTheDocument();
-    });
-
-    test("should render progress with exception", () => {
-        render(
-            <ThemeProvider>
-                <Progress percent={10} status="exception" />
-            </ThemeProvider>
-        );
-
-        expect(screen.getByTestId("exception-icon")).toBeInTheDocument();
-    });
 });

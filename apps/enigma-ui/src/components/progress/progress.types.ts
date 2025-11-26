@@ -1,17 +1,41 @@
 import { ReactNode } from "react";
-import { ProgressProps as RcProgressProps } from "rc-progress";
+import { SizeKeysV2 } from "../../types/sizing";
 
-export type InfoPosition = "default" | "top" | "bottom";
-export type Status = "normal" | "exception" | "success";
-export type ProgressType = "line" | "circle";
+export enum InfoPosition {
+    Right = "right",
+    BottomFloat = "bottom-float",
+    Bottom = "bottom",
+    TopFloat = "top-float",
+}
 
-export interface ProgressProps extends RcProgressProps {
-    // Add any additional props
-    status?: Status;
-    type?: ProgressType;
+export enum ProgressType {
+    Line = "line",
+    Circle = "circle",
+}
+
+export type CircleSize = Exclude<`${SizeKeysV2}`, "xlarge">;
+export interface ProgressProps {
+    type?: `${ProgressType}`;
     showInfo?: boolean;
-    infoPosition?: InfoPosition;
+    infoPosition?: `${InfoPosition}`;
     percent?: number;
     size?: number;
+    circleSize?: CircleSize;
     format?: (percent: number) => string | ReactNode;
+    customContent?: ReactNode;
+    isHalfCircle?: boolean;
+    strokeWidth?: number;
+    trailWidth?: number;
+    gapDegree?: number;
+}
+
+export interface ProgressInfoProps extends ProgressProps {
+    showInfo: boolean;
+    type: ProgressType;
+    percent: number;
+    infoPosition: InfoPosition;
+    format: (percent: number) => string | ReactNode;
+    customContent: ReactNode;
+    isHalfCircle: boolean;
+    circleSize: CircleSize;
 }

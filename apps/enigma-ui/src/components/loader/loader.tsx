@@ -1,5 +1,4 @@
 import React from "react";
-import Icon from "@ant-design/icons";
 import { Spin as AntdSpin } from "antd";
 import { cx } from "@emotion/css";
 import { MappedSizeDefault } from "@type/sizing";
@@ -19,9 +18,10 @@ export const Loader = ({
     className,
     ...rest
 }: LoaderProps) => {
+    const CustomLoadingIcon = getLoader(sizeMapping[size]);
     return (
         <AntdSpin
-            indicator={<Icon spin component={getLoader(sizeMapping[size])} />}
+            indicator={<CustomLoadingIcon />}
             size={MappedSizeDefault[size]}
             className={cx(loaderClass, className)}
             {...rest}

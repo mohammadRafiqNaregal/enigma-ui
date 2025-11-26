@@ -1,12 +1,12 @@
 import React, { CSSProperties } from "react";
-import Icon, {
-    CheckSquareOutlined,
-    DashboardOutlined,
-    HomeOutlined,
-    PieChartOutlined,
-    ProjectOutlined,
+import {
+    ListOutlined,
     UserOutlined,
-} from "@ant-design/icons";
+    PieChartOutlined,
+    HomeOutlined,
+    BarChartSquareOutlined,
+    PresentationChartOutlined,
+} from "@phonepe/enigma-ui-icons";
 import type { Meta, StoryObj } from "@storybook/react";
 import { ThemeProvider } from "@providers/themeProvider";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
@@ -26,31 +26,15 @@ const meta: Meta<typeof Layout> = {
 export default meta;
 
 type Story = StoryObj<typeof Layout>;
-interface MenuIconProps {
-    src?: string;
-}
 
-const SVGIcon = ({ src }: MenuIconProps) => (
-    <Icon component={() => <img src={src} width={14} height={14} />} />
-);
-
-const getItems = (options: { useAntdIcons?: boolean } = {}) => {
-    const { useAntdIcons = false } = options;
+const getItems = () => {
     const items: MenuItem[] = [
-        getMenuItem(
-            "Home",
-            "home",
-            useAntdIcons ? <HomeOutlined /> : <SVGIcon src="/home.svg" />
-        ),
+        getMenuItem("Home", "home", <HomeOutlined size="small" />),
 
         getMenuItem(
             "Dashboard",
             "dashboard",
-            useAntdIcons ? (
-                <DashboardOutlined />
-            ) : (
-                <SVGIcon src="/bar-chart-square.svg" />
-            ),
+            <PresentationChartOutlined size="small" />,
             [
                 getMenuItem("Notifications", "notifications"),
                 getMenuItem("Analytics", "analytics"),
@@ -60,45 +44,25 @@ const getItems = (options: { useAntdIcons?: boolean } = {}) => {
         getMenuItem(
             "Projects",
             "projects",
-            useAntdIcons ? (
-                <ProjectOutlined />
-            ) : (
-                <SVGIcon src="/layers-three.svg" />
-            ),
+            <BarChartSquareOutlined size="small" />,
             [
                 getMenuItem("Mickey Mouse", "mickey-mouse"),
                 getMenuItem("Doraemon", "doraemon"),
                 getMenuItem("Pokémon", "pokemon"),
             ]
         ),
-        getMenuItem(
-            "Tasks",
-            "tasks",
-            useAntdIcons ? (
-                <CheckSquareOutlined />
-            ) : (
-                <SVGIcon src="/check-done.svg" />
-            )
-        ),
+        getMenuItem("Tasks", "tasks", <ListOutlined size="small" />),
         getMenuItem(
             "Reporting",
             "reporting",
-            useAntdIcons ? (
-                <PieChartOutlined />
-            ) : (
-                <SVGIcon src="/pie-chart.svg" />
-            )
+            <PieChartOutlined size="small" />
         ),
-        getMenuItem(
-            "Users",
-            "users",
-            useAntdIcons ? <UserOutlined /> : <SVGIcon src="/users.svg" />
-        ),
+        getMenuItem("Users", "users", <UserOutlined size="small" />),
     ];
     return items;
 };
 
-const MenuItemsAntIcons = getItems({ useAntdIcons: true });
+const MenuItemsAntIcons = getItems();
 
 const { Sider, Content, Header } = Layout;
 

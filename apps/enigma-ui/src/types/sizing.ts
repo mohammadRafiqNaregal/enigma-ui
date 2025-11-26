@@ -49,3 +49,12 @@ export const SizeHeightMappingsV2: { [key in SizeV2]: string } = {
     [SizeV2.large]: "36px",
     [SizeV2.xlarge]: "40px",
 };
+
+export const CircleSizeHeightMappings: { [key in SizeV2]: number } = {
+    [SizeV2.xxsmall]: 64,
+    [SizeV2.small]: 200,
+    [SizeV2.xsmall]: 160,
+    [SizeV2.medium]: 240,
+    [SizeV2.large]: 280,
+    [SizeV2.xlarge]: 320,
+};

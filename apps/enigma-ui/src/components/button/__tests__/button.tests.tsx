@@ -1,5 +1,5 @@
 import React from "react";
-import { StarFilled } from "@ant-design/icons";
+import { StarFilled } from "@phonepe/enigma-ui-icons";
 import { render, screen } from "@testing-library/react";
 import {
     PointerEventsCheckLevel,
@@ -50,7 +50,7 @@ describe("render button variants", () => {
             <Button
                 type={ButtonTypes.primary}
                 size="medium"
-                icon={<StarFilled />}
+                icon={<StarFilled data-testid="start-icon" />}
             >
                 Icon
             </Button>
@@ -61,7 +61,7 @@ describe("render button variants", () => {
         const textElement = screen.getByText("Icon");
         expect(textElement).toBeInTheDocument();
 
-        const iconElement = screen.getByRole("img");
+        const iconElement = screen.getByTestId("start-icon");
         expect(iconElement).toBeInTheDocument();
     });
 

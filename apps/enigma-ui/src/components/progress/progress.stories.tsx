@@ -1,107 +1,40 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Col, Row } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
-import { Button } from "@components/button";
 import { Title } from "@components/typography";
+import { SizeV2 } from "../../types/sizing";
 import { Progress } from "./progress";
+import { InfoPosition, ProgressType } from "./progress.types";
 
 const meta: Meta<typeof Progress> = {
     title: "Components/Progress",
     component: Progress,
+    tags: ["autodocs"],
+    parameters: {
+        docs: {
+            title: "Progress Component",
+            description: `The Progress component is used to indicate the completion status of a task.`,
+            whenToUse: [
+                "Displaying linear progress for tasks, uploads, form steps.",
+                "Situations where users expect step-by-step completion.",
+                "Download status, onboarding flows, file transfers, system syncs.",
+            ],
+            importList: ["Progress"],
+            usage: `<Progress percent={50} />`,
+        },
+    },
 };
 
 export default meta;
 type Story = StoryObj<typeof Progress>;
 
-const customInfo = (percent: number) => (
-    <div>
-        <div style={{ fontSize: "12px" }}>Active Users</div>
-        <div>{percent} %</div>
-    </div>
-);
-
-const Lines = () => {
-    const [allPercents, setAllPercents] = useState<Array<number>>([
-        10, 30, 50, 70, 90,
-    ]);
-    const intervalRef = useRef<null | NodeJS.Timeout>(null);
-
-    useEffect(() => {
-        intervalRef.current = setInterval(() => {
-            setAllPercents((prevPercents) => {
-                return prevPercents.map((prevPercent) => {
-                    if (prevPercent !== 100) {
-                        return (prevPercent += 10);
-                    }
-
-                    return prevPercent;
-                });
-            });
-        }, 700);
-
-        () => {
-            return clearInterval(intervalRef.current as NodeJS.Timeout);
-        };
-    }, []);
-
-    return (
-        <>
-            <Title>Progress bars: Lines</Title>
-            {allPercents.map((percent, idx) => (
-                <Progress key={idx} percent={percent} />
-            ))}
-            <Button onClick={() => setAllPercents([0, 0, 0, 0, 0])}>
-                Reset
-            </Button>
-        </>
-    );
-};
-
-const Circles = () => {
-    const [allPercents, setAllPercents] = useState<Array<number>>([
-        10, 30, 50, 70, 90,
-    ]);
-    const intervalRef = useRef<null | NodeJS.Timeout>(null);
-
-    useEffect(() => {
-        intervalRef.current = setInterval(() => {
-            setAllPercents((prevPercents) => {
-                return prevPercents.map((prevPercent) => {
-                    if (prevPercent !== 100) {
-                        return (prevPercent += 10);
-                    }
-
-                    return prevPercent;
-                });
-            });
-        }, 700);
-
-        () => {
-            return clearInterval(intervalRef.current as NodeJS.Timeout);
-        };
-    }, []);
-
-    return (
-        <div>
-            <Title>Progress bars: Circles</Title>
-            <Row gutter={12}>
-                {allPercents.map((percent, idx) => (
-                    <Col key={idx} flex={1}>
-                        <Progress type="circle" percent={percent} />
-                    </Col>
-                ))}
-            </Row>
-            <Button onClick={() => setAllPercents([0, 0, 0, 0, 0])}>
-                Reset
-            </Button>
-        </div>
-    );
-};
-
 export const PlayGround: Story = {
     args: {
-        percent: 30,
+        percent: 50,
+        type: ProgressType.Line,
+        showInfo: true,
+        infoPosition: InfoPosition.TopFloat,
     },
     render: (args) => (
         <ThemeProvider>
@@ -112,65 +45,152 @@ export const PlayGround: Story = {
     ),
 };
 
-export const Line: Story = {
+export const ProgressBar: Story = {
     render: () => (
         <ThemeProvider>
             <Row gutter={12}>
                 <Col span={12}>
-                    <Title>Progress bar with info</Title>
-                    <Progress percent={10} />
-                    <Progress percent={30} />
-                    <Progress percent={50} />
-                    <Progress percent={80} status="exception" />
-                    <Progress percent={100} />
+                    <Title>Progress bar with no label</Title>
+                    <Progress percent={10} showInfo={false} />
+                    <Progress percent={20} showInfo={false} />
+                    <Progress percent={30} showInfo={false} />
+                    <Progress percent={40} showInfo={false} />
+                    <Progress percent={50} showInfo={false} />
+                    <Progress percent={60} showInfo={false} />
+                    <Progress percent={70} showInfo={false} />
+                    <Progress percent={80} showInfo={false} />
+                    <Progress percent={90} showInfo={false} />
+                    <Progress percent={100} showInfo={false} />
                 </Col>
 
                 <Col span={12}>
-                    <Title>Progress bar without info</Title>
-                    <Progress percent={10} showInfo={false} />
-                    <Progress percent={30} showInfo={false} />
-                    <Progress percent={50} showInfo={false} />
-                    <Progress
-                        percent={80}
-                        showInfo={false}
-                        status="exception"
-                    />
-                    <Progress percent={100} showInfo={false} />
+                    <Title>Progress bar with info on right</Title>
+                    <Progress percent={10} infoPosition={InfoPosition.Right} />
+                    <Progress percent={20} infoPosition={InfoPosition.Right} />
+                    <Progress percent={30} infoPosition={InfoPosition.Right} />
+                    <Progress percent={40} infoPosition={InfoPosition.Right} />
+                    <Progress percent={50} infoPosition={InfoPosition.Right} />
+                    <Progress percent={60} infoPosition={InfoPosition.Right} />
+                    <Progress percent={70} infoPosition={InfoPosition.Right} />
+                    <Progress percent={80} infoPosition={InfoPosition.Right} />
+                    <Progress percent={90} infoPosition={InfoPosition.Right} />
+                    <Progress percent={100} infoPosition={InfoPosition.Right} />
                 </Col>
             </Row>
 
             <Row gutter={12}>
                 <Col span={12}>
-                    <Title>Progress bar with info on top</Title>
-                    <Progress percent={10} infoPosition="top" />
-                    <Progress percent={30} infoPosition="top" />
-                    <Progress percent={50} infoPosition="top" />
+                    <Title>Progress bar with info on bottom-float</Title>
+                    <Progress
+                        percent={10}
+                        infoPosition={InfoPosition.BottomFloat}
+                    />
+                    <Progress
+                        percent={20}
+                        infoPosition={InfoPosition.BottomFloat}
+                    />
+                    <Progress
+                        percent={30}
+                        infoPosition={InfoPosition.BottomFloat}
+                    />
+                    <Progress
+                        percent={40}
+                        infoPosition={InfoPosition.BottomFloat}
+                    />
+                    <Progress
+                        percent={50}
+                        infoPosition={InfoPosition.BottomFloat}
+                    />
+                    <Progress
+                        percent={60}
+                        infoPosition={InfoPosition.BottomFloat}
+                    />
+                    <Progress
+                        percent={70}
+                        infoPosition={InfoPosition.BottomFloat}
+                    />
                     <Progress
                         percent={80}
-                        infoPosition="top"
-                        status="exception"
+                        infoPosition={InfoPosition.BottomFloat}
                     />
-                    <Progress percent={100} infoPosition="top" />
+                    <Progress
+                        percent={90}
+                        infoPosition={InfoPosition.BottomFloat}
+                    />
+                    <Progress
+                        percent={100}
+                        infoPosition={InfoPosition.BottomFloat}
+                    />
                 </Col>
 
                 <Col span={12}>
-                    <Title>Progress bar with info on bottom</Title>
-                    <Progress percent={10} infoPosition="bottom" />
-                    <Progress percent={30} infoPosition="bottom" />
-                    <Progress percent={50} infoPosition="bottom" />
+                    <Title>Progress bar with info on top-float</Title>
+                    <Progress
+                        percent={10}
+                        infoPosition={InfoPosition.TopFloat}
+                    />
+                    <Progress
+                        percent={20}
+                        infoPosition={InfoPosition.TopFloat}
+                    />
+                    <Progress
+                        percent={30}
+                        infoPosition={InfoPosition.TopFloat}
+                    />
+                    <Progress
+                        percent={40}
+                        infoPosition={InfoPosition.TopFloat}
+                    />
+                    <Progress
+                        percent={50}
+                        infoPosition={InfoPosition.TopFloat}
+                    />
+                    <Progress
+                        percent={60}
+                        infoPosition={InfoPosition.TopFloat}
+                    />
+                    <Progress
+                        percent={70}
+                        infoPosition={InfoPosition.TopFloat}
+                    />
                     <Progress
                         percent={80}
-                        infoPosition="bottom"
-                        status="exception"
+                        infoPosition={InfoPosition.TopFloat}
                     />
-                    <Progress percent={100} infoPosition="bottom" />
+                    <Progress
+                        percent={90}
+                        infoPosition={InfoPosition.TopFloat}
+                    />
+                    <Progress
+                        percent={100}
+                        infoPosition={InfoPosition.TopFloat}
+                    />
+                </Col>
+            </Row>
+
+            <Row gutter={12}>
+                <Col span={12}>
+                    <Title>Progress bar with info on bottom</Title>
+                    <Progress percent={10} infoPosition={InfoPosition.Bottom} />
+                    <Progress percent={20} infoPosition={InfoPosition.Bottom} />
+                    <Progress percent={30} infoPosition={InfoPosition.Bottom} />
+                    <Progress percent={40} infoPosition={InfoPosition.Bottom} />
+                    <Progress percent={50} infoPosition={InfoPosition.Bottom} />
+                    <Progress percent={60} infoPosition={InfoPosition.Bottom} />
+                    <Progress percent={70} infoPosition={InfoPosition.Bottom} />
+                    <Progress percent={80} infoPosition={InfoPosition.Bottom} />
+                    <Progress percent={90} infoPosition={InfoPosition.Bottom} />
+                    <Progress
+                        percent={100}
+                        infoPosition={InfoPosition.Bottom}
+                    />
                 </Col>
             </Row>
         </ThemeProvider>
     ),
 };
 
-export const Circle: Story = {
+export const ProgressCircle: Story = {
     render: () => (
         <ThemeProvider>
             <Row>
@@ -178,99 +198,175 @@ export const Circle: Story = {
             </Row>
             <Row gutter={12}>
                 <Col>
-                    <Progress percent={10} type="circle" size={64} />
-                </Col>
-                <Col>
-                    <Progress percent={30} type="circle" size={160} />
-                </Col>
-                <Col>
-                    <Progress
-                        percent={50}
-                        type="circle"
-                        size={200}
-                        format={customInfo}
-                    />
-                </Col>
-                <Col>
-                    <Progress
-                        percent={80}
-                        status="exception"
-                        type="circle"
-                        size={240}
-                    />
-                </Col>
-                <Col>
-                    <Progress percent={100} type="circle" size={280} />
-                </Col>
-            </Row>
-        </ThemeProvider>
-    ),
-};
-
-export const CircleWithGap: Story = {
-    render: () => (
-        <ThemeProvider>
-            <Row>
-                <Title>Progress bar: Circle with Gap</Title>
-            </Row>
-            <Row gutter={12}>
-                <Col>
                     <Progress
                         percent={10}
-                        type="circle"
-                        size={64}
-                        gapDegree={160}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.xxsmall}
                     />
                 </Col>
                 <Col>
                     <Progress
                         percent={30}
-                        type="circle"
-                        size={160}
-                        gapDegree={160}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.xsmall}
                     />
                 </Col>
                 <Col>
                     <Progress
                         percent={50}
-                        type="circle"
-                        size={200}
-                        gapDegree={160}
-                        format={customInfo}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.small}
                     />
                 </Col>
                 <Col>
                     <Progress
                         percent={80}
-                        status="exception"
-                        type="circle"
-                        size={240}
-                        gapDegree={160}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.medium}
                     />
                 </Col>
                 <Col>
                     <Progress
                         percent={100}
-                        type="circle"
-                        size={280}
-                        gapDegree={160}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.large}
                     />
                 </Col>
             </Row>
-        </ThemeProvider>
-    ),
-};
-
-export const Animations: Story = {
-    render: () => (
-        <ThemeProvider>
             <Row gutter={12}>
-                <Col span={12}>
-                    <Lines />
+                <Col>
+                    <Progress
+                        percent={10}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.xxsmall}
+                        customContent={<div>Active</div>}
+                        format={(num) => `$${num}`}
+                    />
+                </Col>
+                <Col>
+                    <Progress
+                        percent={30}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.xsmall}
+                        customContent={<div>Active Users</div>}
+                    />
+                </Col>
+                <Col>
+                    <Progress
+                        percent={50}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.small}
+                        customContent={<div>Active Users</div>}
+                    />
+                </Col>
+                <Col>
+                    <Progress
+                        percent={80}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.medium}
+                        customContent={<div>Active Users</div>}
+                    />
+                </Col>
+                <Col>
+                    <Progress
+                        percent={100}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.large}
+                        customContent={<div>Active Users</div>}
+                        format={(num) => `#${num}`}
+                    />
                 </Col>
             </Row>
-
-            <Circles />
+            <Row gutter={12}>
+                <Col>
+                    <Progress
+                        percent={10}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.xxsmall}
+                        isHalfCircle
+                    />
+                </Col>
+                <Col>
+                    <Progress
+                        percent={30}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.xsmall}
+                        isHalfCircle
+                    />
+                </Col>
+                <Col>
+                    <Progress
+                        percent={50}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.small}
+                        isHalfCircle
+                    />
+                </Col>
+                <Col>
+                    <Progress
+                        percent={80}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.medium}
+                        isHalfCircle
+                    />
+                </Col>
+                <Col>
+                    <Progress
+                        percent={100}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.large}
+                        isHalfCircle
+                    />
+                </Col>
+            </Row>
+            <Row gutter={12}>
+                <Col>
+                    <Progress
+                        percent={10}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.xxsmall}
+                        isHalfCircle
+                        customContent={<div>Active</div>}
+                    />
+                </Col>
+                <Col>
+                    <Progress
+                        percent={30}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.xsmall}
+                        isHalfCircle
+                        customContent={<div>Active Users</div>}
+                    />
+                </Col>
+                <Col>
+                    <Progress
+                        percent={50}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.small}
+                        isHalfCircle
+                        customContent={<div>Active Users</div>}
+                    />
+                </Col>
+                <Col>
+                    <Progress
+                        percent={80}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.medium}
+                        isHalfCircle
+                        customContent={<div>Active Users</div>}
+                        format={(num) => `>${num}`}
+                    />
+                </Col>
+                <Col>
+                    <Progress
+                        percent={100}
+                        type={ProgressType.Circle}
+                        circleSize={SizeV2.large}
+                        isHalfCircle
+                        customContent={<div>Active Users</div>}
+                    />
+                </Col>
+            </Row>
         </ThemeProvider>
     ),
 };

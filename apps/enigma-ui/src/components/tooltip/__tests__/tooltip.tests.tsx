@@ -1,5 +1,5 @@
 import React from "react";
-import { QuestionCircleOutlined } from "@ant-design/icons";
+import { InfoCircleOutlined } from "@phonepe/enigma-ui-icons";
 import {
     fireEvent,
     render,
@@ -17,11 +17,11 @@ test("renders Tooltip with Help Icon", async () => {
     render(
         <ThemeProvider>
             <Tooltip title={customTitle}>
-                <QuestionCircleOutlined />
+                <InfoCircleOutlined data-testid="info-icon" />
             </Tooltip>
         </ThemeProvider>
     );
-    const helpIcon = screen.getByRole("img");
+    const helpIcon = screen.getByTestId("info-icon");
     expect(helpIcon).toBeInTheDocument();
     //before mouseEnter -> test that tooltip is not rendered
     const tooltipRenderTest = screen.queryByRole("tooltip");
@@ -43,11 +43,11 @@ test("renders Tooltip with custom Title and Support text", async () => {
     render(
         <ThemeProvider>
             <Tooltip title={customTitle} supportText={customSupportText}>
-                <QuestionCircleOutlined />
+                <InfoCircleOutlined data-testid="info-icon" />
             </Tooltip>
         </ThemeProvider>
     );
-    const helpIcon = screen.getByRole("img");
+    const helpIcon = screen.getByTestId("info-icon");
     expect(helpIcon).toBeInTheDocument();
     fireEvent.mouseEnter(helpIcon);
     await waitFor(() => {
@@ -71,11 +71,11 @@ describe("Render Tooltip with light/dark theme", () => {
                     supportText={customSupportText}
                     theme={themeMap[theme]}
                 >
-                    <QuestionCircleOutlined />
+                    <InfoCircleOutlined data-testid="info-icon" />
                 </Tooltip>
             </ThemeProvider>
         );
-        const helpIcon = screen.getByRole("img");
+        const helpIcon = screen.getByTestId("info-icon");
         expect(helpIcon).toBeInTheDocument();
         fireEvent.mouseEnter(helpIcon);
         await waitFor(() => {

@@ -47,9 +47,6 @@ importers:
 
     apps/enigma-ui:
         dependencies:
-            "@ant-design/icons":
-                specifier: 5.3.7
-                version: 5.3.7(react-dom@18.2.0)(react@18.2.0)
             "@emotion/css":
                 specifier: 11.11.2
                 version: 11.11.2
@@ -29850,7 +29847,7 @@ packages:
                 tarball: https://artifactory.phonepe.com/repository/npm-all/wide-align/-/wide-align-1.1.5.tgz,
             }
         dependencies:
-            string-width: 1.0.2
+            string-width: 4.2.3
         dev: true
 
     /word-wrap@1.2.5:

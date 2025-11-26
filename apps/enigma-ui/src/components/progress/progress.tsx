@@ -1,94 +1,85 @@
-import React, { forwardRef, useEffect, useMemo, useState } from "react";
+import React, { forwardRef } from "react";
 import { Circle } from "rc-progress";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
-import { StyledProgress, StyledProgressLine } from "./progress.styles";
-import { ProgressProps, Status } from "./progress.types";
+import { SizeV2, CircleSizeHeightMappings } from "../../types/sizing";
 import useProgressInfo from "./useProgressInfo";
+import { StyledProgress, StyledProgressLine } from "./progress.styles";
+import {
+    InfoPosition,
+    ProgressProps,
+    ProgressType,
+    CircleSize,
+} from "./progress.types";
 
-const DEFAULT_STROKE_WIDTH_LINE = 1.2;
-const DEFAULT_TRAIL_WIDTH_LINE = 1.2;
+const DEFAULT_STROKE_WIDTH_LINE = 1;
+const DEFAULT_TRAIL_WIDTH_LINE = 1;
 const DEFAULT_STROKE_WIDTH_CIRCLE = 4;
 const DEFAULT_TRAIL_WIDTH_CIRCLE = 4;
+const DEFAULT_GAP_DEGREE_CIRCLE = 160;
 
 export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
     (props, ref) => {
         const {
-            type = "line",
+            type = ProgressType.Line,
             showInfo = true,
-            status = "normal",
-            infoPosition = "default",
-            size = 256,
+            infoPosition = InfoPosition.Right,
             format = (num) => `${num}%`,
+            circleSize = SizeV2.medium,
+            customContent,
+            isHalfCircle = false,
             ...rest
         } = props;
         const { percent = 0 } = rest;
-
+        const CircleDimension = CircleSizeHeightMappings[circleSize];
         const tokens = useEnigmaToken();
-        const [strokeColor, setStrokeColor] = useState(
-            tokens.color.core.primary
-        );
+        const strokeColor = tokens.color.core.primary;
 
-        const progressStatus = useMemo<Status>(() => {
-            if (percent >= 100) {
-                return "success";
-            }
-            return status || "normal";
-        }, [status, percent]);
-
-        const progressInfo = useProgressInfo(
-            showInfo,
-            type,
-            percent,
-            infoPosition,
-            progressStatus,
-            format,
-            size
-        );
-
-        useEffect(() => {
-            switch (progressStatus) {
-                case "success":
-                    setStrokeColor(tokens.color.bg.fill.fillSuccess);
-                    break;
-                case "exception":
-                    setStrokeColor(tokens.color.bg.fill.fillDanger);
-                    break;
-                case "normal":
-                default:
-                    setStrokeColor(tokens.color.core.primary);
-                    break;
-            }
-        }, [progressStatus]);
+        const progressInfo = useProgressInfo({
+            showInfo: showInfo,
+            type: type as ProgressType,
+            percent: percent,
+            infoPosition: infoPosition as InfoPosition,
+            format: format,
+            customContent: customContent,
+            isHalfCircle: isHalfCircle,
+            circleSize: circleSize as CircleSize,
+        });
 
         return (
             <StyledProgress
                 ref={ref}
-                infoPosition={infoPosition}
-                size={size}
-                type={type}
+                infoPosition={infoPosition as InfoPosition}
+                size={CircleDimension}
+                type={type as ProgressType}
                 role="progress"
             >
-                {showInfo && infoPosition === "top" && progressInfo}
+                {showInfo &&
+                    infoPosition === InfoPosition.TopFloat &&
+                    progressInfo}
 
-                {type === "line" && (
+                {type === ProgressType.Line && (
                     <StyledProgressLine
                         strokeWidth={DEFAULT_STROKE_WIDTH_LINE}
                         trailWidth={DEFAULT_TRAIL_WIDTH_LINE}
                         strokeColor={strokeColor}
+                        tokens={tokens}
                         {...rest}
                     />
                 )}
 
-                {type === "circle" && (
+                {type === ProgressType.Circle && (
                     <Circle
                         strokeWidth={DEFAULT_STROKE_WIDTH_CIRCLE}
                         trailWidth={DEFAULT_TRAIL_WIDTH_CIRCLE}
                         strokeColor={strokeColor}
+                        gapDegree={isHalfCircle ? DEFAULT_GAP_DEGREE_CIRCLE : 0}
                         {...rest}
                     />
                 )}
 
-                {showInfo && infoPosition !== "top" && progressInfo}
+                {showInfo &&
+                    infoPosition !== InfoPosition.TopFloat &&
+                    progressInfo}
             </StyledProgress>
         );
     }
