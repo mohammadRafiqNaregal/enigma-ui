@@ -14,6 +14,7 @@ import {
     ProgressInfoProps,
     ProgressType,
     CircleSize,
+    IRenderInfoParams,
 } from "./progress.types";
 import { validProgress } from "./utils";
 
@@ -78,16 +79,16 @@ const renderCustomContent = (
     return "";
 };
 
-const renderInfo = (
-    tokens: EnigmaTokens,
-    text: ReactNode,
-    infoPosition: InfoPosition,
-    type: ProgressType,
-    percent: number,
-    customContent: ReactNode,
-    isHalfCircle: boolean,
-    circleSize: CircleSize
-): ReactNode => {
+const renderInfo = ({
+    tokens,
+    text,
+    infoPosition,
+    type,
+    percent,
+    customContent,
+    isHalfCircle,
+    circleSize,
+}: IRenderInfoParams): ReactNode => {
     let displayText = text;
     if (
         customContent &&
@@ -141,7 +142,7 @@ const useProgressInfo = ({
 
     const text: ReactNode = format(validProgress(percent));
 
-    return renderInfo(
+    return renderInfo({
         tokens,
         text,
         infoPosition,
@@ -149,8 +150,8 @@ const useProgressInfo = ({
         percent,
         customContent,
         isHalfCircle,
-        circleSize
-    );
+        circleSize,
+    });
 };
 
 export default useProgressInfo;

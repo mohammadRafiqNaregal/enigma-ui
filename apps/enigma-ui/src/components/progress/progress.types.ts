@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { EnigmaTokens } from "@type/tokens";
 import { SizeKeysV2 } from "../../types/sizing";
 
 export enum InfoPosition {
@@ -35,6 +36,17 @@ export interface ProgressInfoProps extends ProgressProps {
     percent: number;
     infoPosition: InfoPosition;
     format: (percent: number) => string | ReactNode;
+    customContent: ReactNode;
+    isHalfCircle: boolean;
+    circleSize: CircleSize;
+}
+
+export interface IRenderInfoParams {
+    tokens: EnigmaTokens;
+    text: ReactNode;
+    infoPosition: InfoPosition;
+    type: ProgressType;
+    percent: number;
     customContent: ReactNode;
     isHalfCircle: boolean;
     circleSize: CircleSize;
