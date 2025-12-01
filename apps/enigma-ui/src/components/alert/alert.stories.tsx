@@ -1,18 +1,30 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
-import { Space } from "antd";
+import { Space, Typography } from "antd";
 import { ChevronRightOutlined } from "@phonepe/enigma-ui-icons";
-import styled from "@emotion/styled";
-import { css } from "@emotion/css";
 import { ThemeProvider } from "@providers/themeProvider";
-import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Button } from "@components/button";
 import { Alert } from "./alert";
-import { colorMappings } from "./alert.styles";
 
 const meta: Meta<typeof Alert> = {
     title: "Components/Alert",
     component: Alert,
+    tags: ["autodocs"],
+    parameters: {
+        docs: {
+            title: "Alert Component",
+            description: `The Alert component is used to display important information or messages.`,
+            whenToUse: [
+                "primary - for informational messages requiring medium visibility.",
+                "neutral - for low-visibility alerts.",
+                "success - for indicating successful actions or messages.",
+                "warning - for indicating potentially unwanted actions or messages.",
+                "error - for indicating error states or messages.",
+            ],
+            importList: ["Alert"],
+            usage: `<Alert type="primary" />`,
+        },
+    },
 };
 
 export default meta;
@@ -23,123 +35,128 @@ const DEFAULT_DESCRIPTION =
 
 const DEFAULT_MESSAGE = "We’ve just released a new feature";
 
-const StyledSpace = styled(Space)`
-    position: relative;
-    left: -17px;
-`;
-
-const DefaultAction = ({ textColor = "#3D3D3D", onClick = () => {} }) => {
-    const token = useEnigmaToken();
-    const buttonStyles = css`
-        color: ${token.color.text?.[textColor]} !important;
-        font-weight: 500;
-
-        :hover {
-            text-decoration: underline;
-        }
-    `;
-
-    return (
-        <StyledSpace>
-            <Button
-                size="medium"
-                type="hyperlink"
-                className={buttonStyles}
-                onClick={onClick}
-            >
-                Learn More
-            </Button>
-            <Button
-                size="medium"
-                type="hyperlink"
-                icon={
-                    <div style={{ display: "flex", justifyContent: "center" }}>
-                        <ChevronRightOutlined size="small" />
-                    </div>
-                }
-                iconPosition="end"
-                className={buttonStyles}
-                onClick={onClick}
-            >
-                View Changes
-            </Button>
-        </StyledSpace>
-    );
-};
-
-DefaultAction.propTypes = {
-    textColor: "#3D3D3D",
-    onClick: () => {},
-};
-
 export const PlayGround: Story = {
     args: {
-        type: "success",
+        type: "warning",
         message: DEFAULT_MESSAGE,
         description: DEFAULT_DESCRIPTION,
     },
     render: (args) => {
         return (
             <ThemeProvider>
-                <Alert
-                    action={
-                        <DefaultAction
-                            textColor={
-                                colorMappings[args.type || "success"].textColor
-                            }
-                        />
-                    }
-                    {...args}
-                ></Alert>
+                <Alert {...args}></Alert>
             </ThemeProvider>
         );
     },
 };
 
-export const Custom: Story = {
-    render: () => {
+export const Variant: Story = {
+    args: {
+        message: DEFAULT_MESSAGE,
+        description: DEFAULT_DESCRIPTION,
+    },
+    render: (args) => {
         return (
             <ThemeProvider>
                 <Space direction="vertical" style={{ width: "100%" }}>
+                    <Typography.Title level={3}>Success</Typography.Title>
+                    <Alert type="success" {...args} />
+                    <Typography.Title level={3}>Primary</Typography.Title>
+                    <Alert type="primary" {...args} />
+                    <Typography.Title level={3}>Warning</Typography.Title>
+                    <Alert type="warning" {...args} />
+                    <Typography.Title level={3}>Error</Typography.Title>
+                    <Alert type="error" {...args} />
+                    <Typography.Title level={3}>Neutral</Typography.Title>
+                    <Alert type="neutral" {...args} />
+                </Space>
+            </ThemeProvider>
+        );
+    },
+};
+
+export const Actions: Story = {
+    args: {
+        message: DEFAULT_MESSAGE,
+        description: DEFAULT_DESCRIPTION,
+    },
+    render: (args) => {
+        return (
+            <ThemeProvider>
+                <Space direction="vertical" style={{ width: "100%" }}>
+                    <Typography.Title level={3}>
+                        Primary Action
+                    </Typography.Title>
                     <Alert
-                        message={DEFAULT_MESSAGE}
-                        description={DEFAULT_DESCRIPTION}
-                        type="success"
-                        action={
-                            <DefaultAction
-                                textColor={colorMappings.success.textColor}
-                            />
-                        }
-                    />
-                    <Alert
-                        message={DEFAULT_MESSAGE}
-                        description={DEFAULT_DESCRIPTION}
-                        type="info"
-                        action={
-                            <DefaultAction
-                                textColor={colorMappings.info.textColor}
-                            />
-                        }
-                    />
-                    <Alert
-                        message={DEFAULT_MESSAGE}
-                        description={DEFAULT_DESCRIPTION}
-                        type="warning"
-                        action={
-                            <DefaultAction
-                                textColor={colorMappings.warning.textColor}
-                            />
+                        {...args}
+                        type="primary"
+                        primaryAction={
+                            <Button
+                                size="medium"
+                                type="hyperlink"
+                                onClick={() => {}}
+                                style={{ padding: 0 }}
+                            >
+                                Learn More
+                            </Button>
                         }
                     />
 
+                    <Typography.Title level={3}>
+                        Primary Action without description
+                    </Typography.Title>
                     <Alert
-                        message={DEFAULT_MESSAGE}
-                        description={DEFAULT_DESCRIPTION}
-                        type="error"
-                        action={
-                            <DefaultAction
-                                textColor={colorMappings.error.textColor}
-                            />
+                        message={"We’ve just released a new feature"}
+                        type="primary"
+                        primaryAction={
+                            <Button
+                                size="medium"
+                                type="hyperlink"
+                                onClick={() => {}}
+                                style={{ padding: 0 }}
+                            >
+                                Learn More
+                            </Button>
+                        }
+                    />
+                    <Typography.Title level={3}>
+                        Primary and Secondary Action
+                    </Typography.Title>
+                    <Alert
+                        {...args}
+                        type="success"
+                        primaryAction={
+                            <Button
+                                size="medium"
+                                type="hyperlink"
+                                onClick={() => {}}
+                                style={{ padding: 0, color: "#027a48" }}
+                            >
+                                Learn More
+                            </Button>
+                        }
+                        secondaryAction={
+                            <Space>
+                                <Button
+                                    size="medium"
+                                    type="hyperlink"
+                                    icon={
+                                        <div
+                                            style={{
+                                                display: "flex",
+                                                justifyContent: "center",
+                                            }}
+                                        >
+                                            <ChevronRightOutlined size="small" />
+                                        </div>
+                                    }
+                                    iconPosition="end"
+                                    data-testid="secondary-button"
+                                    style={{ color: "#027a48" }}
+                                >
+                                    View Changes
+                                </Button>
+                            </Space>
                         }
                     />
                 </Space>
@@ -148,61 +165,53 @@ export const Custom: Story = {
     },
 };
 
-const PrimaryAction = () => {
-    return (
-        <Space>
-            <Button size="medium" type="primary" data-testid="primary-button">
-                Learn More
-            </Button>
-            <Button
-                size="medium"
-                type="secondary"
-                icon={
-                    <div style={{ display: "flex", justifyContent: "center" }}>
-                        <ChevronRightOutlined size="small" />
-                    </div>
-                }
-                iconPosition="end"
-                data-testid="primary-button"
-            >
-                View Changes
-            </Button>
-        </Space>
-    );
-};
-
-export const ActionVariant: Story = {
-    render: () => {
+export const Closable: Story = {
+    args: {
+        message: DEFAULT_MESSAGE,
+        description: DEFAULT_DESCRIPTION,
+    },
+    render: (args) => {
         return (
             <ThemeProvider>
                 <Space direction="vertical" style={{ width: "100%" }}>
-                    <Alert
-                        message={DEFAULT_MESSAGE}
-                        description={DEFAULT_DESCRIPTION}
-                        type="info"
-                        action={<PrimaryAction />}
-                        actionPlacement="right"
-                    />
-                    <Alert
-                        message={DEFAULT_MESSAGE}
-                        description={DEFAULT_DESCRIPTION}
-                        type="success"
-                        action={<PrimaryAction />}
-                    />
+                    <Typography.Title level={3}>True</Typography.Title>
+                    <Alert {...args} type="primary" />
+                    <Typography.Title level={3}>False</Typography.Title>
+                    <Alert {...args} type="primary" closable={false} />
+                </Space>
+            </ThemeProvider>
+        );
+    },
+};
 
+export const description: Story = {
+    args: {
+        message: DEFAULT_MESSAGE,
+    },
+    render: (args) => {
+        return (
+            <ThemeProvider>
+                <Space direction="vertical" style={{ width: "100%" }}>
+                    <Typography.Title level={3}>
+                        With Description
+                    </Typography.Title>
                     <Alert
-                        message={DEFAULT_MESSAGE}
-                        description={DEFAULT_DESCRIPTION}
-                        type="warning"
-                        action={<PrimaryAction />}
+                        {...args}
+                        type="primary"
+                        description={
+                            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid pariatur, ipsum similique veniam."
+                        }
                     />
-
-                    <Alert
-                        message={DEFAULT_MESSAGE}
-                        description={DEFAULT_DESCRIPTION}
-                        type="error"
-                        action={<PrimaryAction />}
-                    />
+                    <Typography.Title level={3}>
+                        Without Description
+                    </Typography.Title>
+                    <Space direction="vertical" style={{ width: "100%" }}>
+                        <Alert {...args} type="success" />
+                        <Alert {...args} type="primary" />
+                        <Alert {...args} type="neutral" />
+                        <Alert {...args} type="warning" />
+                        <Alert {...args} type="error" />
+                    </Space>
                 </Space>
             </ThemeProvider>
         );

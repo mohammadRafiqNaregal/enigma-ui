@@ -213,7 +213,7 @@ export const CustomActiveStep: Story = {
                 <Row justify={"center"}>
                     <Alert
                         closable={false}
-                        type="info"
+                        type="primary"
                         message="Current prop behavior"
                         description={[
                             `All steps before active step will be marked with status "${StepperStatus.complete}".`,

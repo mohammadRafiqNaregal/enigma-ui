@@ -1,9 +1,10 @@
-import React, { forwardRef } from "react";
+import React, { forwardRef, useState } from "react";
 import {
     XOutlined,
     CheckCircleOutlined,
     AlertTriangleOutlined,
     AlertCircleOutlined,
+    InfoCircleOutlined,
 } from "@phonepe/enigma-ui-icons";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Text } from "@components/typography";
@@ -13,6 +14,10 @@ import {
     StyledIcon,
     StyledMessage,
     colorMappings,
+    StyledActionsContainer,
+    StyledCloseButton,
+    StyledHeader,
+    StyledMain,
 } from "./alert.styles";
 import { AlertProps } from "./alert.types";
 
@@ -20,7 +25,8 @@ const enum AlertType {
     SUCCESS = "success",
     WARNING = "warning",
     ERROR = "error",
-    INFO = "info",
+    PRIMARY = "primary",
+    NEUTRAL = "neutral",
 }
 
 const DESCRIPTION_CLASSNAME = "enigma-alert-description";
@@ -36,8 +42,10 @@ const getIcon = (type, token) => {
             return (
                 <AlertTriangleOutlined color={token.color.icon?.[iconColor]} />
             );
+        case AlertType.PRIMARY:
+        case AlertType.NEUTRAL:
+            return <InfoCircleOutlined color={token.color.icon?.[iconColor]} />;
         case AlertType.ERROR:
-        case AlertType.INFO:
         default:
             return (
                 <AlertCircleOutlined color={token.color.icon?.[iconColor]} />
@@ -47,44 +55,70 @@ const getIcon = (type, token) => {
 
 export const Alert = forwardRef<HTMLElement, AlertProps>(
     ({
-        type = AlertType.ERROR,
+        type = "error",
         description,
         message,
-        actionPlacement = "bottom",
-        icon,
-        action,
-        closable,
+        closable = true,
+        primaryAction,
+        secondaryAction,
+        id = "alert-actions",
         ...rest
     }) => {
         const token = useEnigmaToken();
-        const iconColor = colorMappings[type].iconColor;
-        const customCloseIcon = {
-            "aria-label": "close",
-            "closeIcon": <XOutlined color={token.color.icon?.[iconColor]} />,
+        const [isClosed, setIsClosed] = useState(false);
+
+        const handleClose = () => {
+            setIsClosed(true);
         };
+
+        if (isClosed) {
+            return null;
+        }
+
+        const hasActions = !!(primaryAction || secondaryAction);
+
         return (
             <StyledAlert
                 {...rest}
-                message={
-                    <StyledMessage type={type} token={token}>
-                        {message}
-                    </StyledMessage>
-                }
                 type={type}
-                actionPlacement={actionPlacement}
-                showIcon
-                closable={closable ?? customCloseIcon}
-                icon={<StyledIcon>{icon ?? getIcon(type, token)}</StyledIcon>}
-                action={actionPlacement === "right" && action}
-                description={
-                    <StyledDescription type={type} token={token}>
-                        <Text className={DESCRIPTION_CLASSNAME}>
-                            {description}
-                        </Text>
-                        {actionPlacement === "bottom" && action}
-                    </StyledDescription>
-                }
-            />
+                role="alert"
+                hasDescription={!!description}
+                hasActions={hasActions}
+                token={token}
+            >
+                <StyledIcon>{getIcon(type, token)}</StyledIcon>
+                <StyledMain>
+                    <StyledHeader token={token}>
+                        <StyledMessage type={type} token={token}>
+                            {message}
+                        </StyledMessage>
+                    </StyledHeader>
+                    {description && (
+                        <StyledDescription type={type} token={token}>
+                            <Text className={DESCRIPTION_CLASSNAME}>
+                                {description}
+                            </Text>
+                        </StyledDescription>
+                    )}
+                    {(primaryAction || secondaryAction) && (
+                        <StyledActionsContainer token={token} data-testid={id}>
+                            {primaryAction}
+                            {secondaryAction}
+                        </StyledActionsContainer>
+                    )}
+                </StyledMain>
+                {closable && (
+                    <StyledCloseButton onClick={handleClose} aria-label="close">
+                        <XOutlined
+                            color={
+                                token.color.icon?.[
+                                    colorMappings[type].iconColor
+                                ]
+                            }
+                        />
+                    </StyledCloseButton>
+                )}
+            </StyledAlert>
         );
     }
 );

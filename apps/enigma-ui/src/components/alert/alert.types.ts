@@ -1,6 +1,14 @@
-import { AlertProps as AntdAlertProps } from "antd";
+type BaseAlertProps = {
+    message: React.ReactNode;
+    description?: React.ReactNode;
+    type?: "primary" | "neutral" | "success" | "warning" | "error";
+    closable?: boolean;
+    id?: string;
+};
 
-export interface AlertProps extends AntdAlertProps {
-    // Add any additional props
-    actionPlacement?: "bottom" | "right";
-}
+type ActionProps = {
+    primaryAction?: React.ReactNode;
+    secondaryAction?: React.ReactNode;
+};
+
+export type AlertProps = BaseAlertProps & ActionProps;
