@@ -42,15 +42,9 @@ function TableRowCells<T>({
                             rowHeight={rowHeight}
                             $width={width}
                             pin={getPinState(column)}
+                            {...getCellProps(isActionColumn, cellClassName)}
                         >
-                            <div
-                                {...getCellProps(isActionColumn, cellClassName)}
-                            >
-                                {flexRender(
-                                    column.columnDef.cell,
-                                    getContext()
-                                )}
-                            </div>
+                            {flexRender(column.columnDef.cell, getContext())}
                         </StyledCell>
                     </StyledCellTd>
                 );
