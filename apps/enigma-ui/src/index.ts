@@ -48,6 +48,7 @@ export { Layout } from "@components/layout";
 export { Skeleton, SkeletonProps } from "@components/skeleton";
 export { Chip, ChipProps, ChipGroupProps, OptionType } from "@components/chip";
 export { useEnigmaToken } from "@hooks/useEnigmaToken";
+export { useTextOverflow } from "@hooks/useTextOverflow";
 export {
     Stepper,
     IStepperItemProps,
@@ -84,3 +85,11 @@ export { ConsumerTokens } from "@type/tokens";
 export { useConsumerToken as useToken } from "./hooks/useConsumerToken";
 
 export { Badge, BadgeProps } from "@components/badge";
+export {
+    Card,
+    DefaultCardProps,
+    ImageCardProps,
+    SlotCardProps,
+    CardHeaderProps,
+    CardState,
+} from "@components/card";

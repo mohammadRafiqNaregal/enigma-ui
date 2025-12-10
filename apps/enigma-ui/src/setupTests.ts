@@ -8,6 +8,24 @@ import { configure } from "@testing-library/react";
 
 configure({ asyncUtilTimeout: 5000 });
 
+// ResizeObserver is not available in jsdom, so we provide a minimal mock
+class ResizeObserverMock {
+    observe() {
+        // Mock implementation - no-op for testing
+        return undefined;
+    }
+    unobserve() {
+        // Mock implementation - no-op for testing
+        return undefined;
+    }
+    disconnect() {
+        // Mock implementation - no-op for testing
+        return undefined;
+    }
+}
+
+global.ResizeObserver = ResizeObserverMock as typeof ResizeObserver;
+
 // Mocking createObjectURL and revokeObjectURL
 const originCreateObjectURL = window.URL.createObjectURL;
 window.URL.createObjectURL = jest.fn(() => "");

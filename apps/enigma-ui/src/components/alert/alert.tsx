@@ -55,7 +55,7 @@ const getIcon = (type, token) => {
 
 export const Alert = forwardRef<HTMLElement, AlertProps>(
     ({
-        type = "error",
+        type = "neutral",
         description,
         message,
         closable = true,
