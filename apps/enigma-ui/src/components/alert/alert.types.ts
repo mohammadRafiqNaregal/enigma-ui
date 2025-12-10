@@ -4,6 +4,7 @@ type BaseAlertProps = {
     type?: "primary" | "neutral" | "success" | "warning" | "error";
     closable?: boolean;
     id?: string;
+    onClose?: () => void;
 };
 
 type ActionProps = {

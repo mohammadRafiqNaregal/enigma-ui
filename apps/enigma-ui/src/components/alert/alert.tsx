@@ -62,6 +62,7 @@ export const Alert = forwardRef<HTMLElement, AlertProps>(
         primaryAction,
         secondaryAction,
         id = "alert-actions",
+        onClose,
         ...rest
     }) => {
         const token = useEnigmaToken();
@@ -69,6 +70,7 @@ export const Alert = forwardRef<HTMLElement, AlertProps>(
 
         const handleClose = () => {
             setIsClosed(true);
+            onClose?.();
         };
 
         if (isClosed) {
