@@ -143,6 +143,13 @@ const generateChangelog = () => {
         "Misc": "",
     };
 
+    const changeType = {
+        "New Feature": "New Features",
+        "Enhancement": "Enhancements",
+        "Fix": "Fixes",
+        "Misc": "Misc",
+    };
+
     const commits = getCommits(lastTag);
 
     for (const { hash, message } of commits) {
@@ -165,7 +172,7 @@ const generateChangelog = () => {
 
     for (const [section, content] of Object.entries(sections)) {
         if (content.trim()) {
-            changelogBody += `### ${section}s\n\n${content}\n`;
+            changelogBody += `### ${changeType[section]}\n\n${content}\n`;
         }
     }
 
@@ -186,16 +193,16 @@ const generateChangelog = () => {
     const changeLogStoryUrl = `https://enigma-ui-stage.phonepe.com/?path=/docs/change-log-${PACKAGE_NAME}--documentation`;
 
     runCommand(
-        `git tag -a "${tagName}" -m "Release version ${tagName}: ${changeLogStoryUrl}"`
+        `git tag --no-sign -a "${tagName}" -m "Release version ${tagName}: ${changeLogStoryUrl}"`
     );
-    runCommand(`git push origin tag ${tagName}`);
+    runCommand(`git push --no-signed origin tag ${tagName}`);
     console.log(`Tagged and pushed ${tagName}`);
 
     runCommand(`git add "${changelogPath}" "${packagePath}"`);
     runCommand(
         `git commit -m "Misc: update changelog for version ${tagName}" -n`
     );
-    runCommand(`git push origin HEAD`);
+    runCommand(`git push origin HEAD:${CI_COMMIT_BRANCH}`);
     console.log("Committed and pushed changelog.");
 };
 
