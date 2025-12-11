@@ -60,9 +60,7 @@ export const StyledLineInfo = styled.div<LineInfoProps>`
         return "auto";
     }};
     font-size: ${({ tokens }) => tokens.typography.fontSize.size300};
-    font-family: ${({ tokens }) => {
-        return `${tokens.typography.fontFamily.sans}`;
-    }};
+
     line-height: initial;
     position: initial;
     margin-left: ${({ infoPosition, tokens }) =>
@@ -80,9 +78,7 @@ export const StyledCircleInfo = styled.div<CircleInfoProps>`
     word-break: normal;
     width: auto;
     font-weight: ${({ tokens }) => tokens.typography.fontWeight.medium};
-    font-family: ${({ tokens }) => {
-        return `${tokens.typography.fontFamily.sans}`;
-    }};
+
     font-size: ${({ circleSize, tokens }) =>
         CircleSizeStyles(tokens)[circleSize]?.fontSize};
     line-height: ${({ circleSize, tokens }) =>
@@ -130,9 +126,6 @@ export const StyledCustomContent = styled.div<{
 
         return tokens.spacing.spacing900;
     }};
-    font-family: ${({ tokens }) => {
-        return `${tokens.typography.fontFamily.sans}`;
-    }};
 `;
 
 export const StyledCustomTextContent = styled.div<{
@@ -152,9 +145,6 @@ export const StyledCustomTextContent = styled.div<{
 
         return tokens.typography.fontSize.size200;
     }};
-    font-family: ${({ tokens }) => {
-        return `${tokens.typography.fontFamily.sans}`;
-    }};
 `;
 
 export const StyledInfoFloatText = styled.span<{
@@ -173,9 +163,6 @@ export const StyledInfoFloatText = styled.span<{
         0px 4px 6px -2px rgba(16, 24, 40, 0.03);
     border-radius: ${({ tokens }) => {
         return `${tokens.radius.radiusMd}`;
-    }};
-    font-family: ${({ tokens }) => {
-        return `${tokens.typography.fontFamily.sans}`;
     }};
 `;
 
