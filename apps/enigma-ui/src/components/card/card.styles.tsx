@@ -53,7 +53,7 @@ export const StyledCard = styled.div<
         box-shadow 0.2s ease-in-out,
         background-color 0.2s ease-in-out;
     border: ${({ token }) => `1px solid ${token.color.border.borderSecondary}`};
-    max-width: ${({ width }) => width || "fit-content"};
+    width: ${({ width }) => width || "fit-content"};
     min-width: 280px;
 
     ${({ state = CardState.default, token }) => getHoverStyles(state, token)}

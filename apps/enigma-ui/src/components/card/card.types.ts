@@ -35,7 +35,7 @@ export interface DefaultCardProps extends BaseCardProps {
 }
 
 export interface ImageCardProps extends BaseCardProps {
-    image: string;
+    imageSrc: string;
     imageAlt?: string;
     heading?: string;
     description?: string;

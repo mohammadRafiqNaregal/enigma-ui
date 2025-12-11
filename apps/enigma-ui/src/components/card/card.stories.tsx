@@ -72,7 +72,7 @@ const meta: Meta<typeof Card.Default> = {
 
 // Image Card
 <Card.Image
-  image="https://example.com/image.jpg"
+  imageSrc="https://example.com/image.jpg"
   imageAlt="Description"
   heading="Image Card"
   description="With image and text"
@@ -149,7 +149,7 @@ export const ImageCard: Story = {
         <ThemeProvider>
             <Card.Image
                 width="320px"
-                image="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&auto=format&fit=crop"
+                imageSrc="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&auto=format&fit=crop"
                 imageAlt="Mountain landscape"
                 heading="Mountain Peak Adventure"
                 description="Stunning mountain vista at sunrise with breathtaking views"
@@ -254,7 +254,7 @@ export const CardStates: Story = {
                         <Card.Image
                             width="280px"
                             state="default"
-                            image="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&auto=format&fit=crop"
+                            imageSrc="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&auto=format&fit=crop"
                             imageAlt="Mountain"
                             heading="Default State"
                             description="Hover to see shadow"
@@ -263,7 +263,7 @@ export const CardStates: Story = {
                         <Card.Image
                             width="280px"
                             state="active"
-                            image="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&auto=format&fit=crop"
+                            imageSrc="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&auto=format&fit=crop"
                             imageAlt="Forest"
                             heading="Active State"
                             description="Background highlighted"
@@ -272,7 +272,7 @@ export const CardStates: Story = {
                         <Card.Image
                             width="280px"
                             state="disabled"
-                            image="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop"
+                            imageSrc="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop"
                             imageAlt="Beach"
                             heading="Disabled State"
                             description="No hover effect"
@@ -436,7 +436,7 @@ export const Examples: Story = {
                     <Text type="secondary">4 Cards in a Row</Text>
                     <Flex gap={16} wrap="nowrap">
                         <Card.Image
-                            image="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&auto=format&fit=crop"
+                            imageSrc="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&auto=format&fit=crop"
                             imageAlt="Mountain landscape"
                             heading="Mountain Peak"
                             description="Stunning mountain vista at sunrise"
@@ -448,7 +448,7 @@ export const Examples: Story = {
                             }
                         />
                         <Card.Image
-                            image="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&auto=format&fit=crop"
+                            imageSrc="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&auto=format&fit=crop"
                             imageAlt="Forest path"
                             heading="Forest Trail"
                             description="Peaceful woodland walking path"
@@ -460,7 +460,7 @@ export const Examples: Story = {
                             }
                         />
                         <Card.Image
-                            image="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop"
+                            imageSrc="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&auto=format&fit=crop"
                             imageAlt="Beach sunset"
                             heading="Ocean View"
                             description="Tropical beach at golden hour"
@@ -472,7 +472,7 @@ export const Examples: Story = {
                             }
                         />
                         <Card.Image
-                            image="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400&auto=format&fit=crop"
+                            imageSrc="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400&auto=format&fit=crop"
                             imageAlt="Starry night sky"
                             heading="Starry Night"
                             description="Milky Way over mountain peaks"
@@ -878,16 +878,16 @@ export const Examples: Story = {
                         <Flex gap={16} wrap="wrap">
                             <Card.Image
                                 width="280px"
-                                image="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=280&h=160&fit=crop"
+                                imageSrc="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=280&h=160&fit=crop"
                                 imageAlt="Mountain landscape"
-                                heading="This is a very long image card heading that will be truncated after two lines"
+                                heading="This is a very long imageSrc card heading that will be truncated after two lines"
                                 description="This is a very long description for the image card that will be truncated after three lines. Hover over to see the complete text in a tooltip. This demonstrates the dynamic text overflow detection."
                                 footer={<Button type="primary">Explore</Button>}
                             />
 
                             <Card.Image
                                 width="280px"
-                                image="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=280&h=160&fit=crop"
+                                imageSrc="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=280&h=160&fit=crop"
                                 imageAlt="Forest"
                                 heading="Short title"
                                 description="Brief description"

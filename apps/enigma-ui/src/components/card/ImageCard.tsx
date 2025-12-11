@@ -20,7 +20,7 @@ export const ImageCard = forwardRef<HTMLDivElement, ImageCardProps>(
     (
         {
             state = CardState.default,
-            image,
+            imageSrc,
             imageAlt,
             heading,
             description,
@@ -98,10 +98,10 @@ export const ImageCard = forwardRef<HTMLDivElement, ImageCardProps>(
                 className={cx(ENIGMA_CARD_CLASS, className)}
                 {...rest}
             >
-                {image ? (
+                {imageSrc ? (
                     <StyledCardImage
                         token={token}
-                        src={image}
+                        src={imageSrc}
                         alt={imageAlt || ""}
                     />
                 ) : null}

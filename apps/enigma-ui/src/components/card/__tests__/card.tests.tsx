@@ -78,7 +78,7 @@ describe("Card Component", () => {
                 <Card.Default width="500px" header={{ heading: "Test" }} />
             );
             const cardElement = container.firstChild as HTMLElement;
-            expect(cardElement).toHaveStyle({ maxWidth: "500px" });
+            expect(cardElement).toHaveStyle({ width: "500px" });
         });
 
         it("applies custom className", () => {
@@ -97,7 +97,7 @@ describe("Card Component", () => {
         it("renders image card with image", () => {
             render(
                 <Card.Image
-                    image="https://example.com/image.jpg"
+                    imageSrc="https://example.com/image.jpg"
                     imageAlt="Test Image"
                     heading="Image Card"
                 />
@@ -113,7 +113,7 @@ describe("Card Component", () => {
         it("renders image card with default alt text", () => {
             render(
                 <Card.Image
-                    image="https://example.com/image.jpg"
+                    imageSrc="https://example.com/image.jpg"
                     heading="Image Card"
                 />
             );
@@ -125,7 +125,7 @@ describe("Card Component", () => {
         it("renders image card with heading and description", () => {
             render(
                 <Card.Image
-                    image="https://example.com/image.jpg"
+                    imageSrc="https://example.com/image.jpg"
                     heading={TEST_HEADING}
                     description={TEST_DESCRIPTION}
                 />
@@ -137,7 +137,7 @@ describe("Card Component", () => {
         it("renders image card with footer", () => {
             render(
                 <Card.Image
-                    image="https://example.com/image.jpg"
+                    imageSrc="https://example.com/image.jpg"
                     heading="Test"
                     footer={<button>View More</button>}
                 />
@@ -157,7 +157,7 @@ describe("Card Component", () => {
                 <Card.Slot width="600px" content={<div>Content</div>} />
             );
             const cardElement = container.firstChild as HTMLElement;
-            expect(cardElement).toHaveStyle({ maxWidth: "600px" });
+            expect(cardElement).toHaveStyle({ width: "600px" });
         });
     });
 
@@ -274,7 +274,7 @@ describe("Card Component", () => {
             const { container } = render(
                 <Card.Image
                     state={CardState.active}
-                    image={TEST_IMAGE_URL}
+                    imageSrc={TEST_IMAGE_URL}
                     heading={TEST_HEADING}
                 />
             );
@@ -284,7 +284,7 @@ describe("Card Component", () => {
 
         it("renders ImageCard with only heading", () => {
             render(
-                <Card.Image image={TEST_IMAGE_URL} heading={TEST_HEADING} />
+                <Card.Image imageSrc={TEST_IMAGE_URL} heading={TEST_HEADING} />
             );
             expect(screen.getByText(TEST_HEADING)).toBeInTheDocument();
         });
@@ -292,7 +292,7 @@ describe("Card Component", () => {
         it("renders ImageCard with only description", () => {
             render(
                 <Card.Image
-                    image={TEST_IMAGE_URL}
+                    imageSrc={TEST_IMAGE_URL}
                     description={TEST_DESCRIPTION}
                 />
             );
@@ -301,7 +301,7 @@ describe("Card Component", () => {
 
         it("renders ImageCard without footer", () => {
             render(
-                <Card.Image image={TEST_IMAGE_URL} heading={TEST_HEADING} />
+                <Card.Image imageSrc={TEST_IMAGE_URL} heading={TEST_HEADING} />
             );
             expect(screen.getByText(TEST_HEADING)).toBeInTheDocument();
         });
@@ -310,7 +310,7 @@ describe("Card Component", () => {
             render(
                 <Card.Image
                     state={CardState.disabled}
-                    image={TEST_IMAGE_URL}
+                    imageSrc={TEST_IMAGE_URL}
                     heading={TEST_HEADING}
                     description={TEST_DESCRIPTION}
                 />
@@ -454,7 +454,7 @@ describe("Card Component", () => {
         it("image has proper alt text", () => {
             render(
                 <Card.Image
-                    image="https://example.com/image.jpg"
+                    imageSrc="https://example.com/image.jpg"
                     imageAlt="Descriptive alt text"
                     heading="Card"
                 />
