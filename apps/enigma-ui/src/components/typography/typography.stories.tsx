@@ -1,5 +1,5 @@
 import React from "react";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Col, Divider, Row, Space } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Title, Text, Code, Footnote } from "./typography";

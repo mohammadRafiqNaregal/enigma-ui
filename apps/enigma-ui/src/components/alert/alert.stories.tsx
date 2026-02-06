@@ -1,5 +1,5 @@
 import React from "react";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Space, Typography } from "antd";
 import { ChevronRightOutlined } from "@phonepe/enigma-ui-icons";
 import { ThemeProvider } from "@providers/themeProvider";
@@ -9,7 +9,6 @@ import { Alert } from "./alert";
 const meta: Meta<typeof Alert> = {
     title: "Components/Alert",
     component: Alert,
-    tags: ["autodocs"],
     parameters: {
         docs: {
             title: "Alert Component",

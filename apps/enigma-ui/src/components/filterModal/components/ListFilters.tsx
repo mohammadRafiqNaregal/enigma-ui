@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { cloneDeep, isEmpty } from "lodash";
-import { CheckboxChangeEvent as ICheckboxChangeEvent } from "antd/es/checkbox";
+import type { CheckboxChangeEvent as ICheckboxChangeEvent } from "antd/es/checkbox";
 import { SearchOutlined } from "@phonepe/enigma-ui-icons";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { InputProps as IInputProps, Input } from "@components/input";

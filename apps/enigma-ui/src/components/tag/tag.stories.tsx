@@ -1,5 +1,5 @@
 import React from "react";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { UserOutlined } from "@phonepe/enigma-ui-icons";
 import { ThemeProvider } from "@providers/themeProvider";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";

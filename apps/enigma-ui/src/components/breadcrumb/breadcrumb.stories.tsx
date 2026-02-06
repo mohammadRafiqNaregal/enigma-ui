@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Space } from "antd";
 import { HomeOutlined } from "@phonepe/enigma-ui-icons";
 import { ThemeProvider } from "@providers/themeProvider";

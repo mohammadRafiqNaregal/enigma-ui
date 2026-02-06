@@ -1,5 +1,5 @@
 import React from "react";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Flex, Divider } from "antd";
 import {
     UserOutlined,
@@ -46,7 +46,6 @@ const TooltipContent = (
 const meta: Meta<typeof Card.Default> = {
     title: "Components/Card",
     component: Card.Default,
-    tags: ["autodocs"],
     parameters: {
         docs: {
             title: "Card Component",

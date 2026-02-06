@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
-pnpm test
-pnpm enigma-ui format
-pnpm enigma-icons prepack
+pnpm test:local
+pnpm enigma-icons build
+pnpm enigma-icons test
 pnpm exec lint-staged

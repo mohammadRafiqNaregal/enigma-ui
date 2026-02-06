@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { ArgsProps } from "antd/es/notification";
 
-export { GlobalConfigProps as GlobalToastConfig } from "antd/es/notification/interface";
+export type { GlobalConfigProps as GlobalToastConfig } from "antd/es/notification/interface";
 
 export enum ToastType {
     ERROR = "error",

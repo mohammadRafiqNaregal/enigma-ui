@@ -1,5 +1,5 @@
 import React from "react";
-import { CheckboxChangeEvent as ICheckboxChangeEvent } from "antd/es/checkbox";
+import type { CheckboxChangeEvent as ICheckboxChangeEvent } from "antd/es/checkbox";
 import isEmpty from "lodash/isEmpty";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Chip } from "@components/chip";

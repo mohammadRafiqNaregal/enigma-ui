@@ -51,6 +51,21 @@ export default [
                 typescript: ttsc,
                 useTsconfigDeclarationDir: true,
                 clean: true,
+                tsconfigOverride: {
+                    compilerOptions: {
+                        moduleResolution: "node",
+                    },
+                    exclude: [
+                        "node_modules",
+                        "dist",
+                        "**/*.spec.tsx",
+                        "**/*.spec.ts",
+                        "**/*.stories.tsx",
+                        "**/*.stories.ts",
+                        "src/docs/**",
+                        "src/node/**",
+                    ],
+                },
             }),
             analyze && analyzer(),
         ],

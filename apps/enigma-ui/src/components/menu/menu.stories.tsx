@@ -8,7 +8,7 @@ import {
     ListOutlined,
 } from "@phonepe/enigma-ui-icons";
 import styled from "@emotion/styled";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Space } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Menu } from "./menu";

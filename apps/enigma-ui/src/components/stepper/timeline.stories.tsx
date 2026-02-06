@@ -1,6 +1,6 @@
 import React from "react";
 import { MailOpenOutlined } from "@phonepe/enigma-ui-icons";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Divider } from "@components/divider";
 import { Row } from "@components/row";

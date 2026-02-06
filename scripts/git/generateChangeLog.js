@@ -6,7 +6,7 @@ const CI_DEFAULT_BRANCH = process.env.CI_DEFAULT_BRANCH;
 const CI_COMMIT_BRANCH = process.env.CI_COMMIT_BRANCH;
 const PACKAGE_NAME = process.env.PACKAGE_NAME;
 
-const REPO_URL = `https://gitlab.phonepe.com/${process.env.CI_PROJECT_URL}/-/commit`;
+const REPO_URL = `${process.env.CI_PROJECT_URL}/-/commit`;
 const allowedTypes = ["Enhancement", "New Feature", "Fix"];
 const typeRegex = /\|\s*(.*?)\s*\|/;
 const releaseBranchPrefix = `release/${PACKAGE_NAME}/`;
@@ -93,7 +93,7 @@ const cleanMessage = (message, type) => message.replace(` ${type} |`, "");
 // Build changelog entry
 const buildEntry = (message, hash, author) => {
     const link = `[${hash}](${REPO_URL}/${hash})`;
-    return `  - **${message} (${link} by [${author.name}](https://gitlab.phonepe.com/${author.userName}))**\n`;
+    return `  -   **${message} (${link} by [${author.name}](https://gitlab.phonepe.com/${author.userName}))**\n`;
 };
 
 // Main function to generate changelog

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { useArgs } from "@storybook/preview-api";
-import type { Meta, StoryObj } from "@storybook/react";
+import { useArgs } from "storybook/preview-api";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Image } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Size } from "@type/sizing";
@@ -38,11 +38,11 @@ const PlaygroundModal = ({ ...args }) => {
                 Open Modal
             </Button>
             <Modal
+                {...args}
                 onOk={handleOk}
                 onCancel={handleCancel}
                 open={open}
                 onClose={handleClose}
-                {...args}
             >
                 <p>Some contents...</p>
                 <p>Some contents...</p>

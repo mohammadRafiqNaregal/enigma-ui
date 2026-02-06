@@ -1,6 +1,6 @@
 import React from "react";
 import styled from "@emotion/styled";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button as AntdButton } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Tooltip } from "./tooltip";

@@ -6,9 +6,16 @@ const moduleNameMapper = pathModuleNameMapper(tsconfig);
 /** @type {import('jest').Config} */
 module.exports = {
     preset: "ts-jest",
-    testEnvironment: "jsdom",
+    testEnvironment: "./jest-environment.js",
     transform: {
-        "^.+\\.(t)sx?$": "ts-jest",
+        "^.+\\.(t)sx?$": [
+            "ts-jest",
+            {
+                tsconfig: {
+                    moduleResolution: "node",
+                },
+            },
+        ],
     },
     roots: ["<rootDir>/src"],
     setupFilesAfterEnv: ["<rootDir>/src/setupTests.ts"],

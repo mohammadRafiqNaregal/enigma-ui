@@ -1,6 +1,6 @@
 import React from "react";
 import { HelpCircleOutlined } from "@phonepe/enigma-ui-icons";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Col } from "@components/col";
 import { Row } from "@components/row";

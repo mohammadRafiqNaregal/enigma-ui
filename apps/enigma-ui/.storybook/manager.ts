@@ -1,6 +1,16 @@
-import { addons, types } from "@storybook/manager-api";
+import { addons, types } from "storybook/manager-api";
 import { ThemeSwitcher } from "../src/docs/Theming/themeSwitcher";
 import StorybookHeader from "./StorybookHeader";
+import { create } from "storybook/theming/create";
+
+const logo = "enigma-logo.png";
+
+const theme = create({
+    base: "light",
+    brandTitle: "Enigma UI",
+    brandUrl: "https://enigma-ui-stage.phonepe.com",
+    brandImage: `${window.location.pathname.replace(/\/$/, "")}/${logo}`,
+});
 
 addons.setConfig({
     sidebar: {
@@ -10,6 +20,7 @@ addons.setConfig({
             },
         },
     },
+    theme,
 });
 
 addons.register("theme-switcher", () => {
@@ -22,7 +33,8 @@ addons.register("theme-switcher", () => {
 
 addons.register("custom-header", () => {
     addons.add("custom-header/sidebar", {
-        type: types.experimental_SIDEBAR_TOP,
+        type: types.TOOL,
+        title: "Custom Header",
         render: StorybookHeader,
     });
 });

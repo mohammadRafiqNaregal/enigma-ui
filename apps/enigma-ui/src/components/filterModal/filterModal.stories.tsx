@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import isEmpty from "lodash/isEmpty";
-import type { Meta, StoryObj } from "@storybook/react";
-import { useArgs } from "@storybook/preview-api";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useArgs } from "storybook/preview-api";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import Typography from "@components/typography/typography";
 import { FilterModal } from "./filterModal";

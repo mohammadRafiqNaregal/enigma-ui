@@ -11,7 +11,7 @@
         "baseUrl": "./",
         "outDir": "./build/ui",
         "typeRoots": ["node_modules/@types"],
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
         "esModuleInterop": true,
         "sourceMap": true,
         "declaration": true,

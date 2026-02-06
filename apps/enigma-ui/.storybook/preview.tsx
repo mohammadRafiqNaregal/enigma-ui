@@ -1,21 +1,26 @@
-import { Preview } from "@storybook/react";
-import { withPerformance } from "storybook-addon-performance";
-import { AppTheme, Theming } from "../src/docs/Theming";
-import React from "react";
-import { useGlobals } from "@storybook/preview-api";
+import { AppTheme } from "../src/docs/Theming";
 import { DocsWrapper } from "./docsWrapper";
+import { Preview } from "@storybook/react-vite";
+import { sourceAddonLinks } from "./addons/sourceLinkAddon";
+import { withTheme } from "./addons/withTheme";
 
 const preview: Preview = {
+    tags: ["autodocs"],
+    initialGlobals: {
+        currentTheme: AppTheme.ENIGMA,
+        theme: AppTheme.ENIGMA,
+    },
     globalTypes: {
-        currentTheme: {
-            defaultValue: AppTheme.ENIGMA,
-        },
+        currentTheme: {},
         theme: {
             description: "Global theme for components",
-            defaultValue: AppTheme.ENIGMA,
         },
     },
     parameters: {
+        a11y: {
+            config: {},
+            options: {},
+        },
         actions: { argTypesRegex: "^on[A-Z].*" },
         controls: {
             matchers: {
@@ -35,20 +40,11 @@ const preview: Preview = {
                 order: ["Change Log", "Guide", "Docs", "Components"],
             },
         },
-    },
-    decorators: [
-        withPerformance,
-        (storyFn, { globals }) => {
-            const [, updateGlobals] = useGlobals();
-            const theme = (globals.theme || AppTheme.ENIGMA) as AppTheme;
-            if (theme !== globals.currentTheme) {
-                updateGlobals({
-                    theme: globals.currentTheme,
-                });
-            }
-            return <Theming appTheme={theme}>{storyFn()}</Theming>;
+        sourceLink: {
+            links: sourceAddonLinks,
         },
-    ],
+    },
+    decorators: [withTheme],
 };
 
 export default preview;

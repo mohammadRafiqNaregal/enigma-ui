@@ -1,9 +1,9 @@
-import { DocsContainer, Source } from "@storybook/blocks";
+import { DocsContainer, Source } from "@storybook/addon-docs/blocks";
 import componentTokens from "./tokens-usage.json";
 import { ComponentProps, useMemo } from "react";
 import React from "react";
 import { TokensUsageTable } from "../src/docs/Theming";
-import { H3, H1 } from "@storybook/components";
+import { H3, H1 } from "storybook/internal/components";
 
 interface IDocumentInfo {
     title?: string;

@@ -13,4 +13,4 @@ export type CompoundedRadioType = React.ForwardRefExoticComponent<
     Group: typeof Group;
 };
 
-export { RadioChangeEvent } from "antd";
+export type { RadioChangeEvent } from "antd";

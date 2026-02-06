@@ -1,25 +1,22 @@
-import { StorybookConfig } from "@storybook/react-webpack5";
-import TsconfigPathsPlugin from "tsconfig-paths-webpack-plugin";
-import SvgoConfig from "../../../svgo.config";
+import { StorybookConfig } from "@storybook/react-vite";
+import { mergeConfig } from "vite";
+import svgr from "vite-plugin-svgr";
+import tsconfigPaths from "vite-tsconfig-paths";
 
 const config: StorybookConfig = {
     stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
 
     addons: [
         "@storybook/addon-links",
+        "@storybook/addon-docs",
         {
-            name: "@storybook/addon-essentials",
-            options: {
-                actions: false,
-            },
+            name: "@storybook/addon-a11y",
+            options: {},
         },
-        "@storybook/preset-create-react-app",
-        "@storybook/addon-interactions",
-        "@storybook/addon-a11y",
-        "storybook-addon-performance",
+        "storybook-addon-source-link",
     ],
     framework: {
-        name: "@storybook/react-webpack5",
+        name: "@storybook/react-vite",
         options: {},
     },
     core: {
@@ -27,58 +24,65 @@ const config: StorybookConfig = {
     },
     staticDirs: ["../assets"],
     docs: {
-        autodocs: true,
         defaultName: "Documentation",
     },
     typescript: {
         reactDocgen: "react-docgen-typescript",
         reactDocgenTypescriptOptions: {
-            propFilter: (props) => {
+            shouldExtractLiteralValuesFromEnum: true,
+            shouldRemoveUndefinedFromOptional: true,
+            savePropValueAsString: true,
+            skipChildrenPropWithoutDoc: false,
+            // Include props from node_modules (e.g., antd)
+            compilerOptions: {
+                allowSyntheticDefaultImports: true,
+                esModuleInterop: true,
+            },
+            propFilter: (prop) => {
+                // Filter out inherited DOM/HTML props
                 if (
-                    props?.parent?.name &&
+                    prop?.parent?.name &&
                     /(DOMAttributes|AriaAttributes|HTMLAttributes)/g.test(
-                        props.parent.name
+                        prop.parent.name
                     )
                 ) {
                     return false;
                 }
-                return true;
-            }, // can apply filters to only allow props from antd and our sourcecode
 
-            // The following 2 options turns string types into string literals
-            shouldExtractLiteralValuesFromEnum: true,
-            savePropValueAsString: true,
-            shouldRemoveUndefinedFromOptional: true,
+                return true;
+            },
         },
     },
-    webpackFinal: async (config) => {
-        if (config.resolve) {
-            config.resolve.plugins = [
-                // @ts-ignore
-                ...(config.resolve.plugins || []),
-                // @ts-ignore
-                new TsconfigPathsPlugin({
-                    extensions: config.resolve.extensions,
-                }),
-            ];
-        }
-
-        // add svgr loader for svgs
-        config?.module?.rules?.push({
-            test: /\.svg$/i,
-            issuer: /\.tsx?$/,
-            use: [
-                {
-                    loader: "@svgr/webpack",
-                    options: {
-                        svgoConfig: { ...SvgoConfig },
+    viteFinal: async (config) => {
+        return mergeConfig(config, {
+            plugins: [
+                tsconfigPaths(),
+                svgr({
+                    svgrOptions: {
+                        svgoConfig: {
+                            plugins: [
+                                {
+                                    name: "preset-default",
+                                    params: {
+                                        overrides: {
+                                            removeViewBox: false,
+                                        },
+                                    },
+                                },
+                            ],
+                        } as Record<string, unknown>,
+                        exportType: "named",
                     },
-                },
-                "url-loader",
+                    include: "**/*.svg",
+                }),
             ],
+            define: {
+                "process.env": process.env,
+            },
+            optimizeDeps: {
+                include: ["antd"],
+            },
         });
-
-        return config;
     },
 };
 export default config;

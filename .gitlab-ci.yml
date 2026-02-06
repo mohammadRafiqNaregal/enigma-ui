@@ -18,7 +18,7 @@ stages:
     - git config --global commit.gpgsign false
     - git config --global tag.gpgsign false
 
-image: docker.phonepe.com/pp-runner-web:jammy-node-20
+image: docker.phonepe.com/pp-runner-web:jammy-node-20-1025
 
 before_script:
     - n 20
@@ -38,9 +38,11 @@ variables:
         - docker build -f apps/enigma-ui/Dockerfile -t $DOCKER_HUB_URL/$APP:$VERSION .
         - docker push $DOCKER_HUB_URL/$APP:$VERSION
         - docker image rm $DOCKER_HUB_URL/$APP:$VERSION
+
 .storybook_build_script:
     script:
         - echo "Running Storybook build for FEATURE_ENV=$FEATURE_ENV"
+        - export CI_COMMIT_BRANCH="${CI_COMMIT_BRANCH:-$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME}"
         - cd ./apps/enigma-ui
         - ./build.sh
 
@@ -49,8 +51,9 @@ variables:
     script:
         - *configure_git
         - echo "Publishing package ${PACKAGE_NAME} with version type ${VERSION_TYPE}"
+        - node ./scripts/checkPackageChanges.js ${PACKAGE_NAME}
         - cd apps/${PACKAGE_NAME}
-        - pnpm install --frozen-lockfile
+        - pnpm install --frozen-lockfile --ignore-scripts
         - pnpm build
         - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
         - pnpm publish --git-checks=false --publish-branch=$CI_COMMIT_REF_NAME
@@ -62,7 +65,7 @@ eslint:
     allow_failure: false
     script:
         - pnpm enigma-ui install --frozen-lockfile
-        - pnpm eslint $(git diff --name-only --diff-filter=d origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME} -- '*.js' '*.jsx' '*.ts' '*.tsx')
+        - pnpm exec eslint $(git diff --name-only --diff-filter=d origin/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME} -- '*.js' '*.jsx' '*.ts' '*.tsx')
 
 # For Enigma UI MR Check
 mr-check:
@@ -71,7 +74,7 @@ mr-check:
     allow_failure: false
     script:
         - echo "🔍 Validating MR title format..."
-        - node ./scripts/git/validate-MR.js
+        - node ./scripts/git/validateMR.js
 
 # For Enigma UI Sonar Scanner
 sonar-scanner:
@@ -83,7 +86,7 @@ sonar-scanner:
         - ./scripts/verifyTestAndSonar.sh
 
 # --- New Job Definition for Reviewer Assignment ---
-assign_reviewers_job:
+Assign Reviewers:
     stage: quality
     needs: [eslint, mr-check]
     <<: [*default_tag]
@@ -96,15 +99,30 @@ assign_reviewers_job:
     resource_group: merge_requests/$CI_MERGE_REQUEST_IID
     allow_failure: false
 
-# Build Storybook for Enigma UI for stage
+# Danger bot for automated PR reviews
+danger:
+    stage: quality
+    <<: [*default_tag, *default_rules]
+    needs: [eslint, mr-check, sonar-scanner]
+    allow_failure: false
+    script:
+        - pnpm install --frozen-lockfile --ignore-scripts
+        - pnpm exec danger ci --failOnErrors
+    variables:
+        DANGER_GITLAB_API_TOKEN: $GITLAB_DANGER_BOT_TOKEN
+        DANGER_GITLAB_HOST: "gitlab.phonepe.com"
+
+# Build Storybook for Enigma UI for staging
 build-storybook-stage:
     <<: [*default_tag]
-    allow_failure: true
+    allow_failure: false
     stage: build
-    when: manual
+    needs: [eslint, mr-check, sonar-scanner]
     extends: .storybook_build_script
     variables:
         FEATURE_ENV: "staging"
+    rules:
+        - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
 # Build Storybook for Enigma UI for production
 build-storybook-prod:
@@ -135,51 +153,31 @@ docker-build-enigma-ui:
             - master
             - /^release\/enigma-ui\//
 
-# Enigma UI Publish Stage
-enigma-ui-publish-stage:
+publish-stage-package:
     <<: [*default_tag]
     stage: publish
     when: manual
     extends: .enigma-publish-base
     variables:
         REGISTRY_URL: "https://artifactory.phonepe.com/repository/npm-snapshots"
-
-enigma-icons-publish-prod:
-    <<: [*default_tag]
-    stage: publish
-    when: manual
-    script:
-        - *configure_git
-        - cd apps/enigma-ui-icons
-        - pnpm install --frozen-lockfile
-        - pnpm build
-        - printf "\n@phonepe:registry=$REGISTRY_URL" >> .npmrc
-        - pnpm publish --no-git-checks
-    variables:
-        REGISTRY_URL: "https://artifactory.phonepe.com/repository/npm-releases"
-    only:
-        refs:
-            - /^release\/enigma-ui-icons\//
+        PUBLISH_ENV: "stage"
     before_script:
         - n 20
         - ./scripts/preparePackagePublish.sh
-    after_script:
-        - ./scripts/git/rebaseBranches.sh
 
-#Publish prod for enigma ui
-enigma-ui-publish-prod:
+publish-prod-package:
     <<: [*default_tag]
     stage: publish
     when: manual
     extends: .enigma-publish-base
     variables:
         REGISTRY_URL: "https://artifactory.phonepe.com/repository/npm-releases"
+        PUBLISH_ENV: "production"
     only:
         refs:
-            - /^release\/enigma-ui\//
+            - /^release\//
     before_script:
         - n 20
         - ./scripts/preparePackagePublish.sh
     after_script:
-        - node ./scripts/git/generateChangeLog.js
         - ./scripts/git/rebaseBranches.sh

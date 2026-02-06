@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import * as icons from "@phonepe/enigma-ui-icons";
 import startCase from "lodash/startCase";
 import { capitalize } from "lodash";

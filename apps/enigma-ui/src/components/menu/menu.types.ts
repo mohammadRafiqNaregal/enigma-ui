@@ -7,4 +7,4 @@ type MenuItem = Required<MenuProps>["items"][number] & {
     type?: string;
 };
 
-export { MenuProps, MenuItem };
+export type { MenuProps, MenuItem };

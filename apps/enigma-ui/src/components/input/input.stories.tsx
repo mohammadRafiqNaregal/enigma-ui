@@ -4,7 +4,7 @@ import {
     HelpCircleOutlined,
     InfoCircleOutlined,
 } from "@phonepe/enigma-ui-icons";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Image } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
 import { ComponentStatus } from "@type/status";

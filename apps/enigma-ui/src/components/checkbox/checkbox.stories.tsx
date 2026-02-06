@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from "react";
 import styled from "@emotion/styled";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Col, Divider, Row, Space, theme } from "antd";
-import { useArgs } from "@storybook/preview-api";
+import { useArgs } from "storybook/preview-api";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Text } from "@components/typography";
 import { Checkbox } from "./checkbox";

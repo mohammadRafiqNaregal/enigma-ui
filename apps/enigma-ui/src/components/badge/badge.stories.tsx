@@ -1,5 +1,5 @@
 import React from "react";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { HeartFilled } from "@phonepe/enigma-ui-icons";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Badge } from "./badge";
@@ -7,7 +7,6 @@ import { Badge } from "./badge";
 const meta: Meta<typeof Badge> = {
     title: "Components/Badge",
     component: Badge,
-    tags: ["autodocs"],
     parameters: {
         docs: {
             title: "Badge Component",

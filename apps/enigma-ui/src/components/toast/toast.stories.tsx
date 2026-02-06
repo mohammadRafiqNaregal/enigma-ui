@@ -1,5 +1,5 @@
 import React from "react";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button, Space } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
 import { ToastConfig } from "./toast.types";

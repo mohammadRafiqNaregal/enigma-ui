@@ -6,6 +6,7 @@ const PACKAGE_LABELS = {
     UI: "enigma-ui",
     ICONS: "enigma-ui-icons",
 };
+
 const REQUIRED_DEV_LABEL = "DevTested";
 
 const TITLE_REGEX =

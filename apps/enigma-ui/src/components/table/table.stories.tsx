@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Col, Row } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Checkbox } from "@components/checkbox";

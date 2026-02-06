@@ -23,10 +23,15 @@ function createProgramFromTsConfig(tsConfigPath: string): ts.Program {
         ts.sys,
         path.dirname(tsConfigPath)
     );
-    return ts.createProgram(
-        configFileContent.fileNames,
-        configFileContent.options
-    );
+
+    // Override moduleResolution to 'node' for TypeScript API compatibility
+    // The 'bundler' option is not supported by the TypeScript compiler API
+    const options = {
+        ...configFileContent.options,
+        moduleResolution: ts.ModuleResolutionKind.NodeJs,
+    };
+
+    return ts.createProgram(configFileContent.fileNames, options);
 }
 
 function extractFileTokens(filePath: string, program: ts.Program): string[] {

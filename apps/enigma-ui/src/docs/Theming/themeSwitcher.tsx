@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-import { useGlobals } from "@storybook/manager-api";
+import { useGlobals } from "storybook/manager-api";
 import {
     IconButton,
     WithTooltip,
     TooltipLinkList,
-} from "@storybook/components";
+} from "storybook/internal/components";
 import { ChromaticIcon } from "@storybook/icons";
 import { AppTheme } from "./theming.types";
 

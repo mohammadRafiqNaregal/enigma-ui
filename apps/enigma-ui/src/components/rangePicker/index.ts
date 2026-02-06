@@ -1,2 +1,2 @@
 export * from "./rangePicker";
-export { RangePickerProps } from "./rangePicker.types";
+export type { RangePickerProps } from "./rangePicker.types";

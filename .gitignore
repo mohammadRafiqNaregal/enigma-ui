@@ -33,3 +33,4 @@ storybook-static
 pnpm-debug.log*
 pnpm-debug.log*
 pnpm-error.log*
+debug-storybook.log

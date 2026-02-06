@@ -1,7 +1,7 @@
 import React from "react";
 import styled from "@emotion/styled";
 import { UserOutlined } from "@phonepe/enigma-ui-icons";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Divider, Space } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Avatar } from "@components/avatar";

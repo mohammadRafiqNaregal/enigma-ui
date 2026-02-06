@@ -1,5 +1,5 @@
 import React from "react";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Col, Row } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Title } from "@components/typography";
@@ -10,7 +10,6 @@ import { InfoPosition, ProgressType } from "./progress.types";
 const meta: Meta<typeof Progress> = {
     title: "Components/Progress",
     component: Progress,
-    tags: ["autodocs"],
     parameters: {
         docs: {
             title: "Progress Component",

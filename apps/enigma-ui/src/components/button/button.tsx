@@ -3,14 +3,9 @@ import { cx } from "@emotion/css";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Size } from "../../types/sizing";
 import { StyledButton, StyledSpanContainer } from "./button.styles";
-import {
-    ButtonProps,
-    ButtonRef,
-    ButtonTypes,
-    IconPosition,
-} from "./button.types";
+import { ButtonProps, ButtonTypes, IconPosition } from "./button.types";
 
-export const Button = forwardRef(
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     (
         {
             children,
@@ -21,8 +16,8 @@ export const Button = forwardRef(
             icon,
             className,
             ...rest
-        }: ButtonProps,
-        ref: ButtonRef
+        },
+        ref
     ) => {
         const ENIGMA_BUTTON_CLASS = `enigma-${ButtonTypes[type]}-button`;
         if (type == ButtonTypes.tonal) type = ButtonTypes.primary;

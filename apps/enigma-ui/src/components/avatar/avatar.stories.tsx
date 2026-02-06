@@ -1,6 +1,6 @@
 import React from "react";
 import styled from "@emotion/styled";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Space, Row } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";

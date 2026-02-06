@@ -7,7 +7,7 @@ import {
     BarChartSquareOutlined,
     PresentationChartOutlined,
 } from "@phonepe/enigma-ui-icons";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ThemeProvider } from "@providers/themeProvider";
 import { useEnigmaToken } from "@hooks/useEnigmaToken";
 import { Breadcrumb, BreadcrumbItem } from "@components/breadcrumb";

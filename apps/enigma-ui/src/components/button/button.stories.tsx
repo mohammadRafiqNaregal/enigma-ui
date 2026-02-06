@@ -4,38 +4,37 @@ import {
     ChevronRightOutlined,
     StarFilled,
 } from "@phonepe/enigma-ui-icons";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Flex, Space } from "antd";
 import { ThemeProvider } from "@providers/themeProvider";
 import { Size } from "../../types/sizing";
-import { IconPosition } from "./button.types";
 import { Button } from "./button";
 
 const meta: Meta<typeof Button> = {
     title: "Components/Button",
     component: Button,
+    parameters: {
+        docs: {
+            description:
+                "A button component with multiple variants and sizes for user interactions.",
+        },
+    },
 };
 
 export default meta;
 type Story = StoryObj<typeof Button>;
 
 export const PlayGround: Story = {
-    argTypes: {
-        disabled: {
-            control: {
-                type: "boolean",
-            },
-        },
-        iconPosition: [IconPosition.start, IconPosition.end],
-    },
     args: {
-        size: "medium",
+        children: "Button",
         type: "primary",
+        size: "medium",
         disabled: false,
+        loading: false,
     },
     render: (args) => (
         <ThemeProvider>
-            <Button {...args}>Button</Button>
+            <Button {...args} />
         </ThemeProvider>
     ),
 };

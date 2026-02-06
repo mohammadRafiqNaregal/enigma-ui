@@ -379,23 +379,36 @@ describe("Table Column Pinning", () => {
             </ThemeProvider>
         );
         const tableElement = screen.getByTestId(TEST_ID);
-        const headers = Array.from(tableElement.querySelectorAll("thead th"));
-        expect(headers[0]).toHaveStyle({ position: "sticky", left: "0px" });
-        expect(headers[1]).toHaveStyle({
-            position: "sticky",
-            left: `${TABLE_COL_MIN_WIDTH}px`,
-        }); // checkbox column uses min width
-        expect(headers[2]).toHaveStyle({
-            position: "sticky",
-            left: `${TABLE_COL_MIN_WIDTH + testWidth}px`,
-        });
-        expect(headers[headers.length - 1]).toHaveStyle({
-            position: "sticky",
-            right: "0px",
-        });
-        expect(headers[headers.length - 2]).toHaveStyle({
-            position: "sticky",
-            right: `${TABLE_COL_DEFAULT_WIDTH}px`, // column without width defaults to width 150px
-        });
+        const headers = Array.from(
+            tableElement.querySelectorAll("thead th")
+        ) as HTMLElement[];
+
+        // Use toHaveStyleRule to test emotion/styled-components CSS
+        expect(headers[0]).toHaveStyleRule("position", "sticky");
+        expect(headers[0]).toHaveStyleRule("left", "0px");
+
+        expect(headers[1]).toHaveStyleRule("position", "sticky");
+        expect(headers[1]).toHaveStyleRule("left", `${TABLE_COL_MIN_WIDTH}px`); // checkbox column uses min width
+
+        expect(headers[2]).toHaveStyleRule("position", "sticky");
+        expect(headers[2]).toHaveStyleRule(
+            "left",
+            `${TABLE_COL_MIN_WIDTH + testWidth}px`
+        );
+
+        expect(headers[headers.length - 1]).toHaveStyleRule(
+            "position",
+            "sticky"
+        );
+        expect(headers[headers.length - 1]).toHaveStyleRule("right", "0px");
+
+        expect(headers[headers.length - 2]).toHaveStyleRule(
+            "position",
+            "sticky"
+        );
+        expect(headers[headers.length - 2]).toHaveStyleRule(
+            "right",
+            `${TABLE_COL_DEFAULT_WIDTH}px`
+        ); // column without width defaults to width 150px
     });
 });

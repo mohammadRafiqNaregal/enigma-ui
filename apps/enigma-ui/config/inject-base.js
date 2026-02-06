@@ -1,7 +1,9 @@
-const { readFileSync, writeFileSync } = require("fs");
+const { readFileSync, writeFileSync, existsSync } = require("fs");
+const path = require("path");
 const { parse } = require("node-html-parser");
 
-const file = "./storybook-static/index.html";
+const index = "./storybook-static/index.html";
+const iframe = "./storybook-static/iframe.html";
 const { FEATURE_ENV, BUILD_BRANCH = "" } = process.env;
 
 /**
@@ -24,25 +26,44 @@ const { FEATURE_ENV, BUILD_BRANCH = "" } = process.env;
  * - BUILD_BRANCH: branch identifier used as path segment in the base href.
  */
 
-function injectBase() {
+function injectBase(file) {
     if (FEATURE_ENV === "staging") {
         try {
+            if (!existsSync(file)) {
+                return;
+            }
             const html = readFileSync(file, "utf8");
             const root = parse(html);
             const head = root.querySelector("head");
             if (head) {
                 const requiredHref = `/${BUILD_BRANCH}/`;
                 let base = head.querySelector("base");
+
                 if (base) {
-                    if (base.getAttribute("href") !== requiredHref) {
-                        base.setAttribute("href", requiredHref);
-                    }
-                } else {
-                    head.insertAdjacentHTML(
-                        "afterbegin",
-                        `\n    <base href="${requiredHref}" />\n`
-                    );
+                    base.setAttribute("href", requiredHref);
+                    base.remove();
                 }
+
+                const finalBaseHtml = base
+                    ? base.outerHTML
+                    : `<base href="${requiredHref}" />`;
+
+                head.insertAdjacentHTML(
+                    "afterbegin",
+                    `\n  ${finalBaseHtml}  \n`
+                );
+
+                const scripts = Array.from(root.querySelectorAll("script"));
+                scripts.forEach((script) => {
+                    const src = script.getAttribute("src");
+                    if (src && !src.startsWith(requiredHref)) {
+                        script.setAttribute(
+                            "src",
+                            path.join(requiredHref, src)
+                        );
+                    }
+                });
+
                 writeFileSync(file, root.toString());
             }
         } catch (e) {
@@ -52,4 +73,5 @@ function injectBase() {
     }
 }
 
-injectBase();
+injectBase(index);
+injectBase(iframe);

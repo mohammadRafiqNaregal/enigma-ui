@@ -6,11 +6,13 @@
     "scripts": {
         "enigma-ui": "pnpm -F @phonepe/enigma-ui",
         "enigma-icons": "pnpm -F @phonepe/enigma-ui-icons",
-        "prepare": "husky install",
+        "prepare": "node .husky/install.mjs",
         "format": "prettier . --write",
         "storybook": "pnpm enigma-ui storybook",
         "test": "pnpm enigma-ui test && pnpm enigma-icons test:svgs",
-        "postinstall": "pnpm enigma-icons build && pnpm enigma-ui prepare-storybook-assets"
+        "test:local": "pnpm enigma-ui test --onlyChanged && pnpm enigma-icons test:svgs",
+        "postinstall": "pnpm enigma-icons build && pnpm enigma-ui prepare-storybook-assets --skip-cache",
+        "danger:local": "danger local"
     },
     "keywords": [],
     "author": "",
@@ -23,6 +25,8 @@
         "@phonepe/enigma-ui": "workspace:*",
         "@phonepe/enigma-ui-icons": "workspace:*",
         "@pnpm/find-workspace-dir": "^7.0.2",
+        "danger": "12.3.3",
+        "eslint": "8.57.0",
         "fs-extra": "^11.2.0",
         "husky": "9.0.11",
         "lint-staged": "15.2.4",
@@ -48,6 +52,7 @@
         "workspace": true
     },
     "engines": {
-        "node": ">=18"
+        "node": ">=20",
+        "pnpm": ">=10.16.0"
     }
 }

@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Badge } from "@storybook/components";
+import { Badge } from "storybook/internal/components";
 
 const StorybookHeader = () => {
     const {
@@ -27,17 +27,6 @@ const StorybookHeader = () => {
             className="custom-header"
             style={{ display: "flex", alignItems: "center", gap: "10px" }}
         >
-            <img
-                src="/enigma-logo.png"
-                width={100}
-                height={50}
-                alt="Enigma Logo"
-                style={{
-                    objectFit: "contain",
-                    objectPosition: "left",
-                    flexShrink: 0,
-                }}
-            />
             <Badge status={isProd ? "positive" : "negative"}>
                 {isProd ? "Production" : "Stage"}
             </Badge>
