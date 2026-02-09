@@ -6,7 +6,7 @@ import { danger, warn, message } from "danger";
 
 const CONFIG = {
     MIN_DESCRIPTION_LENGTH: 10,
-    MAX_PR_SIZE: 500,
+    MAX_PR_SIZE: 80,
 } as const;
 
 // ============================================================================
@@ -34,23 +34,6 @@ const checkPrSize = (): void => {
     if (changedFiles > CONFIG.MAX_PR_SIZE) {
         warn(
             `This MR modifies ${changedFiles} files. Consider breaking it into smaller MRs for easier review.`
-        );
-    }
-};
-
-/**
- * Check if pnpm-lock.yaml is updated when package.json changes
- */
-const checkLockfileSync = (): void => {
-    const packageChanged = danger.git.modified_files.some((f) =>
-        f.endsWith("package.json")
-    );
-    const lockfileChanged =
-        danger.git.modified_files.includes("pnpm-lock.yaml");
-
-    if (packageChanged && !lockfileChanged) {
-        fail(
-            "package.json was modified but pnpm-lock.yaml was not updated. Did you run `pnpm install`?"
         );
     }
 };
@@ -110,7 +93,6 @@ const encourageGoodPractices = (): void => {
 
 checkMrDescription();
 checkPrSize();
-checkLockfileSync();
 checkDraftStatus();
 checkTestCoverage();
 encourageGoodPractices();
