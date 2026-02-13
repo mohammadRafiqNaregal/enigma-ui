@@ -83,6 +83,7 @@ const Table = forwardRef(
 
         return (
             <div className={mainContainer}>
+                {/* Add smart scroll checking using useScrollState hook instead of always adding shadow even if there is no scrolling */}
                 <StyledTableShadowContainer
                     withShadow={scrollable && showScrollShadow}
                 >

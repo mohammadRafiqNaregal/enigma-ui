@@ -58,6 +58,12 @@ export {
     ITimelineProps,
 } from "@components/stepper";
 
+export {
+    StepIndicator,
+    IStepIndicatorProps,
+    IStepIndicatorItem,
+} from "@components/stepIndicator";
+
 export { RangePicker, RangePickerProps } from "@components/rangePicker";
 export { Alert, AlertProps } from "@components/alert";
 export {
