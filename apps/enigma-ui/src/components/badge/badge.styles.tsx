@@ -11,8 +11,8 @@ import {
 
 const iconStyles = {
     xxsmall: css`
-        height: 12px;
-        width: 12px;
+        height: 16px;
+        width: 16px;
     `,
     xsmall: css`
         height: 16px;
