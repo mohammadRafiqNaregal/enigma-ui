@@ -186,6 +186,7 @@ const getCommonPinningStyles = (token: EnigmaTokens, pin?: IColumnPinState) => {
             pin.hasShadow
                 ? `
                       &::after {
+                          pointer-events: none;
                           content: "";
                           position: absolute;
                           top: 0%;
