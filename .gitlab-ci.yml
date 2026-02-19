@@ -18,7 +18,7 @@ stages:
     - git config --global commit.gpgsign false
     - git config --global tag.gpgsign false
 
-image: docker.phonepe.com/pp-runner-web:jammy-node-20-1025
+image: docker.phonepe.com/ci/ubuntu/jammy/node/20
 
 before_script:
     - n 20
