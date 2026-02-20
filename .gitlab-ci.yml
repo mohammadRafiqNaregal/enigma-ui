@@ -181,5 +181,11 @@ publish-prod-package:
         - n 20
         - ./scripts/preparePackagePublish.sh
     after_script:
-        - node ./scripts/git/generateChangeLog.js
-        - ./scripts/git/rebaseBranches.sh
+        - |
+            if [ "$CI_JOB_STATUS" == "success" ]; then
+              echo "The job succeeded. Generating changelog and rebasing branches."
+              node ./scripts/git/generateChangeLog.js
+              ./scripts/git/rebaseBranches.sh
+            else
+              echo "The job was failed/cancelled."
+            fi
