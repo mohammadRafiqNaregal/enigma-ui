@@ -80,10 +80,10 @@ Before you start working on a new component or making significant changes, pleas
 
 -   After completing development and ensuring comprehensive testing, create a merge request (MR).
 -   Assign at least 2 reviewers in the MR from the `@enigma-reviewers` group for review and post the MR link on `#eds-dev` channel tagging `@enigma-reviewers`.
--   Build the storybook using `build-storybook-stage` for staging environment.
+-   Build the storybook in the Gitlab CI/CD pipeline using `build-storybook-stage` for staging environment.
 -   Attach the build url -> https://enigma-ui-stage.phonepe.com/COMMIT_BRANCH to your MR for design review.
 -   As a part of build process, your COMMIT BRANCH containing `/-` will be replaced with `_` and will be converted to lowercase (ex. Feat/button-new -> feat_button_new) and your storybook will be deployed at `https://enigma-ui-stage.phonepe.com/feat_button_new`.
--   As part of the MR, make sure to bump the version of Enigma UI.
+-   Version bump is handled automatically during the Prod release pipeline, no need to update the version manually.
 -   Once the MR is reviewed, it will be merged into the `develop` branch.
 
 ## CICD Deployment

@@ -175,9 +175,11 @@ publish-prod-package:
         PUBLISH_ENV: "production"
     only:
         refs:
-            - /^release\//
+            - /^release\/enigma-ui\//
+            - /^release\/enigma-ui-icons\//
     before_script:
         - n 20
         - ./scripts/preparePackagePublish.sh
     after_script:
+        - node ./scripts/git/generateChangeLog.js
         - ./scripts/git/rebaseBranches.sh
