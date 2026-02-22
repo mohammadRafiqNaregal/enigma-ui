@@ -39,9 +39,9 @@ const tagExists = (version) => {
 };
 
 // Fetch the latest tag
-const getLastTag = () => {
+const getLastTag = (app) => {
     try {
-        return runCommand("git describe --tags --abbrev=0");
+        return runCommand(`git describe --tags --abbrev=0 --match "${app}/*"`);
     } catch {
         return null;
     }
@@ -106,7 +106,8 @@ const generateChangelog = () => {
 
     console.log(`CI_DEFAULT_BRANCH: ${CI_DEFAULT_BRANCH}`);
     console.log(`CI_COMMIT_BRANCH: ${CI_COMMIT_BRANCH}`);
-    runCommand("git fetch --tags");
+    runCommand("git fetch --tags --force");
+    runCommand("git fetch --prune --prune-tags");
 
     const repoRoot = getRepoRoot();
     const packagePath = path.join(
@@ -126,7 +127,7 @@ const generateChangelog = () => {
         return;
     }
 
-    const lastTag = getLastTag();
+    const lastTag = getLastTag(PACKAGE_NAME);
     if (!lastTag) {
         console.error("No tags found.");
         process.exit(1);
