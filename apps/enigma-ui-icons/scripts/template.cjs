@@ -14,13 +14,13 @@ const sizeMap = {
 
 const ${componentName} = (props: EnigmaIconProps) => {
   const iconSize = sizeMap[props.size || 'medium'];
-  return React.createElement('span', {
+  return React.cloneElement(${jsx}, {
     style: {
       display: 'block',
       height: iconSize,
       width: iconSize
     }
-  }, ${jsx});
+  });
 };
 
 ${exports};
