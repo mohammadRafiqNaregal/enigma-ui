@@ -24,5 +24,9 @@ export const StyledMenu = styled(Menu)`
     .ant-menu-title-content {
         display: ${({ inlineCollapsed }) =>
             inlineCollapsed ? "none !important" : "inline-block"};
+        ${({ mode }) => {
+            if (mode === "horizontal") return "margin: 0 !important;";
+            return "";
+        }}
     }
 `;
